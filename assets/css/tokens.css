@@ -1,0 +1,26 @@
+/* Design-Tokens — Phase 1 (Cyan/Orange Presets), später Admin-Farbwähler */
+:root {
+  --primary: #14C8E0; /* Cyan Standard */
+  --primary-strong: #0A8CA0;
+  --primary-soft: #E0F8FC;
+  --on-primary: #12171B;
+  --ink: #12171B;
+  --surface-dark: #1D242A;
+  --bg: #F6F7F8;
+  --card: #FFFFFF;
+  --line: #DDE2E6;
+  --muted: #5B6770;
+  --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Orange Preset — nur für Test/Styleguide; Admin setzt später */
+[data-preset="orange"] {
+  --primary: #FF6B1A;
+  --primary-strong: #C24A00;
+  --primary-soft: #FFE5D6;
+}
+
+/* Ableitung (keine festen Hex-Werte in Komponenten) */
+.primary-soft { background: color-mix(in srgb, var(--primary) 10%, white); }

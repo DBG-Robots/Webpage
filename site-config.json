@@ -1,0 +1,16 @@
+{
+  "teamName": "DBG-Robots",
+  "slogan": "Fortschritt verbindet",
+  "logoPath": "assets/img/logo.svg",
+  "primaryPreset": "cyan",
+  "social": {
+    "instagram": "#",
+    "youtube": "#"
+  },
+  "stats": {
+    "members": 0,
+    "competitions": 0,
+    "yearsActive": 0
+  },
+  "note": "[TODO: alle Werte vom Team ausfüllen, siehe CLAUDE.md Abschnitt 10]"
+}
