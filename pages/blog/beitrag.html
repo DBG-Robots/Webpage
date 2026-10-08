@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog-Beitrag — DBG-Robots</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+  @font-face{font-family:"Bricolage Grotesque";src:local("Bricolage Grotesque");font-display:swap;}
+  @font-face{font-family:"Instrument Sans";src:local("Instrument Sans");font-display:swap;}
+  @font-face{font-family:"JetBrains Mono";src:local("JetBrains Mono");font-display:swap;}
+  *{box-sizing:border-box;}
+  body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.5;}
+  h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-0.03em;line-height:1.1;}
+  a{color:var(--primary-strong);}
+  header{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4vw;background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;}
+  .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.25rem;color:var(--ink);text-decoration:none;letter-spacing:-0.05em;}
+  nav{display:flex;gap:1.2rem;font-size:.9rem;}
+  nav a{color:var(--ink);text-decoration:none;}
+  .cta{background:var(--primary);color:var(--on-primary);padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:500;font-size:.85rem;}
+  main{max-width:1100px;margin:0 auto;padding:4rem 4vw 5rem;}
+  .hero{background:var(--surface-dark);color:#fff;padding:5rem 4vw;border-radius:24px;margin-bottom:3rem;}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.5rem;}
+  .hero p{color:#dde2e6;max-width:60ch;font-size:1.05rem;}
+  section{margin-bottom:3rem;}
+  .packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+  .package{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;}
+  .package h3{font-size:1.15rem;margin:.25rem 0 .75rem;}
+  .package .price{font-family:"JetBrains Mono",monospace;color:var(--primary-strong);font-size:1.3rem;}
+  .logo-wall{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:center;padding:2rem;background:var(--card);border:1px solid var(--line);border-radius:16px;}
+  .logo-placeholder{width:140px;height:60px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;font-family:"JetBrains Mono",monospace;}
+  form{display:grid;gap:1rem;max-width:600px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;}
+  label{font-size:.85rem;font-weight:500;}
+  input,textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:.95rem;background:#fff;}
+  button{justify-self:start;background:var(--primary);color:var(--on-primary);border:none;padding:.7rem 1.2rem;border-radius:999px;font-weight:500;cursor:pointer;font-family:inherit;}
+  footer{background:var(--surface-dark);color:#dde2e6;padding:2rem 4vw;text-align:center;font-size:.85rem;}
+</style>
+</head>
+<body>
+<header role="banner">
+  <a href="/" class="logo">DBG-Robots</a>
+  <nav aria-label="Hauptnavigation"><a href="/">Start</a><a href="/projekte">Projekte</a><a href="/spiele">Spiele</a><a href="/mitmachen">Mitmachen</a><a href="/kontakt">Kontakt</a></nav>
+  <a href="#kontakt" class="cta">Sponsor werden</a>
+</header>
+
+<main>
+  <section class="hero" aria-label="Sponsoren-Einstieg">
+    <h1>Warum DBG-Robots sponsern?</h1>
+    <p>[TODO: Ernsthafter, klarer Text — was das Team macht, warum das relevant ist, was Sponsoren zurückbekommen (Sichtbarkeit, Engagement, Mitgestaltung). Keine Floskeln wie "innovative Lösungen" oder "nahtlos".]</p>
+  </section>
+
+  <section aria-label="Sponsoren-Pakete">
+    <h2>Sponsoren-Pakete</h2>
+    <div class="packages">
+      <article class="package"><h3>Unterstützer</h3><div class="price">[TODO]</div><p>[TODO: Was enthalten (Logo, Erwähnung, Einladung)?]</p></article>
+      <article class="package"><h3>Partner</h3><div class="price">[TODO]</div><p>[TODO: Was enthalten (Präsenz auf Events, Logo-Wall, gemeinsame Presse)?]</p></article>
+      <article class="package"><h3>Förderer</h3><div class="price">[TODO]</div><p>[TODO: Was enthalten (Projektbeteiligung, Namen auf Bauteilen, Workshops)?]</p></article>
+    </div>
+  </section>
+
+  <section aria-label="Logo-Wall">
+    <h2>Logo-Wall</h2>
+    <p>[TODO: Logos nur mit Erlaubnis der Sponsoren. Bis zur Freigabe: Platzhalter mit Hinweis.]</p>
+    <div class="logo-wall">
+      <div class="logo-placeholder">[Logo — Freigabe nötig]</div>
+      <div class="logo-placeholder">[Logo — Freigabe nötig]</div>
+      <div class="logo-placeholder">[Logo — Freigabe nötig]</div>
+    </div>
+  </section>
+
+  <section aria-label="Kontaktformular Sponsor" id="kontakt">
+    <h2>Kontakt</h2>
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p>Nachricht gesendet (Platzhalter — später mit serverseitiger Prüfung und ohne Tracking).</p>';" aria-label="Sponsor-Kontaktformular">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Ihr Name" required>
+      <label for="email">E-Mail</label>
+      <input id="email" name="email" type="email" placeholder="ihre@email.de" required>
+      <label for="nachricht">Nachricht / Interesse</label>
+      <textarea id="nachricht" name="nachricht" rows="4" placeholder="Was interessiert Sie?" required></textarea>
+      <button type="submit">Nachricht senden</button>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:.5rem;">[TODO: Hinweis zu Datenschutz / kein Cookie / kein Tracking]</p>
+    </form>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <p>Kontakt · <a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutzerklärung</a> · Teil des Dietrich-Bonhoeffer-Gymnasiums</p>
+</footer>
+</body>
+</html>
