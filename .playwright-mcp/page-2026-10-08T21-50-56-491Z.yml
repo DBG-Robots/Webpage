@@ -1,0 +1,66 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "DBG-Robots" [ref=e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Hauptnavigation" [ref=e4]:
+      - link "Start" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - link "Projekte" [ref=e6] [cursor=pointer]:
+        - /url: /projekte
+      - link "Spiele" [ref=e7] [cursor=pointer]:
+        - /url: /spiele
+      - link "Mitmachen" [ref=e8] [cursor=pointer]:
+        - /url: /mitmachen
+      - link "Kontakt" [ref=e9] [cursor=pointer]:
+        - /url: /kontakt
+    - link "Sponsor werden" [ref=e10] [cursor=pointer]:
+      - /url: "#kontakt"
+  - main [ref=e11]:
+    - region "Sponsoren-Einstieg" [ref=e12]:
+      - heading "Warum DBG-Robots sponsern?" [level=1] [ref=e13]
+      - paragraph [ref=e14]: "[TODO: Ernsthafter, klarer Text — was das Team macht, warum das relevant ist, was Sponsoren zurückbekommen (Sichtbarkeit, Engagement, Mitgestaltung). Keine Floskeln wie \"innovative Lösungen\" oder \"nahtlos\".]"
+    - region "Sponsoren-Pakete" [ref=e15]:
+      - heading "Sponsoren-Pakete" [level=2] [ref=e16]
+      - generic [ref=e17]:
+        - article [ref=e18]:
+          - heading "Unterstützer" [level=3] [ref=e19]
+          - generic [ref=e20]: "[TODO]"
+          - paragraph [ref=e21]: "[TODO: Was enthalten (Logo, Erwähnung, Einladung)?]"
+        - article [ref=e22]:
+          - heading "Partner" [level=3] [ref=e23]
+          - generic [ref=e24]: "[TODO]"
+          - paragraph [ref=e25]: "[TODO: Was enthalten (Präsenz auf Events, Logo-Wall, gemeinsame Presse)?]"
+        - article [ref=e26]:
+          - heading "Förderer" [level=3] [ref=e27]
+          - generic [ref=e28]: "[TODO]"
+          - paragraph [ref=e29]: "[TODO: Was enthalten (Projektbeteiligung, Namen auf Bauteilen, Workshops)?]"
+    - region "Logo-Wall" [ref=e30]:
+      - heading "Logo-Wall" [level=2] [ref=e31]
+      - paragraph [ref=e32]: "[TODO: Logos nur mit Erlaubnis der Sponsoren. Bis zur Freigabe: Platzhalter mit Hinweis.]"
+      - generic [ref=e33]:
+        - generic [ref=e34]: "[Logo — Freigabe nötig]"
+        - generic [ref=e35]: "[Logo — Freigabe nötig]"
+        - generic [ref=e36]: "[Logo — Freigabe nötig]"
+    - region "Kontaktformular Sponsor" [ref=e37]:
+      - heading "Kontakt" [level=2] [ref=e38]
+      - form "Sponsor-Kontaktformular" [ref=e39]:
+        - generic [ref=e40]: Name
+        - textbox "Name" [ref=e41]:
+          - /placeholder: Ihr Name
+        - generic [ref=e42]: E-Mail
+        - textbox "E-Mail" [ref=e43]:
+          - /placeholder: ihre@email.de
+        - generic [ref=e44]: Nachricht / Interesse
+        - textbox "Nachricht / Interesse" [ref=e45]:
+          - /placeholder: Was interessiert Sie?
+        - button "Nachricht senden" [ref=e46] [cursor=pointer]
+        - paragraph [ref=e47]: "[TODO: Hinweis zu Datenschutz / kein Cookie / kein Tracking]"
+  - contentinfo [ref=e48]:
+    - paragraph [ref=e49]:
+      - text: Kontakt ·
+      - link "Impressum" [ref=e50] [cursor=pointer]:
+        - /url: /impressum
+      - text: ·
+      - link "Datenschutzerklärung" [ref=e51] [cursor=pointer]:
+        - /url: /datenschutz
+      - text: · Teil des Dietrich-Bonhoeffer-Gymnasiums
