@@ -1,0 +1,20 @@
+/* Ausprobieren: Karten (Grundstile aus projekte.css) und Rahmenseite mit Vollbild. */
+.demo { display: grid; gap: var(--space-2); align-content: start; }
+.demo h2 { overflow-wrap: anywhere; font-size: 1.5rem; margin: var(--space-2) 0 0; }
+.demo p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.demo .more { color: var(--link); }
+.meta { font-size: .875rem; }
+.filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.chip { font: 500 .9375rem/1.4 var(--font-body); min-height: 44px; padding: var(--space-1) var(--space-4); border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.chip[aria-pressed="true"]:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0; }
+.stage { position: relative; background: var(--card); border: 1px dashed var(--line); }
+.stage iframe { display: block; width: 100%; height: min(70vh, 40rem); min-height: 20rem; border: 0; }
+.stage-close { position: fixed; top: var(--space-3); right: var(--space-3); z-index: 3; }
+.stage-close[hidden] { display: none; }
+.stage.is-full { position: fixed; inset: 0; z-index: 2; border: 0; background: var(--bg); }
+.stage.is-full iframe, .stage:fullscreen iframe { height: 100%; min-height: 0; }
+.stage:fullscreen { background: var(--bg); }
+html.stage-open { overflow: hidden; }
+.block p, .block h2 { overflow-wrap: anywhere; }

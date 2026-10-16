@@ -64,6 +64,16 @@
       "file": "seite/index.html",
       "title": "Seite – DBG-Robots",
       "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "ausprobieren/index.html",
+      "title": "Ausprobieren – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "ausprobieren/demo/index.html",
+      "title": "Ausprobieren – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
     }
   ]
 }

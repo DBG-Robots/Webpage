@@ -107,7 +107,9 @@
     "post": "/blog/beitrag/?id={id}",
     "page": "/seite/?id={id}",
     "home": "/",
-    "blog": "/blog/"
+    "blog": "/blog/",
+    "demo": "/ausprobieren/demo/?id={id}",
+    "ausprobieren": "/ausprobieren/"
   },
   "stats": [
     {

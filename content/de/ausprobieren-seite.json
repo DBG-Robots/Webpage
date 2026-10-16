@@ -1,0 +1,21 @@
+{
+  "heading": "Ausprobieren",
+  "intro": "[TODO: Text vom Team]",
+  "empty": "[Vorschlag] Noch keine Demos. Sie erscheinen hier, sobald die ersten fertig sind.",
+  "filterLabel": "Filter",
+  "filterAll": "Alle",
+  "types": { "game": "Spiel", "simulation": "Simulation" },
+  "difficulty": { "label": "Schwierigkeit", "easy": "leicht", "medium": "mittel", "hard": "schwer" },
+  "more": "Ausprobieren",
+  "detail": {
+    "breadcrumb": "Ausprobieren",
+    "notFound": "Diese Demo gibt es nicht (mehr).",
+    "backToList": "Alle Demos",
+    "controls": "Steuerung",
+    "controlsEmpty": "[TODO: Steuerung vom Team]",
+    "iframeTitle": "Demo",
+    "fullscreen": "Vollbild",
+    "closeFullscreen": "Vollbild schließen",
+    "directLink": "Demo einzeln öffnen"
+  }
+}

@@ -3,7 +3,7 @@ import config from '../site-config.json' with { type: 'json' };
 
 const visibleNav = config.navigation.filter((n) => n.visible);
 
-for (const path of ['/', '/gibt-es-nicht/', '/styleguide/', '/sponsoren/', '/projekte/', '/projekte/projekt/?id=projekt-1', '/mitmachen/', '/kontakt/', '/impressum/', '/datenschutz/', '/team/', '/blog/', '/blog/beitrag/?id=x', '/seite/?id=x']) {
+for (const path of ['/', '/gibt-es-nicht/', '/styleguide/', '/sponsoren/', '/projekte/', '/projekte/projekt/?id=projekt-1', '/mitmachen/', '/kontakt/', '/impressum/', '/datenschutz/', '/team/', '/blog/', '/blog/beitrag/?id=x', '/seite/?id=x', '/ausprobieren/', '/ausprobieren/demo/?id=x']) {
   test(`${path}: lädt ohne Konsolenfehler, ohne horizontales Scrollen`, async ({ page }) => {
     const errors = [];
     page.on('console', (m) => m.type() === 'error' && !m.text().includes('404') && errors.push(m.text()));

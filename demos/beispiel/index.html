@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Beispiel-Demo</title>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/src/css/fonts.css">
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/base.css">
+  <style>
+    body { margin: 0; padding: 16px; touch-action: manipulation; }
+    #pad { display: block; width: 100%; max-width: 480px; height: 200px; border: 1px dashed var(--line); background: var(--card); touch-action: none; }
+    a { color: var(--link); }
+  </style>
+</head>
+<body>
+  <!-- Beispiel für den Rahmen (Konvention in demos/README.md). Kein Spiel, nur zum Testen von Einbettung, Theme und Vollbild. -->
+  <p><a href="/ausprobieren/">← Zur Seite</a></p>
+  <h1>Beispiel-Demo</h1>
+  <p id="out" aria-live="polite">Tippe oder klicke in das Feld.</p>
+  <canvas id="pad" tabindex="0" aria-label="Zeichenfeld"></canvas>
+  <script>
+    const pad = document.getElementById('pad'), out = document.getElementById('out'), ctx = pad.getContext('2d');
+    let n = 0;
+    const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#14C8E0';
+    function dot(x, y) { ctx.fillStyle = ink(); ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); out.textContent = ++n + ' Punkte'; }
+    pad.addEventListener('pointerdown', (e) => { const r = pad.getBoundingClientRect(); dot((e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height); });
+    pad.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot(Math.random() * pad.width, Math.random() * pad.height); } });
+  </script>
+</body>
+</html>
