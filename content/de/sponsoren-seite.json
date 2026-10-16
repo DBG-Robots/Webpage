@@ -1,0 +1,9 @@
+{
+  "heading": "Sponsoren",
+  "intro": "[TODO: Text vom Team]",
+  "why": { "heading": "Warum sponsern", "text": "[TODO: Text vom Team]" },
+  "offer": { "heading": "Was wir bieten", "text": "[TODO: Text vom Team]" },
+  "process": { "heading": "So läuft es ab", "text": "Schreib uns, wir stimmen alles persönlich ab." },
+  "wall": { "heading": "Unsere Sponsoren" },
+  "contact": { "heading": "Kontakt", "button": "E-Mail schreiben" }
+}

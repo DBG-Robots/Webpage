@@ -20,7 +20,7 @@ Einzige Abhängigkeit: `@playwright/test` (nur zum Testen und für Screenshots i
 | `site-config.json` | Teamname, Navigation, Footer-Links, Kontakt, Kennzahlen, Schalter |
 | `src/i18n/de.json` | Alle UI-Texte (später `en.json`) |
 | `src/css/` | `tokens.css` (Farben), `base.css` (Grundlagen) |
-| `src/js/` | `data.js` (JSON laden), `layout.js` (Header/Footer als Web Components), `theme.js` (Hell/Dunkel, Preset, Verspieltheits-Schalter), `styleguide.js` (nur für `/styleguide/`), `home.js` (Startseite), `dom.js` (DOM-Helfer) |
+| `src/js/` | `data.js` (JSON laden), `layout.js` (Header/Footer als Web Components), `theme.js` (Hell/Dunkel, Preset, Verspieltheits-Schalter), `styleguide.js` (nur für `/styleguide/`), `home.js` (Startseite), `sponsoren.js` (Sponsoren-Seite), `dom.js` (DOM-Helfer) |
 | `content/de/` | Inhalte (Blog, Projekte, Team, Sponsoren) |
 | `demos/` | `demos.json` und ein Ordner pro Demo |
 | `docs/` | Entscheidungen, Notfall-Anleitung; `docs/referenz/` ist lokal und nicht im Repo |
@@ -48,6 +48,9 @@ Einzige Abhängigkeit: `@playwright/test` (nur zum Testen und für Screenshots i
 | Sponsorenlogos (ohne Einträge entfällt nur die Logo-Leiste) | `content/de/sponsoren.json` |
 | Leerzustände, UI-Texte | `src/i18n/de.json` |
 Bild eintragen: `image.src` setzen, sonst erscheint ein beschrifteter Platzhalter. Neue Abschnitte brauchen eine Funktion in `home.js` und einen Eintrag in `homeSections`.
+
+## Sponsoren-Seite
+`sponsoren/index.html` + `src/js/sponsoren.js` + `src/css/sponsoren.css`. Texte: `content/de/sponsoren-seite.json`. Logos: `content/de/sponsoren.json` (gemeinsam mit der Startseite, nur Einträge mit `visible`, Logos nur mit Erlaubnis der Sponsoren). Kontakt: `site-config.json` → `contactEmail` (`null` zeigt `[TODO: Kontakt-E-Mail]` statt eines toten Links). Datenschutzhinweis und Leerzustände: `src/i18n/de.json` unter `sponsorPage`. Keine Pakete, keine Preise. Logos liegen immer auf einer hellen Fläche (`--logo-plate`), damit dunkle Logos im Dunkelmodus lesbar bleiben. Empfohlen: Querformat etwa 3:1 bis 2:1, sehr schmale oder sehr breite Logos werden klein dargestellt.
 
 ## Grundregel: Daten zuerst
 Nichts Änderbares steht fest im HTML oder JS. Texte, Links, Farben, Navigation kommen aus den JSON-Dateien,
