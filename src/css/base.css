@@ -55,3 +55,13 @@ site-footer :focus-visible { outline-color: var(--primary); }
 .footer-inner a { color: inherit; }
 .footer-inner ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-3); flex-wrap: wrap; }
 .footer-note { color: var(--muted-on-surface-dark); margin: 0; }
+
+/* Logo aus site-config.json (brand): im Dunkelmodus die dunkle Variante */
+.wordmark .logo { display: block; height: 2rem; width: auto; max-width: 12rem; }
+.wordmark .logo-dark { display: none; }
+:root[data-theme="dark"] .wordmark .logo-light { display: none; }
+:root[data-theme="dark"] .wordmark .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wordmark .logo-light { display: none; }
+  :root:not([data-theme="light"]) .wordmark .logo-dark { display: block; }
+}

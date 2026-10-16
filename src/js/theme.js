@@ -15,6 +15,10 @@ function setTheme(mode) {
 export function applyConfig(config) {
   root.dataset.preset = config.preset || 'cyan';
   if (config.preset === 'custom' && config.customColor) root.style.setProperty('--primary', config.customColor);
+  if (config.brand?.favicon) {
+    const icon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }));
+    icon.href = config.brand.favicon;
+  }
   const playful = config.playful || {};
   root.dataset.animations = playful.animations ? 'on' : 'off';
   root.dataset.stickers = playful.stickers ? 'on' : 'off';

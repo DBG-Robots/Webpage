@@ -1,0 +1,594 @@
+# Admin-Konfiguration (Sveltia CMS, Decap-kompatibel). Bearbeitet die JSON-Dateien direkt.
+# [TODO: Team] backend.repo auf das echte Repository setzen, sobald Hosting entschieden ist (docs/ENTSCHEIDUNGEN.md).
+backend:
+  name: github
+  repo: TODO-organisation/TODO-repository
+  branch: main
+
+publish_mode: editorial_workflow   # Entwurf, Vorschau, Veröffentlichen
+locale: de
+media_folder: assets/img
+media_libraries:
+  default:
+    config:
+      max_file_size: 1500000   # 1,5 MB; größere Bilder vorher verkleinern (assets/README.md)
+public_folder: /assets/img
+site_url: /
+display_url: /
+
+collections:
+  - name: einstellungen
+    label: "Einstellungen"
+    description: "Teamname, Farbe, Navigation, Kennzahlen, Verspieltheit"
+    files:
+      - name: site
+        label: "Website-Einstellungen"
+        file: "site-config.json"
+        fields:
+          - { label: "Teamname", name: "teamName", widget: string, required: false }
+          - { label: "Slogan (leer = erscheint nirgends)", name: "slogan", widget: string, required: false }
+          - label: "Marke: Logo, Favicon, Vorschaubild"
+            name: "brand"
+            widget: object
+            fields:
+              - { label: "Logo (für hellen Hintergrund)", name: "logoLight", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
+              - { label: "Logo (für dunklen Hintergrund, optional)", name: "logoDark", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
+              - { label: "Logo-Beschreibung (Alt-Text)", name: "logoAlt", widget: string, required: false }
+              - { label: "Favicon (kleines Symbol im Browser-Tab)", name: "favicon", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
+              - { label: "Vorschaubild für Social Media (vollständige Adresse nötig)", name: "ogImage", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
+          - { label: "Farbe (Voreinstellung)", name: preset, widget: select, options: [{ label: "Cyan (Standard)", value: "cyan" }, { label: "Orange", value: "orange" }, { label: "Signalgelb", value: "gelb" }, { label: "Freie Farbe (unten wählen)", value: "custom" }], default: "cyan", hint: "custom = freie Farbe unten. Bei freier Farbe auf Kontrast achten: Text und Links müssen lesbar bleiben." }
+          - { label: "Freie Farbe", name: customColor, widget: color, required: false, hint: "Nur bei Voreinstellung custom. Warnung: Sehr helle Farben sind als Textfarbe nicht lesbar." }
+          - { label: "presets", name: "presets", widget: hidden, required: false }
+          - { label: "Kontakt-E-Mail", name: contactEmail, widget: string, required: false, pattern: ["^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "Bitte eine gültige E-Mail-Adresse eintragen."], hint: "Leer lassen = Seite zeigt einen Platzhalter. Am besten ein Team-Postfach." }
+          - label: "Social-Links"
+            name: social
+            widget: list
+            required: false
+            fields:
+              - { label: "Beschriftung", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+          - label: "Navigation (Reihenfolge per Ziehen)"
+            name: "navigation"
+            widget: list
+            fields:
+              - { label: "Kennung (nicht ändern)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."], hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird in Links verwendet." }
+              - { label: "Beschriftung", name: "label", widget: string, required: false }
+              - { label: "Link", name: "href", widget: string, required: false }
+              - { label: "Sichtbar", name: "visible", widget: boolean, default: true }
+          - { label: "Button Sponsor werden", name: "sponsorButton", widget: hidden, required: false }
+          - label: "Footer-Links"
+            name: "footerLinks"
+            widget: list
+            fields:
+              - { label: "Kennung (nicht ändern)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."], hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird in Links verwendet." }
+              - { label: "Beschriftung", name: "label", widget: string, required: false }
+              - { label: "Link", name: "href", widget: string, required: false }
+              - { label: "Sichtbar", name: "visible", widget: boolean, default: true }
+          - label: "Startseiten-Abschnitte (ein/aus, Reihenfolge)"
+            name: "homeSections"
+            widget: list
+            fields:
+              - { label: "Kennung (nicht ändern)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."], hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird in Links verwendet." }
+              - { label: "Sichtbar", name: "visible", widget: boolean, default: true }
+          - { label: "routes", name: "routes", widget: hidden, required: false }
+          - label: "Kennzahlen"
+            name: "stats"
+            widget: list
+            fields:
+              - { label: "Kennung (nicht ändern)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."], hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird in Links verwendet." }
+              - { label: "Beschriftung", name: "label", widget: string, required: false }
+              - { label: "Wert", name: "value", widget: string, required: false }
+          - label: "Verspieltheits-Schalter"
+            name: "playful"
+            widget: object
+            fields:
+              - { label: "Animationen", name: "animations", widget: boolean, default: true }
+              - { label: "Sticker-Badges", name: "stickers", widget: boolean, default: true }
+              - { label: "Easter Eggs", name: "easterEggs", widget: boolean, default: false }
+  - name: texte
+    label: "Seitentexte"
+    description: "Texte der Startseite und der Bereiche"
+    files:
+      - name: startseite
+        label: "Startseite"
+        file: "content/de/startseite.json"
+        fields:
+          - label: "Hero"
+            name: "hero"
+            widget: object
+            fields:
+              - { label: "Text", name: "text", widget: string, required: false }
+              - label: "Bild"
+                name: "image"
+                widget: object
+                fields:
+                  - { label: "Bild", name: "src", widget: image, required: false, hint: "Bild hochladen. Hinweise zu Ablage und Größe: assets/README.md" }
+                  - { label: "Alt-Text (Bildbeschreibung)", name: "alt", widget: string, required: false }
+                  - { label: "Bildunterschrift", name: "caption", widget: string, required: false }
+                  - { label: "Abbildungsnummer", name: "figure", widget: string, required: false }
+              - label: "Hauptbutton"
+                name: "primary"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
+              - label: "Zweiter Button"
+                name: "secondary"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
+          - label: "Über uns"
+            name: "about"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+          - label: "Projekte"
+            name: "projects"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Beschriftung \"Mehr\"", name: "more", widget: string, required: false }
+          - label: "Ausprobieren"
+            name: "try"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+              - label: "Button"
+                name: "button"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
+              - { label: "Sticker (optional)", name: "sticker", widget: string, required: false }
+          - label: "Neuigkeiten"
+            name: "news"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Überschrift Termine", name: "eventsHeading", widget: string, required: false }
+              - label: "Alle ansehen"
+                name: "all"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
+          - label: "Sponsoren"
+            name: "sponsors"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+              - label: "Button"
+                name: "button"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
+          - label: "Mitmachen"
+            name: "join"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+              - { label: "Ansprechperson", name: "contactPerson", widget: string, required: false }
+              - { label: "Roboterkurs (Tag, Uhrzeit, Raum)", name: "course", widget: string, required: false }
+              - label: "Button"
+                name: "button"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
+      - name: sponsoren_seite
+        label: "Sponsoren-Seite"
+        file: "content/de/sponsoren-seite.json"
+        fields:
+          - { label: "Überschrift", name: "heading", widget: string, required: false }
+          - { label: "Einleitung", name: "intro", widget: string, required: false }
+          - label: "Warum sponsern"
+            name: "why"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+          - label: "Was wir bieten"
+            name: "offer"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+          - label: "Ablauf"
+            name: "process"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+          - label: "Logo-Wall"
+            name: "wall"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+          - label: "Kontakt"
+            name: "contact"
+            widget: object
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Button", name: "button", widget: string, required: false }
+      - name: projekte_seite
+        label: "Projekte-Seite"
+        file: "content/de/projekte-seite.json"
+        fields:
+          - { label: "Überschrift", name: "heading", widget: string, required: false }
+          - { label: "Einleitung", name: "intro", widget: string, required: false }
+          - { label: "Text bei leerer Liste", name: "empty", widget: string, required: false }
+          - label: "Detailseite"
+            name: "detail"
+            widget: object
+            fields:
+              - { label: "Brotkrumen-Beschriftung", name: "breadcrumb", widget: string, required: false }
+              - { label: "Nicht gefunden", name: "notFound", widget: string, required: false }
+              - { label: "Zurück zur Liste", name: "backToList", widget: string, required: false }
+              - { label: "Ziel", name: "goal", widget: string, required: false }
+              - { label: "Aufbau", name: "build", widget: string, required: false }
+              - { label: "Bilder", name: "gallery", widget: string, required: false }
+              - { label: "Abbildungsnummer", name: "figure", widget: string, required: false }
+              - { label: "Überschrift Baudokumentation", name: "docsHeading", widget: string, required: false }
+              - { label: "Einleitung Baudokumentation", name: "docsLead", widget: string, required: false }
+              - { label: "Stückliste", name: "parts", widget: string, required: false }
+              - { label: "Text ohne Stückliste", name: "partsEmpty", widget: string, required: false }
+              - { label: "Spalte Teil", name: "partName", widget: string, required: false }
+              - { label: "Spalte Anzahl", name: "partAmount", widget: string, required: false }
+              - { label: "Spalte Hinweis", name: "partNote", widget: string, required: false }
+              - { label: "Bauschritte", name: "steps", widget: string, required: false }
+              - { label: "Text ohne Bauschritte", name: "stepsEmpty", widget: string, required: false }
+              - { label: "Dateien (CAD, Schaltplan, Stückliste)", name: "files", widget: string, required: false }
+              - { label: "Text ohne Dateien", name: "filesEmpty", widget: string, required: false }
+              - { label: "Code-Link", name: "code", widget: string, required: false }
+              - { label: "Beschriftung Code-Link", name: "codeLink", widget: string, required: false }
+          - { label: "Beschriftung \"Mehr\"", name: "more", widget: string, required: false }
+      - name: blog_seite
+        label: "Blog-Seite"
+        file: "content/de/blog-seite.json"
+        fields:
+          - { label: "Überschrift", name: "heading", widget: string, required: false }
+          - { label: "Einleitung", name: "intro", widget: string, required: false }
+          - { label: "Text bei leerer Liste", name: "empty", widget: text, required: false }
+          - { label: "Überschrift Termine", name: "eventsHeading", widget: string, required: false }
+          - { label: "Text ohne Termine", name: "eventsEmpty", widget: string, required: false }
+          - label: "Detailseite"
+            name: "detail"
+            widget: object
+            fields:
+              - { label: "Brotkrumen-Beschriftung", name: "breadcrumb", widget: string, required: false }
+              - { label: "Nicht gefunden", name: "notFound", widget: string, required: false }
+              - { label: "Zurück zur Liste", name: "backToList", widget: string, required: false }
+  - name: beschriftungen
+    label: "Beschriftungen und Hinweise"
+    description: "Buttons, Menü-Texte, Hinweise, 404-Seite"
+    files:
+      - name: i18n
+        label: "Beschriftungen"
+        file: "src/i18n/de.json"
+        fields:
+          - { label: "Skip-Link (Zum Inhalt springen)", name: "skipLink", widget: string, required: false }
+          - { label: "Button Sponsor werden", name: "sponsorButton", widget: string, required: false }
+          - { label: "Menü öffnen", name: "menuOpen", widget: string, required: false }
+          - { label: "Menü schließen", name: "menuClose", widget: string, required: false }
+          - { label: "Navigations-Beschriftung", name: "navLabel", widget: string, required: false }
+          - { label: "Footer-Zeile Schule", name: "footerSchool", widget: string, required: false }
+          - { label: "Platzhalter-Text", name: "todoText", widget: string, required: false }
+          - { label: "Fehlermeldung Laden", name: "loadError", widget: string, required: false }
+          - label: "Startseite Hinweise"
+            name: "home"
+            widget: object
+            fields:
+              - { label: "Hero", name: "hero", widget: string, required: false }
+              - { label: "Bildunterschrift Platzhalter", name: "placeholderCaption", widget: string, required: false }
+              - { label: "Text ohne Neuigkeiten", name: "emptyNews", widget: string, required: false }
+              - { label: "Beschriftung Datum", name: "eventDate", widget: string, required: false }
+              - { label: "Ansprechperson", name: "contactPerson", widget: string, required: false }
+              - { label: "Roboterkurs (Tag, Uhrzeit, Raum)", name: "course", widget: string, required: false }
+              - { label: "Platzhalter-Wert", name: "todoValue", widget: string, required: false }
+              - { label: "Überschrift Zahlen", name: "statsHeading", widget: string, required: false }
+          - label: "Nicht gefunden"
+            name: "notFound"
+            widget: object
+            fields:
+              - { label: "Titel", name: "title", widget: string, required: false }
+              - { label: "Text", name: "text", widget: text, required: false }
+              - { label: "Zurück-Button", name: "back", widget: string, required: false }
+              - { label: "Bildunterschrift Platzhalter", name: "imageCaption", widget: string, required: false }
+          - { label: "Farbschema", name: "themeLabel", widget: string, required: false }
+          - { label: "System", name: "themeSystem", widget: string, required: false }
+          - { label: "Hell", name: "themeLight", widget: string, required: false }
+          - { label: "Dunkel", name: "themeDark", widget: string, required: false }
+          - { label: "styleguide", name: "styleguide", widget: hidden, required: false }
+          - label: "Sponsoren-Seite Hinweise"
+            name: "sponsorPage"
+            widget: object
+            fields:
+              - { label: "Text ohne Logos", name: "wallEmpty", widget: text, required: false }
+              - { label: "Text ohne E-Mail", name: "emailMissing", widget: string, required: false }
+              - { label: "Datenschutzhinweis", name: "privacyHint", widget: text, required: false }
+              - { label: "Link-Text Datenschutz", name: "privacyLink", widget: string, required: false }
+              - { label: "Link Datenschutz", name: "privacyHref", widget: string, required: false }
+              - { label: "Beschriftung E-Mail", name: "contactLabel", widget: string, required: false }
+  - name: team
+    label: "Team"
+    description: "Mitglieder nur mit Einverständnis (bei Minderjährigen der Eltern)."
+    files:
+      - name: team
+        label: "Team"
+        file: "content/de/team.json"
+        fields:
+          - { label: "Überschrift", name: heading, widget: string }
+          - { label: "Einleitung", name: intro, widget: text, required: false }
+          - { label: "Text, wenn niemand eingetragen ist", name: empty, widget: text }
+          - label: Mitglieder
+            name: members
+            widget: list
+            required: false
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Rolle", name: role, widget: string, required: false }
+              - { label: "Einverständnis liegt vor", name: consent, widget: boolean, default: false, hint: "Ohne Haken erscheint die Person nicht auf der Seite." }
+              - { label: "Sichtbar", name: visible, widget: boolean, default: true }
+              - label: Foto
+                name: image
+                widget: object
+                required: false
+                fields:
+                  - { label: "Bild", name: src, widget: image, required: false, hint: "Ablage: assets/img/team/" }
+                  - { label: "Alt-Text", name: alt, widget: string, required: false }
+                  - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+  - name: sponsoren
+    label: "Sponsoren"
+    description: "Logos nur mit Erlaubnis des Sponsors."
+    files:
+      - name: sponsoren
+        label: "Sponsoren"
+        file: "content/de/sponsoren.json"
+        fields:
+          - label: Sponsoren
+            name: items
+            widget: list
+            hint: "Reihenfolge = Reihenfolge der Logo-Wall."
+            fields:
+              - { label: "Name", name: name, widget: string }
+              - { label: "Logo", name: logo, widget: image, hint: "SVG oder PNG. Ablage: assets/img/sponsoren/" }
+              - { label: "Link", name: href, widget: string, required: false }
+              - { label: "Sichtbar", name: visible, widget: boolean, default: true }
+  - name: projekte
+    label: "Projekte"
+    description: "Roboter und Baudokumentation für andere Teams."
+    files:
+      - name: projekte
+        label: "Projekte"
+        file: "content/de/projekte.json"
+        fields:
+          - label: Projekte
+            name: items
+            widget: list
+            hint: "Ein neues Projekt ist nur ein neuer Eintrag."
+            fields:
+                - { label: "Kennung (nicht ändern)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."], hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird in Links verwendet." }
+                - { label: "Sichtbar", name: "visible", widget: boolean, default: true }
+                - { label: "Titel", name: title, widget: string }
+                - { label: "Kurzbeschreibung", name: "teaser", widget: string, required: false }
+                - label: "Bild"
+                  name: "image"
+                  widget: object
+                  fields:
+                    - { label: "Bild", name: "src", widget: image, required: false, hint: "Bild hochladen. Hinweise zu Ablage und Größe: assets/README.md" }
+                    - { label: "Alt-Text (Bildbeschreibung)", name: "alt", widget: string, required: false }
+                    - { label: "Bildunterschrift", name: "caption", widget: string, required: false }
+                - { label: "Ziel", name: "goal", widget: string, required: false }
+                - { label: "Aufbau", name: "build", widget: string, required: false }
+                - { label: "Bilder", name: "gallery", widget: list, required: false }
+                - label: "Baudokumentation für andere Teams"
+                  name: "docs"
+                  widget: object
+                  fields:
+                    - { label: "Einleitung", name: "intro", widget: string, required: false }
+                    - { label: "Stückliste", name: "parts", widget: list, required: false }
+                    - { label: "Bauschritte", name: "steps", widget: list, required: false }
+                    - { label: "Dateien (CAD, Schaltplan, Stückliste)", name: "files", widget: list, required: false }
+                - { label: "Code-Link", name: "code", widget: string, required: false }
+  - name: blog
+    label: "Blog und Termine"
+    description: "Vergangene Termine werden automatisch ausgeblendet."
+    files:
+      - name: blog
+        label: "Beiträge und Termine"
+        file: "content/de/blog.json"
+        fields:
+          - label: Beiträge
+            name: posts
+            widget: list
+            required: false
+            fields:
+              - { label: "Kennung (nicht ändern)", name: id, widget: string, hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird im Link verwendet." }
+              - { label: "Datum", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Titel", name: title, widget: string }
+              - { label: "Kurztext", name: teaser, widget: text, required: false }
+              - { label: "Sichtbar", name: visible, widget: boolean, default: true }
+              - label: Titelbild
+                name: image
+                widget: object
+                required: false
+                fields:
+                  - { label: "Bild", name: src, widget: image, required: false, hint: "Ablage: assets/img/blog/<beitrag-id>/" }
+                  - { label: "Alt-Text", name: alt, widget: string, required: false }
+                  - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+              - label: Bausteine
+                name: blocks
+                widget: list
+                typeKey: type
+                hint: "Reihenfolge = Reihenfolge auf der Seite."
+                types:
+                  - label: Überschrift
+                    name: heading
+                    widget: object
+                    fields:
+                      - { label: "Text", name: text, widget: string }
+                  - label: Text
+                    name: text
+                    widget: object
+                    fields:
+                      - { label: "Text", name: text, widget: text, hint: "Leerzeile = neuer Absatz" }
+                  - label: Bild
+                    name: image
+                    widget: object
+                    fields:
+                      - { label: "Bild", name: src, widget: image }
+                      - { label: "Alt-Text (Bildbeschreibung)", name: alt, widget: string, required: false }
+                      - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+                  - label: Bildergalerie
+                    name: gallery
+                    widget: object
+                    fields:
+                      - label: Bilder
+                        name: items
+                        widget: list
+                        fields:
+                          - { label: "Bild", name: src, widget: image }
+                          - { label: "Alt-Text (Bildbeschreibung)", name: alt, widget: string, required: false }
+                          - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+                  - label: Button
+                    name: button
+                    widget: object
+                    fields:
+                      - { label: "Beschriftung", name: label, widget: string }
+                      - { label: "Link", name: href, widget: string }
+                  - label: Zitat
+                    name: quote
+                    widget: object
+                    fields:
+                      - { label: "Zitat", name: text, widget: text }
+                      - { label: "Von", name: by, widget: string, required: false }
+                  - label: Trennlinie
+                    name: divider
+                    widget: object
+                    fields:
+                      - { label: "Hinweis", name: note, widget: hidden, required: false }
+                  - label: Kontaktdaten
+                    name: contact
+                    widget: object
+                    fields:
+                      - { label: "Hinweis", name: note, widget: hidden, required: false }
+                  - label: Fakten
+                    name: facts
+                    widget: object
+                    fields:
+                      - { label: "Quelle", name: source, widget: select, options: [{ label: "Ansprechperson und Kurszeit der Startseite", value: "join" }, { label: "Eigene Liste", value: "eigene" }], default: "eigene", hint: "join = Ansprechperson und Kurszeit der Startseite" }
+                      - label: Eigene Fakten
+                        name: items
+                        widget: list
+                        required: false
+                        fields:
+                          - { label: "Beschriftung", name: label, widget: string }
+                          - { label: "Wert", name: value, widget: string }
+          - label: Termine
+            name: events
+            widget: list
+            required: false
+            fields:
+              - { label: "Datum", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { label: "Titel", name: title, widget: string }
+  - name: seiten
+    label: "Textseiten"
+    description: "Mitmachen, Kontakt, Impressum, Datenschutz und neue Seiten (erreichbar unter /seite/?id=Dateiname)."
+    folder: "content/de/seiten"
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: heading
+    fields:
+      - { label: "Überschrift", name: heading, widget: string }
+      - { label: "Einleitung", name: intro, widget: text, required: false }
+      - label: Bausteine
+        name: blocks
+        widget: list
+        typeKey: type
+        hint: "Reihenfolge = Reihenfolge auf der Seite."
+        types:
+          - label: Überschrift
+            name: heading
+            widget: object
+            fields:
+              - { label: "Text", name: text, widget: string }
+          - label: Text
+            name: text
+            widget: object
+            fields:
+              - { label: "Text", name: text, widget: text, hint: "Leerzeile = neuer Absatz" }
+          - label: Bild
+            name: image
+            widget: object
+            fields:
+              - { label: "Bild", name: src, widget: image }
+              - { label: "Alt-Text (Bildbeschreibung)", name: alt, widget: string, required: false }
+              - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+          - label: Bildergalerie
+            name: gallery
+            widget: object
+            fields:
+              - label: Bilder
+                name: items
+                widget: list
+                fields:
+                  - { label: "Bild", name: src, widget: image }
+                  - { label: "Alt-Text (Bildbeschreibung)", name: alt, widget: string, required: false }
+                  - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+          - label: Button
+            name: button
+            widget: object
+            fields:
+              - { label: "Beschriftung", name: label, widget: string }
+              - { label: "Link", name: href, widget: string }
+          - label: Zitat
+            name: quote
+            widget: object
+            fields:
+              - { label: "Zitat", name: text, widget: text }
+              - { label: "Von", name: by, widget: string, required: false }
+          - label: Trennlinie
+            name: divider
+            widget: object
+            fields:
+              - { label: "Hinweis", name: note, widget: hidden, required: false }
+          - label: Kontaktdaten
+            name: contact
+            widget: object
+            fields:
+              - { label: "Hinweis", name: note, widget: hidden, required: false }
+          - label: Fakten
+            name: facts
+            widget: object
+            fields:
+              - { label: "Quelle", name: source, widget: select, options: [{ label: "Ansprechperson und Kurszeit der Startseite", value: "join" }, { label: "Eigene Liste", value: "eigene" }], default: "eigene", hint: "join = Ansprechperson und Kurszeit der Startseite" }
+              - label: Eigene Fakten
+                name: items
+                widget: list
+                required: false
+                fields:
+                  - { label: "Beschriftung", name: label, widget: string }
+                  - { label: "Wert", name: value, widget: string }
+  - name: meta
+    label: "Titel und Beschreibung (Google, Link-Vorschau)"
+    description: "Wirkt erst nach dem Lauf von scripts/meta-sync.mjs (siehe README). Zeigt sich in Suchergebnissen und beim Teilen."
+    files:
+      - name: meta
+        label: "Titel und Beschreibung pro Seite"
+        file: "content/de/meta.json"
+        fields:
+          - label: Seiten
+            name: pages
+            widget: list
+            fields:
+              - { label: "Datei (nicht ändern)", name: file, widget: string }
+              - { label: "Titel", name: title, widget: string, hint: "Kurz, etwa bis 60 Zeichen." }
+              - { label: "Beschreibung", name: description, widget: text, hint: "Ein bis zwei Sätze, etwa bis 160 Zeichen." }

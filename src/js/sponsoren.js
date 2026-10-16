@@ -1,5 +1,5 @@
 // Sponsoren-Seite: baut alles aus Daten (content/de/sponsoren-seite.json, sponsoren.json, site-config.json, de.json).
-import { loadConfig, loadTexts, loadJSON } from './data.js';
+import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
 
 const block = (id, data) => el('section', { class: 'block', 'aria-labelledby': `${id}-h` }, [
@@ -37,7 +37,7 @@ async function render() {
   const root = document.getElementById('page');
   try {
     const [config, t, c, sponsorList] = await Promise.all([
-      loadConfig(), loadTexts(), loadJSON('/content/de/sponsoren-seite.json'), loadJSON('/content/de/sponsoren.json').catch(() => []),
+      loadConfig(), loadTexts(), loadJSON('/content/de/sponsoren-seite.json'), loadJSON('/content/de/sponsoren.json').then(items).catch(() => []),
     ]);
     root.replaceChildren(
       el('h1', {}, [c.heading]),

@@ -11,6 +11,9 @@ export function loadJSON(path) {
   return cache.get(path);
 }
 
+// Listen liegen als { "items": [...] } (das CMS braucht ein Objekt als Wurzel); alte Listenform bleibt lesbar.
+export const items = (d) => (Array.isArray(d) ? d : d?.items || []);
+
 export const loadConfig = () => loadJSON('/site-config.json');
 export const loadTexts = () => loadJSON('/src/i18n/de.json');
 

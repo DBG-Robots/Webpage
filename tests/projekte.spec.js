@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-import projects from '../content/de/projekte.json' with { type: 'json' };
+import projectData from '../content/de/projekte.json' with { type: 'json' };
+const projects = projectData.items;
 
 const visible = projects.filter((p) => p.visible);
 const withProjects = (page, list) => page.route('**/content/de/projekte.json', (route) => route.fulfill({ json: list }));

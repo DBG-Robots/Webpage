@@ -1,0 +1,22 @@
+# Schreibt Titel/Beschreibung aus content/de/meta.json automatisch in die HTML-Köpfe,
+# sobald sich meta.json oder site-config.json ändert (nur relevant bei Hosting über GitHub).
+name: Meta-Angaben aktualisieren
+on:
+  push:
+    branches: [main]
+    paths: [content/de/meta.json, site-config.json]
+permissions:
+  contents: write
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/meta-sync.mjs
+      - run: |
+          git config user.name "meta-sync"
+          git config user.email "noreply@github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Meta-Angaben aktualisiert" && git push

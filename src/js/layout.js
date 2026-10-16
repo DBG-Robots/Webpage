@@ -13,6 +13,19 @@ function navLinks(items) {
   });
 }
 
+// Logo aus den Daten (hell/dunkel); ohne Logo steht die Wortmarke. Der Alt-Text ist der Teamname, wenn keiner gepflegt ist.
+function brand(config) {
+  const b = config.brand || {};
+  const link = el('a', { class: 'wordmark', href: config.routes.home }, []);
+  if (!b.logoLight && !b.logoDark) { link.append(config.teamName); return link; }
+  const alt = b.logoAlt || config.teamName;
+  link.append(
+    el('img', { class: 'logo logo-light', src: b.logoLight || b.logoDark, alt }),
+    el('img', { class: 'logo logo-dark', src: b.logoDark || b.logoLight, alt: '' }),
+  );
+  return link;
+}
+
 class SiteHeader extends HTMLElement {
   async connectedCallback() {
     const [config, t] = await Promise.all([loadConfig(), loadTexts()]);
@@ -25,7 +38,7 @@ class SiteHeader extends HTMLElement {
       toggle.textContent = open ? t.menuClose : t.menuOpen;
     });
     this.replaceChildren(el('div', { class: 'header-inner' }, [
-      el('a', { class: 'wordmark', href: '/' }, [config.teamName]),
+      brand(config),
       toggle,
       el('nav', { 'aria-label': t.navLabel }, [list]),
       ...(config.sponsorButton.visible ? [el('a', { class: 'btn', href: config.sponsorButton.href }, [t.sponsorButton])] : []),

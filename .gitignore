@@ -5,3 +5,4 @@ docs/referenz/
 .playwright-mcp/
 test-results/
 playwright-report/
+backup-*.zip

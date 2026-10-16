@@ -1,6 +1,6 @@
 // Projekte: Übersicht (/projekte/) und Detailseite (/projekte/projekt/?id=...).
 // Daten: content/de/projekte.json (Projekte), content/de/projekte-seite.json (Beschriftungen), site-config.json (routes).
-import { loadConfig, loadTexts, loadJSON } from './data.js';
+import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
 import { route, media } from './ui.js';
 
@@ -89,7 +89,7 @@ function detail(c, config, list, t) {
 async function render() {
   const root = document.getElementById('page');
   try {
-    const [config, t, c, list] = await Promise.all([loadConfig(), loadTexts(), loadJSON('/content/de/projekte-seite.json'), loadJSON('/content/de/projekte.json')]);
+    const [config, t, c, list] = await Promise.all([loadConfig(), loadTexts(), loadJSON('/content/de/projekte-seite.json'), loadJSON('/content/de/projekte.json').then(items)]);
     root.replaceChildren(...(root.dataset.view === 'detail' ? detail(c, config, list, t) : overview(c, config, list, t)));
     root.removeAttribute('aria-busy');
   } catch (err) {

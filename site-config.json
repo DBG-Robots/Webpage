@@ -1,6 +1,13 @@
 {
   "teamName": "DBG-Robots",
   "slogan": "",
+  "brand": {
+    "logoLight": null,
+    "logoDark": null,
+    "logoAlt": "",
+    "favicon": null,
+    "ogImage": null
+  },
   "preset": "cyan",
   "presets": [
     "cyan",

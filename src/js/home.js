@@ -1,6 +1,6 @@
 // Startseite: baut alle Abschnitte aus Daten. Reihenfolge und Sichtbarkeit: site-config.json (homeSections).
 // Texte: content/de/startseite.json und src/i18n/de.json. Projekte, Beiträge, Termine, Sponsoren: eigene JSON-Dateien.
-import { loadConfig, loadTexts, loadJSON } from './data.js';
+import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
 import { route, media } from './ui.js';
 
@@ -136,7 +136,7 @@ async function render() {
       loadConfig(), loadTexts(), loadJSON('/content/de/startseite.json'),
       optional('/content/de/projekte.json', []), optional('/content/de/blog.json', { posts: [], events: [] }), optional('/content/de/sponsoren.json', []),
     ]);
-    const ctx = { config, t, c, projects: projectList, posts: blog.posts || [], events: blog.events || [], sponsors: sponsorList };
+    const ctx = { config, t, c, projects: items(projectList), posts: blog.posts || [], events: blog.events || [], sponsors: items(sponsorList) };
     const sections = config.homeSections.filter((s) => s.visible && RENDERERS[s.id]).map((s) => RENDERERS[s.id](ctx)).filter(Boolean);
     root.replaceChildren(...sections);
     root.removeAttribute('aria-busy');

@@ -1,0 +1,69 @@
+{
+  "pages": [
+    {
+      "file": "index.html",
+      "title": "DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "404.html",
+      "title": "Seite nicht gefunden – DBG-Robots",
+      "description": "Diese Seite gibt es nicht."
+    },
+    {
+      "file": "sponsoren/index.html",
+      "title": "Sponsoren – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "projekte/index.html",
+      "title": "Projekte – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "projekte/projekt/index.html",
+      "title": "Projekt – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "team/index.html",
+      "title": "Team – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "blog/index.html",
+      "title": "Neuigkeiten – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "blog/beitrag/index.html",
+      "title": "Beitrag – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "mitmachen/index.html",
+      "title": "Mitmachen – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "kontakt/index.html",
+      "title": "Kontakt – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "impressum/index.html",
+      "title": "Impressum – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "datenschutz/index.html",
+      "title": "Datenschutz – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    },
+    {
+      "file": "seite/index.html",
+      "title": "Seite – DBG-Robots",
+      "description": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    }
+  ]
+}

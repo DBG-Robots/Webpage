@@ -1,0 +1,39 @@
+# Anleitung für die Redaktion (Entwurf)
+
+Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest, sobald der Login steht. Der Login hängt an der Hosting-Entscheidung (docs/ENTSCHEIDUNGEN.md).
+
+## Admin öffnen
+- Live (später): `https://<unsere-adresse>/admin/` und mit GitHub anmelden. [TODO: Adresse, Konten]
+- Lokal zum Üben: Technik startet die Seite (`npm run serve`), du öffnest `http://localhost:8080/admin/`, klickst **Work with Local Repository** und wählst den Projektordner. Änderungen landen direkt in den Dateien.
+
+**Datenschutz-Hinweis:** Die Oberfläche des Admins lädt Schriften von Google Fonts und fragt den Status von GitHub ab. Das betrifft nur Redakteur:innen beim Bearbeiten, nie Besucher der Seite. Die Datenschutzerklärung der Schule soll es nennen. [TODO: Schule klären]
+
+## Was wo steht (linke Spalte)
+| Bereich | Hier änderst du |
+|---|---|
+| Einstellungen | Teamname, Farbe, Kontakt-E-Mail, Social-Links, Navigation, Footer-Links, Startseiten-Abschnitte, Kennzahlen, Verspieltheits-Schalter |
+| Seitentexte | Texte der Startseite, der Sponsoren-, Projekte- und Blog-Seite |
+| Beschriftungen und Hinweise | Buttons, Menütexte, 404-Seite, Hinweise |
+| Team | Mitglieder. **Nur mit Haken bei „Einverständnis“ erscheint jemand auf der Seite.** |
+| Sponsoren | Logos, Link, Reihenfolge. Logos nur mit Erlaubnis des Sponsors. |
+| Projekte | Roboter und Baudokumentation (Teile, Bauschritte, Dateien) |
+| Blog und Termine | Beiträge und Termine. Vergangene Termine verschwinden von selbst. |
+| Textseiten | Mitmachen, Kontakt, Impressum, Datenschutz und neue Seiten |
+| Titel und Beschreibung | Text in Google und bei Link-Vorschauen (wirkt nach dem Meta-Lauf, siehe unten) |
+
+## Die Aufgaben aus dem Praxistest
+1. **Farbe ändern:** Einstellungen → Farbe. Voreinstellung wählen oder `custom` plus freie Farbe. Sehr helle Farben sind als Textfarbe schlecht lesbar. Danach die Vorschau ansehen.
+2. **Blogbeitrag schreiben:** Blog und Termine → Beiträge → Hinzufügen. Kennung (nur Kleinbuchstaben, Zahlen, Bindestrich), Datum, Titel, Kurztext, Bausteine.
+3. **Sponsor hinzufügen:** Sponsoren → Hinzufügen. Name, Logo hochladen, Link.
+4. **Navigationspunkt umbenennen:** Einstellungen → Navigation → Beschriftung ändern.
+5. **Startseiten-Abschnitt ausblenden:** Einstellungen → Startseiten-Abschnitte → Haken „Sichtbar“ entfernen. Reihenfolge per Ziehen.
+6. **Neue Textseite anlegen:** Textseiten → Neue Seite. Die Seite ist danach unter `/seite/?id=<Dateiname>` erreichbar. Für die Navigation einen Punkt mit diesem Ziel anlegen.
+7. **Bild austauschen:** Beim Bildfeld ein neues Bild wählen. Immer einen Alt-Text eintragen (Bildbeschreibung). Ablage und Größen: `assets/README.md`.
+8. **Änderung rückgängig machen:** Bei Hosting über GitHub steht jede Änderung im Verlauf (Commit). Dort „Revert“ wählen. [TODO: Schritte mit Screenshots, wenn der Live-Betrieb steht]
+9. **Backup herunterladen:** Technik führt `npm run backup` aus und erhält eine ZIP-Datei. Zum Wiederherstellen die ZIP im Projektordner entpacken. Das Gesamtrepository bei GitHub ist zusätzlich ein vollständiges Backup.
+
+## Titel und Beschreibung (Meta-Lauf)
+Die Texte für Google und Link-Vorschauen müssen in die Seiten geschrieben werden: `npm run meta` (Technik, bei Hosting über GitHub automatisch (`.github/workflows/meta.yml`, ungetestet bis zum Live-Betrieb)). Bis dahin bleibt der alte Text.
+
+## Was du nicht änderst
+Code, Demos, Sicherheitseinstellungen. Neue Demos: Rolle Technik.

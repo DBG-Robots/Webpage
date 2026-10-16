@@ -1,44 +1,46 @@
-[
-  {
-    "id": "projekt-1",
-    "visible": true,
-    "title": "[TODO: Name des Roboters]",
-    "teaser": "[TODO: Kurzbeschreibung]",
-    "image": {
-      "src": null,
-      "alt": "",
-      "caption": "[Foto: Roboter]"
+{
+  "items": [
+    {
+      "id": "projekt-1",
+      "visible": true,
+      "title": "[TODO: Name des Roboters]",
+      "teaser": "[TODO: Kurzbeschreibung]",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": "[Foto: Roboter]"
+      },
+      "goal": "[TODO: Text vom Team]",
+      "build": "[TODO: Text vom Team]",
+      "gallery": [],
+      "docs": {
+        "intro": "[TODO: Text vom Team]",
+        "parts": [],
+        "steps": [],
+        "files": []
+      },
+      "code": null
     },
-    "goal": "[TODO: Text vom Team]",
-    "build": "[TODO: Text vom Team]",
-    "gallery": [],
-    "docs": {
-      "intro": "[TODO: Text vom Team]",
-      "parts": [],
-      "steps": [],
-      "files": []
-    },
-    "code": null
-  },
-  {
-    "id": "projekt-2",
-    "visible": true,
-    "title": "[TODO: Name des Roboters]",
-    "teaser": "[TODO: Kurzbeschreibung]",
-    "image": {
-      "src": null,
-      "alt": "",
-      "caption": "[Foto: Roboter]"
-    },
-    "goal": "[TODO: Text vom Team]",
-    "build": "[TODO: Text vom Team]",
-    "gallery": [],
-    "docs": {
-      "intro": "[TODO: Text vom Team]",
-      "parts": [],
-      "steps": [],
-      "files": []
-    },
-    "code": null
-  }
-]
+    {
+      "id": "projekt-2",
+      "visible": true,
+      "title": "[TODO: Name des Roboters]",
+      "teaser": "[TODO: Kurzbeschreibung]",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": "[Foto: Roboter]"
+      },
+      "goal": "[TODO: Text vom Team]",
+      "build": "[TODO: Text vom Team]",
+      "gallery": [],
+      "docs": {
+        "intro": "[TODO: Text vom Team]",
+        "parts": [],
+        "steps": [],
+        "files": []
+      },
+      "code": null
+    }
+  ]
+}
