@@ -1,0 +1,29 @@
+/* Farb-Variablen (CLAUDE.md 4.2). Komponenten benutzen nur die semantischen Tokens.
+   Feinarbeit, Presets und Dark-Mode-Schalter folgen in Phase 1. */
+:root {
+  --primary: #14C8E0;
+  --primary-strong: #08798A; /* war #0A8CA0 (3,71:1), jetzt 4,76:1 auf --bg */
+  --primary-soft: #E0F8FC;
+  --on-primary: #12171B;
+
+  --ink: #12171B;
+  --bg: #F6F7F8;
+  --card: #FFFFFF;
+  --line: #DDE2E6;
+  --muted: #5B6770;
+  --link: var(--primary-strong);
+  --surface-dark: #1D242A;
+  --on-surface-dark: #E8ECEF;    /* Text auf --surface-dark */
+  --muted-on-surface-dark: #9AA6AF;
+}
+
+:root[data-theme="dark"] {
+  --ink: #E8ECEF;
+  --bg: #0F1419;
+  --card: #1D242A;
+  --line: #2E373E;
+  --muted: #9AA6AF;
+  --link: var(--primary);
+  --primary-soft: color-mix(in srgb, var(--primary) 18%, #0F1419);
+  --surface-dark: #0A0E12;
+}

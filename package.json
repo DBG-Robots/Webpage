@@ -1,0 +1,12 @@
+{
+  "name": "dbg-robots-website",
+  "private": true,
+  "description": "Website der DBG-Robots (reines HTML/CSS/JS, kein Build-Schritt)",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  }
+}

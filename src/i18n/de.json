@@ -1,0 +1,18 @@
+{
+  "skipLink": "Zum Inhalt springen",
+  "sponsorButton": "Sponsor werden",
+  "menuOpen": "Menü öffnen",
+  "menuClose": "Menü schließen",
+  "navLabel": "Hauptnavigation",
+  "footerSchool": "Teil des Dietrich-Bonhoeffer-Gymnasiums",
+  "todoText": "[TODO: Text vom Team]",
+  "loadError": "Daten konnten nicht geladen werden.",
+  "home": {
+    "hero": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "[Vorschlag] Diese Seite hat sich offenbar selbst abgeschaltet.",
+    "back": "Zur Startseite"
+  }
+}

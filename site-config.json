@@ -1,0 +1,85 @@
+{
+  "teamName": "DBG-Robots",
+  "slogan": "",
+  "preset": "cyan",
+  "contactEmail": null,
+  "social": [],
+  "navigation": [
+    {
+      "id": "team",
+      "label": "Team",
+      "href": "/team/",
+      "visible": true
+    },
+    {
+      "id": "projekte",
+      "label": "Projekte",
+      "href": "/projekte/",
+      "visible": true
+    },
+    {
+      "id": "ausprobieren",
+      "label": "Ausprobieren",
+      "href": "/ausprobieren/",
+      "visible": true
+    },
+    {
+      "id": "sponsoren",
+      "label": "Sponsoren",
+      "href": "/sponsoren/",
+      "visible": true
+    },
+    {
+      "id": "mitmachen",
+      "label": "Mitmachen",
+      "href": "/mitmachen/",
+      "visible": true
+    },
+    {
+      "id": "kontakt",
+      "label": "Kontakt",
+      "href": "/kontakt/",
+      "visible": true
+    }
+  ],
+  "sponsorButton": {
+    "href": "/sponsoren/",
+    "visible": true
+  },
+  "footerLinks": [
+    {
+      "id": "impressum",
+      "label": "Impressum",
+      "href": "/impressum/",
+      "visible": true
+    },
+    {
+      "id": "datenschutz",
+      "label": "Datenschutz",
+      "href": "/datenschutz/",
+      "visible": true
+    }
+  ],
+  "stats": [
+    {
+      "id": "mitglieder",
+      "label": "Mitglieder",
+      "value": null
+    },
+    {
+      "id": "wettbewerbe",
+      "label": "Wettbewerbe",
+      "value": null
+    },
+    {
+      "id": "jahre",
+      "label": "Jahre aktiv",
+      "value": null
+    }
+  ],
+  "playful": {
+    "animations": true,
+    "stickers": true,
+    "easterEggs": false
+  }
+}

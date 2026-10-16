@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blockiert Geheimnisse und Schul-Referenzmaterial. Aktivieren: git config core.hooksPath .githooks
+if git diff --cached --name-only | grep -E '(^|/)\.env|^docs/referenz/'; then
+  echo "Commit abgebrochen: .env oder docs/referenz/ darf nicht ins Repo." >&2
+  exit 1
+fi

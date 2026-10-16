@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+docs/referenz/
+.playwright-mcp/
+test-results/
+playwright-report/
