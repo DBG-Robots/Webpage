@@ -20,11 +20,20 @@ Einzige Abhängigkeit: `@playwright/test` (nur zum Testen und für Screenshots i
 | `site-config.json` | Teamname, Navigation, Footer-Links, Kontakt, Kennzahlen, Schalter |
 | `src/i18n/de.json` | Alle UI-Texte (später `en.json`) |
 | `src/css/` | `tokens.css` (Farben), `base.css` (Grundlagen) |
-| `src/js/` | `data.js` (JSON laden), `layout.js` (Header/Footer als Web Components) |
+| `src/js/` | `data.js` (JSON laden), `layout.js` (Header/Footer als Web Components), `theme.js` (Hell/Dunkel, Preset, Verspieltheits-Schalter), `styleguide.js` (nur für `/styleguide/`) |
 | `content/de/` | Inhalte (Blog, Projekte, Team, Sponsoren) |
 | `demos/` | `demos.json` und ein Ordner pro Demo |
 | `docs/` | Entscheidungen, Notfall-Anleitung; `docs/referenz/` ist lokal und nicht im Repo |
+| `styleguide/` | Interne Kontrollseite (nicht verlinkt) |
+| `tests/` | Playwright-Tests (`smoke.spec.js`, `design.spec.js`) |
 | `scripts/serve.mjs` | Lokaler Server (`/route/` liefert `/route/index.html`, sonst `404.html`) |
+
+## Design-Bausteine
+- **Farben:** `src/css/tokens.css`. Komponenten benutzen nur die Variablen. Presets (`cyan`, `orange`, `gelb`) und `custom` (eigene Farbe, `customColor` in `site-config.json`, Rest wird abgeleitet) setzt `src/js/theme.js` per `data-preset` am `<html>`.
+- **Hell/Dunkel:** folgt der Systemeinstellung. Der Schalter im Menü speichert die Wahl nur lokal (`localStorage`, kein Cookie). Ein Inline-Skript im `<head>` jeder Seite setzt sie vor dem ersten Zeichnen. Neue Seiten müssen dieses Skript übernehmen (Vorlage: `index.html`).
+- **Schriften:** `assets/fonts/` (WOFF2 `latin`, Herkunft und Version siehe PROGRESS.md „Schriften: Herkunft“, Lizenztexte in `LICENSE-OFL.txt`), eingebunden in `src/css/fonts.css`. Kein externer Dienst.
+- **Bausteine:** `src/css/components.css` (Button, Sticker, Platzhalterbild `.ph`, Karte, Maßlinie `.dim`).
+- **`/styleguide/`:** interne Kontrollseite (nicht verlinkt, noindex) mit Farben, gemessenen Kontrasten, Schriften und Bausteinen. Auch ihre Texte liegen in `de.json` (Schlüssel `styleguide`), die Preset-Liste in `site-config.json` (`presets`).
 
 ## Grundregel: Daten zuerst
 Nichts Änderbares steht fest im HTML oder JS. Texte, Links, Farben, Navigation kommen aus den JSON-Dateien,

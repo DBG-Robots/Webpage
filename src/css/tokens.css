@@ -1,29 +1,58 @@
-/* Farb-Variablen (CLAUDE.md 4.2). Komponenten benutzen nur die semantischen Tokens.
-   Feinarbeit, Presets und Dark-Mode-Schalter folgen in Phase 1. */
+/* Farb-Variablen (CLAUDE.md 4.2). Komponenten benutzen nur die semantischen Tokens, nie Hex-Werte.
+   Hell ist Standard, Dunkel folgt der Systemeinstellung oder dem Schalter (data-theme am <html>). */
 :root {
-  --primary: #14C8E0;
-  --primary-strong: #08798A; /* war #0A8CA0 (3,71:1), jetzt 4,76:1 auf --bg */
-  --primary-soft: #E0F8FC;
-  --on-primary: #12171B;
+  color-scheme: light;
 
+  /* Marke (Preset oder eigene Farbe aus site-config.json, siehe theme.js) */
+  --primary: #14C8E0;        /* Flächen, Akzente, Buttons */
+  --primary-strong: #08798A; /* Text und Links auf HELLEM Grund (4,76:1 auf --bg) */
+  --primary-soft: color-mix(in srgb, var(--primary) 12%, #fff);
+  --on-primary: #12171B;     /* Text AUF der Primärfarbe */
+
+  /* Semantische Tokens */
   --ink: #12171B;
   --bg: #F6F7F8;
   --card: #FFFFFF;
   --line: #DDE2E6;
   --muted: #5B6770;
   --link: var(--primary-strong);
-  --surface-dark: #1D242A;
-  --on-surface-dark: #E8ECEF;    /* Text auf --surface-dark */
-  --muted-on-surface-dark: #9AA6AF;
+  --focus: var(--primary-strong);
+  --surface-dark: #1D242A;           /* Hero, Footer */
+  --on-surface-dark: #E8ECEF;        /* Text auf --surface-dark */
+  --muted-on-surface-dark: #9AA6AF;  /* Nebentext auf --surface-dark */
 }
 
+/* Presets (site-config.json: "preset") */
+:root[data-preset="orange"] { --primary: #FF6B1A; --primary-strong: #C24A00; }
+:root[data-preset="gelb"]   { --primary: #FFD21F; --primary-strong: #8A6D00; }
+/* Eigene Farbe: nur --primary kommt aus der Config, der Rest wird abgeleitet */
+:root[data-preset="custom"] { --primary-strong: color-mix(in srgb, var(--primary) 55%, #000); }
+
+/* Dunkel nach Systemeinstellung, außer der Nutzer hat „Hell“ gewählt.
+   Zweiter Block: Nutzer hat „Dunkel“ gewählt. Beide Blöcke müssen gleich bleiben. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink: #E8ECEF;
+    --bg: #0F1419;
+    --card: #1D242A;
+    --line: #2E373E;
+    --muted: #9AA6AF;
+    --link: var(--primary);
+    --focus: var(--primary);
+    --primary-soft: color-mix(in srgb, var(--primary) 18%, #0F1419);
+    --surface-dark: #0A0E12;
+  }
+}
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --ink: #E8ECEF;
   --bg: #0F1419;
   --card: #1D242A;
   --line: #2E373E;
   --muted: #9AA6AF;
   --link: var(--primary);
+  --focus: var(--primary);
   --primary-soft: color-mix(in srgb, var(--primary) 18%, #0F1419);
   --surface-dark: #0A0E12;
 }

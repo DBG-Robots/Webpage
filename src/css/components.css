@@ -1,0 +1,55 @@
+/* Wiederverwendbare Bausteine. Werkstatt-Motiv sparsam: Maßlinie, Fadenkreuz, Beschriftung in Mono. */
+
+/* Bewegung: ein Schalter für alles (Admin: „Animationen“) plus Systemeinstellung */
+:root[data-animations="off"] *, :root[data-animations="off"] *::before, :root[data-animations="off"] *::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Buttons: runde Form, kleines „Einrasten“ beim Hover */
+.btn {
+  display: inline-block; padding: var(--space-2) var(--space-4); border-radius: 999px; border: 2px solid var(--primary);
+  background: var(--primary); color: var(--on-primary); font: 600 1rem/1.4 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1);
+}
+.btn:hover { transform: translateY(-2px) rotate(-1deg); }
+.btn:active { transform: translateY(1px); transition-duration: var(--t-fast); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost:hover { transform: translateY(-2px) rotate(1deg); }
+
+/* Sticker: höchstens 3° gedreht, höchstens zwei pro Seite (Admin: „Sticker“) */
+.sticker {
+  display: inline-block; padding: var(--space-1) var(--space-3); border-radius: 999px; transform: rotate(-3deg);
+  background: var(--primary); color: var(--on-primary); font: 600 .875rem/1.4 var(--font-mono);
+}
+:root[data-stickers="off"] .sticker { display: none; }
+
+/* Platzhalterbild: Raster und Fadenkreuz, Beschriftung in Mono. Tauscht der Admin ein Foto ein, ersetzt es dieses Element. */
+.ph {
+  --ph-grid: color-mix(in srgb, var(--muted) 30%, transparent);
+  position: relative; margin: 0; aspect-ratio: var(--ph-ratio, 4 / 3); overflow: hidden;
+  background-color: var(--line);
+  background-image: linear-gradient(var(--ph-grid) 1px, transparent 1px), linear-gradient(90deg, var(--ph-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.ph::before, .ph::after { content: ""; position: absolute; background: var(--muted); opacity: .6; }
+.ph::before { left: 0; right: 0; top: 50%; height: 1px; }
+.ph::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+.ph figcaption {
+  position: absolute; left: var(--space-2); bottom: var(--space-2); z-index: 1; padding: var(--space-1) var(--space-2);
+  background: var(--bg); color: var(--muted); font: .8125rem/1.4 var(--font-mono);
+}
+
+/* Karte: darf unterschiedlich groß sein, Inhalt bestimmt */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: var(--space-4); }
+a.card { display: block; color: inherit; text-decoration: none; transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
+a.card:hover { transform: translateY(-3px) rotate(-.4deg); }
+
+/* Maßlinie mit Beschriftung (Abb. 1, Rev. 3 …) */
+.dim { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); font: .8125rem/1.4 var(--font-mono); }
+.dim::before, .dim::after { content: ""; height: 9px; flex: 1; border-inline: 1px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
+.dim span { flex: none; }
+.mono { font-family: var(--font-mono); }
+
+/* Theme-Schalter im Header */
+.theme-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
+.theme-switch button { font: 500 .875rem/1.4 var(--font-body); padding: var(--space-1) var(--space-3); border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }

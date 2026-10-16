@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Styleguide – DBG-Robots</title>
+  <meta name="description" content="Interne Kontrollseite für Farben, Schriften und Bausteine.">
+  <meta property="og:title" content="Styleguide – DBG-Robots">
+  <meta property="og:description" content="Interne Kontrollseite für Farben, Schriften und Bausteine.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="/site-config.json" as="fetch" crossorigin>
+  <link rel="preload" href="/src/i18n/de.json" as="fetch" crossorigin>
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/css/fonts.css">
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/components.css">
+  <script type="module" src="/src/js/layout.js"></script>
+  <script type="module" src="/src/js/styleguide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink"></a>
+  <site-header></site-header>
+  <main id="main" tabindex="-1">
+    <h1 data-i18n="styleguide.title"></h1>
+    <p data-i18n="styleguide.intro"></p>
+
+    <h2 data-i18n="styleguide.presetHeading"></h2>
+    <div id="presets" role="group" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px"></div>
+
+    <h2 data-i18n="styleguide.colorsHeading"></h2>
+    <div id="swatches" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:16px;margin-bottom:24px"></div>
+
+    <h2 data-i18n="styleguide.contrastHeading"></h2>
+    <div id="contrast" style="margin-bottom:40px;max-width:44rem"></div>
+
+    <h2 data-i18n="styleguide.fontsHeading"></h2>
+    <p style="font-family:var(--font-head);font-weight:800;font-size:2.5rem;line-height:1.1;max-width:20ch" data-i18n="styleguide.fontHead"></p>
+    <p data-i18n="styleguide.fontBody"></p>
+    <p class="mono" data-i18n="styleguide.fontMono"></p>
+
+    <h2 style="margin-top:40px" data-i18n="styleguide.blocksHeading"></h2>
+    <p style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <a class="btn" href="#" data-i18n="styleguide.button"></a> <a class="btn btn-ghost" href="#" data-i18n="styleguide.button2"></a> <span class="sticker" data-i18n="styleguide.sticker"></span>
+    </p>
+    <div class="dim" style="max-width:24rem"><span data-i18n="styleguide.dim"></span></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:24px;margin-top:24px;align-items:start">
+      <figure class="ph"><figcaption data-i18n="styleguide.phCaption"></figcaption></figure>
+      <a class="card" href="#"><h3 data-i18n="styleguide.card1Title"></h3><p data-i18n="styleguide.card1Text"></p></a>
+      <div class="card"><h3 data-i18n="styleguide.card2Title"></h3><p data-i18n="styleguide.card2Text"></p></div>
+    </div>
+  </main>
+  <site-footer></site-footer>
+</body>
+</html>

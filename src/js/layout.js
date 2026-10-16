@@ -1,5 +1,6 @@
 // Header und Footer als Web Components (Light DOM). Alle Inhalte kommen aus site-config.json und de.json.
 import { loadConfig, loadTexts, text } from './data.js';
+import { applyConfig, createThemeSwitch } from './theme.js';
 
 const el = (tag, attrs = {}, children = []) => {
   const node = document.createElement(tag);
@@ -21,7 +22,7 @@ function navLinks(items) {
 class SiteHeader extends HTMLElement {
   async connectedCallback() {
     const [config, t] = await Promise.all([loadConfig(), loadTexts()]);
-    const list = el('ul', { class: 'nav-list', id: 'nav-list' }, navLinks(config.navigation));
+    const list = el('ul', { class: 'nav-list', id: 'nav-list' }, [...navLinks(config.navigation), el('li', {}, [createThemeSwitch(t)])]);
     const toggle = el('button', { class: 'nav-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'nav-list' }, [t.menuOpen]);
     toggle.addEventListener('click', () => {
       const open = list.dataset.open !== 'true';
@@ -50,6 +51,8 @@ class SiteFooter extends HTMLElement {
 
 customElements.define('site-header', SiteHeader);
 customElements.define('site-footer', SiteFooter);
+
+loadConfig().then(applyConfig).catch(() => {});
 
 // Texte einsetzen: <p data-i18n="home.hero"></p>
 loadTexts().then((t) => {

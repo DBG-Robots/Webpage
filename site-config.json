@@ -2,6 +2,11 @@
   "teamName": "DBG-Robots",
   "slogan": "",
   "preset": "cyan",
+  "presets": [
+    "cyan",
+    "orange",
+    "gelb"
+  ],
   "contactEmail": null,
   "social": [],
   "navigation": [

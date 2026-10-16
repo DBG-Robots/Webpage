@@ -12,7 +12,45 @@
   },
   "notFound": {
     "title": "Seite nicht gefunden",
-    "text": "[Vorschlag] Diese Seite hat sich offenbar selbst abgeschaltet.",
-    "back": "Zur Startseite"
+    "text": "Unter dieser Adresse liegt nichts. Prüf die Adresse oder geh zurück zur Startseite.",
+    "back": "Zur Startseite",
+    "imageCaption": "[Platzhalter: Bild für die 404-Seite]"
+  },
+  "themeLabel": "Farbschema",
+  "themeSystem": "System",
+  "themeLight": "Hell",
+  "themeDark": "Dunkel",
+  "styleguide": {
+    "pairs": {
+      "inkBg": "Text auf Hintergrund",
+      "mutedBg": "Nebentext auf Hintergrund",
+      "linkBg": "Link auf Hintergrund",
+      "linkCard": "Link auf Karte",
+      "onPrimary": "Text auf Primärfarbe",
+      "footer": "Footer-Text",
+      "footerMuted": "Footer-Nebentext"
+    },
+    "pass": "AA bestanden",
+    "fail": "AA nicht bestanden",
+    "title": "Styleguide",
+    "intro": "Interne Kontrollseite, nicht verlinkt. Farben mit gemessenen Kontrasten, Schriften und Bausteine. Das Farbschema im Menü wechselt Hell und Dunkel.",
+    "presetHeading": "Preset",
+    "colorsHeading": "Farben",
+    "contrastHeading": "Kontraste (WCAG AA)",
+    "fontsHeading": "Schriften",
+    "fontHead": "Bricolage Grotesque: Übergrößen, Maß & Gewicht",
+    "fontBody": "Instrument Sans für Fließtext. Äpfel, Öl, Übung, Straße: Umlaute und ß sind in allen Schnitten vorhanden.",
+    "fontMono": "JetBrains Mono für Kennzahlen und Beschriftungen: Abb. 1, Rev. 3",
+    "blocksHeading": "Bausteine",
+    "button": "Button",
+    "button2": "Zweiter Button",
+    "sticker": "Sticker",
+    "dim": "Maßlinie",
+    "phCaption": "[Platzhalter: Foto]",
+    "card1Title": "Karte als Link",
+    "card1Text": "Kippt beim Hover leicht.",
+    "card2Title": "Karte",
+    "card2Text": "Karten dürfen verschieden groß sein.",
+    "presetLabel": "Preset"
   }
 }
