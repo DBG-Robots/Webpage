@@ -38,8 +38,8 @@ function overview(c, config, list, t) {
 }
 
 // Vollbild: Fullscreen-API, wo sie für das Element erlaubt ist; sonst (iPhone-Safari) CSS-Vollbild mit Schließen-Knopf.
-function stage(d, c, demo) {
-  const frame = el('iframe', { src: demo.path, title: `${c.iframeTitle}: ${demo.title}`, loading: 'lazy', allow: 'fullscreen' });
+function stage(c, demo) {
+  const frame = el('iframe', { src: /^\/demos\/[a-z0-9-]+\/$/.test(demo.path) ? demo.path : 'about:blank', title: `${c.iframeTitle}: ${demo.title}`, loading: 'lazy', allow: 'fullscreen' });
   const wrap = el('div', { class: 'stage' }, [frame]);
   const open = el('button', { type: 'button', class: 'btn btn-ghost' }, [c.fullscreen]);
   const close = el('button', { type: 'button', class: 'btn stage-close', hidden: '' }, [c.closeFullscreen]);
@@ -65,7 +65,7 @@ function detail(c, config, list, t) {
   if (!demo) return [crumbs, el('h1', {}, [d.notFound]), el('p', {}, [el('a', { class: 'btn', href: config.routes.ausprobieren }, [d.backToList])])];
   document.title = `${demo.title} – ${config.teamName}`;
   crumbs.append(' / ', el('span', { 'aria-current': 'page' }, [demo.title]));
-  const { wrap, open } = stage(d, d, demo);
+  const { wrap, open } = stage(d, demo);
   return [
     crumbs,
     el('h1', {}, [demo.title]),

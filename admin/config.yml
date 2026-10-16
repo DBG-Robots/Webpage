@@ -271,22 +271,22 @@ collections:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
           - { label: "Text bei leerer Liste", name: "empty", widget: text, required: false }
-          - { label: "filterLabel", name: "filterLabel", widget: string, required: false }
-          - { label: "filterAll", name: "filterAll", widget: string, required: false }
-          - label: "types"
+          - { label: "Beschriftung Filter", name: "filterLabel", widget: string, required: false }
+          - { label: "Filter: Alle", name: "filterAll", widget: string, required: false }
+          - label: "Typen"
             name: "types"
             widget: object
             fields:
-              - { label: "game", name: "game", widget: string, required: false }
-              - { label: "simulation", name: "simulation", widget: string, required: false }
-          - label: "difficulty"
+              - { label: "Spiel", name: "game", widget: string, required: false }
+              - { label: "Simulation", name: "simulation", widget: string, required: false }
+          - label: "Schwierigkeit"
             name: "difficulty"
             widget: object
             fields:
               - { label: "Beschriftung", name: "label", widget: string, required: false }
-              - { label: "easy", name: "easy", widget: string, required: false }
-              - { label: "medium", name: "medium", widget: string, required: false }
-              - { label: "hard", name: "hard", widget: string, required: false }
+              - { label: "leicht", name: "easy", widget: string, required: false }
+              - { label: "mittel", name: "medium", widget: string, required: false }
+              - { label: "schwer", name: "hard", widget: string, required: false }
           - { label: "Beschriftung \"Mehr\"", name: "more", widget: string, required: false }
           - label: "Detailseite"
             name: "detail"
@@ -295,12 +295,12 @@ collections:
               - { label: "Brotkrumen-Beschriftung", name: "breadcrumb", widget: string, required: false }
               - { label: "Nicht gefunden", name: "notFound", widget: string, required: false }
               - { label: "Zurück zur Liste", name: "backToList", widget: string, required: false }
-              - { label: "controls", name: "controls", widget: string, required: false }
-              - { label: "controlsEmpty", name: "controlsEmpty", widget: string, required: false }
-              - { label: "iframeTitle", name: "iframeTitle", widget: string, required: false }
-              - { label: "fullscreen", name: "fullscreen", widget: string, required: false }
-              - { label: "closeFullscreen", name: "closeFullscreen", widget: string, required: false }
-              - { label: "directLink", name: "directLink", widget: string, required: false }
+              - { label: "Überschrift Steuerung", name: "controls", widget: string, required: false }
+              - { label: "Text ohne Steuerungshinweis", name: "controlsEmpty", widget: string, required: false }
+              - { label: "Beschreibung des Demo-Fensters", name: "iframeTitle", widget: string, required: false }
+              - { label: "Button Vollbild", name: "fullscreen", widget: string, required: false }
+              - { label: "Button Vollbild schließen", name: "closeFullscreen", widget: string, required: false }
+              - { label: "Link Demo einzeln öffnen", name: "directLink", widget: string, required: false }
   - name: beschriftungen
     label: "Beschriftungen und Hinweise"
     description: "Buttons, Menü-Texte, Hinweise, 404-Seite"
@@ -616,7 +616,7 @@ collections:
                   - { label: "Wert", name: value, widget: string }
   - name: demos
     label: "Ausprobieren: Demos"
-    description: "Spiele und Simulationen ein- und ausblenden, Reihenfolge, Texte. Neue Demos legt die Technik als Code unter demos/ an (Rolle Technik)."
+    description: "Spiele und Simulationen ein- und ausblenden, Reihenfolge, Texte. Neue Demos kommen als Code unter demos/ ins Projekt [Vorschlag: nur über die Rolle Technik, Entscheidung des Teams offen]."
     files:
       - name: demos
         label: "Demos"
@@ -633,7 +633,7 @@ collections:
               - { label: "Kurztext", name: description, widget: text }
               - { label: "Typ", name: type, widget: select, options: [{ label: "Spiel", value: "game" }, { label: "Simulation", value: "simulation" }] }
               - { label: "Schwierigkeit", name: difficulty, widget: select, required: false, options: [{ label: "leicht", value: "easy" }, { label: "mittel", value: "medium" }, { label: "schwer", value: "hard" }] }
-              - { label: "Pfad der Demo (von der Technik vorgegeben)", name: path, widget: string, hint: "z. B. /demos/name/" }
+              - { label: "Pfad der Demo (von der Technik vorgegeben)", name: path, widget: string, pattern: ["^/demos/[a-z0-9-]+/$", "Nur Pfade der Form /demos/name/."], hint: "Von der Technik vorgegeben, z. B. /demos/name/" }
               - { label: "Steuerungshinweis", name: controls, widget: text, required: false }
               - label: Vorschaubild
                 name: image

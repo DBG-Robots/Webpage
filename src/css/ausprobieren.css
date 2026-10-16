@@ -18,3 +18,4 @@
 .stage:fullscreen { background: var(--bg); }
 html.stage-open { overflow: hidden; }
 .block p, .block h2 { overflow-wrap: anywhere; }
+.stage iframe:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }

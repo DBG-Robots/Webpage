@@ -19,6 +19,7 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 | Projekte | Roboter und Baudokumentation (Teile, Bauschritte, Dateien) |
 | Blog und Termine | Beiträge und Termine. Vergangene Termine verschwinden von selbst. |
 | Textseiten | Mitmachen, Kontakt, Impressum, Datenschutz und neue Seiten |
+| Ausprobieren: Demos | Vorhandene Demos ein- und ausblenden, Reihenfolge, Titel, Kurztext, Typ, Schwierigkeit, Vorschaubild, Steuerungshinweis. Der Pfad kommt von der Technik. |
 | Titel und Beschreibung | Text in Google und bei Link-Vorschauen (wirkt nach dem Meta-Lauf, siehe unten) |
 
 ## Die Aufgaben aus dem Praxistest
@@ -36,4 +37,4 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 Die Texte für Google und Link-Vorschauen müssen in die Seiten geschrieben werden: `npm run meta` (Technik, bei Hosting über GitHub automatisch (`.github/workflows/meta.yml`, ungetestet bis zum Live-Betrieb)). Bis dahin bleibt der alte Text.
 
 ## Was du nicht änderst
-Code, Demos, Sicherheitseinstellungen. Neue Demos: Rolle Technik.
+Code, Demo-Logik, Sicherheitseinstellungen. Neue Demos kommen über die Technik (Vorschlag, Entscheidung offen).
