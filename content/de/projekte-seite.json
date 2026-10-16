@@ -1,0 +1,28 @@
+{
+  "heading": "Projekte",
+  "intro": "[TODO: Text vom Team]",
+  "empty": "Noch keine Projekte eingetragen.",
+  "detail": {
+    "breadcrumb": "Projekte",
+    "notFound": "Dieses Projekt gibt es nicht (mehr).",
+    "backToList": "Alle Projekte",
+    "goal": "Ziel",
+    "build": "Aufbau",
+    "gallery": "Bilder",
+    "figure": "Abb.",
+    "docsHeading": "Baudokumentation",
+    "docsLead": "[Vorschlag] Für andere Teams: so haben wir es gebaut.",
+    "parts": "Stückliste",
+    "partsEmpty": "[TODO: Stückliste vom Team]",
+    "partName": "Teil",
+    "partAmount": "Anzahl",
+    "partNote": "Hinweis",
+    "steps": "Bauschritte",
+    "stepsEmpty": "[TODO: Bauschritte vom Team]",
+    "files": "Dateien",
+    "filesEmpty": "[TODO: Dateien vom Team (CAD, Schaltplan, Stückliste)]",
+    "code": "Code",
+    "codeLink": "Code ansehen"
+  },
+  "more": "Zum Projekt"
+}

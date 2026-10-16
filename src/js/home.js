@@ -2,24 +2,15 @@
 // Texte: content/de/startseite.json und src/i18n/de.json. Projekte, Beiträge, Termine, Sponsoren: eigene JSON-Dateien.
 import { loadConfig, loadTexts, loadJSON } from './data.js';
 import { el } from './dom.js';
+import { route, media } from './ui.js';
 
 const dateFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const optional = (path, fallback) => loadJSON(path).catch(() => fallback);
 
-// Pfad-Vorlage aus site-config.json (routes), {id} wird ersetzt
-const route = (config, name, id) => config.routes[name].replace('{id}', encodeURIComponent(id));
 const link = (cls, item) => el('a', { class: cls, href: item.href }, [item.label]);
 const section = (id, cls, children) => el('section', { id, class: `section ${cls}`, 'aria-labelledby': `${id}-h` }, children);
 const heading = (id, textValue) => el('h2', { id: `${id}-h` }, [textValue]);
 const wrap = (children, cls = '') => el('div', { class: `wrap ${cls}`.trim() }, children);
-
-// Bild aus Daten, ohne Datei ein Platzhalter (im Admin austauschbar)
-function media(img, ratio, t) {
-  if (img?.src) {
-    return el('figure', { class: 'media', style: `--ph-ratio: ${ratio}` }, [el('img', { src: img.src, alt: img.alt || '', loading: 'lazy' })]);
-  }
-  return el('figure', { class: 'ph', style: `--ph-ratio: ${ratio}` }, [el('figcaption', {}, [img?.caption || t.home.placeholderCaption])]);
-}
 
 function hero({ c, t }) {
   const h = c.hero;

@@ -63,3 +63,6 @@ Inhalte mit vielen Einträgen (Projekt, Blogbeitrag) bekommen eine feste Seite m
 
 ## Commit-Hook
 `git config core.hooksPath .githooks` blockiert `.env*` und `docs/referenz/` (ist in diesem Klon schon gesetzt).
+
+## Projekte
+`projekte/index.html` (Übersicht) und `projekte/projekt/index.html` (Detail, `?id=`), Renderer `src/js/projekte.js`, Stil `src/css/projekte.css`. Projekte stehen in `content/de/projekte.json`: `id`, `visible`, `title`, `teaser`, `image`, `goal`, `build`, `gallery` (Liste aus `src`, `alt`, `caption`), `docs` (`intro`, `parts` aus `name`/`amount`/`note`, `steps` aus `title`/`text`, `files` aus `label`/`href`), `code` (`{ "href": "..." }` oder `null`). Beschriftungen: `content/de/projekte-seite.json`. Ein neues Projekt ist nur ein neuer Eintrag, keine neue HTML-Datei. Leere Felder zeigen `[TODO: ...]`, Galerie und Code-Link erscheinen nur mit Daten. Gemeinsame Bausteine (Bild/Platzhalter, Link-Vorlagen) liegen in `src/js/ui.js`.
