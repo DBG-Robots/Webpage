@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seite – DBG-Robots</title>
+  <meta name="description" content="Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium">
+  <meta property="og:title" content="Seite – DBG-Robots">
+  <meta property="og:description" content="Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium">
+  <meta property="og:type" content="website">
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preload" href="/site-config.json" as="fetch" crossorigin>
+  <link rel="preload" href="/src/i18n/de.json" as="fetch" crossorigin>
+  
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/css/fonts.css">
+  <link rel="stylesheet" href="/src/css/tokens.css">
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/components.css">
+  <link rel="stylesheet" href="/src/css/seiten.css">
+  <script type="module" src="/src/js/layout.js"></script>
+  <script type="module" src="/src/js/seiten.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink"></a>
+  <site-header></site-header>
+  <main id="main" tabindex="-1">
+    <div id="page" data-page="" aria-busy="true"></div>
+  </main>
+  <site-footer></site-footer>
+</body>
+</html>

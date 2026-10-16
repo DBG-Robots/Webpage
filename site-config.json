@@ -97,7 +97,10 @@
   ],
   "routes": {
     "project": "/projekte/projekt/?id={id}",
-    "post": "/blog/beitrag/?id={id}"
+    "post": "/blog/beitrag/?id={id}",
+    "page": "/seite/?id={id}",
+    "home": "/",
+    "blog": "/blog/"
   },
   "stats": [
     {

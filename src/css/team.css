@@ -1,0 +1,12 @@
+/* Team: Mitgliederkarten. */
+#page { min-height: 100vh; }
+#page h1, .intro { overflow-wrap: anywhere; }
+.intro { font-size: 1.25rem; max-width: 40rem; }
+.empty { color: var(--muted); }
+.members { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.members .card { display: grid; gap: var(--space-2); align-content: start; }
+.members h2 { font-size: 1.25rem; margin: var(--space-2) 0 0; overflow-wrap: anywhere; }
+.members p { margin: 0; color: var(--muted); }
+.media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 1 / 1); object-fit: cover; }
+@media (min-width: 40rem) { .members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

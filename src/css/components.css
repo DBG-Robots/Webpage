@@ -56,3 +56,7 @@ a.card:hover { transform: translateY(-3px) rotate(-.4deg); }
 .theme-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; }
 .theme-switch button { font: 500 .875rem/1.4 var(--font-body); padding: var(--space-1) var(--space-3); border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
 .theme-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Fokusring auf Primärflächen und dem aktiven Theme-Knopf: --focus hätte dort zu wenig Kontrast */
+.btn:focus-visible { outline-color: var(--ink); }
+.theme-switch button[aria-pressed="true"]:focus-visible { outline-color: var(--bg); outline-offset: -3px; }

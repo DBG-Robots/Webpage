@@ -1,0 +1,18 @@
+{
+  "heading": "Datenschutz",
+  "intro": null,
+  "blocks": [
+    {
+      "type": "text",
+      "text": "[TODO: Datenschutzerklärung von Schule und Datenschutzbeauftragter]"
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Technische Angaben zur Prüfung durch die Schule"
+    },
+    {
+      "type": "text",
+      "text": "Schriften liegen auf dem eigenen Server, es werden keine Schriften von Drittanbietern geladen.\n\nDie Auswahl Hell, Dunkel oder System wird nur lokal im Browser gespeichert (localStorage), es wird kein Cookie gesetzt und nichts an uns übertragen.\n\nDie Seite nutzt kein Tracking und keine externen Skripte.\n\nDer Server der Schule kann Zugriffe in Server-Logs speichern. Wie lange und zu welchem Zweck, steht in der Erklärung der Schule."
+    }
+  ]
+}

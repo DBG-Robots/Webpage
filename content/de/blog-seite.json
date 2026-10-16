@@ -1,0 +1,12 @@
+{
+  "heading": "Neuigkeiten",
+  "intro": null,
+  "empty": "[Vorschlag] Noch keine Beiträge. Wir schreiben, sobald es etwas zu berichten gibt.",
+  "eventsHeading": "Termine",
+  "eventsEmpty": "Zurzeit steht kein Termin an.",
+  "detail": {
+    "breadcrumb": "Neuigkeiten",
+    "notFound": "Diesen Beitrag gibt es nicht (mehr).",
+    "backToList": "Alle Beiträge"
+  }
+}

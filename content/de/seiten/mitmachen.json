@@ -1,0 +1,26 @@
+{
+  "heading": "Mitmachen",
+  "intro": "[TODO: Text vom Team]",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Was du lernst"
+    },
+    {
+      "type": "text",
+      "text": "[TODO: Text vom Team]"
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] So kommst du dazu"
+    },
+    {
+      "type": "text",
+      "text": "[TODO: Text vom Team]"
+    },
+    {
+      "type": "facts",
+      "source": "join"
+    }
+  ]
+}

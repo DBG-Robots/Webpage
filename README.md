@@ -66,3 +66,12 @@ Inhalte mit vielen Einträgen (Projekt, Blogbeitrag) bekommen eine feste Seite m
 
 ## Projekte
 `projekte/index.html` (Übersicht) und `projekte/projekt/index.html` (Detail, `?id=`), Renderer `src/js/projekte.js`, Stil `src/css/projekte.css`. Projekte stehen in `content/de/projekte.json`: `id`, `visible`, `title`, `teaser`, `image`, `goal`, `build`, `gallery` (Liste aus `src`, `alt`, `caption`), `docs` (`intro`, `parts` aus `name`/`amount`/`note`, `steps` aus `title`/`text`, `files` aus `label`/`href`), `code` (`{ "href": "..." }` oder `null`). Beschriftungen: `content/de/projekte-seite.json`. Ein neues Projekt ist nur ein neuer Eintrag, keine neue HTML-Datei. Leere Felder zeigen `[TODO: ...]`, Galerie und Code-Link erscheinen nur mit Daten. Gemeinsame Bausteine (Bild/Platzhalter, Link-Vorlagen) liegen in `src/js/ui.js`.
+
+## Bilder und Dateien
+Feste Ablagepfade, Namensregeln und Formate: `assets/README.md`.
+
+## Textseiten, Team, Blog (Seitenbaukasten)
+- Textseiten: `content/de/seiten/<name>.json` = `{ heading, intro, blocks[] }`, gerendert von `src/js/seiten.js`. Fest verlinkt: `mitmachen`, `kontakt`, `impressum`, `datenschutz`. Neue Seite: Datei `content/de/seiten/<name>.json` anlegen (nur Kleinbuchstaben, Ziffern, Bindestrich), aufrufbar unter `/seite/?id=<name>`, Link in `site-config.json` eintragen.
+- Bausteine (`type`): `heading`, `text` (Absätze durch Leerzeile), `image`, `gallery`, `button`, `quote`, `divider`, `facts` (`source: "join"` oder `items`), `contact` (E-Mail und Social aus `site-config.json`). `visible: false` blendet einen Baustein aus.
+- Team: `content/de/team.json`, Mitglied mit `name`, `role`, `image`, `consent`. Ohne `consent: true` erscheint niemand.
+- Blog: `content/de/blog.json` (`posts`: `id`, `date`, `title`, `teaser`, `visible`, `image`, `blocks[]`; `events`: `date`, `title`), Beschriftungen `content/de/blog-seite.json`. Beitrag unter `/blog/beitrag/?id=<id>`.

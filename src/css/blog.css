@@ -1,0 +1,13 @@
+/* Blog: Übersicht mit Terminspalte. Bausteine kommen aus seiten.css. */
+.blog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-5); }
+.posts, .events { list-style: none; margin: 0; padding: 0; }
+.posts li { padding: var(--space-4) 0; border-top: 1px dashed var(--line); }
+.posts h2 { font-size: 1.5rem; margin: var(--space-1) 0; overflow-wrap: anywhere; }
+.posts p { margin: 0; color: var(--muted); }
+.posts a { color: var(--ink); }
+.events li { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-top: 1px dashed var(--line); }
+.blog-grid aside h2 { font-size: 1.25rem; }
+time.mono { font-size: .875rem; color: var(--muted); }
+@media (min-width: 52rem) { .blog-grid { grid-template-columns: 7fr 4fr; gap: var(--space-6); } }
+.posts p, .events span, .crumbs { overflow-wrap: anywhere; }
+.blog-grid > * { min-width: 0; }

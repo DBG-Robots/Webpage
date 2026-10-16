@@ -1,0 +1,111 @@
+import { test, expect } from '@playwright/test';
+import config from '../site-config.json' with { type: 'json' };
+
+const route = (page, pattern, json) => page.route(pattern, (r) => r.fulfill({ json }));
+const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+
+test('Textseiten: Mitmachen, Kontakt, Impressum, Datenschutz haben genau eine h1 und Inhalt aus Daten', async ({ page }) => {
+  for (const [path, h1] of [['/mitmachen/', 'Mitmachen'], ['/kontakt/', 'Kontakt'], ['/impressum/', 'Impressum'], ['/datenschutz/', 'Datenschutz']]) {
+    await page.goto(path);
+    await page.waitForSelector('.blocks');
+    await expect(page.locator('h1')).toHaveText(h1);
+    await expect(page.locator('h1')).toHaveCount(1);
+  }
+});
+
+test('Mitmachen: Ansprechperson und Kurszeit kommen aus der Startseiten-Quelle', async ({ page }) => {
+  await page.goto('/mitmachen/');
+  await page.waitForSelector('.facts');
+  await expect(page.locator('.facts dd')).toHaveText(['[TODO: Ansprechperson]', '[TODO: Tag, Uhrzeit, Raum]']);
+});
+
+test('Kontakt: ohne E-Mail Platzhalter, mit E-Mail mailto und Datenschutzhinweis', async ({ page }) => {
+  await page.goto('/kontakt/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.blocks a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('.blocks')).toContainText('[TODO: Kontakt-E-Mail]');
+  await route(page, '**/site-config.json', { ...config, contactEmail: 'team@example.org', social: [{ label: 'Test-Netz', href: 'https://example.org/t' }] });
+  await page.reload();
+  await page.waitForSelector('.blocks a.btn');
+  await expect(page.locator('.blocks a.btn')).toHaveAttribute('href', 'mailto:team@example.org');
+  await expect(page.locator('.social a')).toHaveAttribute('href', 'https://example.org/t');
+});
+
+test('Datenschutz: technische Angaben sind als Vorschlag markiert, Footer verlinkt Impressum und Datenschutz', async ({ page }) => {
+  await page.goto('/datenschutz/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.blocks h2').first()).toContainText('[Vorschlag]');
+  await expect(page.locator('site-footer a[href="/impressum/"]')).toBeVisible();
+  await expect(page.locator('site-footer a[href="/datenschutz/"]')).toBeVisible();
+});
+
+test('Baukasten: neue Seite aus Bausteinen, unbekannte Seite zeigt Hinweis', async ({ page }) => {
+  await route(page, '**/content/de/seiten/neu.json', { heading: 'Neue Seite', intro: null, blocks: [
+    { type: 'heading', text: 'Kopf' }, { type: 'text', text: 'Eins\n\nZwei' }, { type: 'quote', text: 'Zitat', by: 'Jemand' },
+    { type: 'divider' }, { type: 'button', label: 'Los', href: '/x/' }, { type: 'image', src: null, caption: '[Foto: Test]' },
+    { type: 'gallery', items: [{ src: null, caption: '[Foto: A]' }] }, { type: 'text', text: 'verborgen', visible: false }] });
+  await page.goto('/seite/?id=neu');
+  await page.waitForSelector('.blocks');
+  await expect(page).toHaveTitle('Neue Seite – DBG-Robots');
+  await expect(page.locator('.blocks p')).toHaveCount(4);
+  await expect(page.locator('.blocks blockquote')).toHaveCount(1);
+  await expect(page.locator('.blocks hr')).toHaveCount(1);
+  await expect(page.locator('.blocks .ph')).toHaveCount(2);
+  await expect(page.locator('.blocks')).not.toContainText('verborgen');
+  await page.goto('/seite/?id=../x');
+  await page.waitForSelector('#page a.btn');
+  await expect(page.locator('#page h1')).toHaveText('Seite nicht gefunden');
+});
+
+test('Team: ohne Einträge Leerzustand, nur Mitglieder mit Einverständnis erscheinen', async ({ page }) => {
+  await page.goto('/team/');
+  await page.waitForSelector('.empty');
+  await expect(page.locator('.members')).toHaveCount(0);
+  await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: [
+    { name: 'Test A', role: 'Rolle', consent: true, image: { src: null, caption: '[Foto]' } }, { name: 'Test B', consent: false }, { name: 'Test C' }] });
+  await page.reload();
+  await page.waitForSelector('.members');
+  await expect(page.locator('.members li')).toHaveCount(1);
+  await expect(page.locator('.members h2')).toHaveText('Test A');
+});
+
+test('Blog: Leerzustände, Beiträge nach Datum, nur kommende Termine, Beitragsseite', async ({ page }) => {
+  await page.goto('/blog/');
+  await page.waitForSelector('.blog-grid');
+  await expect(page.locator('.posts')).toHaveCount(0);
+  await expect(page.locator('.blog-grid .empty')).toHaveCount(2);
+  const data = { posts: [
+    { id: 'alt', date: '2026-01-01', title: 'Alt', teaser: 't', visible: true, blocks: [{ type: 'text', text: 'Inhalt alt' }] },
+    { id: 'neu', date: '2026-06-01', title: 'Neu', visible: true, blocks: [] },
+    { id: 'weg', date: '2026-07-01', title: 'Weg', visible: false, blocks: [] }],
+  events: [{ date: '2000-01-01', title: 'Vorbei' }, { date: '2999-01-01', title: 'Kommt' }] };
+  await route(page, '**/content/de/blog.json', data);
+  await page.reload();
+  await page.waitForSelector('.posts');
+  await expect(page.locator('.posts h2')).toHaveText(['Neu', 'Alt']);
+  await expect(page.locator('.events li')).toHaveCount(1);
+  await expect(page.locator('.events')).toContainText('Kommt');
+  await page.goto('/blog/beitrag/?id=alt');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('h1')).toHaveText('Alt');
+  await expect(page.locator('.blocks')).toContainText('Inhalt alt');
+  await page.goto('/blog/beitrag/?id=weg');
+  await page.waitForSelector('#page a.btn');
+  await expect(page.locator('#page a.btn')).toHaveAttribute('href', '/blog/');
+  expect(await noOverflow(page)).toBe(true);
+});
+
+test('Blog: lange Wörter in Titel, Teaser, Termin und Baustein laufen nicht über', async ({ page }) => {
+  const w = 'Wortohnebruchstelle'.repeat(5);
+  const data = { posts: [{ id: 'lang', date: '2026-01-01', title: w, teaser: w, visible: true,
+    blocks: [{ type: 'heading', text: w }, { type: 'text', text: w }] }],
+  events: [{ date: '2999-01-01', title: w }] };
+  await page.goto('/blog/');
+  await route(page, '**/content/de/blog.json', data);
+  await page.reload();
+  await page.waitForSelector('.posts');
+  expect(await noOverflow(page)).toBe(true);
+  await page.goto('/blog/beitrag/?id=lang');
+  await page.waitForSelector('.blocks');
+  expect(await noOverflow(page)).toBe(true);
+});
