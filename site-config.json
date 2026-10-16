@@ -65,6 +65,40 @@
       "visible": true
     }
   ],
+  "homeSections": [
+    {
+      "id": "hero",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "visible": true
+    },
+    {
+      "id": "projects",
+      "visible": true
+    },
+    {
+      "id": "try",
+      "visible": true
+    },
+    {
+      "id": "news",
+      "visible": true
+    },
+    {
+      "id": "sponsors",
+      "visible": true
+    },
+    {
+      "id": "join",
+      "visible": true
+    }
+  ],
+  "routes": {
+    "project": "/projekte/projekt/?id={id}",
+    "post": "/blog/beitrag/?id={id}"
+  },
   "stats": [
     {
       "id": "mitglieder",

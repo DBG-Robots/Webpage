@@ -1,0 +1,4 @@
+[
+  { "id": "projekt-1", "visible": true, "title": "[TODO: Name des Roboters]", "teaser": "[TODO: Kurzbeschreibung]", "image": { "src": null, "alt": "", "caption": "[Foto: Roboter]" } },
+  { "id": "projekt-2", "visible": true, "title": "[TODO: Name des Roboters]", "teaser": "[TODO: Kurzbeschreibung]", "image": { "src": null, "alt": "", "caption": "[Foto: Roboter]" } }
+]

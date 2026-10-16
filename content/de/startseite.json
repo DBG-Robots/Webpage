@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "text": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium",
+    "image": { "src": null, "alt": "", "caption": "[Foto: Roboter beim Wettbewerb]", "figure": "Abb. 1" },
+    "primary": { "label": "Sponsor werden", "href": "/sponsoren/" },
+    "secondary": { "label": "Ausprobieren", "href": "/ausprobieren/" }
+  },
+  "about": { "heading": "Über uns", "text": "[TODO: Text vom Team]" },
+  "projects": { "heading": "Projekte", "more": "Zum Projekt" },
+  "try": { "heading": "Ausprobieren", "text": "[TODO: Text vom Team]", "button": { "label": "Ausprobieren", "href": "/ausprobieren/" }, "sticker": null },
+  "news": { "heading": "Neuigkeiten", "eventsHeading": "Nächster Termin", "all": { "label": "Alle Beiträge", "href": "/blog/" } },
+  "sponsors": { "heading": "Sponsoren", "text": "[TODO: Text vom Team]", "button": { "label": "Kontakt aufnehmen", "href": "/kontakt/" } },
+  "join": {
+    "heading": "Mitmachen",
+    "text": "[TODO: Text vom Team]",
+    "contactPerson": "[TODO: Ansprechperson]",
+    "course": "[TODO: Tag, Uhrzeit, Raum]",
+    "button": { "label": "So kommst du dazu", "href": "/mitmachen/" }
+  }
+}

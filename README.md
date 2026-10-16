@@ -20,7 +20,7 @@ Einzige Abhängigkeit: `@playwright/test` (nur zum Testen und für Screenshots i
 | `site-config.json` | Teamname, Navigation, Footer-Links, Kontakt, Kennzahlen, Schalter |
 | `src/i18n/de.json` | Alle UI-Texte (später `en.json`) |
 | `src/css/` | `tokens.css` (Farben), `base.css` (Grundlagen) |
-| `src/js/` | `data.js` (JSON laden), `layout.js` (Header/Footer als Web Components), `theme.js` (Hell/Dunkel, Preset, Verspieltheits-Schalter), `styleguide.js` (nur für `/styleguide/`) |
+| `src/js/` | `data.js` (JSON laden), `layout.js` (Header/Footer als Web Components), `theme.js` (Hell/Dunkel, Preset, Verspieltheits-Schalter), `styleguide.js` (nur für `/styleguide/`), `home.js` (Startseite), `dom.js` (DOM-Helfer) |
 | `content/de/` | Inhalte (Blog, Projekte, Team, Sponsoren) |
 | `demos/` | `demos.json` und ein Ordner pro Demo |
 | `docs/` | Entscheidungen, Notfall-Anleitung; `docs/referenz/` ist lokal und nicht im Repo |
@@ -34,6 +34,20 @@ Einzige Abhängigkeit: `@playwright/test` (nur zum Testen und für Screenshots i
 - **Schriften:** `assets/fonts/` (WOFF2 `latin`, Herkunft und Version siehe PROGRESS.md „Schriften: Herkunft“, Lizenztexte in `LICENSE-OFL.txt`), eingebunden in `src/css/fonts.css`. Kein externer Dienst.
 - **Bausteine:** `src/css/components.css` (Button, Sticker, Platzhalterbild `.ph`, Karte, Maßlinie `.dim`).
 - **`/styleguide/`:** interne Kontrollseite (nicht verlinkt, noindex) mit Farben, gemessenen Kontrasten, Schriften und Bausteinen. Auch ihre Texte liegen in `de.json` (Schlüssel `styleguide`), die Preset-Liste in `site-config.json` (`presets`).
+
+## Startseite (Daten und Ablauf)
+`index.html` enthält nur Kopf, Header und Footer. `src/js/home.js` baut die Abschnitte aus Daten, `src/css/home.css` gestaltet sie.
+| Was | Wo |
+|---|---|
+| Reihenfolge und Sichtbarkeit der Abschnitte | `site-config.json` → `homeSections` |
+| Link-Muster für Projekt- und Beitragsseiten | `site-config.json` → `routes` (`{id}` wird ersetzt) |
+| Kennzahlen | `site-config.json` → `stats` (`null` zeigt `[TODO]`, Zahlen zählen beim Sichtbarwerden hoch) |
+| Texte, Buttons, Hero-Bild, Überschriften | `content/de/startseite.json` |
+| Projektkarten (erste Karte ist breit) | `content/de/projekte.json` |
+| Beiträge (die neuesten 3) und Termine (nur kommende, der nächste) | `content/de/blog.json` |
+| Sponsorenlogos (ohne Einträge entfällt nur die Logo-Leiste) | `content/de/sponsoren.json` |
+| Leerzustände, UI-Texte | `src/i18n/de.json` |
+Bild eintragen: `image.src` setzen, sonst erscheint ein beschrifteter Platzhalter. Neue Abschnitte brauchen eine Funktion in `home.js` und einen Eintrag in `homeSections`.
 
 ## Grundregel: Daten zuerst
 Nichts Änderbares steht fest im HTML oder JS. Texte, Links, Farben, Navigation kommen aus den JSON-Dateien,

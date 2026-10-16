@@ -3,6 +3,9 @@
 /* Bewegung: ein Schalter für alles (Admin: „Animationen“) plus Systemeinstellung */
 :root[data-animations="off"] *, :root[data-animations="off"] *::before, :root[data-animations="off"] *::after { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+/* Auch das Kippen beim Hover entfällt, nicht nur die Animation */
+@media (prefers-reduced-motion: reduce) { .btn:hover, a.card:hover, .try-card:hover { transform: none !important; } }
+:root[data-animations="off"] .btn:hover, :root[data-animations="off"] a.card:hover, :root[data-animations="off"] .try-card:hover { transform: none !important; }
 
 /* Buttons: runde Form, kleines „Einrasten“ beim Hover */
 .btn {
@@ -26,16 +29,16 @@
 .ph {
   --ph-grid: color-mix(in srgb, var(--muted) 30%, transparent);
   position: relative; margin: 0; aspect-ratio: var(--ph-ratio, 4 / 3); overflow: hidden;
-  background-color: var(--line);
+  background-color: var(--ph-bg, var(--line));
   background-image: linear-gradient(var(--ph-grid) 1px, transparent 1px), linear-gradient(90deg, var(--ph-grid) 1px, transparent 1px);
   background-size: 24px 24px;
 }
-.ph::before, .ph::after { content: ""; position: absolute; background: var(--muted); opacity: .6; }
+.ph::before, .ph::after { content: ""; position: absolute; background: var(--ph-line, var(--muted)); opacity: .6; }
 .ph::before { left: 0; right: 0; top: 50%; height: 1px; }
 .ph::after { top: 0; bottom: 0; left: 50%; width: 1px; }
 .ph figcaption {
   position: absolute; left: var(--space-2); bottom: var(--space-2); z-index: 1; padding: var(--space-1) var(--space-2);
-  background: var(--bg); color: var(--muted); font: .8125rem/1.4 var(--font-mono);
+  background: var(--ph-cap-bg, var(--bg)); color: var(--ph-cap-ink, var(--muted)); font: .8125rem/1.4 var(--font-mono);
 }
 
 /* Karte: darf unterschiedlich groß sein, Inhalt bestimmt */

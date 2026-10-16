@@ -1,13 +1,7 @@
 // Header und Footer als Web Components (Light DOM). Alle Inhalte kommen aus site-config.json und de.json.
 import { loadConfig, loadTexts, text } from './data.js';
 import { applyConfig, createThemeSwitch } from './theme.js';
-
-const el = (tag, attrs = {}, children = []) => {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  node.append(...children);
-  return node;
-};
+import { el } from './dom.js';
 
 const visibleLinks = (items) => items.filter((i) => i.visible);
 

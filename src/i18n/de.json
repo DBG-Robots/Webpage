@@ -8,7 +8,14 @@
   "todoText": "[TODO: Text vom Team]",
   "loadError": "Daten konnten nicht geladen werden.",
   "home": {
-    "hero": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium"
+    "hero": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium",
+    "placeholderCaption": "[Platzhalter: Bild]",
+    "emptyNews": "Noch nichts Neues. Neue Beiträge erscheinen hier.",
+    "eventDate": "Datum",
+    "contactPerson": "Ansprechperson",
+    "course": "Roboterkurs",
+    "todoValue": "[TODO]",
+    "statsHeading": "Zahlen"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
