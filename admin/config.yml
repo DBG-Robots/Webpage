@@ -134,6 +134,15 @@ collections:
                   - { label: "Titel", name: "title", widget: string }
                   - { label: "Eine Zeile Text", name: "text", widget: string, required: false }
                   - { label: "Arbeitsbereiche (optional)", name: "branches", widget: list, required: false, field: { label: "Bereich", name: "branch", widget: string }, hint: "Nur für Stufen, die sich aufteilen." }
+                  - label: "Details (erscheinen beim Klick auf die Stufe)"
+                    name: "details"
+                    widget: object
+                    required: false
+                    hint: "Leere Felder erscheinen nicht. Lehrkräfte nur mit deren Einverständnis nennen."
+                    fields:
+                      - { label: "Für wen", name: "who", widget: string, required: false }
+                      - { label: "Was du machst", name: "doing", widget: text, required: false }
+                      - { label: "Was du lernst", name: "learn", widget: text, required: false }
               - label: "Wettbewerbe"
                 name: "competitions"
                 widget: list
@@ -218,6 +227,20 @@ collections:
         fields:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
+          - label: "Woran wir bauen (Roboter mit Baustand)"
+            name: "projects"
+            widget: object
+            hint: "Die Roboter selbst kommen aus „Projekte“. Ohne sichtbare Projekte fällt der Abschnitt weg."
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
+          - label: "Wen ihr fördert (Treppe)"
+            name: "path"
+            widget: object
+            hint: "Die Stufen selbst stehen unter Seitentexte → Startseite → Treppe."
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
           - label: "Warum sponsern"
             name: "why"
             widget: object
@@ -236,11 +259,20 @@ collections:
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
               - { label: "Text", name: "text", widget: string, required: false }
+              - label: "Schritte"
+                name: "steps"
+                widget: list
+                required: false
+                hint: "Reihenfolge = Reihenfolge auf der Seite."
+                fields:
+                  - { label: "Titel", name: "title", widget: string }
+                  - { label: "Text (optional)", name: "text", widget: string, required: false }
           - label: "Logo-Wall"
             name: "wall"
             widget: object
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Freier Platz (Text)", name: "free", widget: string, required: false, hint: "Leer lassen, um den freien Platz auszublenden." }
           - label: "Kontakt"
             name: "contact"
             widget: object
@@ -341,7 +373,7 @@ collections:
         file: "src/i18n/de.json"
         fields:
           - { label: "Skip-Link (Zum Inhalt springen)", name: "skipLink", widget: string, required: false }
-          - { label: "Button Sponsor werden", name: "sponsorButton", widget: string, required: false }
+          - { label: "Button im Header (Unterstützen)", name: "sponsorButton", widget: string, required: false }
           - { label: "Menü öffnen", name: "menuOpen", widget: string, required: false }
           - { label: "Menü schließen", name: "menuClose", widget: string, required: false }
           - { label: "Navigations-Beschriftung", name: "navLabel", widget: string, required: false }
@@ -362,6 +394,16 @@ collections:
               - { label: "Überschrift Zahlen", name: "statsHeading", widget: string, required: false }
               - { label: "Beschriftung Wettbewerbe (Treppe)", name: "competitions", widget: string, required: false }
               - { label: "Stufen-Bereich (Treppe)", name: "range", widget: string, required: false, hint: "{from} und {to} werden durch die Stufen ersetzt." }
+              - label: "Treppe: Details zur Stufe"
+                name: "stepDetails"
+                widget: object
+                fields:
+                  - { label: "Button Details", name: "toggle", widget: string, required: false }
+                  - { label: "Button Schließen", name: "close", widget: string, required: false }
+                  - { label: "Für wen", name: "who", widget: string, required: false }
+                  - { label: "Was du machst", name: "doing", widget: string, required: false }
+                  - { label: "Was du lernst", name: "learn", widget: string, required: false }
+                  - { label: "Wettbewerb", name: "competition", widget: string, required: false }
           - label: "Zeichnungsblätter (Roboter)"
             name: "sheet"
             widget: object

@@ -129,3 +129,35 @@ test('Projekte als Zeichnungsblätter, Hero führt zu Mitmachen', async ({ page 
   await expect(page.locator('#projects .terminal')).toHaveCount(0);
   await expect(page.locator('#hero a.btn-ghost')).toHaveAttribute('href', '/mitmachen/');
 });
+
+test('Treppe: Klick auf eine Stufe öffnet Details, zweiter Klick und Escape schließen', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  const step = page.locator('#path .step').nth(2);
+  const btn = step.locator('.step-toggle');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await step.locator('h3').click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  const panel = page.locator('#path-panel');
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText('Teil des großen Teams');
+  await expect(panel).toContainText('RoboCup (RMRC, SML)');
+  await panel.locator('dd').first().click();
+  await expect(panel).toBeVisible();
+  await btn.click();
+  await expect(panel).toBeHidden();
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  await expect(panel).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(btn).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+});
+
+test('Treppe: Stufen ohne Details haben keinen Button', async ({ page }) => {
+  await withHome(page, (d) => ({ path: { ...d.path, steps: d.path.steps.map((s) => ({ ...s, details: { who: '', doing: '', learn: '' } })) } }));
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  await expect(page.locator('#path .step-toggle')).toHaveCount(0);
+});

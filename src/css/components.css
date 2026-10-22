@@ -126,3 +126,77 @@ a.sheet:hover .more { text-decoration-thickness: 2px; }
 .tl.pending { visibility: hidden; }
 .cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--primary); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* Seiten mit Abschnitten über die volle Breite (Startseite, Sponsoren): Inhalt in .wrap, Fläche im Abschnitt */
+main.full { max-width: none; padding: 0; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-3); }
+.section { padding-block: var(--space-6); }
+.on-dark { background: var(--surface-dark); color: var(--on-surface-dark); --ph-bg: color-mix(in srgb, var(--on-surface-dark) 10%, var(--surface-dark)); --ph-line: var(--muted-on-surface-dark); --ph-cap-bg: var(--surface-dark); --ph-cap-ink: var(--muted-on-surface-dark); }
+.on-dark :focus-visible { outline-color: var(--primary); }
+.on-dark .btn-ghost { color: var(--on-surface-dark); border-color: var(--on-surface-dark); }
+
+/* Die Treppe. Handy: Stufen untereinander, jede etwas weiter eingerückt, Wettbewerbe als Klammer rechts.
+   Ab 56rem: Stufen nebeneinander und ansteigend, Wettbewerbe als Klammern darunter. Beide Listen teilen ein Raster (subgrid). */
+.path-head { max-width: 40rem; }
+.path-head p { color: var(--muted); }
+.path-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: repeat(var(--steps), auto);
+  gap: var(--space-2) var(--space-2); margin: var(--space-5) 0 var(--space-4);
+}
+.stairs, .competitions { list-style: none; margin: 0; padding: 0; display: grid; }
+.stairs { grid-column: 1; grid-row: 1 / -1; grid-template-rows: subgrid; }
+.step {
+  grid-row: var(--i); min-width: 0; margin-left: calc((var(--i) - 1) * var(--space-3));
+  padding: var(--space-3); background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
+}
+.step:last-child { background: var(--primary); color: var(--on-primary); border-top-width: 2px; padding-top: calc(var(--space-3) + 4px); }
+.step-no { display: block; font-size: .8125rem; color: var(--muted); }
+.step:last-child .step-no { color: inherit; }
+.step h3 { margin: var(--space-1) 0; font-size: 1.1875rem; overflow-wrap: anywhere; hyphens: auto; }
+.step p { margin: 0; font-size: .9375rem; }
+.branches { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); }
+.branch { padding: var(--space-1) var(--space-2); border: 1px dashed var(--ink); background: var(--primary-soft); font-size: .875rem; overflow-wrap: anywhere; }
+.competitions { grid-column: 2; grid-row: 1 / -1; grid-template-rows: subgrid; }
+.competition {
+  position: relative; grid-row: var(--from) / var(--end); display: flex; gap: var(--space-1);
+  writing-mode: vertical-rl; padding-left: var(--space-3); font-size: .875rem; line-height: 1.3;
+}
+.competition::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 10px; border: 2px solid var(--ink); border-left: 0; }
+.competition strong { font-family: var(--font-head); font-size: 1rem; }
+.competition .range { color: var(--muted); font-size: .75rem; }
+/* Stufe mit Details: Button unten in der Stufe, ein Klick irgendwo auf die Stufe löst ihn aus (path.js) */
+.step { display: flex; flex-direction: column; }
+.step.has-details { cursor: pointer; }
+.step-toggle {
+  align-self: flex-start; margin-top: auto; padding: var(--space-2) 0 0; border: 0; background: none; cursor: pointer;
+  color: var(--link); font: 600 .875rem/1.4 var(--font-body); text-decoration: underline; text-underline-offset: 3px;
+}
+.step-toggle::before { content: "+ "; font-family: var(--font-mono); }
+.step.is-open .step-toggle::before { content: "− "; }
+.step:last-child .step-toggle { color: var(--on-primary); }
+.step:last-child .step-toggle:focus-visible { outline-color: var(--on-primary); }
+.step.has-details:hover { box-shadow: 4px 4px 0 var(--primary); }
+.step:last-child.has-details:hover, .step.is-open, .step.is-open:hover { box-shadow: 6px 6px 0 var(--ink); }
+
+/* Infofeld zur Stufe: Blatt mit Zeiger auf die geöffnete Stufe (Computer) bzw. in der Stufe (Handy) */
+.step-panel { position: relative; margin-top: var(--space-3); padding: var(--space-3); background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.step-panel-title { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; margin: 0 0 var(--space-2); font: 700 1.125rem/1.3 var(--font-head); }
+.step-panel-title .mono { font: 400 .8125rem/1.4 var(--font-mono); color: var(--muted); }
+.step-panel dl { margin: 0; display: grid; gap: var(--space-2); }
+.step-panel dl div { display: grid; gap: 0 var(--space-3); align-content: start; }
+.path-block + p { margin-top: var(--space-4); }
+.step-panel dt { color: var(--muted); font-size: .875rem; }
+.step-panel dd { margin: 0; overflow-wrap: anywhere; }
+.step-close { margin-top: var(--space-3); padding: var(--space-1) var(--space-3); border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); font: 500 .875rem/1.4 var(--font-body); cursor: pointer; }
+
+@media (min-width: 56rem) {
+  .step-panel { margin-top: var(--space-5); }
+  .step-panel::before { content: ""; position: absolute; top: -13px; left: calc((var(--i) - .5) / var(--steps) * 100% - 12px); width: 22px; height: 22px; background: var(--card); border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+  .step-panel dl { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
+  .path-grid { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: var(--space-3); }
+  .stairs { grid-column: 1 / -1; grid-row: 1; grid-template-columns: subgrid; grid-template-rows: none; align-items: end; }
+  .step { grid-row: auto; grid-column: var(--i); margin-left: 0; min-height: calc(8rem + var(--rise) * 14rem); }
+  .competitions { grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; grid-template-rows: none; }
+  .competition { grid-row: auto; grid-column: var(--from) / var(--end); writing-mode: horizontal-tb; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-3); padding: var(--space-4) 0 0; }
+  .competition::before { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 12px; border: 2px solid var(--ink); border-top: 0; }
+}

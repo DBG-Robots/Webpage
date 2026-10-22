@@ -8,7 +8,7 @@
       "figure": ""
     },
     "primary": {
-      "label": "Sponsor werden",
+      "label": "Unterstützen",
       "href": "/sponsoren/"
     },
     "secondary": {
@@ -24,19 +24,34 @@
         "label": "Stufe 1",
         "title": "LEGO-Robotik",
         "text": "Einstieg ohne Vorwissen, zum Beispiel mit LEGO SPIKE.",
-        "branches": []
+        "branches": [],
+        "details": {
+          "who": "[TODO: Text vom Team]",
+          "doing": "[TODO: Text vom Team]",
+          "learn": "[TODO: Text vom Team]"
+        }
       },
       {
         "label": "Stufe 2",
         "title": "Fortgeschrittene Robotik",
         "text": "Eine Stufe höher, weiter mit LEGO, das ganze Schuljahr.",
-        "branches": []
+        "branches": [],
+        "details": {
+          "who": "[TODO: Text vom Team]",
+          "doing": "[TODO: Text vom Team]",
+          "learn": "[TODO: Text vom Team]"
+        }
       },
       {
         "label": "Stufe 3",
         "title": "Übergang",
         "text": "Kurz und angeleitet: erste echte Bauteile, Löten, Code und CAD-Grundlagen.",
-        "branches": []
+        "branches": [],
+        "details": {
+          "who": "[TODO: Text vom Team]",
+          "doing": "Ab hier bist du Teil des großen Teams und arbeitest an echten Robotern mit.",
+          "learn": "[TODO: Text vom Team]"
+        }
       },
       {
         "label": "Stufe 4",
@@ -46,13 +61,23 @@
           "Hardware & Elektronik",
           "Software",
           "Konstruktion (CAD)"
-        ]
+        ],
+        "details": {
+          "who": "[TODO: Text vom Team]",
+          "doing": "[TODO: Text vom Team]",
+          "learn": "[TODO: Text vom Team]"
+        }
       },
       {
         "label": "Stufe 5",
         "title": "Oberstufe",
         "text": "Projektleitung und eigene Forschung, zum Beispiel im W-Seminar.",
-        "branches": []
+        "branches": [],
+        "details": {
+          "who": "[TODO: Text vom Team]",
+          "doing": "[TODO: Text vom Team]",
+          "learn": "[TODO: Text vom Team]"
+        }
       }
     ],
     "competitions": [

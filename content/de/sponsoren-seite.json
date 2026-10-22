@@ -1,9 +1,46 @@
 {
   "heading": "Sponsoren",
   "intro": "[TODO: Text vom Team]",
-  "why": { "heading": "Warum sponsern", "text": "[TODO: Text vom Team]" },
-  "offer": { "heading": "Was wir bieten", "text": "[TODO: Text vom Team]" },
-  "process": { "heading": "So läuft es ab", "text": "Schreib uns, wir stimmen alles persönlich ab." },
-  "wall": { "heading": "Unsere Sponsoren" },
-  "contact": { "heading": "Kontakt", "button": "E-Mail schreiben" }
+  "projects": {
+    "heading": "[Vorschlag] Woran wir gerade bauen",
+    "text": "[TODO: Text vom Team]"
+  },
+  "path": {
+    "heading": "[Vorschlag] Wen ihr fördert",
+    "text": "[Vorschlag] Eure Unterstützung kommt allen Stufen zugute, vom LEGO-Einstieg bis zur Oberstufe."
+  },
+  "why": {
+    "heading": "Warum sponsern",
+    "text": "[TODO: Text vom Team]"
+  },
+  "offer": {
+    "heading": "Was wir bieten",
+    "text": "[TODO: Text vom Team]"
+  },
+  "process": {
+    "heading": "So läuft es ab",
+    "text": "Schreib uns, wir stimmen alles persönlich ab.",
+    "steps": [
+      {
+        "title": "Schreib uns",
+        "text": ""
+      },
+      {
+        "title": "Wir stimmen alles persönlich ab",
+        "text": ""
+      },
+      {
+        "title": "[Vorschlag] Es geht los",
+        "text": ""
+      }
+    ]
+  },
+  "wall": {
+    "heading": "Unsere Sponsoren",
+    "free": "[Vorschlag] Platz für euer Logo"
+  },
+  "contact": {
+    "heading": "Kontakt",
+    "button": "E-Mail schreiben"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "skipLink": "Zum Inhalt springen",
-  "sponsorButton": "Sponsor werden",
+  "sponsorButton": "Unterstützen",
   "menuOpen": "Menü öffnen",
   "menuClose": "Menü schließen",
   "navLabel": "Hauptnavigation",
@@ -17,7 +17,15 @@
     "todoValue": "[TODO]",
     "statsHeading": "Zahlen",
     "competitions": "Wettbewerbe",
-    "range": "Stufe {from}–{to}"
+    "range": "Stufe {from}–{to}",
+    "stepDetails": {
+      "toggle": "Details",
+      "close": "Schließen",
+      "who": "Für wen",
+      "doing": "Was du machst",
+      "learn": "Was du lernst",
+      "competition": "Wettbewerb"
+    }
   },
   "notFound": {
     "title": "Seite nicht gefunden",
