@@ -4,9 +4,12 @@
 .intro { font-size: 1.25rem; max-width: 40rem; }
 .empty { color: var(--muted); }
 .members { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-.members .card { display: grid; gap: var(--space-2); align-content: start; }
-.members h2 { font-size: 1.25rem; margin: var(--space-2) 0 0; overflow-wrap: anywhere; }
-.members p { margin: 0; color: var(--muted); }
+.members { gap: var(--space-5) var(--space-4); }
+.member .tb-name { font-size: 1.25rem; }
+.tb-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); margin: 0; padding: var(--space-1) var(--sheet-pad); border-top: 1px solid var(--ink); font-size: .8125rem; color: var(--muted); }
+/* Jede dritte Karte leicht gedreht, wie ein schief hingelegtes Blatt (aus mit Schalter „Animationen“) */
+.member:nth-child(3n) { transform: rotate(1.5deg); }
+:root[data-animations="off"] .member:nth-child(3n) { transform: none; }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 1 / 1); object-fit: cover; }
 @media (min-width: 40rem) { .members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

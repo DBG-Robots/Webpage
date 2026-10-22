@@ -62,11 +62,13 @@ test('Team: ohne Einträge Leerzustand, nur Mitglieder mit Einverständnis ersch
   await page.waitForSelector('.empty');
   await expect(page.locator('.members')).toHaveCount(0);
   await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: [
-    { name: 'Test A', role: 'Rolle', consent: true, image: { src: null, caption: '[Foto]' } }, { name: 'Test B', consent: false }, { name: 'Test C' }] });
+    { name: 'Test A', role: 'Rolle', since: '2024', consent: true, image: { src: null, caption: '[Foto]' } }, { name: 'Test D', consent: true }, { name: 'Test B', consent: false }, { name: 'Test C' }] });
   await page.reload();
   await page.waitForSelector('.members');
-  await expect(page.locator('.members li')).toHaveCount(1);
-  await expect(page.locator('.members h2')).toHaveText('Test A');
+  await expect(page.locator('.members > li')).toHaveCount(2);
+  await expect(page.locator('.members h2')).toHaveText(['Test A', 'Test D']);
+  await expect(page.locator('.members > li').first()).toContainText('seit 2024');
+  await expect(page.locator('.members > li').nth(1)).not.toContainText('seit');
 });
 
 test('Blog: Leerzustände, Beiträge nach Datum, nur kommende Termine, Beitragsseite', async ({ page }) => {
