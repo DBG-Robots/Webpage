@@ -47,11 +47,7 @@
 
 /* Neuigkeiten und Termine */
 .news-grid { display: grid; gap: var(--space-5); }
-.posts { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
-.posts li { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
-.posts time, .event time { display: block; color: var(--muted); font-size: .875rem; }
-.posts a { font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
-.posts p { margin: var(--space-1) 0 0; }
+.event time { display: block; color: var(--muted); font-size: .875rem; }
 .empty { color: var(--muted); }
 .event { align-self: start; padding: var(--space-4); border-left: 4px solid var(--primary); background: var(--card); }
 .event h3 { margin: 0 0 var(--space-2); }
@@ -80,9 +76,10 @@
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   .project.featured { grid-column: span 2; }
   .project.featured .tb-name { font-size: 1.75rem; }
-  .news-grid { grid-template-columns: 8fr 4fr; gap: var(--space-6); }
+  .news-grid { grid-template-columns: 9fr 4fr; gap: var(--space-6); }
+  .news .logbook li { grid-template-columns: 9rem minmax(0, 1fr); }
   /* Logbuch und Mitmachen: Überschrift in eigener Spalte links, anders als die übrigen Abschnitte */
-  .news-list { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
+  .news-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
   .news-list > h2 { grid-row: span 3; }
   .news-list > :not(h2) { grid-column: 2; }
   .join .wrap { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--space-6); align-items: start; }

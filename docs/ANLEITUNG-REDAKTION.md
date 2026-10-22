@@ -44,6 +44,7 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 - **Seitenkopf:** Bei jeder Textseite (und der Blog-Seite) unter „Seitenkopf“ wählbar: „Schlicht“, „Dunkles Band“ oder „Hell mit Raster“. Tipp: Das dunkle Band ist für Startseite und Sponsoren reserviert, damit nicht jede Seite gleich aussieht.
 - **Stufenplan:** Baustein, der alle Stufen der Treppe senkrecht mit allen Details zeigt (steht auf Mitmachen). Die Treppe selbst gehört auf die Startseite.
 - **Team-Bereiche:** Team → „Bereiche“ legt die Gruppen fest, bei jedem Mitglied trägst du unter „Bereich“ die Kennung ein (z. B. `software`). Ohne Mitglieder zeigt die Seite freie Blätter.
+- **Termine:** Blog und Termine → Termine. Datum und Titel sind Pflicht, Uhrzeit und Ort freiwillig. Auf der Neuigkeiten-Seite erscheinen alle kommenden Termine als Leiter, nach Monaten gruppiert. Vergangene Termine verschwinden von selbst.
 - **Beispiel-Beiträge:** Im Blog stehen drei Beiträge und ein Termin mit „[Beispiel]“. Sie zeigen, wie Beiträge aufgebaut sind. **Vor dem Go-live löschen** (Blog und Termine → Eintrag → Löschen).
 - **Sponsoren-Seite:** Die Roboter mit Baustand kommen aus „Projekte“, die Treppe aus der Startseite. Auf der Sponsoren-Seite änderst du nur Überschriften und Texte, die Schritte des Ablaufs und den Text für den freien Logo-Platz.
 

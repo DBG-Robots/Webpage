@@ -11,7 +11,33 @@ const body = (children) => el('div', { class: 'wrap page-body' }, children);
 // Termin mit großem Datum: Tag groß, Monat und Jahr klein (Monatsname aus Intl, nicht aus dem Code)
 const dayFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric' });
 const monthFmt = new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric' });
-const bigDate = (d) => el('time', { class: 'big-date', datetime: d }, [el('span', { class: 'day' }, [dayFmt.format(new Date(d))]), el('span', { class: 'mono' }, [monthFmt.format(new Date(d))])]);
+const weekdayFmt = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
+const monthHeadFmt = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
+const relFmt = new Intl.RelativeTimeFormat('de-DE', { numeric: 'auto' });
+const bigDate = (d, small = monthFmt) => el('time', { class: 'big-date', datetime: d }, [el('span', { class: 'day' }, [dayFmt.format(new Date(d))]), el('span', { class: 'mono' }, [small.format(new Date(d))])]);
+
+// Termin-Leiter: zwei Holme, jedes Datum eine Sprosse, jeder Monat eine dicke Sprosse. Der nächste Termin ist hervorgehoben.
+function ladder(c, events, today) {
+  const months = new Map();
+  for (const e of events) {
+    const key = e.date.slice(0, 7);
+    if (!months.has(key)) months.set(key, []);
+    months.get(key).push(e);
+  }
+  const days = (d) => Math.round((new Date(d) - new Date(today)) / 864e5);
+  return el('ol', { class: 'ladder' }, [...months].map(([key, list], m) => el('li', { class: 'ladder-month' }, [
+    el('h3', { class: 'mono' }, [monthHeadFmt.format(new Date(`${key}-01`))]),
+    el('ol', {}, list.map((e, i) => el('li', { class: `rung${m === 0 && i === 0 ? ' is-next' : ''}` }, [
+      bigDate(e.date, weekdayFmt),
+      el('div', { class: 'rung-body' }, [
+        m === 0 && i === 0 && c.nextLabel ? el('span', { class: 'rung-next mono' }, [c.nextLabel]) : null,
+        el('strong', {}, [e.title]),
+        e.time || e.place ? el('span', { class: 'rung-meta' }, [[e.time, e.place].filter(Boolean).join(', ')]) : null,
+        el('span', { class: 'rung-soon mono' }, [relFmt.format(days(e.date), 'day')]),
+      ].filter(Boolean)),
+    ]))),
+  ])));
+}
 
 function overview(c, config, data) {
   const posts = data.posts.filter((p) => p.visible !== false).sort((a, b) => b.date.localeCompare(a.date));
@@ -23,11 +49,9 @@ function overview(c, config, data) {
       posts.length
         ? el('ul', { class: 'posts logbook' }, posts.map((p) => el('li', {}, [time(p.date), el('div', {}, [el('h2', {}, [el('a', { href: route(config, 'post', p.id) }, [p.title])]), p.teaser ? el('p', {}, [p.teaser]) : null].filter(Boolean))])))
         : el('p', { class: 'empty' }, [c.empty]),
-      el('aside', { class: 'plate events-plate', 'aria-labelledby': 'events-h' }, [
+      el('aside', { class: 'events-plate', 'aria-labelledby': 'events-h' }, [
         el('h2', { id: 'events-h' }, [c.eventsHeading]),
-        events.length
-          ? el('ul', { class: 'events' }, events.map((e) => el('li', {}, [bigDate(e.date), el('span', {}, [e.title])])))
-          : el('p', { class: 'empty' }, [c.eventsEmpty]),
+        events.length ? ladder(c, events, today) : el('p', { class: 'empty' }, [c.eventsEmpty]),
       ]),
     ])]),
   ];

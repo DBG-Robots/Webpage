@@ -89,8 +89,8 @@ test('Blog: Leerzustände, Beiträge nach Datum, nur kommende Termine, Beitragss
   await page.reload();
   await page.waitForSelector('.posts');
   await expect(page.locator('.posts h2')).toHaveText(['Neu', 'Alt']);
-  await expect(page.locator('.events li')).toHaveCount(1);
-  await expect(page.locator('.events')).toContainText('Kommt');
+  await expect(page.locator('.ladder .rung')).toHaveCount(1);
+  await expect(page.locator('.ladder')).toContainText('Kommt');
   await page.goto('/blog/beitrag/?id=alt');
   await page.waitForSelector('.blocks');
   await expect(page.locator('h1')).toHaveText('Alt');
@@ -153,7 +153,7 @@ test('Textseiten: ohne "head" schlichter Kopf, Bausteine ohne Daten erzeugen nic
 test('Blog: Termine mit großem Datum', async ({ page }) => {
   await route(page, '**/content/de/blog.json', { posts: [], events: [{ date: '2999-03-07', title: 'Wettbewerb' }] });
   await page.goto('/blog/');
-  await page.waitForSelector('.events');
+  await page.waitForSelector('.ladder');
   await expect(page.locator('.page-head h1')).toBeVisible();
   await expect(page.locator('.page-band')).toHaveCount(0);
   await expect(page.locator('.big-date .day')).toHaveText('7');
@@ -184,4 +184,22 @@ test('Blog: Beispiel-Beiträge sind als [Beispiel] markiert und rendern alle Bau
   await expect(page.locator('h1')).toContainText('[Beispiel]');
   await expect(page.locator('.blocks .facts')).toContainText('Wettbewerb');
   await expect(page.locator('.blocks .gallery li')).toHaveCount(2);
+});
+
+test('Blog: Termin-Leiter gruppiert nach Monat, nächster Termin hervorgehoben, Navigation zeigt Neuigkeiten', async ({ page }) => {
+  const iso = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
+  await route(page, '**/content/de/blog.json', { posts: [], events: [
+    { date: iso(400), title: 'Spät' }, { date: iso(-2), title: 'Vorbei' }, { date: iso(3), title: 'Bald', time: '14 Uhr', place: 'Raum 1' }, { date: iso(4), title: 'Danach' }] });
+  await page.goto('/blog/');
+  await page.waitForSelector('.ladder');
+  await expect(page.locator('.ladder .rung')).toHaveCount(3);
+  await expect(page.locator('.ladder .rung strong')).toHaveText(['Bald', 'Danach', 'Spät']);
+  await expect(page.locator('.rung.is-next')).toContainText('Nächster Termin');
+  await expect(page.locator('.rung.is-next')).toContainText('in 3 Tagen');
+  await expect(page.locator('.rung.is-next')).toContainText('14 Uhr, Raum 1');
+  expect(await page.locator('.ladder-month').count()).toBeGreaterThanOrEqual(2);
+  const toggle = page.locator('.nav-toggle');
+  if (await toggle.isVisible()) await toggle.click();
+  await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Neuigkeiten');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });

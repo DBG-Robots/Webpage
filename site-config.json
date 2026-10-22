@@ -30,6 +30,12 @@
       "visible": true
     },
     {
+      "id": "neuigkeiten",
+      "label": "Neuigkeiten",
+      "href": "/blog/",
+      "visible": true
+    },
+    {
       "id": "ausprobieren",
       "label": "Ausprobieren",
       "href": "/ausprobieren/",
