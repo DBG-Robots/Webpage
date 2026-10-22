@@ -17,7 +17,7 @@
     }
   },
   "path": {
-    "heading": "Dein Weg bei uns",
+    "heading": "[Vorschlag] Dein Weg bei uns",
     "intro": "[Vorschlag] Du fängst ohne Vorwissen an und wächst Stufe für Stufe in echte Robotik hinein.",
     "steps": [
       {
@@ -29,7 +29,7 @@
       {
         "label": "Stufe 2",
         "title": "Fortgeschrittene Robotik",
-        "text": "Größere Projekte mit LEGO, das ganze Schuljahr.",
+        "text": "Eine Stufe höher, weiter mit LEGO, das ganze Schuljahr.",
         "branches": []
       },
       {

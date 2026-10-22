@@ -72,10 +72,10 @@ export function datasheet(p, t) {
   const lines = [
     line('>', p.title, 'prompt'),
     ...rows.map(([k, v]) => line(k, v)),
-    ...(prog.length ? [line(s.progress, '', 'head'), ...progRows.map(([k, , n]) => line(k, `${bar(n)} ${n === null ? s.unknown : n + ' %'}`)), line(...updated)] : []),
+    ...(prog.length ? [line(s.progress, '', 'head'), ...progRows.map(([k, , n]) => line(k, `${bar(n)} ${n === null ? s.unknown : fill(s.percentShort, { n })}`)), line(...updated)] : []),
     el('div', { class: 'tl prompt' }, [el('span', { class: 'k' }, ['>']), el('span', { class: 'cur' })]),
   ];
-  const sr = el('ul', { class: 'sr-only' }, [...rows, ...progRows, ...(updated ? [updated] : [])].map(([k, v]) => el('li', {}, [`${k}: ${v}`])));
+  const sr = el('dl', { class: 'sr-only' }, [...rows, ...progRows, ...(updated ? [updated] : [])].map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
   const box = el('div', { class: 'terminal', role: 'group', 'aria-label': s.datasheet }, [
     el('div', { class: 'term-lines', 'aria-hidden': 'true', style: `--k: ${width}ch` }, lines), sr,
   ]);

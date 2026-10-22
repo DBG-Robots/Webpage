@@ -73,7 +73,6 @@
   "sheet": {
     "sheetOf": "Blatt {n} / {m}",
     "figure": "Abb. {n}",
-    "name": "Name",
     "rev": "Rev.",
     "year": "Jahr",
     "status": "Status",
@@ -86,6 +85,7 @@
     "progress": "Baustand",
     "updated": "zuletzt",
     "percent": "{n} Prozent",
+    "percentShort": "{n} %",
     "unknown": "[TODO]"
   },
   "team": {

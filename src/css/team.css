@@ -10,6 +10,7 @@
 /* Jede dritte Karte leicht gedreht, wie ein schief hingelegtes Blatt (aus mit Schalter „Animationen“) */
 .member:nth-child(3n) { transform: rotate(1.5deg); }
 :root[data-animations="off"] .member:nth-child(3n) { transform: none; }
+@media (prefers-reduced-motion: reduce) { .member:nth-child(3n) { transform: none; } }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 1 / 1); object-fit: cover; }
 @media (min-width: 40rem) { .members { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .members { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -69,7 +69,7 @@ test('Lange Titel, Dateinamen und Stückliste laufen nicht über', async ({ page
 });
 
 const full = { ...visible[0], sheet: { rev: '3', year: '2026', status: 'build' },
-  specs: [{ label: 'Antrieb', value: 'Vier Räder' }, { label: 'Sensoren', value: 'Lidar' }],
+  specs: [{ label: 'Antrieb', value: 'Vier Räder' }, { label: 'Sensoren', value: 'Kamera' }],
   progress: { items: [{ label: 'Mechanik', percent: 70 }, { label: 'Software', percent: 20 }], updated: '2026-10-01' } };
 
 test('Detail: Terminal-Datenblatt mit Textbalken und Liste für Screenreader', async ({ page }) => {
@@ -78,7 +78,7 @@ test('Detail: Terminal-Datenblatt mit Textbalken und Liste für Screenreader', a
   await page.waitForSelector('.terminal');
   await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('Antrieb');
   await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('███████░░░');
-  await expect(page.locator('.terminal .sr-only')).toContainText('Mechanik: 70 Prozent');
+  await expect(page.locator('.terminal .sr-only dt', { hasText: 'Mechanik' }).locator('+ dd')).toHaveText('70 Prozent');
   await expect(page.locator('.detail-sheet .titleblock')).toContainText('im Bau');
   await expect(page.locator('.detail-sheet .sheet-no')).toHaveText('Blatt 1 / 1');
 });
@@ -97,14 +97,14 @@ test('Detail: ohne Animationen steht der Terminal-Text sofort komplett da', asyn
   await withProjects(page, [full]);
   await page.goto(`/projekte/projekt/?id=${full.id}`);
   await page.waitForSelector('.terminal');
-  await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('Lidar', { timeout: 300 });
+  await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('Kamera', { timeout: 300 });
 });
 
 test('Detail: alte Daten ohne neue Felder und lange Werte laufen ohne Fehler und Überlauf', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   const { sheet, specs, progress, terminal, ...old } = visible[0];
-  await withProjects(page, [old, { ...full, id: 'lang', specs: [{ label: 'Sensoren', value: 'Livox-Mid-360-Lidar'.repeat(6) }] }]);
+  await withProjects(page, [old, { ...full, id: 'lang', specs: [{ label: 'Sensoren', value: 'Sehrlangersensorname'.repeat(6) }] }]);
   await page.goto(`/projekte/projekt/?id=${old.id}`);
   await page.waitForSelector('#docs-h');
   await expect(page.locator('.terminal')).toHaveCount(0);

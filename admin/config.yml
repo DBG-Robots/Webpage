@@ -128,7 +128,7 @@ collections:
               - label: "Stufen"
                 name: "steps"
                 widget: list
-                hint: "Reihenfolge = von unten nach oben. Fünf Stufen passen am besten."
+                hint: "Reihenfolge = vom Einstieg bis ganz oben. Die letzte Stufe wird farbig hervorgehoben. Fünf Stufen passen am besten."
                 fields:
                   - { label: "Kennzeichnung (z. B. Stufe 1)", name: "label", widget: string, required: false }
                   - { label: "Titel", name: "title", widget: string }
@@ -365,11 +365,10 @@ collections:
           - label: "Zeichnungsblätter (Roboter)"
             name: "sheet"
             widget: object
-            hint: "{n}, {m} und {year} werden automatisch ersetzt."
+            hint: "{n} und {m} werden automatisch durch Zahlen ersetzt."
             fields:
               - { label: "Blatt-Nummer", name: "sheetOf", widget: string, required: false }
               - { label: "Abbildung", name: "figure", widget: string, required: false }
-              - { label: "Name", name: "name", widget: string, required: false }
               - { label: "Revision", name: "rev", widget: string, required: false }
               - { label: "Jahr", name: "year", widget: string, required: false }
               - { label: "Status", name: "status", widget: string, required: false }
@@ -384,6 +383,7 @@ collections:
               - { label: "Baustand", name: "progress", widget: string, required: false }
               - { label: "Zuletzt", name: "updated", widget: string, required: false }
               - { label: "Prozent (für Screenreader)", name: "percent", widget: string, required: false }
+              - { label: "Prozent (kurz, im Terminal)", name: "percentShort", widget: string, required: false }
               - { label: "Wert fehlt", name: "unknown", widget: string, required: false }
           - label: "Team"
             name: "team"
