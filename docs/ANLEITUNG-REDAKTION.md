@@ -40,6 +40,8 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 - **Baustand:** Bereiche mit Prozentwert und Datum „Zuletzt aktualisiert“. Bitte das Datum bei jeder Änderung mitändern, sonst wirkt der Stand veraltet.
 - **Team:** Feld „Dabei seit (Jahr)“ ist freiwillig.
 - **Details zu den Stufen:** Seitentexte → Startseite → Treppe → Stufe → „Details“ (Für wen, Was du machst, Was du lernst). Sie erscheinen beim Klick auf die Stufe. Leere Felder fehlen, ohne Details hat die Stufe keinen Button. Der passende Wettbewerb wird automatisch ergänzt.
+- **Neue Bausteine für Textseiten und Blogbeiträge:** „Treppe“ (zeigt die Treppe der Startseite), „Schritte“ (nummerierte Reihenfolge), „Fragen und Antworten“ (zum Aufklappen), „Wegweiser“ (große Link-Kacheln). Kontaktdaten und Fakten erscheinen als eingerahmtes Feld.
+- **Seitenkopf:** Bei jeder Textseite unter „Seitenkopf“ wählbar: „Schlicht“ oder „Dunkles Band“.
 - **Sponsoren-Seite:** Die Roboter mit Baustand kommen aus „Projekte“, die Treppe aus der Startseite. Auf der Sponsoren-Seite änderst du nur Überschriften und Texte, die Schritte des Ablaufs und den Text für den freien Logo-Platz.
 
 ## Titel und Beschreibung (Meta-Lauf)

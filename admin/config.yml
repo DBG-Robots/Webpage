@@ -658,6 +658,42 @@ collections:
                         fields:
                           - { label: "Beschriftung", name: label, widget: string }
                           - { label: "Wert", name: value, widget: string }
+                  - label: Treppe (Stufen im Team)
+                    name: path
+                    widget: object
+                    fields:
+                      - { label: "Hinweis", name: note, widget: hidden, required: false, hint: "Zeigt die Treppe der Startseite. Inhalte unter Seitentexte → Startseite → Treppe." }
+                  - label: Schritte (nummeriert)
+                    name: steps
+                    widget: object
+                    fields:
+                      - label: Schritte
+                        name: items
+                        widget: list
+                        fields:
+                          - { label: "Titel", name: title, widget: string }
+                          - { label: "Text (optional)", name: text, widget: string, required: false }
+                  - label: Fragen und Antworten
+                    name: faq
+                    widget: object
+                    fields:
+                      - label: Fragen
+                        name: items
+                        widget: list
+                        fields:
+                          - { label: "Frage", name: q, widget: string }
+                          - { label: "Antwort", name: a, widget: text, required: false, hint: "Leerzeile = neuer Absatz" }
+                  - label: Wegweiser (große Links)
+                    name: links
+                    widget: object
+                    fields:
+                      - label: Kacheln
+                        name: items
+                        widget: list
+                        fields:
+                          - { label: "Beschriftung", name: label, widget: string }
+                          - { label: "Kurztext", name: text, widget: string, required: false }
+                          - { label: "Link", name: href, widget: string }
           - label: Termine
             name: events
             widget: list
@@ -677,6 +713,7 @@ collections:
     fields:
       - { label: "Überschrift", name: heading, widget: string }
       - { label: "Einleitung", name: intro, widget: text, required: false }
+      - { label: "Seitenkopf", name: head, widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }], default: "plain" }
       - label: Bausteine
         name: blocks
         widget: list
@@ -745,6 +782,42 @@ collections:
                 fields:
                   - { label: "Beschriftung", name: label, widget: string }
                   - { label: "Wert", name: value, widget: string }
+          - label: Treppe (Stufen im Team)
+            name: path
+            widget: object
+            fields:
+              - { label: "Hinweis", name: note, widget: hidden, required: false, hint: "Zeigt die Treppe der Startseite. Inhalte unter Seitentexte → Startseite → Treppe." }
+          - label: Schritte (nummeriert)
+            name: steps
+            widget: object
+            fields:
+              - label: Schritte
+                name: items
+                widget: list
+                fields:
+                  - { label: "Titel", name: title, widget: string }
+                  - { label: "Text (optional)", name: text, widget: string, required: false }
+          - label: Fragen und Antworten
+            name: faq
+            widget: object
+            fields:
+              - label: Fragen
+                name: items
+                widget: list
+                fields:
+                  - { label: "Frage", name: q, widget: string }
+                  - { label: "Antwort", name: a, widget: text, required: false, hint: "Leerzeile = neuer Absatz" }
+          - label: Wegweiser (große Links)
+            name: links
+            widget: object
+            fields:
+              - label: Kacheln
+                name: items
+                widget: list
+                fields:
+                  - { label: "Beschriftung", name: label, widget: string }
+                  - { label: "Kurztext", name: text, widget: string, required: false }
+                  - { label: "Link", name: href, widget: string }
   - name: demos
     label: "Ausprobieren: Demos"
     description: "Spiele und Simulationen ein- und ausblenden, Reihenfolge, Texte. Neue Demos kommen als Code unter demos/ ins Projekt [Vorschlag: nur über die Rolle Technik, Entscheidung des Teams offen]."

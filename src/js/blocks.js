@@ -1,8 +1,10 @@
-// Seitenbaukasten: baut Bausteine aus Daten (Text, Überschrift, Bild, Galerie, Button, Zitat, Trennlinie, Fakten, Kontakt).
+// Seitenbaukasten: baut Bausteine aus Daten (Text, Überschrift, Bild, Galerie, Button, Zitat, Trennlinie, Fakten, Kontakt,
+// Treppe, Schritte, Fragen, Wegweiser).
 // Neue Seiten und Blogbeiträge bestehen nur aus einer Liste solcher Bausteine in JSON.
 import { loadJSON } from './data.js';
 import { el } from './dom.js';
 import { media } from './ui.js';
+import { stairs } from './path.js';
 
 const paragraphs = (text) => String(text).split(/\n{2,}/).map((p) => el('p', {}, [p]));
 
@@ -19,8 +21,31 @@ const BLOCKS = {
     const items = b.source === 'join'
       ? await loadJSON('/content/de/startseite.json').then((s) => [[ctx.t.home.contactPerson, s.join.contactPerson], [ctx.t.home.course, s.join.course]])
       : (b.items || []).map((i) => [i.label, i.value]);
-    return [el('dl', { class: 'facts' }, items.map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', { class: 'mono' }, [v])])))];
+    return [el('dl', { class: 'facts plate' }, items.map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', { class: 'mono' }, [v])])))];
   },
+  // Treppe mit denselben Daten wie auf der Startseite (eine Quelle, keine Doppelpflege)
+  path: async (b, ctx) => {
+    const s = await loadJSON('/content/de/startseite.json').catch(() => ({}));
+    return s.path?.steps?.length ? [el('div', { class: 'wide' }, [stairs(s.path, ctx.t, 'block-path')])] : [];
+  },
+  // Schritte einer echten Reihenfolge, nummeriert an einer Linie
+  steps: (b) => {
+    const items = (b.items || []).filter((s) => s.title);
+    return items.length ? [el('ol', { class: 'process-steps wide' }, items.map((s, i) => el('li', {}, [
+      el('span', { class: 'process-no mono', 'aria-hidden': 'true' }, [String(i + 1)]),
+      el('strong', {}, [s.title]),
+      s.text ? el('p', {}, [s.text]) : null,
+    ].filter(Boolean))))] : [];
+  },
+  // Fragen und Antworten zum Aufklappen (natives details/summary, ohne Skript bedienbar)
+  faq: (b) => [el('div', { class: 'faq' }, (b.items || []).filter((x) => x.q).map((x) => el('details', {}, [
+    el('summary', {}, [x.q]),
+    el('div', {}, x.a ? paragraphs(x.a) : []),
+  ])))],
+  // Wegweiser: große Link-Kacheln (z. B. Sponsoring, Mitmachen, Baudokumentation)
+  links: (b) => [el('ul', { class: 'signposts wide' }, (b.items || []).filter((x) => x.label && x.href).map((x) => el('li', {}, [
+    el('a', { href: x.href }, [el('strong', {}, [x.label]), x.text ? el('span', {}, [x.text]) : null].filter(Boolean)),
+  ])))],
   contact: (b, ctx) => {
     const s = ctx.t.sponsorPage;
     const mail = ctx.config.contactEmail;
@@ -29,7 +54,7 @@ const BLOCKS = {
       : el('p', { class: 'mono' }, [s.emailMissing])];
     if (mail) out.push(el('p', { class: 'hint' }, [s.privacyHint + ' ', el('a', { href: s.privacyHref }, [s.privacyLink])]));
     if (ctx.config.social?.length) out.push(el('ul', { class: 'social' }, ctx.config.social.map((x) => el('li', {}, [el('a', { href: x.href }, [x.label])]))));
-    return out;
+    return [el('div', { class: 'contact-plate plate' }, out)];
   },
 };
 

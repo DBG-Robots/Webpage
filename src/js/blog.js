@@ -2,31 +2,35 @@
 // Ein Beitrag ist { id, date, title, teaser, visible, image, blocks[] }, der Text besteht aus denselben Bausteinen wie Textseiten.
 import { loadConfig, loadTexts, loadJSON } from './data.js';
 import { el } from './dom.js';
-import { route, media } from './ui.js';
+import { route, media, pageHead } from './ui.js';
 import { renderBlocks } from './blocks.js';
 
 const dateFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const time = (d) => el('time', { class: 'mono', datetime: d }, [dateFmt.format(new Date(d))]);
+const body = (children) => el('div', { class: 'wrap page-body' }, children);
+// Termin mit großem Datum: Tag groß, Monat und Jahr klein (Monatsname aus Intl, nicht aus dem Code)
+const dayFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric' });
+const monthFmt = new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric' });
+const bigDate = (d) => el('time', { class: 'big-date', datetime: d }, [el('span', { class: 'day' }, [dayFmt.format(new Date(d))]), el('span', { class: 'mono' }, [monthFmt.format(new Date(d))])]);
 
 function overview(c, config, data) {
   const posts = data.posts.filter((p) => p.visible !== false).sort((a, b) => b.date.localeCompare(a.date));
   const today = new Date().toISOString().slice(0, 10);
   const events = data.events.filter((e) => e.visible !== false && e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   return [
-    el('h1', {}, [c.heading]),
-    c.intro ? el('p', { class: 'intro' }, [c.intro]) : null,
-    el('div', { class: 'blog-grid' }, [
+    pageHead({ heading: c.heading, intro: c.intro, band: true }),
+    body([el('div', { class: 'blog-grid' }, [
       posts.length
-        ? el('ul', { class: 'posts' }, posts.map((p) => el('li', {}, [time(p.date), el('h2', {}, [el('a', { href: route(config, 'post', p.id) }, [p.title])]), p.teaser ? el('p', {}, [p.teaser]) : null].filter(Boolean))))
+        ? el('ul', { class: 'posts logbook' }, posts.map((p) => el('li', {}, [time(p.date), el('div', {}, [el('h2', {}, [el('a', { href: route(config, 'post', p.id) }, [p.title])]), p.teaser ? el('p', {}, [p.teaser]) : null].filter(Boolean))])))
         : el('p', { class: 'empty' }, [c.empty]),
-      el('aside', { 'aria-labelledby': 'events-h' }, [
+      el('aside', { class: 'plate events-plate', 'aria-labelledby': 'events-h' }, [
         el('h2', { id: 'events-h' }, [c.eventsHeading]),
         events.length
-          ? el('ul', { class: 'events' }, events.map((e) => el('li', {}, [time(e.date), el('span', {}, [e.title])])))
+          ? el('ul', { class: 'events' }, events.map((e) => el('li', {}, [bigDate(e.date), el('span', {}, [e.title])])))
           : el('p', { class: 'empty' }, [c.eventsEmpty]),
       ]),
-    ]),
-  ].filter(Boolean);
+    ])]),
+  ];
 }
 
 async function detail(c, config, data, t) {
@@ -34,17 +38,16 @@ async function detail(c, config, data, t) {
   const id = new URLSearchParams(location.search).get('id');
   const p = data.posts.find((x) => x.visible !== false && x.id === id);
   const crumbs = el('nav', { class: 'crumbs mono', 'aria-label': d.breadcrumb }, [el('a', { href: config.routes.blog }, [d.breadcrumb])]);
-  if (!p) return [crumbs, el('h1', {}, [d.notFound]), el('p', {}, [el('a', { class: 'btn', href: config.routes.blog }, [d.backToList])])];
+  if (!p) return [pageHead({ heading: d.notFound, before: [crumbs] }), body([el('p', {}, [el('a', { class: 'btn', href: config.routes.blog }, [d.backToList])])])];
   document.title = `${p.title} – ${config.teamName}`;
   crumbs.append(' / ', el('span', { 'aria-current': 'page' }, [p.title]));
   return [
-    crumbs,
-    time(p.date),
-    el('h1', {}, [p.title]),
-    p.teaser ? el('p', { class: 'intro' }, [p.teaser]) : null,
-    p.image?.src ? media(p.image, '16 / 9', t) : null,
-    el('div', { class: 'blocks' }, await renderBlocks(p.blocks, { config, t })),
-  ].filter(Boolean);
+    pageHead({ heading: p.title, intro: p.teaser, before: [crumbs, time(p.date)] }),
+    body([
+      p.image?.src ? media(p.image, '16 / 9', t) : null,
+      el('div', { class: 'blocks' }, await renderBlocks(p.blocks, { config, t })),
+    ].filter(Boolean)),
+  ];
 }
 
 async function render() {
@@ -56,7 +59,7 @@ async function render() {
   } catch (err) {
     console.error(err);
     const t = await loadTexts().catch(() => ({}));
-    root.replaceChildren(el('p', {}, [t.loadError || '']));
+    root.replaceChildren(el('p', { class: 'wrap' }, [t.loadError || '']));
   }
 }
 

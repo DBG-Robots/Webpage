@@ -1,9 +1,14 @@
 {
   "heading": "Kontakt",
   "intro": "[TODO: Text vom Team]",
+  "head": "band",
   "blocks": [
-    {
-      "type": "contact"
-    }
+    { "type": "contact" },
+    { "type": "heading", "text": "[Vorschlag] Direkt zum Thema" },
+    { "type": "links", "items": [
+      { "label": "Sponsoring", "text": "[Vorschlag] Für Firmen und Förderer: so läuft eine Unterstützung ab.", "href": "/sponsoren/" },
+      { "label": "Mitmachen", "text": "[Vorschlag] Für Schüler:innen und Eltern: Stufen, Kurs und Fragen.", "href": "/mitmachen/" },
+      { "label": "Baudokumentation", "text": "[Vorschlag] Für andere Teams: Stücklisten, Bauschritte und Dateien bei den Projekten.", "href": "/projekte/" }
+    ] }
   ]
 }

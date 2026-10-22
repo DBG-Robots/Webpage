@@ -200,3 +200,54 @@ main.full { max-width: none; padding: 0; }
   .competition { grid-row: auto; grid-column: var(--from) / var(--end); writing-mode: horizontal-tb; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-3); padding: var(--space-4) 0 0; }
   .competition::before { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 12px; border: 2px solid var(--ink); border-top: 0; }
 }
+
+/* Schritte einer echten Reihenfolge (Sponsoren-Ablauf, Baustein „Schritte“) */
+.process-steps { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+.process-steps li { position: relative; padding-left: 3.5rem; }
+.process-no {
+  position: absolute; left: 0; top: -.15em; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border: 2px solid var(--ink); background: var(--primary); color: var(--on-primary); font-weight: 700;
+}
+.process-steps strong { display: block; font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+.process-steps p { margin: var(--space-1) 0 0; color: var(--muted); }
+
+@media (min-width: 52rem) {
+  /* Ablauf waagrecht: Nummern sitzen auf einer durchgehenden Linie */
+  .process-steps { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-5); padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .process-steps li { padding: var(--space-4) 0 0; }
+  .process-no { top: -2.6rem; }
+}
+
+/* Typenschild: Kontaktdaten und Fakten als eingerahmtes Feld mit Akzentkante */
+.plate { padding: var(--space-4); background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-top: 6px solid var(--primary); }
+
+/* Fragen und Antworten (details/summary) */
+.faq { display: grid; border-top: 2px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; gap: var(--space-3); justify-content: space-between; align-items: baseline; padding: var(--space-3) 0; cursor: pointer; list-style: none; font: 700 1.125rem/1.35 var(--font-head); overflow-wrap: anywhere; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font: 400 1.25rem/1 var(--font-mono); color: var(--link); }
+.faq details[open] summary::after { content: "−"; }
+.faq details > div { padding: 0 0 var(--space-3); }
+.faq details > div p { margin: 0 0 var(--space-2); }
+
+/* Wegweiser: große Link-Kacheln mit hartem Schatten beim Hover (wie die Zeichnungsblätter) */
+.signposts { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-3); }
+.signposts a {
+  display: grid; gap: var(--space-1); height: 100%; padding: var(--space-4); background: var(--card); color: var(--ink); text-decoration: none;
+  border: 2px solid var(--ink); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1), box-shadow var(--t-mid) ease;
+}
+.signposts a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--primary); }
+.signposts strong { font: 700 1.375rem/1.2 var(--font-head); color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
+.signposts span { color: var(--muted); }
+@media (min-width: 52rem) { .signposts { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .signposts a:hover { transform: none; } }
+:root[data-animations="off"] .signposts a:hover { transform: none; }
+
+/* Seitenkopf der Unterseiten */
+.page-head { padding-top: var(--space-5); }
+.page-band { padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+.page-band h1 { color: var(--on-surface-dark); }
+.page-band .intro { color: var(--on-surface-dark); }
+.page-band .crumbs, .page-band .crumbs a { color: var(--muted-on-surface-dark); }
+.page-body { padding-block: var(--space-5) var(--space-6); }

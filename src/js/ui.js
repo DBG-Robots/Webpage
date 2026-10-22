@@ -134,3 +134,9 @@ export function progressBars(p, t) {
     el('dl', {}, rows),
   ]);
 }
+
+// Seitenkopf für Unterseiten: schlicht oder als dunkles Band (Daten: "head": "band")
+export function pageHead({ heading, intro, band = false, before = [] }) {
+  const inner = el('div', { class: 'wrap' }, [...before, el('h1', {}, [heading]), intro ? el('p', { class: 'intro' }, [intro]) : null].filter(Boolean));
+  return el('header', { class: band ? 'page-head section on-dark page-band' : 'page-head' }, [inner]);
+}

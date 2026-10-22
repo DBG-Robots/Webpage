@@ -1,9 +1,12 @@
-/* Textseiten und Bausteine (Seitenbaukasten). */
+/* Textseiten und Bausteine (Seitenbaukasten). Lesespalte 44rem, breite Bausteine (Treppe, Schritte, Wegweiser) nutzen die volle Breite. */
 #page { min-height: 100vh; }
 #page h1, .intro, .crumbs { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }
-.blocks { margin-top: var(--space-5); max-width: 44rem; }
-.blocks h2 { font-size: 1.5rem; margin: var(--space-5) 0 var(--space-2); overflow-wrap: anywhere; }
+.blocks > * { max-width: 44rem; }
+.blocks > .wide { max-width: none; }
+.blocks > .faq { max-width: 52rem; }
+.blocks h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: var(--space-6) 0 var(--space-3); overflow-wrap: anywhere; }
+.blocks > h2:first-child { margin-top: 0; }
 .blocks p { margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
 .blocks hr { border: 0; border-top: 1px dashed var(--line); margin: var(--space-5) 0; }
 .blocks blockquote { margin: var(--space-4) 0; padding-left: var(--space-3); border-left: 4px solid var(--primary); }
@@ -12,7 +15,11 @@
 .blocks .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 .blocks figcaption.mono { font-size: .875rem; color: var(--muted); margin-top: var(--space-1); }
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-.facts { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+.facts { display: grid; gap: var(--space-2); margin: var(--space-4) 0; }
+.facts div { display: grid; gap: 0 var(--space-3); grid-template-columns: minmax(8rem, auto) 1fr; padding-bottom: var(--space-2); border-bottom: 1px dashed var(--line); }
+.facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+.contact-plate { margin: var(--space-4) 0; }
+.contact-plate > :last-child { margin-bottom: 0; }
 .facts dt { color: var(--muted); font-size: .875rem; }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 .hint { color: var(--muted); font-size: .9375rem; }
@@ -22,3 +29,4 @@
 .crumbs a { color: var(--link); display: inline-block; padding: var(--space-1) 0; }
 .empty { color: var(--muted); }
 @media (min-width: 52rem) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.blocks > .wide + .plate, .blocks > .faq + p { margin-top: var(--space-5); }

@@ -111,3 +111,43 @@ test('Blog: lange Wörter in Titel, Teaser, Termin und Baustein laufen nicht üb
   await page.waitForSelector('.blocks');
   expect(await noOverflow(page)).toBe(true);
 });
+
+test('Mitmachen: Band, Treppe, Schritte, Fakten als Typenschild, Elternfragen aufklappbar', async ({ page }) => {
+  await page.goto('/mitmachen/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.page-band h1')).toHaveText('Mitmachen');
+  await expect(page.locator('.blocks .step')).toHaveCount(5);
+  await expect(page.locator('.blocks .process-steps li')).toHaveCount(3);
+  await expect(page.locator('.blocks .facts.plate')).toBeVisible();
+  const first = page.locator('.faq details').first();
+  await expect(page.locator('.faq details')).toHaveCount(4);
+  await expect(first.locator('div')).toBeHidden();
+  await first.locator('summary').click();
+  await expect(first.locator('div')).toContainText('ohne Vorwissen');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+});
+
+test('Kontakt: Typenschild und Wegweiser mit drei Zielen', async ({ page }) => {
+  await page.goto('/kontakt/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.contact-plate')).toBeVisible();
+  await expect(page.locator('.signposts a')).toHaveCount(3);
+  await expect(page.locator('.signposts a').first()).toHaveAttribute('href', '/sponsoren/');
+});
+
+test('Textseiten: ohne "head" schlichter Kopf, Bausteine ohne Daten erzeugen nichts', async ({ page }) => {
+  await route(page, '**/content/de/seiten/impressum.json', { heading: 'Impressum', blocks: [{ type: 'steps', items: [] }, { type: 'links', items: [{ label: 'ohne Ziel' }] }, { type: 'faq', items: [] }] });
+  await page.goto('/impressum/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.page-band')).toHaveCount(0);
+  await expect(page.locator('.process-steps')).toHaveCount(0);
+  await expect(page.locator('.signposts a')).toHaveCount(0);
+});
+
+test('Blog: Termine mit großem Datum', async ({ page }) => {
+  await route(page, '**/content/de/blog.json', { posts: [], events: [{ date: '2999-03-07', title: 'Wettbewerb' }] });
+  await page.goto('/blog/');
+  await page.waitForSelector('.events');
+  await expect(page.locator('.page-band h1')).toBeVisible();
+  await expect(page.locator('.big-date .day')).toHaveText('7');
+});
