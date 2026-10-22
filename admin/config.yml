@@ -317,6 +317,7 @@ collections:
         fields:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
+          - { label: "Seitenkopf", name: "head", widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }], default: "band" }
           - { label: "Text bei leerer Liste", name: "empty", widget: text, required: false }
           - { label: "Überschrift Termine", name: "eventsHeading", widget: string, required: false }
           - { label: "Text ohne Termine", name: "eventsEmpty", widget: string, required: false }
@@ -658,11 +659,11 @@ collections:
                         fields:
                           - { label: "Beschriftung", name: label, widget: string }
                           - { label: "Wert", name: value, widget: string }
-                  - label: Treppe (Stufen im Team)
+                  - label: "Treppe (Inhalte unter Seitentexte → Startseite → Treppe)"
                     name: path
                     widget: object
                     fields:
-                      - { label: "Hinweis", name: note, widget: hidden, required: false, hint: "Zeigt die Treppe der Startseite. Inhalte unter Seitentexte → Startseite → Treppe." }
+                      - { label: "Hinweis", name: note, widget: hidden, required: false }
                   - label: Schritte (nummeriert)
                     name: steps
                     widget: object
@@ -782,11 +783,11 @@ collections:
                 fields:
                   - { label: "Beschriftung", name: label, widget: string }
                   - { label: "Wert", name: value, widget: string }
-          - label: Treppe (Stufen im Team)
+          - label: "Treppe (Inhalte unter Seitentexte → Startseite → Treppe)"
             name: path
             widget: object
             fields:
-              - { label: "Hinweis", name: note, widget: hidden, required: false, hint: "Zeigt die Treppe der Startseite. Inhalte unter Seitentexte → Startseite → Treppe." }
+              - { label: "Hinweis", name: note, widget: hidden, required: false }
           - label: Schritte (nummeriert)
             name: steps
             widget: object

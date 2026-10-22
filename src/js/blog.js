@@ -18,7 +18,7 @@ function overview(c, config, data) {
   const today = new Date().toISOString().slice(0, 10);
   const events = data.events.filter((e) => e.visible !== false && e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   return [
-    pageHead({ heading: c.heading, intro: c.intro, band: true }),
+    pageHead({ heading: c.heading, intro: c.intro, band: c.head === 'band' }),
     body([el('div', { class: 'blog-grid' }, [
       posts.length
         ? el('ul', { class: 'posts logbook' }, posts.map((p) => el('li', {}, [time(p.date), el('div', {}, [el('h2', {}, [el('a', { href: route(config, 'post', p.id) }, [p.title])]), p.teaser ? el('p', {}, [p.teaser]) : null].filter(Boolean))])))

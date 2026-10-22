@@ -151,3 +151,13 @@ test('Blog: Termine mit großem Datum', async ({ page }) => {
   await expect(page.locator('.page-band h1')).toBeVisible();
   await expect(page.locator('.big-date .day')).toHaveText('7');
 });
+
+test('Baukasten: unsichere Links aus Daten werden nicht gerendert', async ({ page }) => {
+  await route(page, '**/content/de/seiten/impressum.json', { heading: 'Impressum', blocks: [
+    { type: 'button', label: 'Böse', href: 'javascript:alert(1)' },
+    { type: 'links', items: [{ label: 'Gut', href: '/kontakt/' }, { label: 'Böse', href: ' JavaScript:alert(1)' }] }] });
+  await page.goto('/impressum/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.blocks a.btn')).toHaveCount(0);
+  await expect(page.locator('.signposts a')).toHaveCount(1);
+});

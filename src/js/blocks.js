@@ -6,6 +6,9 @@ import { el } from './dom.js';
 import { media } from './ui.js';
 import { stairs } from './path.js';
 
+// Links aus dem Admin: nur http(s), mailto, tel und Pfade auf der eigenen Seite (kein javascript: o. Ä.)
+const safeHref = (href) => (/^(https?:|mailto:|tel:|\/|#|\?)/i.test(String(href || '').trim()) ? String(href).trim() : null);
+
 const paragraphs = (text) => String(text).split(/\n{2,}/).map((p) => el('p', {}, [p]));
 
 const BLOCKS = {
@@ -13,7 +16,7 @@ const BLOCKS = {
   text: (b) => paragraphs(b.text),
   image: (b, ctx) => [withCaption(media(b, '16 / 9', ctx.t), b)],
   gallery: (b, ctx) => [el('ul', { class: 'gallery' }, (b.items || []).map((g) => el('li', {}, [withCaption(media(g, '4 / 3', ctx.t), g)])))],
-  button: (b) => [el('p', {}, [el('a', { class: 'btn', href: b.href }, [b.label])])],
+  button: (b) => (safeHref(b.href) ? [el('p', {}, [el('a', { class: 'btn', href: safeHref(b.href) }, [b.label])])] : []),
   quote: (b) => [el('blockquote', {}, [el('p', {}, [b.text]), b.by ? el('footer', { class: 'mono' }, [b.by]) : null].filter(Boolean))],
   divider: () => [el('hr', {})],
   facts: async (b, ctx) => {
@@ -43,8 +46,8 @@ const BLOCKS = {
     el('div', {}, x.a ? paragraphs(x.a) : []),
   ])))],
   // Wegweiser: große Link-Kacheln (z. B. Sponsoring, Mitmachen, Baudokumentation)
-  links: (b) => [el('ul', { class: 'signposts wide' }, (b.items || []).filter((x) => x.label && x.href).map((x) => el('li', {}, [
-    el('a', { href: x.href }, [el('strong', {}, [x.label]), x.text ? el('span', {}, [x.text]) : null].filter(Boolean)),
+  links: (b) => [el('ul', { class: 'signposts wide' }, (b.items || []).filter((x) => x.label && safeHref(x.href)).map((x) => el('li', {}, [
+    el('a', { href: safeHref(x.href) }, [el('strong', {}, [x.label]), x.text ? el('span', {}, [x.text]) : null].filter(Boolean)),
   ])))],
   contact: (b, ctx) => {
     const s = ctx.t.sponsorPage;
