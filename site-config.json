@@ -78,6 +78,10 @@
       "visible": true
     },
     {
+      "id": "path",
+      "visible": true
+    },
+    {
       "id": "about",
       "visible": true
     },

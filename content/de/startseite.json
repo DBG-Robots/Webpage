@@ -1,20 +1,123 @@
 {
   "hero": {
     "text": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium",
-    "image": { "src": null, "alt": "", "caption": "[Foto: Roboter beim Wettbewerb]", "figure": "Abb. 1" },
-    "primary": { "label": "Sponsor werden", "href": "/sponsoren/" },
-    "secondary": { "label": "Ausprobieren", "href": "/ausprobieren/" }
+    "image": {
+      "src": null,
+      "alt": "",
+      "caption": "[Foto: Team in der Werkstatt]",
+      "figure": ""
+    },
+    "primary": {
+      "label": "Sponsor werden",
+      "href": "/sponsoren/"
+    },
+    "secondary": {
+      "label": "Mitmachen",
+      "href": "/mitmachen/"
+    }
   },
-  "about": { "heading": "Über uns", "text": "[TODO: Text vom Team]" },
-  "projects": { "heading": "Projekte", "more": "Zum Projekt" },
-  "try": { "heading": "Ausprobieren", "text": "[TODO: Text vom Team]", "button": { "label": "Ausprobieren", "href": "/ausprobieren/" }, "sticker": null },
-  "news": { "heading": "Neuigkeiten", "eventsHeading": "Nächster Termin", "all": { "label": "Alle Beiträge", "href": "/blog/" } },
-  "sponsors": { "heading": "Sponsoren", "text": "[TODO: Text vom Team]", "button": { "label": "Kontakt aufnehmen", "href": "/kontakt/" } },
+  "path": {
+    "heading": "Dein Weg bei uns",
+    "intro": "[Vorschlag] Du fängst ohne Vorwissen an und wächst Stufe für Stufe in echte Robotik hinein.",
+    "steps": [
+      {
+        "label": "Stufe 1",
+        "title": "LEGO-Robotik",
+        "text": "Einstieg ohne Vorwissen, zum Beispiel mit LEGO SPIKE.",
+        "branches": []
+      },
+      {
+        "label": "Stufe 2",
+        "title": "Fortgeschrittene Robotik",
+        "text": "Größere Projekte mit LEGO, das ganze Schuljahr.",
+        "branches": []
+      },
+      {
+        "label": "Stufe 3",
+        "title": "Übergang",
+        "text": "Kurz und angeleitet: erste echte Bauteile, Löten, Code und CAD-Grundlagen.",
+        "branches": []
+      },
+      {
+        "label": "Stufe 4",
+        "title": "Werkstatt-Team",
+        "text": "Eigene Aufgaben in einem Bereich.",
+        "branches": [
+          "Hardware & Elektronik",
+          "Software",
+          "Konstruktion (CAD)"
+        ]
+      },
+      {
+        "label": "Stufe 5",
+        "title": "Oberstufe",
+        "text": "Projektleitung und eigene Forschung, zum Beispiel im W-Seminar.",
+        "branches": []
+      }
+    ],
+    "competitions": [
+      {
+        "name": "FLL",
+        "from": 1,
+        "to": 2,
+        "leagues": []
+      },
+      {
+        "name": "RoboCup",
+        "from": 3,
+        "to": 5,
+        "leagues": [
+          "RMRC",
+          "SML"
+        ]
+      }
+    ],
+    "moreLink": {
+      "label": "Mehr zum Mitmachen",
+      "href": "/mitmachen/"
+    }
+  },
+  "about": {
+    "heading": "Über uns",
+    "text": "[TODO: Text vom Team]"
+  },
+  "projects": {
+    "heading": "Projekte",
+    "more": "Zum Projekt"
+  },
+  "try": {
+    "heading": "Ausprobieren",
+    "text": "[TODO: Text vom Team]",
+    "button": {
+      "label": "Ausprobieren",
+      "href": "/ausprobieren/"
+    },
+    "sticker": null
+  },
+  "news": {
+    "heading": "Neuigkeiten",
+    "eventsHeading": "Nächster Termin",
+    "all": {
+      "label": "Alle Beiträge",
+      "href": "/blog/"
+    }
+  },
+  "sponsors": {
+    "heading": "Sponsoren",
+    "text": "[TODO: Text vom Team]",
+    "button": {
+      "label": "Kontakt aufnehmen",
+      "href": "/kontakt/"
+    }
+  },
   "join": {
     "heading": "Mitmachen",
     "text": "[TODO: Text vom Team]",
     "contactPerson": "[TODO: Ansprechperson]",
     "course": "[TODO: Tag, Uhrzeit, Raum]",
-    "button": { "label": "So kommst du dazu", "href": "/mitmachen/" }
+    "button": {
+      "label": "So kommst du dazu",
+      "href": "/mitmachen/"
+    }
   }
 }

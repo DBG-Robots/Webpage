@@ -15,7 +15,9 @@
     "contactPerson": "Ansprechperson",
     "course": "Roboterkurs",
     "todoValue": "[TODO]",
-    "statsHeading": "Zahlen"
+    "statsHeading": "Zahlen",
+    "competitions": "Wettbewerbe",
+    "range": "Stufe {from}–{to}"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
@@ -67,5 +69,26 @@
     "privacyLink": "Datenschutzerklärung",
     "privacyHref": "/datenschutz/",
     "contactLabel": "E-Mail"
+  },
+  "sheet": {
+    "sheetOf": "Blatt {n} / {m}",
+    "figure": "Abb. {n}",
+    "name": "Name",
+    "rev": "Rev.",
+    "year": "Jahr",
+    "status": "Status",
+    "statusWords": {
+      "build": "im Bau",
+      "active": "in Betrieb",
+      "retired": "außer Dienst"
+    },
+    "datasheet": "Datenblatt",
+    "progress": "Baustand",
+    "updated": "zuletzt",
+    "percent": "{n} Prozent",
+    "unknown": "[TODO]"
+  },
+  "team": {
+    "since": "seit {year}"
   }
 }

@@ -10,6 +10,43 @@
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
+      "sheet": {
+        "rev": "[TODO]",
+        "year": "[TODO]",
+        "status": null
+      },
+      "specs": [
+        {
+          "label": "Antrieb",
+          "value": "[TODO]"
+        },
+        {
+          "label": "Sensoren",
+          "value": "[TODO]"
+        },
+        {
+          "label": "Sprache",
+          "value": "[TODO]"
+        }
+      ],
+      "progress": {
+        "items": [
+          {
+            "label": "Mechanik",
+            "percent": null
+          },
+          {
+            "label": "Elektronik",
+            "percent": null
+          },
+          {
+            "label": "Software",
+            "percent": null
+          }
+        ],
+        "updated": null
+      },
+      "terminal": true,
       "goal": "[TODO: Text vom Team]",
       "build": "[TODO: Text vom Team]",
       "gallery": [],
@@ -31,6 +68,43 @@
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
+      "sheet": {
+        "rev": "[TODO]",
+        "year": "[TODO]",
+        "status": null
+      },
+      "specs": [
+        {
+          "label": "Antrieb",
+          "value": "[TODO]"
+        },
+        {
+          "label": "Sensoren",
+          "value": "[TODO]"
+        },
+        {
+          "label": "Sprache",
+          "value": "[TODO]"
+        }
+      ],
+      "progress": {
+        "items": [
+          {
+            "label": "Mechanik",
+            "percent": null
+          },
+          {
+            "label": "Elektronik",
+            "percent": null
+          },
+          {
+            "label": "Software",
+            "percent": null
+          }
+        ],
+        "updated": null
+      },
+      "terminal": true,
       "goal": "[TODO: Text vom Team]",
       "build": "[TODO: Text vom Team]",
       "gallery": [],

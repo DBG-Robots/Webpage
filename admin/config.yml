@@ -118,6 +118,37 @@ collections:
                 fields:
                   - { label: "Beschriftung", name: "label", widget: string, required: false }
                   - { label: "Link", name: "href", widget: string, required: false }
+          - label: "Treppe (Dein Weg bei uns)"
+            name: "path"
+            widget: object
+            hint: "Die Stufen im Team und die Wettbewerbe. Nur echte Angaben, keine Erfolge erfinden."
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Einleitung", name: "intro", widget: text, required: false }
+              - label: "Stufen"
+                name: "steps"
+                widget: list
+                hint: "Reihenfolge = von unten nach oben. Fünf Stufen passen am besten."
+                fields:
+                  - { label: "Kennzeichnung (z. B. Stufe 1)", name: "label", widget: string, required: false }
+                  - { label: "Titel", name: "title", widget: string }
+                  - { label: "Eine Zeile Text", name: "text", widget: string, required: false }
+                  - { label: "Arbeitsbereiche (optional)", name: "branches", widget: list, required: false, field: { label: "Bereich", name: "branch", widget: string }, hint: "Nur für Stufen, die sich aufteilen." }
+              - label: "Wettbewerbe"
+                name: "competitions"
+                widget: list
+                required: false
+                fields:
+                  - { label: "Name", name: "name", widget: string }
+                  - { label: "Ab Stufe", name: "from", widget: number, value_type: int, min: 1 }
+                  - { label: "Bis Stufe", name: "to", widget: number, value_type: int, min: 1 }
+                  - { label: "Ligen (optional)", name: "leagues", widget: list, required: false, field: { label: "Liga", name: "league", widget: string } }
+              - label: "Link unter der Treppe"
+                name: "moreLink"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
           - label: "Über uns"
             name: "about"
             widget: object
@@ -329,6 +360,36 @@ collections:
               - { label: "Roboterkurs (Tag, Uhrzeit, Raum)", name: "course", widget: string, required: false }
               - { label: "Platzhalter-Wert", name: "todoValue", widget: string, required: false }
               - { label: "Überschrift Zahlen", name: "statsHeading", widget: string, required: false }
+              - { label: "Beschriftung Wettbewerbe (Treppe)", name: "competitions", widget: string, required: false }
+              - { label: "Stufen-Bereich (Treppe)", name: "range", widget: string, required: false, hint: "{from} und {to} werden durch die Stufen ersetzt." }
+          - label: "Zeichnungsblätter (Roboter)"
+            name: "sheet"
+            widget: object
+            hint: "{n}, {m} und {year} werden automatisch ersetzt."
+            fields:
+              - { label: "Blatt-Nummer", name: "sheetOf", widget: string, required: false }
+              - { label: "Abbildung", name: "figure", widget: string, required: false }
+              - { label: "Name", name: "name", widget: string, required: false }
+              - { label: "Revision", name: "rev", widget: string, required: false }
+              - { label: "Jahr", name: "year", widget: string, required: false }
+              - { label: "Status", name: "status", widget: string, required: false }
+              - label: "Status-Wörter"
+                name: "statusWords"
+                widget: object
+                fields:
+                  - { label: "Im Bau", name: "build", widget: string, required: false }
+                  - { label: "In Betrieb", name: "active", widget: string, required: false }
+                  - { label: "Außer Dienst", name: "retired", widget: string, required: false }
+              - { label: "Datenblatt", name: "datasheet", widget: string, required: false }
+              - { label: "Baustand", name: "progress", widget: string, required: false }
+              - { label: "Zuletzt", name: "updated", widget: string, required: false }
+              - { label: "Prozent (für Screenreader)", name: "percent", widget: string, required: false }
+              - { label: "Wert fehlt", name: "unknown", widget: string, required: false }
+          - label: "Team"
+            name: "team"
+            widget: object
+            fields:
+              - { label: "Dabei seit", name: "since", widget: string, required: false, hint: "{year} wird durch das Jahr ersetzt." }
           - label: "Nicht gefunden"
             name: "notFound"
             widget: object
@@ -370,6 +431,7 @@ collections:
             fields:
               - { label: "Name", name: name, widget: string }
               - { label: "Rolle", name: role, widget: string, required: false }
+              - { label: "Dabei seit (Jahr)", name: since, widget: string, required: false }
               - { label: "Einverständnis liegt vor", name: consent, widget: boolean, default: false, hint: "Ohne Haken erscheint die Person nicht auf der Seite." }
               - { label: "Sichtbar", name: visible, widget: boolean, default: true }
               - label: Foto
@@ -421,6 +483,33 @@ collections:
                     - { label: "Bild", name: "src", widget: image, required: false, hint: "Bild hochladen. Hinweise zu Ablage und Größe: assets/README.md" }
                     - { label: "Alt-Text (Bildbeschreibung)", name: "alt", widget: string, required: false }
                     - { label: "Bildunterschrift", name: "caption", widget: string, required: false }
+                - label: "Zeichnungsblatt (Schriftfeld)"
+                  name: "sheet"
+                  widget: object
+                  fields:
+                    - { label: "Revision", name: "rev", widget: string, required: false, hint: "Zum Beispiel 3. Leer = wird nicht angezeigt." }
+                    - { label: "Jahr", name: "year", widget: string, required: false }
+                    - { label: "Status", name: "status", widget: select, required: false, options: [{ label: "Im Bau", value: "build" }, { label: "In Betrieb", value: "active" }, { label: "Außer Dienst", value: "retired" }] }
+                - label: "Datenblatt (Antrieb, Sensoren …)"
+                  name: "specs"
+                  widget: list
+                  required: false
+                  fields:
+                    - { label: "Bezeichnung", name: "label", widget: string }
+                    - { label: "Wert", name: "value", widget: string, required: false }
+                - label: "Baustand"
+                  name: "progress"
+                  widget: object
+                  fields:
+                    - label: "Bereiche"
+                      name: "items"
+                      widget: list
+                      required: false
+                      fields:
+                        - { label: "Bereich", name: "label", widget: string }
+                        - { label: "Fertig in Prozent", name: "percent", widget: number, value_type: int, min: 0, max: 100, required: false }
+                    - { label: "Zuletzt aktualisiert", name: "updated", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Bitte bei jeder Änderung am Baustand mitändern." }
+                - { label: "Datenblatt als Terminal", name: "terminal", widget: boolean, default: true, hint: "An: dunkles Terminal-Feld. Aus: normale Liste." }
                 - { label: "Ziel", name: "goal", widget: string, required: false }
                 - { label: "Aufbau", name: "build", widget: string, required: false }
                 - { label: "Bilder", name: "gallery", widget: list, required: false }
