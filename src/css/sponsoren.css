@@ -1,22 +1,76 @@
-/* Sponsoren-Seite: ernster, linksbündig, Kontaktweg als Typenschild. */
+/* Sponsoren-Seite: ernster als die Startseite, aber nicht nur Text.
+   Dunkles Band mit Kontakt-Typenschild, Roboter mit Baustand, Treppe, Gründe nebeneinander, Ablauf als Maßlinie, Logo-Wall. */
 #page { min-height: 100vh; }
+#page h1, .intro { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }
-.sponsor-grid { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
-.block { padding: var(--space-4) 0; border-top: 1px dashed var(--line); }
-.block h2 { font-size: 1.5rem; }
-.block p { margin: 0; }
-.contact-card { align-self: start; padding: var(--space-4); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--primary); border-radius: 4px; }
+.lead { color: var(--muted); max-width: 44rem; }
+.empty { color: var(--muted); }
+
+/* Band: Text links, Kontakt rechts, das Typenschild ragt unten aus dem Band */
+.sp-band { padding-bottom: 0; }
+.sp-band h1 { color: var(--on-surface-dark); }
+.sponsor-grid { display: grid; gap: var(--space-5); }
+.sp-band-text { padding-top: var(--space-2); }
+.contact-card {
+  position: relative; z-index: 1; align-self: end; margin-bottom: calc(var(--space-5) * -1); padding: var(--space-4);
+  background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
+}
+.contact-card :focus-visible { outline-color: var(--focus); }
 .contact-card h2 { font-size: 1.5rem; }
 .contact-card .mail { font-weight: 600; overflow-wrap: anywhere; }
 .contact-card .hint { margin: var(--space-3) 0 0; color: var(--muted); font-size: .9375rem; }
-.wall-section { margin-top: var(--space-6); }
-.wall { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.sp-band + .section { padding-top: calc(var(--space-6) + var(--space-5)); }
+
+/* Roboter mit Baustand */
+.sp-robots, .sp-reasons, .wall-section { background: var(--card); }
+.sp-robots, .sp-reasons { border-bottom: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
+.media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
+.bars { display: grid; gap: var(--space-1); }
+.bars-head { margin: 0; font-size: .8125rem; color: var(--muted); }
+.bars dl { margin: 0; display: grid; gap: var(--space-1); }
+.bars dl div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-2); align-items: center; }
+.bars dt { font-size: .875rem; overflow-wrap: anywhere; }
+.bars dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: var(--space-2); align-items: center; font-size: .8125rem; }
+.bar { display: block; height: 8px; border: 1px solid var(--ink); background: var(--bg); }
+.bar i { display: block; height: 100%; background: var(--primary); }
+
+/* Warum und Angebot nebeneinander, mit kräftiger Linie oben */
+.sp-pair { display: grid; gap: var(--space-4); }
+.block { padding: var(--space-3) 0 0; border-top: 3px solid var(--ink); }
+.block h2 { font-size: 1.75rem; }
+.block > p { margin: 0; }
+
+/* Ablauf: Schritte an einer Maßlinie */
+.process-steps { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+.process-steps li { position: relative; padding-left: 3.5rem; }
+.process-no {
+  position: absolute; left: 0; top: -.15em; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border: 2px solid var(--ink); background: var(--primary); color: var(--on-primary); font-weight: 700;
+}
+.process-steps strong { display: block; font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+.process-steps p { margin: var(--space-1) 0 0; color: var(--muted); }
+
+/* Logo-Wall mit freiem Platz */
+.wall { list-style: none; margin: var(--space-4) 0 var(--space-3); padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
 .wall li { position: relative; display: grid; place-items: center; min-height: 6rem; padding: var(--space-3); background: var(--logo-plate); border: 1px solid var(--line); }
 .wall li::before, .wall li::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--muted); }
 .wall li::before { top: 4px; left: 4px; border-right: 0; border-bottom: 0; }
 .wall li::after { right: 4px; bottom: 4px; border-left: 0; border-top: 0; }
 .wall img { display: block; max-width: 100%; max-height: 4rem; width: auto; }
-.empty { color: var(--muted); }
+.wall .free { background: transparent; border: 2px dashed var(--muted); }
+.wall .free a { font-family: var(--font-mono); font-size: .875rem; text-align: center; color: var(--link); }
+.wall .free a::after { content: ""; position: absolute; inset: 0; }
+
 @media (min-width: 52rem) {
-  .sponsor-grid { grid-template-columns: 7fr 4fr; gap: var(--space-6); }
+  .sponsor-grid { grid-template-columns: 7fr 5fr; gap: var(--space-6); align-items: end; }
+  .sp-band-text { padding-bottom: var(--space-6); }
+  .contact-card { margin-bottom: calc(var(--space-6) * -1); }
+  .sp-band + .section { padding-top: calc(var(--space-6) * 2); }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .sp-pair { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  /* Ablauf waagrecht: Nummern sitzen auf einer durchgehenden Linie */
+  .process-steps { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-5); padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .process-steps li { padding: var(--space-4) 0 0; }
+  .process-no { top: -2.6rem; }
 }

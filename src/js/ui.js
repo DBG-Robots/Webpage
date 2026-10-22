@@ -31,12 +31,13 @@ export function titleblock({ title, titleTag = 'h3', data, t }) {
 }
 
 // Roboter als Zeichnungsblatt: Blatt-Nummer, Foto als „Abb.“, Kurztext, Schriftfeld. href macht das ganze Blatt zum Link.
-export function sheet({ href, n, m, image, ratio = '4 / 3', title, titleTag, teaser, more, data, t, cls = '' }) {
+export function sheet({ href, n, m, image, ratio = '4 / 3', title, titleTag, teaser, more, extra, data, t, cls = '' }) {
   const s = t.sheet;
   return el(href ? 'a' : 'article', { class: `sheet ${cls}`.trim(), href }, [
     el('span', { class: 'sheet-no mono' }, [fill(s.sheetOf, { n, m })]),
     el('div', { class: 'sheet-fig' }, [media(image, ratio, t), el('span', { class: 'fig-no mono' }, [fill(s.figure, { n: 1 })])]),
     teaser ? el('p', { class: 'sheet-teaser' }, [teaser]) : null,
+    extra || null,
     more ? el('span', { class: 'more' }, [more]) : null,
     titleblock({ title, titleTag, data, t }),
   ].filter(Boolean));
@@ -111,4 +112,25 @@ function typeOut(box) {
     next();
   });
   io.observe(box);
+}
+
+// Baustand als schmale Balken (Sponsoren-Seite). Prozentwert steht immer auch als Text daneben.
+export function progressBars(p, t) {
+  const s = t.sheet;
+  const items = (p.progress?.items || []).filter((x) => x.label);
+  if (!items.length) return null;
+  const rows = items.map((x) => {
+    const n = Number.isFinite(x.percent) ? Math.max(0, Math.min(100, x.percent)) : null;
+    return el('div', {}, [
+      el('dt', {}, [x.label]),
+      el('dd', {}, [
+        el('span', { class: 'bar', 'aria-hidden': 'true' }, [el('i', { style: `width: ${n ?? 0}%` })]),
+        el('span', { class: 'mono' }, [n === null ? s.unknown : fill(s.percentShort, { n })]),
+      ]),
+    ]);
+  });
+  return el('div', { class: 'bars' }, [
+    el('p', { class: 'bars-head mono' }, [`${s.progress}, ${s.updated} ${p.progress.updated || s.unknown}`]),
+    el('dl', {}, rows),
+  ]);
 }

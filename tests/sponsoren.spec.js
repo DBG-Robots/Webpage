@@ -35,7 +35,7 @@ test('Logo-Wall: Leerzustand und Einträge aus den Daten', async ({ page }) => {
   await page.route('**/content/de/sponsoren.json', (route) => route.fulfill({ json: [{ name: 'Test-Sponsor', logo: '/assets/img/x.svg', href: 'https://example.org', visible: true }, { name: 'Versteckt', logo: '/y.svg', visible: false }] }));
   await page.reload();
   await page.waitForSelector('.wall');
-  await expect(page.locator('.wall li')).toHaveCount(1);
+  await expect(page.locator('.wall li:not(.free)')).toHaveCount(1);
   await expect(page.locator('.wall img')).toHaveAttribute('alt', 'Test-Sponsor');
 });
 
@@ -44,4 +44,27 @@ test('Navigation markiert Sponsoren als aktuelle Seite', async ({ page }) => {
   const toggle = page.locator('.nav-toggle');
   if (await toggle.isVisible()) await toggle.click();
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Sponsoren');
+});
+
+test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Treppe, Ablauf als Schritte, freier Logo-Platz', async ({ page }) => {
+  await page.goto('/sponsoren/');
+  await page.waitForSelector('.sp-band');
+  await expect(page.locator('.sp-band .contact-card')).toBeVisible();
+  await expect(page.locator('.sp-robots .sheet')).toHaveCount(2);
+  await expect(page.locator('.sp-robots .bars dl div').first()).toContainText('[TODO]');
+  await expect(page.locator('#sp-path .step')).toHaveCount(5);
+  await expect(page.locator('.process-steps li')).toHaveCount(3);
+  await expect(page.locator('.wall .free a')).toHaveAttribute('href', '#contact');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+});
+
+test('Baustand-Balken zeigen Prozent als Text, freier Platz führt zur E-Mail', async ({ page }) => {
+  await withConfig(page, { contactEmail: 'team@example.org' });
+  await page.route('**/content/de/projekte.json', (route) => route.fulfill({ json: { items: [{ id: 'x', visible: true, title: 'Testroboter', image: {}, progress: { items: [{ label: 'Mechanik', percent: 70 }], updated: '2026-10-01' } }] } }));
+  await page.goto('/sponsoren/');
+  await page.waitForSelector('.bars');
+  await expect(page.locator('.bars dd')).toContainText('70 %');
+  await expect(page.locator('.bars .bar i')).toHaveAttribute('style', /width: 70%/);
+  await expect(page.locator('.bars-head')).toContainText('2026-10-01');
+  await expect(page.locator('.wall .free a')).toHaveAttribute('href', 'mailto:team@example.org');
 });

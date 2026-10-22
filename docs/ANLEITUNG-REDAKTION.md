@@ -39,6 +39,8 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 - **Datenblatt:** Projekte → Roboter → „Datenblatt“: beliebige Zeilen aus Bezeichnung und Wert (z. B. Antrieb, Sensoren, Sprache). Der Schalter „Datenblatt als Terminal“ wechselt zwischen dunklem Terminal-Feld und normaler Liste.
 - **Baustand:** Bereiche mit Prozentwert und Datum „Zuletzt aktualisiert“. Bitte das Datum bei jeder Änderung mitändern, sonst wirkt der Stand veraltet.
 - **Team:** Feld „Dabei seit (Jahr)“ ist freiwillig.
+- **Details zu den Stufen:** Seitentexte → Startseite → Treppe → Stufe → „Details“ (Für wen, Was du machst, Was du lernst). Sie erscheinen beim Klick auf die Stufe. Leere Felder fehlen, ohne Details hat die Stufe keinen Button. Der passende Wettbewerb wird automatisch ergänzt.
+- **Sponsoren-Seite:** Die Roboter mit Baustand kommen aus „Projekte“, die Treppe aus der Startseite. Auf der Sponsoren-Seite änderst du nur Überschriften und Texte, die Schritte des Ablaufs und den Text für den freien Logo-Platz.
 
 ## Titel und Beschreibung (Meta-Lauf)
 Die Texte für Google und Link-Vorschauen müssen in die Seiten geschrieben werden: `npm run meta` (Technik, bei Hosting über GitHub automatisch (`.github/workflows/meta.yml`, ungetestet bis zum Live-Betrieb)). Bis dahin bleibt der alte Text.
