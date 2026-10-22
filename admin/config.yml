@@ -55,7 +55,7 @@ collections:
               - { label: "Beschriftung", name: "label", widget: string, required: false }
               - { label: "Link", name: "href", widget: string, required: false }
               - { label: "Sichtbar", name: "visible", widget: boolean, default: true }
-          - { label: "Button Sponsor werden", name: "sponsorButton", widget: hidden, required: false }
+          - { label: "Button im Header (Unterstützen)", name: "sponsorButton", widget: hidden, required: false }
           - label: "Footer-Links"
             name: "footerLinks"
             widget: list

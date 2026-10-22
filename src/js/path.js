@@ -6,6 +6,9 @@ import { el } from './dom.js';
 import { fill } from './ui.js';
 
 const wide = matchMedia('(min-width: 56rem)');
+// Ein Listener für alle Treppen der Seite: offenes Infofeld beim Wechsel Handy/Computer neu platzieren
+const placers = new Set();
+wide.addEventListener('change', () => placers.forEach((f) => f()));
 
 function clamp(comps, count) {
   return (comps || []).filter((x) => x.name && x.from && x.to).map((x) => {
@@ -42,7 +45,7 @@ export function stairs(d, t, prefix = 'path') {
   };
   // Am Computer unter dem ganzen Raster, am Handy in der geöffneten Stufe
   const place = () => { if (open) (wide.matches ? grid.after(panel) : open.li.append(panel)); };
-  wide.addEventListener('change', place);
+  placers.add(place);
 
   const items = d.steps.map((s, i) => {
     const li = el('li', { class: 'step', style: `--i: ${i + 1}; --rise: ${(i + 1) / count}` }, [

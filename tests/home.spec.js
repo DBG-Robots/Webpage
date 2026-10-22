@@ -161,3 +161,19 @@ test('Treppe: Stufen ohne Details haben keinen Button', async ({ page }) => {
   await page.waitForSelector('#path');
   await expect(page.locator('#path .step-toggle')).toHaveCount(0);
 });
+
+test('Treppe: andere Stufe öffnen schließt die erste, Fokus-Rahmen sichtbar', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  const steps = page.locator('#path .step');
+  await steps.nth(2).locator('h3').click();
+  await steps.nth(4).locator('h3').click();
+  await expect(steps.nth(4).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(steps.nth(2).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#path-panel')).toContainText('Oberstufe');
+  await steps.nth(0).locator('.step-toggle').focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  const outline = await steps.nth(0).locator('.step-toggle').evaluate((n) => getComputedStyle(n).outlineStyle);
+  expect(outline).toBe('solid');
+});

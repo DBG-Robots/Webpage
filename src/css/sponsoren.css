@@ -67,7 +67,10 @@
   .sp-band-text { padding-bottom: var(--space-6); }
   .contact-card { margin-bottom: calc(var(--space-6) * -1); }
   .sp-band + .section { padding-top: calc(var(--space-6) * 2); }
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  /* Roboter: Überschrift und Text links, Blätter rechts (füllt die Breite auch bei zwei Robotern) */
+  .sp-robots .wrap { display: grid; grid-template-columns: 4fr 8fr; column-gap: var(--space-6); align-items: start; }
+  .sp-robots .wrap > :not(.cards) { grid-column: 1; }
+  .sp-robots .cards { grid-column: 2; grid-row: 1 / span 3; margin-top: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .sp-pair { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
   /* Ablauf waagrecht: Nummern sitzen auf einer durchgehenden Linie */
   .process-steps { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-5); padding-top: 1.25rem; border-top: 2px solid var(--ink); }

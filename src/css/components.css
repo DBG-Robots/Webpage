@@ -159,11 +159,11 @@ main.full { max-width: none; padding: 0; }
 .competitions { grid-column: 2; grid-row: 1 / -1; grid-template-rows: subgrid; }
 .competition {
   position: relative; grid-row: var(--from) / var(--end); display: flex; gap: var(--space-1);
-  writing-mode: vertical-rl; padding-left: var(--space-3); font-size: .875rem; line-height: 1.3;
+  writing-mode: vertical-rl; padding-left: var(--space-3); font-size: .9375rem; line-height: 1.3;
 }
 .competition::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 10px; border: 2px solid var(--ink); border-left: 0; }
 .competition strong { font-family: var(--font-head); font-size: 1rem; }
-.competition .range { color: var(--muted); font-size: .75rem; }
+.competition .range { color: var(--muted); font-size: .8125rem; }
 /* Stufe mit Details: Button unten in der Stufe, ein Klick irgendwo auf die Stufe löst ihn aus (path.js) */
 .step { display: flex; flex-direction: column; }
 .step.has-details { cursor: pointer; }
