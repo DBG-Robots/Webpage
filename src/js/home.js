@@ -2,7 +2,7 @@
 // Texte: content/de/startseite.json und src/i18n/de.json. Projekte, Beiträge, Termine, Sponsoren: eigene JSON-Dateien.
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
-import { route, media } from './ui.js';
+import { route, media, sheet, fill } from './ui.js';
 
 const dateFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const optional = (path, fallback) => loadJSON(path).catch(() => fallback);
@@ -37,15 +37,45 @@ function about({ c, config, t }) {
   ], 'about-grid')]);
 }
 
+// Die Treppe: Stufen von links (Einstieg) nach rechts (Oberstufe), darunter Wettbewerbe als Klammern über ihren Stufen.
+// Auf dem Handy stehen die Stufen untereinander, die Klammern am rechten Rand (CSS, gleiche Daten).
+function path({ c, t }) {
+  const d = c.path;
+  if (!d?.steps?.length) return null;
+  const count = d.steps.length;
+  const steps = el('ol', { class: 'stairs' }, d.steps.map((s, i) => el('li', { class: 'step', style: `--i: ${i + 1}; --rise: ${(i + 1) / count}` }, [
+    s.label ? el('span', { class: 'step-no mono' }, [s.label]) : null,
+    el('h3', {}, [s.title]),
+    s.text ? el('p', {}, [s.text]) : null,
+    s.branches?.length ? el('ul', { class: 'branches' }, s.branches.map((b) => el('li', { class: 'branch' }, [b]))) : null,
+  ].filter(Boolean))));
+  const grid = el('div', { class: 'path-grid', style: `--steps: ${count}` }, [steps]);
+  const comps = (d.competitions || []).filter((x) => x.name && x.from && x.to);
+  if (comps.length) {
+    grid.append(el('ul', { class: 'competitions', 'aria-label': t.home.competitions }, comps.map((x) => {
+      const from = Math.max(1, Math.min(x.from, count));
+      const to = Math.max(from, Math.min(x.to, count));
+      return el('li', { class: 'competition', style: `--from: ${from}; --end: ${to + 1}` }, [
+        el('strong', {}, [x.name]),
+        x.leagues?.length ? el('span', { class: 'leagues' }, [x.leagues.join(', ')]) : null,
+        el('span', { class: 'range mono' }, [fill(t.home.range, { from, to })]),
+      ].filter(Boolean));
+    })));
+  }
+  const head = el('div', { class: 'path-head' }, [heading('path', d.heading)]);
+  if (d.intro) head.append(el('p', {}, [d.intro]));
+  const children = [head, grid];
+  if (d.moreLink?.href) children.push(el('p', {}, [link('more', d.moreLink)]));
+  return section('path', 'path', [wrap(children)]);
+}
+
 function projects({ c, config, projects: list, t }) {
   const items = list.filter((p) => p.visible);
   if (!items.length) return null;
-  const cards = items.map((p, i) => el('a', { class: `card project${i === 0 ? ' featured' : ''}`, href: route(config, 'project', p.id) }, [
-    media(p.image, i === 0 ? '16 / 9' : '4 / 3', t),
-    el('h3', {}, [p.title]),
-    el('p', {}, [p.teaser]),
-    el('span', { class: 'more' }, [c.projects.more]),
-  ]));
+  const cards = items.map((p, i) => sheet({
+    href: route(config, 'project', p.id), n: i + 1, m: items.length, image: p.image, ratio: i === 0 ? '16 / 9' : '4 / 3',
+    title: p.title, teaser: p.teaser, more: c.projects.more, data: p.sheet, t, cls: `project${i === 0 ? ' featured' : ''}`,
+  }));
   return section('projects', 'projects', [wrap([heading('projects', c.projects.heading), el('div', { class: 'cards' }, cards)])]);
 }
 
@@ -64,11 +94,10 @@ function news({ c, config, posts, events, t }) {
   const today = new Date().toISOString().slice(0, 10);
   const next = events.filter((e) => e.visible !== false && e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
   const list = latest.length
-    ? el('ul', { class: 'posts' }, latest.map((p) => el('li', {}, [
+    ? el('ul', { class: 'posts logbook' }, latest.map((p) => el('li', {}, [
       el('time', { class: 'mono', datetime: p.date }, [dateFmt.format(new Date(p.date))]),
       el('a', { href: route(config, 'post', p.id) }, [p.title]),
-      p.teaser ? el('p', {}, [p.teaser]) : null,
-    ].filter(Boolean))))
+    ])))
     : el('p', { class: 'empty' }, [t.home.emptyNews]);
   const left = el('div', { class: 'news-list' }, [heading('news', c.news.heading), list]);
   if (latest.length) left.append(link('more', c.news.all));
@@ -108,7 +137,7 @@ function join({ c, t }) {
   ])]);
 }
 
-const RENDERERS = { hero, about, projects, try: tryOut, news, sponsors, join };
+const RENDERERS = { hero, path, about, projects, try: tryOut, news, sponsors, join };
 
 // Kennzahlen hochzählen, wenn Zahlen vorhanden sind (nur mit Animationen, nie bei reduzierter Bewegung)
 function animateCounters(root) {

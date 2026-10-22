@@ -94,3 +94,38 @@ test('Hell und Dunkel: Hero-Text bleibt lesbar', async ({ browser }) => {
     await ctx.close();
   }
 });
+
+const withHome = async (page, patch) => {
+  const res = await page.request.get('/content/de/startseite.json');
+  const data = await res.json();
+  await page.route('**/content/de/startseite.json', (route) => route.fulfill({ json: { ...data, ...patch(data) } }));
+};
+
+test('Treppe: fünf Stufen, Stufe 4 verzweigt, Wettbewerbe mit Ligen', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  await expect(page.locator('#path .step')).toHaveCount(5);
+  await expect(page.locator('#path .step').nth(3).locator('.branch')).toHaveCount(3);
+  await expect(page.locator('#path .competition')).toHaveCount(2);
+  await expect(page.locator('#path .competition').nth(1)).toContainText('RMRC');
+  await expect(page.locator('#path .competition').first()).toContainText('Stufe 1–2');
+  await expect(page.locator('#path a.more')).toHaveAttribute('href', '/mitmachen/');
+});
+
+test('Treppe ohne Wettbewerbe und mit langen Titeln läuft nicht über', async ({ page }) => {
+  const long = 'Robotikwerkstattarbeitsgruppe'.repeat(3);
+  await withHome(page, (d) => ({ path: { ...d.path, competitions: [], steps: d.path.steps.map((s) => ({ ...s, title: long })) } }));
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  await expect(page.locator('#path .competitions')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+});
+
+test('Projekte als Zeichnungsblätter, Hero führt zu Mitmachen', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#projects');
+  await expect(page.locator('#projects .sheet-no').first()).toHaveText('Blatt 1 / 2');
+  await expect(page.locator('#projects .titleblock').first()).toContainText('Rev.');
+  await expect(page.locator('#projects .terminal')).toHaveCount(0);
+  await expect(page.locator('#hero a.btn-ghost')).toHaveAttribute('href', '/mitmachen/');
+});

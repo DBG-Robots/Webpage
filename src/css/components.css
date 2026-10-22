@@ -4,8 +4,8 @@
 :root[data-animations="off"] *, :root[data-animations="off"] *::before, :root[data-animations="off"] *::after { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 /* Auch das Kippen beim Hover entfällt, nicht nur die Animation */
-@media (prefers-reduced-motion: reduce) { .btn:hover, a.card:hover, .try-card:hover { transform: none !important; } }
-:root[data-animations="off"] .btn:hover, :root[data-animations="off"] a.card:hover, :root[data-animations="off"] .try-card:hover { transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .btn:hover, a.card:hover, a.sheet:hover, .try-card:hover { transform: none !important; } }
+:root[data-animations="off"] .btn:hover, :root[data-animations="off"] a.card:hover, :root[data-animations="off"] a.sheet:hover, :root[data-animations="off"] .try-card:hover { transform: none !important; }
 
 /* Buttons: runde Form, kleines „Einrasten“ beim Hover */
 .btn {
@@ -60,3 +60,48 @@ a.card:hover { transform: translateY(-3px) rotate(-.4deg); }
 /* Fokusring auf Primärflächen und dem aktiven Theme-Knopf: --focus hätte dort zu wenig Kontrast */
 .btn:focus-visible { outline-color: var(--ink); }
 .theme-switch button[aria-pressed="true"]:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
+
+/* Nur für Screenreader sichtbar */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Zeichnungsblatt (Roboter, Team): kräftiger Rahmen, Blatt-Nummer auf der Linie, Schriftfeld unten.
+   Nur zum Zeigen von Robotern und Menschen benutzen (CLAUDE.md 4.9). */
+.sheet {
+  --sheet-pad: var(--space-3);
+  position: relative; display: flex; flex-direction: column; gap: var(--space-2); container-type: inline-size;
+  margin-top: var(--space-2); padding: var(--space-4) var(--sheet-pad) 0; background: var(--card); color: inherit; text-decoration: none;
+  border: 2px solid var(--ink);
+}
+a.sheet { transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1), box-shadow var(--t-mid) ease; }
+/* „Einrasten“: das Blatt hebt sich und wirft einen harten Schatten in der Primärfarbe */
+a.sheet:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--primary); }
+.sheet-no { position: absolute; top: -.8em; left: calc(var(--sheet-pad) - 6px); padding: 0 6px; background: var(--card); font-size: .8125rem; line-height: 1.6; color: var(--muted); }
+.sheet-fig { display: grid; gap: var(--space-1); }
+.sheet-fig .ph, .sheet-fig .media { margin: 0; outline: 1px solid var(--line); }
+.fig-no { font-size: .8125rem; color: var(--muted); }
+.sheet-teaser { margin: 0; color: var(--muted); }
+.sheet .more { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+a.sheet:hover .more { text-decoration-thickness: 2px; }
+
+/* Schriftfeld: Name groß, darunter Zellen wie auf einer Zeichnung. Breite Blätter: alles in einer Zeile. */
+.titleblock { display: grid; margin: auto calc(var(--sheet-pad) * -1) 0; border-top: 2px solid var(--ink); }
+.tb-name { margin: 0; padding: var(--space-2) var(--sheet-pad); font-size: 1.375rem; overflow-wrap: anywhere; }
+.tb-meta { display: flex; margin: 0; border-top: 1px solid var(--ink); }
+.tb-meta div { flex: 1 1 0; min-width: 0; padding: var(--space-1) var(--space-2); }
+.tb-meta div + div { border-left: 1px solid var(--ink); }
+.tb-meta dt { font-size: .6875rem; color: var(--muted); }
+.tb-meta dd { margin: 0; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.tb-meta .stamp { text-transform: uppercase; color: var(--link); letter-spacing: .04em; }
+@container (min-width: 36rem) {
+  .titleblock { grid-template-columns: minmax(0, 1fr) auto; }
+  .tb-meta { border-top: 0; border-left: 1px solid var(--ink); }
+  .tb-meta div { flex: 0 0 auto; min-width: 6.5rem; }
+}
+
+/* Logbuch: schmale Liste an einer Linie, Datum vorn */
+.logbook { list-style: none; margin: 0 0 var(--space-3); padding: 0 0 0 var(--space-4); border-left: 2px solid var(--primary); }
+.logbook li { position: relative; display: grid; gap: var(--space-1); padding: var(--space-2) 0; border: 0; }
+.logbook li::before { content: ""; position: absolute; left: calc(var(--space-4) * -1 - 6px); top: calc(var(--space-2) + .55em); width: 10px; height: 10px; background: var(--primary); border-radius: 50%; }
+.logbook time { color: var(--muted); font-size: .875rem; }
+.logbook a { font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .logbook li { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; } }
