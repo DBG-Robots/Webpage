@@ -32,6 +32,7 @@ test('Texte und Zahlen sind Platzhalter, nichts Erfundenes', async ({ page }) =>
 });
 
 test('Leerzustand: keine Beiträge, kein Termin, keine Sponsorenlogos', async ({ page }) => {
+  await withBlog(page, { posts: [], events: [] });
   await page.goto('/');
   await page.waitForSelector('#news');
   await expect(page.locator('#news .empty')).toBeVisible();

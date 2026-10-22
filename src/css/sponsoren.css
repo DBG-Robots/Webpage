@@ -63,3 +63,12 @@
   .sp-robots .cards { grid-column: 2; grid-row: 1 / span 3; margin-top: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .sp-pair { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
 }
+
+/* Team auf einen Blick: Text links, Typenschild rechts */
+.sp-path .wrap { display: grid; gap: var(--space-4); }
+.summary { margin: 0; display: grid; gap: var(--space-3); }
+.summary div { display: grid; gap: var(--space-1); padding-bottom: var(--space-3); border-bottom: 1px dashed var(--line); }
+.summary div:last-child { padding-bottom: 0; border-bottom: 0; }
+.summary dt { font: .8125rem/1.4 var(--font-mono); color: var(--muted); }
+.summary dd { margin: 0; font: 700 1.125rem/1.4 var(--font-head); overflow-wrap: anywhere; }
+@media (min-width: 52rem) { .sp-path .wrap { grid-template-columns: 5fr 7fr; column-gap: var(--space-6); align-items: start; } }

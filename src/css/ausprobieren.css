@@ -1,21 +1,62 @@
-/* Ausprobieren: Karten (Grundstile aus projekte.css) und Rahmenseite mit Vollbild. */
-.demo { display: grid; gap: var(--space-2); align-content: start; }
-.demo h2 { overflow-wrap: anywhere; font-size: 1.5rem; margin: var(--space-2) 0 0; }
+/* Ausprobieren: eigenes Motiv „Steckplatine“. Punkteraster als Grund, Demos als Steckmodule mit Pinleiste,
+   freie Steckplätze ohne Demos. Rahmenseite mit Vollbild. Grundstile der Karten aus projekte.css. */
+#page {
+  min-height: 100vh;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--muted) 45%, transparent) 1.5px, transparent 2px);
+  background-size: 24px 24px; background-position: 12px 12px;
+}
+#page .page-head h1 { display: inline-block; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
+#page .page-head .intro, #page .page-body > .empty { display: table; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
+
+/* Steckmodul */
+.module { position: relative; display: grid; gap: var(--space-2); align-content: start; margin-top: 14px; border: 2px solid var(--ink); border-radius: 4px; }
+.module::before {
+  content: ""; position: absolute; left: var(--space-4); right: var(--space-4); top: -12px; height: 10px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 14px);
+}
+a.card.module:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--primary); }
+.module-type { justify-self: start; padding: 0 var(--space-2); font-size: .8125rem; color: var(--on-primary); background: var(--primary); }
+.demo h2 { overflow-wrap: anywhere; font-size: 1.5rem; margin: var(--space-1) 0 0; }
 .demo p { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
-.demo .more { color: var(--link); }
-.meta { font-size: .875rem; }
-.filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-.chip { font: 500 .9375rem/1.4 var(--font-body); min-height: 44px; padding: var(--space-1) var(--space-4); border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.demo .more { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.diff { display: flex; align-items: center; gap: var(--space-2); }
+.diff .mono { font-size: .8125rem; }
+.pips { display: inline-flex; gap: 3px; }
+.pips i { width: 10px; height: 10px; border: 2px solid var(--ink); background: transparent; }
+.pips i.on { background: var(--ink); }
+
+/* Freie Steckplätze */
+.slots { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+.slot {
+  display: grid; place-items: center; min-height: 12rem; padding: var(--space-4); cursor: crosshair;
+  border: 2px dashed var(--muted); border-radius: 4px; background: color-mix(in srgb, var(--bg) 85%, transparent);
+}
+.slot .mono { font-size: .875rem; color: var(--muted); text-align: center; }
+
+.filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.chip { font: 500 .9375rem/1.4 var(--font-body); min-height: 44px; padding: var(--space-1) var(--space-4); border: 1px solid var(--ink); border-radius: 999px; background: var(--bg); color: var(--ink); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .chip[aria-pressed="true"]:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
-.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0; }
-.stage { position: relative; background: var(--card); border: 1px dashed var(--line); }
+.cards { margin-top: 0; }
+
+/* Rahmenseite: Bühne mit Passmarken in den Ecken */
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.stage { position: relative; background: var(--card); border: 2px solid var(--ink); }
+.stage::before, .stage::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--primary); pointer-events: none; z-index: 1; }
+.stage::before { top: -9px; left: -9px; border-right: 0; border-bottom: 0; }
+.stage::after { bottom: -9px; right: -9px; border-left: 0; border-top: 0; }
 .stage iframe { display: block; width: 100%; height: min(70vh, 40rem); min-height: 20rem; border: 0; }
 .stage-close { position: fixed; top: var(--space-3); right: var(--space-3); z-index: 3; }
 .stage-close[hidden] { display: none; }
 .stage.is-full { position: fixed; inset: 0; z-index: 2; border: 0; background: var(--bg); }
+.stage.is-full::before, .stage.is-full::after { display: none; }
 .stage.is-full iframe, .stage:fullscreen iframe { height: 100%; min-height: 0; }
 .stage:fullscreen { background: var(--bg); }
 html.stage-open { overflow: hidden; }
+.block { margin-top: var(--space-5); padding: var(--space-4); background: var(--card); border: 1px solid var(--line); }
 .block p, .block h2 { overflow-wrap: anywhere; }
+.block p { margin: 0; }
 .stage iframe:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+@media (min-width: 52rem) { .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { a.card.module:hover { transform: none; } }
+:root[data-animations="off"] a.card.module:hover { transform: none; }

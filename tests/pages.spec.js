@@ -61,17 +61,20 @@ test('Team: ohne Einträge Leerzustand, nur Mitglieder mit Einverständnis ersch
   await page.goto('/team/');
   await page.waitForSelector('.empty');
   await expect(page.locator('.members')).toHaveCount(0);
+  await expect(page.locator('.members-free .free-sheet')).toHaveCount(3);
+  await expect(page.locator('.team-join a.btn')).toHaveAttribute('href', '/mitmachen/');
   await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: [
     { name: 'Test A', role: 'Rolle', since: '2024', consent: true, image: { src: null, caption: '[Foto]' } }, { name: 'Test D', consent: true }, { name: 'Test B', consent: false }, { name: 'Test C' }] });
   await page.reload();
   await page.waitForSelector('.members');
   await expect(page.locator('.members > li')).toHaveCount(2);
-  await expect(page.locator('.members h2')).toHaveText(['Test A', 'Test D']);
+  await expect(page.locator('.members .tb-name')).toHaveText(['Test A', 'Test D']);
   await expect(page.locator('.members > li').first()).toContainText('seit 2024');
   await expect(page.locator('.members > li').nth(1)).not.toContainText('seit');
 });
 
 test('Blog: Leerzustände, Beiträge nach Datum, nur kommende Termine, Beitragsseite', async ({ page }) => {
+  await route(page, '**/content/de/blog.json', { posts: [], events: [] });
   await page.goto('/blog/');
   await page.waitForSelector('.blog-grid');
   await expect(page.locator('.posts')).toHaveCount(0);
@@ -81,6 +84,7 @@ test('Blog: Leerzustände, Beiträge nach Datum, nur kommende Termine, Beitragss
     { id: 'neu', date: '2026-06-01', title: 'Neu', visible: true, blocks: [] },
     { id: 'weg', date: '2026-07-01', title: 'Weg', visible: false, blocks: [] }],
   events: [{ date: '2000-01-01', title: 'Vorbei' }, { date: '2999-01-01', title: 'Kommt' }] };
+  await page.unroute('**/content/de/blog.json');
   await route(page, '**/content/de/blog.json', data);
   await page.reload();
   await page.waitForSelector('.posts');
@@ -115,8 +119,10 @@ test('Blog: lange Wörter in Titel, Teaser, Termin und Baustein laufen nicht üb
 test('Mitmachen: Band, Treppe, Schritte, Fakten als Typenschild, Elternfragen aufklappbar', async ({ page }) => {
   await page.goto('/mitmachen/');
   await page.waitForSelector('.blocks');
-  await expect(page.locator('.page-band h1')).toHaveText('Mitmachen');
-  await expect(page.locator('.blocks .step')).toHaveCount(5);
+  await expect(page.locator('.blocks .stage')).toHaveCount(5);
+  await expect(page.locator('.blocks .step')).toHaveCount(0);
+  await expect(page.locator('.page-grid h1')).toHaveText('Mitmachen');
+  await expect(page.locator('.blocks .stage').nth(2)).toContainText('RoboCup (RMRC, SML)');
   await expect(page.locator('.blocks .process-steps li')).toHaveCount(3);
   await expect(page.locator('.blocks .facts.plate')).toBeVisible();
   const first = page.locator('.faq details').first();
@@ -148,7 +154,8 @@ test('Blog: Termine mit großem Datum', async ({ page }) => {
   await route(page, '**/content/de/blog.json', { posts: [], events: [{ date: '2999-03-07', title: 'Wettbewerb' }] });
   await page.goto('/blog/');
   await page.waitForSelector('.events');
-  await expect(page.locator('.page-band h1')).toBeVisible();
+  await expect(page.locator('.page-head h1')).toBeVisible();
+  await expect(page.locator('.page-band')).toHaveCount(0);
   await expect(page.locator('.big-date .day')).toHaveText('7');
 });
 
@@ -160,4 +167,21 @@ test('Baukasten: unsichere Links aus Daten werden nicht gerendert', async ({ pag
   await page.waitForSelector('.blocks');
   await expect(page.locator('.blocks a.btn')).toHaveCount(0);
   await expect(page.locator('.signposts a')).toHaveCount(1);
+});
+
+test('Team: Mitglieder nach Bereichen gruppiert, ohne Bereich unter „Weitere“', async ({ page }) => {
+  await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', areas: [{ id: 'software', title: 'Software' }, { id: 'cad', title: 'CAD' }], otherHeading: 'Weitere',
+    members: [{ name: 'A', area: 'software', consent: true }, { name: 'B', consent: true }, { name: 'C', area: 'cad', consent: false }] });
+  await page.goto('/team/');
+  await page.waitForSelector('.team-group');
+  await expect(page.locator('.team-group h2')).toHaveText(['Software', 'Weitere']);
+  await expect(page.locator('.members-free')).toHaveCount(0);
+});
+
+test('Blog: Beispiel-Beiträge sind als [Beispiel] markiert und rendern alle Bausteine', async ({ page }) => {
+  await page.goto('/blog/beitrag/?id=beispiel-wettbewerb');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('h1')).toContainText('[Beispiel]');
+  await expect(page.locator('.blocks .facts')).toContainText('Wettbewerb');
+  await expect(page.locator('.blocks .gallery li')).toHaveCount(2);
 });

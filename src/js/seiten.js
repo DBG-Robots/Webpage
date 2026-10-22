@@ -1,5 +1,5 @@
 // Textseiten aus Daten: /mitmachen/, /kontakt/, /impressum/, /datenschutz/ und /seite/?id= (neue Seiten aus dem Baukasten).
-// Daten: content/de/seiten/<name>.json = { heading, intro, head, blocks[] }. head: "band" = dunkler Seitenkopf, sonst schlicht.
+// Daten: content/de/seiten/<name>.json = { heading, intro, head, blocks[] }. head: "plain", "band" oder "grid" (siehe pageHead in ui.js).
 import { loadConfig, loadTexts, loadJSON } from './data.js';
 import { el } from './dom.js';
 import { renderBlocks } from './blocks.js';
@@ -19,7 +19,7 @@ async function render() {
     } else {
       if (dynamic) document.title = `${data.heading} – ${config.teamName}`;
       root.replaceChildren(
-        pageHead({ heading: data.heading, intro: data.intro, band: data.head === 'band' }),
+        pageHead({ heading: data.heading, intro: data.intro, variant: data.head }),
         body([el('div', { class: 'blocks' }, await renderBlocks(data.blocks, { config, t }))]),
       );
     }

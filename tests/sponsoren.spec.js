@@ -46,14 +46,16 @@ test('Navigation markiert Sponsoren als aktuelle Seite', async ({ page }) => {
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Sponsoren');
 });
 
-test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Treppe, Ablauf als Schritte, freier Logo-Platz', async ({ page }) => {
+test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Team auf einen Blick (keine zweite Treppe), freier Logo-Platz', async ({ page }) => {
   await page.goto('/sponsoren/');
   await page.waitForSelector('.sp-band');
   await expect(page.locator('.sp-band .contact-card')).toBeVisible();
   await expect(page.locator('.sp-robots .sheet')).toHaveCount(2);
   await expect(page.locator('.sp-robots .bars dl div').first()).toContainText('[TODO]');
-  await expect(page.locator('#sp-path .step')).toHaveCount(5);
-  await expect(page.locator('.process-steps li')).toHaveCount(3);
+  await expect(page.locator('#sp-path .step')).toHaveCount(0);
+  await expect(page.locator('#sp-path .summary')).toContainText('RoboCup (RMRC, SML)');
+  await expect(page.locator('#sp-path .summary')).toContainText('Konstruktion (CAD)');
+  await expect(page.locator('.process-steps')).toHaveCount(0);
   await expect(page.locator('.wall .free a')).toHaveAttribute('href', '#contact');
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });

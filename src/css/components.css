@@ -251,3 +251,33 @@ main.full { max-width: none; padding: 0; }
 .page-band .intro { color: var(--on-surface-dark); }
 .page-band .crumbs, .page-band .crumbs a { color: var(--muted-on-surface-dark); }
 .page-body { padding-block: var(--space-5) var(--space-6); }
+
+/* Seitenkopf „Hell mit Raster“ (Mitmachen): warm und offen, Rasterpapier wie beim Ausprobieren-Teaser */
+.page-grid {
+  padding-block: var(--space-6); border-bottom: 2px solid var(--ink);
+  background-color: var(--primary-soft); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px;
+}
+
+/* Stufenplan: senkrechte Linie, quadratische Marken, die mit jeder Stufe größer werden; die oberste gefüllt */
+.stage-plan { list-style: none; margin: 0; padding: 0; position: relative; }
+.stage-plan::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+.stage { position: relative; display: grid; gap: var(--space-2); padding: 0 0 var(--space-5) var(--space-6); }
+.stage:last-child { padding-bottom: 0; }
+.stage::before {
+  content: ""; position: absolute; left: calc(12px - (8px + var(--i) * 2px)); top: .35rem;
+  width: calc(16px + var(--i) * 4px); height: calc(16px + var(--i) * 4px); background: var(--card); border: 2px solid var(--ink);
+}
+.stage:last-child::before { background: var(--primary); }
+.stage-head .mono { display: block; font-size: .8125rem; color: var(--muted); }
+.stage-head h3 { margin: var(--space-1) 0 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+.stage-body { display: grid; gap: var(--space-3); }
+.stage-body .stage-text { margin: 0; font-size: 1.0625rem; }
+.stage-body .branches { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.stage-body dl { margin: 0; display: grid; gap: var(--space-2); padding: var(--space-3); background: var(--card); border: 1px solid var(--line); }
+.stage-body dl div { display: grid; gap: 0 var(--space-3); }
+.stage-body dt { color: var(--muted); font-size: .875rem; }
+.stage-body dd { margin: 0; overflow-wrap: anywhere; }
+@media (min-width: 52rem) {
+  .stage { grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--space-5); }
+  .stage-body dl div { grid-template-columns: 9rem minmax(0, 1fr); }
+}

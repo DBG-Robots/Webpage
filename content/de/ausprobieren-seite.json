@@ -4,9 +4,18 @@
   "empty": "[Vorschlag] Noch keine Demos. Sie erscheinen hier, sobald die ersten fertig sind.",
   "filterLabel": "Filter",
   "filterAll": "Alle",
-  "types": { "game": "Spiel", "simulation": "Simulation" },
-  "difficulty": { "label": "Schwierigkeit", "easy": "leicht", "medium": "mittel", "hard": "schwer" },
+  "types": {
+    "game": "Spiel",
+    "simulation": "Simulation"
+  },
+  "difficulty": {
+    "label": "Schwierigkeit",
+    "easy": "leicht",
+    "medium": "mittel",
+    "hard": "schwer"
+  },
   "more": "Ausprobieren",
+  "slot": "[Platzhalter] Steckplatz frei",
   "detail": {
     "breadcrumb": "Ausprobieren",
     "notFound": "Diese Demo gibt es nicht (mehr).",

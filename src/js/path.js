@@ -92,3 +92,31 @@ export function stairs(d, t, prefix = 'path') {
   block.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open.btn; close(); b.focus(); } });
   return block;
 }
+
+// Stufenplan (Mitmachen): dieselben Daten wie die Treppe, aber senkrecht und mit allen Details offen.
+export function stagePlan(d, t) {
+  const comps = clamp(d.competitions, d.steps.length);
+  return el('ol', { class: 'stage-plan' }, d.steps.map((s, i) => {
+    const [, dl] = panelContent(s, i + 1, comps, t);
+    return el('li', { class: 'stage', style: `--i: ${i + 1}` }, [
+      el('div', { class: 'stage-head' }, [s.label ? el('span', { class: 'mono' }, [s.label]) : null, el('h3', {}, [s.title])].filter(Boolean)),
+      el('div', { class: 'stage-body' }, [
+        s.text ? el('p', { class: 'stage-text' }, [s.text]) : null,
+        s.branches?.length ? el('ul', { class: 'branches' }, s.branches.map((b) => el('li', { class: 'branch' }, [b]))) : null,
+        dl.children.length ? dl : null,
+      ].filter(Boolean)),
+    ]);
+  }));
+}
+
+// Team auf einen Blick (Sponsoren): Zahl der Stufen, Arbeitsbereiche, Wettbewerbe, alles aus den Treppen-Daten abgeleitet
+export function pathSummary(d, labels) {
+  const comps = clamp(d.competitions, d.steps.length);
+  const areas = d.steps.flatMap((s) => s.branches || []);
+  const rows = [
+    [labels.steps, `${d.steps.length}: ${d.steps.map((s) => s.title).join(', ')}`],
+    areas.length ? [labels.areas, areas.join(', ')] : null,
+    comps.length ? [labels.competitions, comps.map((x) => (x.leagues?.length ? `${x.name} (${x.leagues.join(', ')})` : x.name)).join(', ')] : null,
+  ].filter(Boolean);
+  return el('dl', { class: 'summary plate' }, rows.map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
+}

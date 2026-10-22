@@ -4,7 +4,7 @@
 import { loadJSON } from './data.js';
 import { el } from './dom.js';
 import { media } from './ui.js';
-import { stairs } from './path.js';
+import { stairs, stagePlan } from './path.js';
 
 // Links aus dem Admin: nur http(s), mailto, tel und Pfade auf der eigenen Seite (kein javascript: o. Ä.)
 const safeHref = (href) => (/^(https?:|mailto:|tel:|\/(?![\/\\])|#|\?)/i.test(String(href || '').trim()) ? String(href).trim() : null);
@@ -30,6 +30,11 @@ const BLOCKS = {
   path: async (b, ctx) => {
     const s = await loadJSON('/content/de/startseite.json').catch(() => ({}));
     return s.path?.steps?.length ? [el('div', { class: 'wide' }, [stairs(s.path, ctx.t, 'block-path')])] : [];
+  },
+  // Stufenplan: dieselben Stufen wie die Treppe, senkrecht mit allen Details
+  stages: async (b, ctx) => {
+    const s = await loadJSON('/content/de/startseite.json').catch(() => ({}));
+    return s.path?.steps?.length ? [el('div', { class: 'wide' }, [stagePlan(s.path, ctx.t)])] : [];
   },
   // Schritte einer echten Reihenfolge, nummeriert an einer Linie
   steps: (b) => {

@@ -135,8 +135,9 @@ export function progressBars(p, t) {
   ]);
 }
 
-// Seitenkopf für Unterseiten: schlicht oder als dunkles Band (Daten: "head": "band")
-export function pageHead({ heading, intro, band = false, before = [] }) {
+// Seitenkopf für Unterseiten (Daten: "head"): "plain" schlicht, "band" dunkles Band, "grid" hell mit Raster
+const HEADS = { band: 'page-head section on-dark page-band', grid: 'page-head section page-grid' };
+export function pageHead({ heading, intro, variant = 'plain', before = [] }) {
   const inner = el('div', { class: 'wrap' }, [...before, el('h1', {}, [heading]), intro ? el('p', { class: 'intro' }, [intro]) : null].filter(Boolean));
-  return el('header', { class: band ? 'page-head section on-dark page-band' : 'page-head' }, [inner]);
+  return el('header', { class: HEADS[variant] || 'page-head' }, [inner]);
 }

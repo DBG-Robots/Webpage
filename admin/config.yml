@@ -234,13 +234,26 @@ collections:
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
               - { label: "Text", name: "text", widget: string, required: false }
-          - label: "Wen ihr fördert (Treppe)"
+          - label: "Team auf einen Blick (aus der Treppe)"
             name: "path"
             widget: object
-            hint: "Die Stufen selbst stehen unter Seitentexte → Startseite → Treppe."
+            hint: "Stufen, Arbeitsbereiche und Wettbewerbe kommen aus Seitentexte → Startseite → Treppe."
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
               - { label: "Text", name: "text", widget: string, required: false }
+              - label: "Beschriftungen"
+                name: "labels"
+                widget: object
+                fields:
+                  - { label: "Stufen", name: "steps", widget: string, required: false }
+                  - { label: "Arbeitsbereiche", name: "areas", widget: string, required: false }
+                  - { label: "Wettbewerbe", name: "competitions", widget: string, required: false }
+              - label: "Link"
+                name: "more"
+                widget: object
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
           - label: "Warum sponsern"
             name: "why"
             widget: object
@@ -317,7 +330,7 @@ collections:
         fields:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
-          - { label: "Seitenkopf", name: "head", widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }], default: "band" }
+          - { label: "Seitenkopf", name: "head", widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }, { label: "Hell mit Raster", value: "grid" }], default: "plain" }
           - { label: "Text bei leerer Liste", name: "empty", widget: text, required: false }
           - { label: "Überschrift Termine", name: "eventsHeading", widget: string, required: false }
           - { label: "Text ohne Termine", name: "eventsEmpty", widget: string, required: false }
@@ -335,6 +348,7 @@ collections:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
           - { label: "Text bei leerer Liste", name: "empty", widget: text, required: false }
+          - { label: "Beschriftung freier Steckplatz (ohne Demos)", name: "slot", widget: string, required: false }
           - { label: "Beschriftung Filter", name: "filterLabel", widget: string, required: false }
           - { label: "Filter: Alle", name: "filterAll", widget: string, required: false }
           - label: "Typen"
@@ -467,6 +481,24 @@ collections:
           - { label: "Überschrift", name: heading, widget: string }
           - { label: "Einleitung", name: intro, widget: text, required: false }
           - { label: "Text, wenn niemand eingetragen ist", name: empty, widget: text }
+          - { label: "Beschriftung der freien Blätter", name: free, widget: string, required: false }
+          - label: Bereiche (Gruppen auf der Seite)
+            name: areas
+            widget: list
+            required: false
+            hint: "Reihenfolge = Reihenfolge auf der Seite. Leere Bereiche erscheinen nicht."
+            fields:
+              - { label: "Kennung (nicht ändern)", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."] }
+              - { label: "Titel", name: title, widget: string }
+          - { label: "Überschrift für Mitglieder ohne Bereich", name: otherHeading, widget: string, required: false }
+          - label: "Hinweis zum Mitmachen (unten)"
+            name: join
+            widget: object
+            required: false
+            fields:
+              - { label: "Text", name: text, widget: string, required: false }
+              - { label: "Button", name: label, widget: string, required: false }
+              - { label: "Link", name: href, widget: string, required: false }
           - label: Mitglieder
             name: members
             widget: list
@@ -475,6 +507,7 @@ collections:
               - { label: "Name", name: name, widget: string }
               - { label: "Rolle", name: role, widget: string, required: false }
               - { label: "Dabei seit (Jahr)", name: since, widget: string, required: false }
+              - { label: "Bereich (Kennung)", name: area, widget: string, required: false, hint: "Kennung aus „Bereiche“, z. B. software. Leer = unter „Weitere“." }
               - { label: "Einverständnis liegt vor", name: consent, widget: boolean, default: false, hint: "Ohne Haken erscheint die Person nicht auf der Seite." }
               - { label: "Sichtbar", name: visible, widget: boolean, default: true }
               - label: Foto
@@ -664,6 +697,11 @@ collections:
                     widget: object
                     fields:
                       - { label: "Hinweis", name: note, widget: hidden, required: false }
+                  - label: "Stufenplan (alle Stufen mit Details, aus der Treppe)"
+                    name: stages
+                    widget: object
+                    fields:
+                      - { label: "Hinweis", name: note, widget: hidden, required: false }
                   - label: Schritte (nummeriert)
                     name: steps
                     widget: object
@@ -714,7 +752,7 @@ collections:
     fields:
       - { label: "Überschrift", name: heading, widget: string }
       - { label: "Einleitung", name: intro, widget: text, required: false }
-      - { label: "Seitenkopf", name: head, widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }], default: "plain" }
+      - { label: "Seitenkopf", name: head, widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }, { label: "Hell mit Raster", value: "grid" }], default: "plain" }
       - label: Bausteine
         name: blocks
         widget: list
@@ -785,6 +823,11 @@ collections:
                   - { label: "Wert", name: value, widget: string }
           - label: "Treppe (Inhalte unter Seitentexte → Startseite → Treppe)"
             name: path
+            widget: object
+            fields:
+              - { label: "Hinweis", name: note, widget: hidden, required: false }
+          - label: "Stufenplan (alle Stufen mit Details, aus der Treppe)"
+            name: stages
             widget: object
             fields:
               - { label: "Hinweis", name: note, widget: hidden, required: false }

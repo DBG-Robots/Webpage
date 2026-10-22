@@ -1,26 +1,77 @@
 {
   "heading": "Mitmachen",
   "intro": "[TODO: Text vom Team]",
-  "head": "band",
+  "head": "grid",
   "blocks": [
-    { "type": "heading", "text": "[Vorschlag] Dein Weg bei uns" },
-    { "type": "path" },
-    { "type": "heading", "text": "[Vorschlag] Was du lernst" },
-    { "type": "text", "text": "[TODO: Text vom Team]" },
-    { "type": "heading", "text": "[Vorschlag] So kommst du dazu" },
-    { "type": "steps", "items": [
-      { "title": "[Vorschlag] Sprich uns an oder schreib uns", "text": "" },
-      { "title": "[Vorschlag] Komm zum Roboterkurs", "text": "" },
-      { "title": "[Vorschlag] Fang auf deiner Stufe an", "text": "" }
-    ] },
-    { "type": "facts", "source": "join" },
-    { "type": "heading", "text": "[Vorschlag] Fragen von Eltern" },
-    { "type": "faq", "items": [
-      { "q": "[Vorschlag] Braucht mein Kind Vorwissen?", "a": "[Vorschlag] Nein. Stufe 1 ist für den Einstieg ohne Vorwissen gedacht, zum Beispiel mit LEGO SPIKE." },
-      { "q": "[Vorschlag] Gibt es Wettbewerbe?", "a": "[Vorschlag] Ja. In Stufe 1 und 2 die FIRST LEGO League (FLL), ab Stufe 3 den RoboCup in den Ligen RMRC und SML." },
-      { "q": "[Vorschlag] Wann und wo ist der Kurs?", "a": "[TODO: Tag, Uhrzeit, Raum]" },
-      { "q": "[Vorschlag] Kostet das etwas?", "a": "[TODO: Text vom Team]" }
-    ] },
-    { "type": "button", "label": "Kontakt aufnehmen", "href": "/kontakt/" }
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Die Stufen im Detail"
+    },
+    {
+      "type": "stages"
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Was du lernst"
+    },
+    {
+      "type": "text",
+      "text": "[TODO: Text vom Team]"
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] So kommst du dazu"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "[Vorschlag] Sprich uns an oder schreib uns",
+          "text": ""
+        },
+        {
+          "title": "[Vorschlag] Komm zum Roboterkurs",
+          "text": ""
+        },
+        {
+          "title": "[Vorschlag] Fang auf deiner Stufe an",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "type": "facts",
+      "source": "join"
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Fragen von Eltern"
+    },
+    {
+      "type": "faq",
+      "items": [
+        {
+          "q": "[Vorschlag] Braucht mein Kind Vorwissen?",
+          "a": "[Vorschlag] Nein. Stufe 1 ist für den Einstieg ohne Vorwissen gedacht, zum Beispiel mit LEGO SPIKE."
+        },
+        {
+          "q": "[Vorschlag] Gibt es Wettbewerbe?",
+          "a": "[Vorschlag] Ja. In Stufe 1 und 2 die FIRST LEGO League (FLL), ab Stufe 3 den RoboCup in den Ligen RMRC und SML."
+        },
+        {
+          "q": "[Vorschlag] Wann und wo ist der Kurs?",
+          "a": "[TODO: Tag, Uhrzeit, Raum]"
+        },
+        {
+          "q": "[Vorschlag] Kostet das etwas?",
+          "a": "[TODO: Text vom Team]"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "label": "Kontakt aufnehmen",
+      "href": "/kontakt/"
+    }
   ]
 }

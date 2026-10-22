@@ -6,8 +6,17 @@
     "text": "[TODO: Text vom Team]"
   },
   "path": {
-    "heading": "[Vorschlag] Wen ihr fördert",
-    "text": "[Vorschlag] Eure Unterstützung kommt allen Stufen zugute, vom LEGO-Einstieg bis zur Oberstufe."
+    "heading": "[Vorschlag] Das Team auf einen Blick",
+    "text": "[Vorschlag] Eure Unterstützung kommt allen Stufen zugute, vom LEGO-Einstieg bis zur Oberstufe.",
+    "labels": {
+      "steps": "Stufen",
+      "areas": "Arbeitsbereiche",
+      "competitions": "Wettbewerbe"
+    },
+    "more": {
+      "label": "Alle Stufen im Detail",
+      "href": "/mitmachen/"
+    }
   },
   "why": {
     "heading": "Warum sponsern",
@@ -20,20 +29,7 @@
   "process": {
     "heading": "So läuft es ab",
     "text": "Schreib uns, wir stimmen alles persönlich ab.",
-    "steps": [
-      {
-        "title": "[Vorschlag] Schreib uns",
-        "text": ""
-      },
-      {
-        "title": "[Vorschlag] Wir stimmen alles persönlich ab",
-        "text": ""
-      },
-      {
-        "title": "[Vorschlag] Es geht los",
-        "text": ""
-      }
-    ]
+    "steps": []
   },
   "wall": {
     "heading": "Unsere Sponsoren",

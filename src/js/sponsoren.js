@@ -3,7 +3,7 @@
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
 import { route, sheet, progressBars } from './ui.js';
-import { stairs } from './path.js';
+import { pathSummary } from './path.js';
 
 const optional = (path, fallback) => loadJSON(path).catch(() => fallback);
 const wrap = (children, cls = '') => el('div', { class: `wrap ${cls}`.trim() }, children);
@@ -49,9 +49,14 @@ function robots(c, config, list, t) {
   return section('sp-robots', 'sp-robots', [heading('sp-robots', c.projects.heading), textOrNull(c.projects.text), el('div', { class: 'cards' }, cards)].filter(Boolean));
 }
 
-function path(c, steps, t) {
+// Team auf einen Blick: Stufen, Arbeitsbereiche, Wettbewerbe aus den Treppen-Daten der Startseite (die Treppe selbst steht nur dort)
+function path(c, steps) {
   if (!steps?.steps?.length || !c.path) return null;
-  return section('sp-path', 'sp-path', [heading('sp-path', c.path.heading), textOrNull(c.path.text), stairs(steps, t, 'sp-path')].filter(Boolean));
+  const more = c.path.more?.href ? el('p', {}, [el('a', { class: 'more', href: c.path.more.href }, [c.path.more.label])]) : null;
+  return section('sp-path', 'sp-path', [
+    el('div', { class: 'sp-path-text' }, [heading('sp-path', c.path.heading), textOrNull(c.path.text), more].filter(Boolean)),
+    pathSummary(steps, c.path.labels || {}),
+  ]);
 }
 
 function reasons(c) {
@@ -99,7 +104,7 @@ async function render() {
     root.replaceChildren(...[
       band(c, config, t),
       robots(c, config, projectList, t),
-      path(c, home.path, t),
+      path(c, home.path),
       reasons(c),
       process(c),
       wall(c, config, sponsorList, t),
