@@ -2,11 +2,16 @@
 #page { min-height: 100vh; }
 #page h1, .intro, .crumbs { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }
-.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-5); }
-.project { display: grid; gap: var(--space-2); align-content: start; }
-.project h2 { overflow-wrap: anywhere; font-size: 1.5rem; margin: var(--space-2) 0 0; }
-.project p { margin: 0; color: var(--muted); }
-.project .more { color: var(--link); }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-5); }
+/* Detailkopf: großes Zeichnungsblatt, Foto und Datenblatt nebeneinander (ab 52rem) */
+.detail-sheet { margin-top: var(--space-5); }
+.detail-body { display: grid; gap: var(--space-3); padding-bottom: var(--space-3); }
+.detail-sheet .tb-name { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+.specs-list dl { margin: 0; }
+.specs-list dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px dashed var(--line); }
+.specs-list dt { color: var(--muted); }
+.specs-list dd { margin: 0; overflow-wrap: anywhere; }
+.specs-list h3 { margin: var(--space-4) 0 var(--space-1); font-size: 1.125rem; }
 .media img, .gallery img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 .empty { color: var(--muted); }
 .crumbs { font-size: .875rem; color: var(--muted); margin-bottom: var(--space-3); }
@@ -31,5 +36,6 @@
 @media (min-width: 52rem) {
   .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
   .detail-grid { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .has-data .detail-body { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); align-items: start; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
 }

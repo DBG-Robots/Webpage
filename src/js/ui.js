@@ -41,3 +41,74 @@ export function sheet({ href, n, m, image, ratio = '4 / 3', title, titleTag, tea
     titleblock({ title, titleTag, data, t }),
   ].filter(Boolean));
 }
+
+// Datenblatt eines Roboters: als dunkles Terminal (Standard) oder als normale Liste (Admin-Schalter "terminal").
+// Die Balken-Zeichen sieht nur, wer schaut. Screenreader bekommen dieselben Angaben als Liste.
+export function datasheet(p, t) {
+  const s = t.sheet;
+  const specs = (p.specs || []).filter((x) => x.label);
+  const prog = (p.progress?.items || []).filter((x) => x.label);
+  if (!specs.length && !prog.length) return null;
+  const val = (v) => (v === null || v === undefined || v === '' ? s.unknown : String(v));
+  const pct = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : null);
+  const pctText = (n) => (pct(n) === null ? s.unknown : fill(s.percent, { n: pct(n) }));
+  const status = p.sheet?.status ? s.statusWords?.[p.sheet.status] || p.sheet.status : null;
+  const rows = [...specs.map((x) => [x.label, val(x.value)]), ...(status ? [[s.status, status]] : [])];
+  const progRows = prog.map((x) => [x.label, pctText(x.percent), pct(x.percent)]);
+  const updated = prog.length ? [s.updated, val(p.progress.updated)] : null;
+
+  if (p.terminal === false) {
+    const pair = ([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', { class: 'mono' }, [v])]);
+    return el('div', { class: 'specs-list' }, [
+      el('dl', {}, rows.map(pair)),
+      prog.length ? el('h3', {}, [s.progress]) : null,
+      prog.length ? el('dl', {}, [...progRows.map(pair), pair(updated)]) : null,
+    ].filter(Boolean));
+  }
+
+  const bar = (n) => { const f = n === null ? 0 : Math.round(n / 10); return '█'.repeat(f) + '░'.repeat(10 - f); };
+  const width = Math.max(...[...rows, ...progRows, ...(updated ? [updated] : [])].map(([k]) => k.length)) + 2;
+  const line = (k, v, cls = '') => el('div', { class: `tl ${cls}`.trim() }, [el('span', { class: 'k' }, [k]), el('span', { class: 'v' }, [v])]);
+  const lines = [
+    line('>', p.title, 'prompt'),
+    ...rows.map(([k, v]) => line(k, v)),
+    ...(prog.length ? [line(s.progress, '', 'head'), ...progRows.map(([k, , n]) => line(k, `${bar(n)} ${n === null ? s.unknown : n + ' %'}`)), line(...updated)] : []),
+    el('div', { class: 'tl prompt' }, [el('span', { class: 'k' }, ['>']), el('span', { class: 'cur' })]),
+  ];
+  const sr = el('ul', { class: 'sr-only' }, [...rows, ...progRows, ...(updated ? [updated] : [])].map(([k, v]) => el('li', {}, [`${k}: ${v}`])));
+  const box = el('div', { class: 'terminal', role: 'group', 'aria-label': s.datasheet }, [
+    el('div', { class: 'term-lines', 'aria-hidden': 'true', style: `--k: ${width}ch` }, lines), sr,
+  ]);
+  typeOut(box);
+  return box;
+}
+
+// Tipp-Effekt: einmal, wenn das Terminal sichtbar wird. Nur mit Animationen an und ohne reduzierte Bewegung.
+function typeOut(box) {
+  const on = document.documentElement.dataset.animations === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!on || !('IntersectionObserver' in window)) return;
+  const lines = [...box.querySelectorAll('.tl')];
+  lines.forEach((l) => l.classList.add('pending'));
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    let i = 0;
+    const next = () => {
+      const l = lines[i++];
+      if (!l) return;
+      l.classList.remove('pending');
+      const v = l.querySelector('.v');
+      const full = v?.textContent || '';
+      if (!full) { setTimeout(next, 30); return; }
+      let k = 0;
+      const tick = () => {
+        k += Math.ceil(full.length / 4);
+        v.textContent = full.slice(0, k);
+        if (k < full.length) requestAnimationFrame(tick); else setTimeout(next, 30);
+      };
+      tick();
+    };
+    next();
+  });
+  io.observe(box);
+}

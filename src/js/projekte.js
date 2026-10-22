@@ -2,18 +2,16 @@
 // Daten: content/de/projekte.json (Projekte), content/de/projekte-seite.json (Beschriftungen), site-config.json (routes).
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
-import { route, media } from './ui.js';
+import { route, media, sheet, titleblock, datasheet, fill } from './ui.js';
 
 const textOrNull = (v) => (v ? el('p', {}, [v]) : null);
 
 function overview(c, config, list, t) {
   const items = list.filter((p) => p.visible);
-  const cards = items.map((p) => el('a', { class: 'card project', href: route(config, 'project', p.id) }, [
-    media(p.image, '4 / 3', t),
-    el('h2', {}, [p.title]),
-    el('p', {}, [p.teaser]),
-    el('span', { class: 'more' }, [c.more]),
-  ]));
+  const cards = items.map((p, i) => sheet({
+    href: route(config, 'project', p.id), n: i + 1, m: items.length, image: p.image,
+    title: p.title, titleTag: 'h2', teaser: p.teaser, more: c.more, data: p.sheet, t, cls: 'project',
+  }));
   return [
     el('h1', {}, [c.heading]),
     el('p', { class: 'intro' }, [c.intro]),
@@ -29,7 +27,7 @@ function gallery(d, p) {
   const list = el('ul', { class: 'gallery' }, shots.map((g, i) => el('li', {}, [
     el('figure', {}, [
       el('img', { src: g.src, alt: g.alt || '', loading: 'lazy' }),
-      el('figcaption', { class: 'mono' }, [`${d.figure} ${i + 1}${g.caption ? ': ' + g.caption : ''}`]),
+      el('figcaption', { class: 'mono' }, [`${d.figure} ${i + 2}${g.caption ? ': ' + g.caption : ''}`]),
     ]),
   ])));
   return sectionOf('gallery', d.gallery, [list]);
@@ -60,10 +58,24 @@ function docsSection(d, docs) {
   ].filter(Boolean));
 }
 
+// Kopf der Detailseite als großes Zeichnungsblatt: Foto links, Datenblatt rechts, Schriftfeld unten
+function headSheet(p, n, m, t) {
+  const data = datasheet(p, t);
+  return el('section', { class: `sheet detail-sheet${data ? ' has-data' : ''}`, 'aria-label': p.title }, [
+    el('span', { class: 'sheet-no mono' }, [fill(t.sheet.sheetOf, { n, m })]),
+    el('div', { class: 'detail-body' }, [
+      el('div', { class: 'sheet-fig' }, [media(p.image, '4 / 3', t), el('span', { class: 'fig-no mono' }, [fill(t.sheet.figure, { n: 1 })])]),
+      data,
+    ].filter(Boolean)),
+    titleblock({ title: p.title, titleTag: 'p', data: p.sheet, t }),
+  ]);
+}
+
 function detail(c, config, list, t) {
   const d = c.detail;
   const id = new URLSearchParams(location.search).get('id');
-  const p = list.find((x) => x.visible && x.id === id);
+  const visible = list.filter((x) => x.visible);
+  const p = visible.find((x) => x.id === id);
   const crumbs = el('nav', { class: 'crumbs mono', 'aria-label': d.breadcrumb }, [el('a', { href: '/projekte/' }, [d.breadcrumb])]);
   if (!p) {
     return [crumbs, el('h1', {}, [d.notFound]), el('p', {}, [el('a', { class: 'btn', href: '/projekte/' }, [d.backToList])])];
@@ -75,7 +87,7 @@ function detail(c, config, list, t) {
     crumbs,
     el('h1', {}, [p.title]),
     el('p', { class: 'intro' }, [p.teaser]),
-    media(p.image, '16 / 9', t),
+    headSheet(p, visible.indexOf(p) + 1, visible.length, t),
     el('div', { class: 'detail-grid' }, [
       sectionOf('goal', d.goal, [textOrNull(p.goal)].filter(Boolean)),
       sectionOf('build', d.build, [textOrNull(p.build)].filter(Boolean)),

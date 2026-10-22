@@ -105,3 +105,22 @@ a.sheet:hover .more { text-decoration-thickness: 2px; }
 .logbook time { color: var(--muted); font-size: .875rem; }
 .logbook a { font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
 @media (min-width: 40rem) { .logbook li { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; } }
+
+/* Terminal-Datenblatt (nur Roboter-Detailseite, CLAUDE.md 4.9): bleibt in beiden Themes dunkel */
+.terminal {
+  margin: 0; padding: var(--space-3); background: var(--surface-dark); color: var(--on-surface-dark);
+  border: 1px solid var(--line); font: .875rem/1.7 var(--font-mono); min-width: 0;
+}
+.tl { display: grid; grid-template-columns: var(--k) minmax(0, 1fr); column-gap: var(--space-2); }
+.tl .k { color: var(--muted-on-surface-dark); }
+.tl .v { overflow-wrap: anywhere; white-space: pre-wrap; }
+.tl.prompt { display: flex; gap: 1ch; }
+.tl.prompt .k { color: var(--primary); }
+.tl.prompt .v { font-weight: 700; }
+.tl.head { margin-top: var(--space-3); }
+.tl.head .k { color: var(--on-surface-dark); }
+.tl:nth-child(2) { margin-top: var(--space-3); }
+.tl.prompt:last-child { margin-top: var(--space-3); }
+.tl.pending { visibility: hidden; }
+.cur { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--primary); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
