@@ -16,7 +16,7 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 | Beschriftungen und Hinweise | Buttons, Menütexte, 404-Seite, Hinweise |
 | Team | Mitglieder. **Nur mit Haken bei „Einverständnis“ erscheint jemand auf der Seite.** |
 | Sponsoren | Logos, Link, Reihenfolge. Logos nur mit Erlaubnis des Sponsors. |
-| Projekte | Roboter und Baudokumentation (Teile, Bauschritte, Dateien) |
+| Projekte | Roboter und Baudokumentation (Teile, Bauschritte, Dateien), Schriftfeld (Revision, Jahr, Status), Datenblatt, Baustand |
 | Blog und Termine | Beiträge und Termine. Vergangene Termine verschwinden von selbst. |
 | Textseiten | Mitmachen, Kontakt, Impressum, Datenschutz und neue Seiten |
 | Ausprobieren: Demos | Vorhandene Demos ein- und ausblenden, Reihenfolge, Titel, Kurztext, Typ, Schwierigkeit, Vorschaubild, Steuerungshinweis. Der Pfad kommt von der Technik. |
@@ -32,6 +32,13 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 7. **Bild austauschen:** Beim Bildfeld ein neues Bild wählen. Immer einen Alt-Text eintragen (Bildbeschreibung). Ablage und Größen: `assets/README.md`.
 8. **Änderung rückgängig machen:** Bei Hosting über GitHub steht jede Änderung im Verlauf (Commit). Dort „Revert“ wählen. [TODO: Schritte mit Screenshots, wenn der Live-Betrieb steht]
 9. **Backup herunterladen:** Technik führt `npm run backup` aus und erhält eine ZIP-Datei. Zum Wiederherstellen die ZIP im Projektordner entpacken. Das Gesamtrepository bei GitHub ist zusätzlich ein vollständiges Backup.
+
+## Treppe, Roboter-Blätter, Baustand
+- **Treppe (Startseite):** Seitentexte → Startseite → „Treppe“. Stufen (Titel, eine Zeile, optional Arbeitsbereiche) und Wettbewerbe (Name, ab Stufe, bis Stufe, Ligen). Nur echte Angaben, keine Erfolge erfinden.
+- **Roboter als Zeichnungsblatt:** Projekte → Roboter → „Zeichnungsblatt“. Revision, Jahr und Status (Im Bau, In Betrieb, Außer Dienst). Leere Felder erscheinen nicht.
+- **Datenblatt:** Projekte → Roboter → „Datenblatt“: beliebige Zeilen aus Bezeichnung und Wert (z. B. Antrieb, Sensoren, Sprache). Der Schalter „Datenblatt als Terminal“ wechselt zwischen dunklem Terminal-Feld und normaler Liste.
+- **Baustand:** Bereiche mit Prozentwert und Datum „Zuletzt aktualisiert“. Bitte das Datum bei jeder Änderung mitändern, sonst wirkt der Stand veraltet.
+- **Team:** Feld „Dabei seit (Jahr)“ ist freiwillig.
 
 ## Titel und Beschreibung (Meta-Lauf)
 Die Texte für Google und Link-Vorschauen müssen in die Seiten geschrieben werden: `npm run meta` (Technik, bei Hosting über GitHub automatisch (`.github/workflows/meta.yml`, ungetestet bis zum Live-Betrieb)). Bis dahin bleibt der alte Text.
