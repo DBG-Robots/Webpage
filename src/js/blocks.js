@@ -7,7 +7,7 @@ import { media } from './ui.js';
 import { stairs } from './path.js';
 
 // Links aus dem Admin: nur http(s), mailto, tel und Pfade auf der eigenen Seite (kein javascript: o. Ä.)
-const safeHref = (href) => (/^(https?:|mailto:|tel:|\/(?!\/)|#|\?)/i.test(String(href || '').trim()) ? String(href).trim() : null);
+const safeHref = (href) => (/^(https?:|mailto:|tel:|\/(?![\/\\])|#|\?)/i.test(String(href || '').trim()) ? String(href).trim() : null);
 
 const paragraphs = (text) => String(text).split(/\n{2,}/).map((p) => el('p', {}, [p]));
 
