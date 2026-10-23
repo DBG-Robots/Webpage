@@ -38,7 +38,7 @@
         "branches": [],
         "details": {
           "who": "[Vorschlag] Ab Klasse [TODO: 7 oder 8], für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
-          "doing": "[Vorschlag] Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der First Lego League an.",
+          "doing": "[Vorschlag] Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der First Lego League an. [Lehrkraft: Name nach Freigabe] begleitet dich.",
           "learn": "[TODO: Text vom Team]"
         }
       },
@@ -48,7 +48,7 @@
         "text": "Kurz und angeleitet: erste echte Bauteile, Löten, Code und CAD-Grundlagen.",
         "branches": [],
         "details": {
-          "who": "[TODO: Text vom Team]",
+          "who": "[Vorschlag] Für alle, die aus der LEGO-Gruppe weiter wollen. [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
           "doing": "[Vorschlag] Kurz und angeleitet steigst du von LEGO auf echte Roboter um. Ab hier bist du Teil des großen Teams.",
           "learn": "[Vorschlag] Echte Bauteile, Löten, Programmieren und die Grundlagen der Konstruktion am Computer (CAD)."
         }
@@ -63,7 +63,7 @@
           "Konstruktion (CAD)"
         ],
         "details": {
-          "who": "[TODO: Text vom Team]",
+          "who": "[Vorschlag] [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
           "doing": "[Vorschlag] Du arbeitest selbstständig in einem von drei Bereichen: Hardware und Elektronik, Software oder Konstruktion (CAD).",
           "learn": "[TODO: Text vom Team]"
         }
@@ -74,7 +74,7 @@
         "text": "Projektleitung und eigene Forschung, zum Beispiel im W-Seminar.",
         "branches": [],
         "details": {
-          "who": "[TODO: Text vom Team]",
+          "who": "[Vorschlag] [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
           "doing": "[Vorschlag] Du leitest das Projekt mit und forschst selbst, zum Beispiel in einem W-Seminar.",
           "learn": "[TODO: Text vom Team]"
         }
