@@ -26,8 +26,8 @@
         "text": "Einstieg ohne Vorwissen, zum Beispiel mit LEGO SPIKE.",
         "branches": [],
         "details": {
-          "who": "[TODO: Text vom Team]",
-          "doing": "[TODO: Text vom Team]",
+          "who": "[Vorschlag] Jüngere Schüler:innen. Vorwissen brauchst du nicht.",
+          "doing": "[Vorschlag] Du programmierst LEGO-Roboter, zum Beispiel mit LEGO SPIKE, und löst Aufgaben im Team.",
           "learn": "[TODO: Text vom Team]"
         }
       },
@@ -37,8 +37,8 @@
         "text": "Eine Stufe höher, weiter mit LEGO, das ganze Schuljahr.",
         "branches": [],
         "details": {
-          "who": "[TODO: Text vom Team]",
-          "doing": "[TODO: Text vom Team]",
+          "who": "[Vorschlag] Eine Stufe höher, für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
+          "doing": "[Vorschlag] Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der First Lego League an.",
           "learn": "[TODO: Text vom Team]"
         }
       },
@@ -49,8 +49,8 @@
         "branches": [],
         "details": {
           "who": "[TODO: Text vom Team]",
-          "doing": "[Vorschlag] Ab hier bist du Teil des großen Teams und arbeitest an echten Robotern mit.",
-          "learn": "[TODO: Text vom Team]"
+          "doing": "[Vorschlag] Kurz und angeleitet steigst du von LEGO auf echte Roboter um. Ab hier bist du Teil des großen Teams.",
+          "learn": "[Vorschlag] Echte Bauteile, Löten, Programmieren und die Grundlagen der Konstruktion am Computer (CAD)."
         }
       },
       {
@@ -64,7 +64,7 @@
         ],
         "details": {
           "who": "[TODO: Text vom Team]",
-          "doing": "[TODO: Text vom Team]",
+          "doing": "[Vorschlag] Du arbeitest selbstständig in einem von drei Bereichen: Hardware und Elektronik, Software oder Konstruktion (CAD).",
           "learn": "[TODO: Text vom Team]"
         }
       },
@@ -75,7 +75,7 @@
         "branches": [],
         "details": {
           "who": "[TODO: Text vom Team]",
-          "doing": "[TODO: Text vom Team]",
+          "doing": "[Vorschlag] Du leitest das Projekt mit und forschst selbst, zum Beispiel in einem W-Seminar.",
           "learn": "[TODO: Text vom Team]"
         }
       }
@@ -104,7 +104,7 @@
   },
   "about": {
     "heading": "Über uns",
-    "text": "[TODO: Text vom Team]"
+    "text": "[Vorschlag] Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO-Robotern und der First Lego League. 2024/25 sind wir zum ersten Mal beim RoboCup der German Open dabei und betreten damit ein neues Feld. Beim Ohm-Robotik-Bootcamp im Oktober 2024 bauen wir gemeinsam mit dem Physik-W-Seminar „Luft- und Raumfahrt“ einen Roboter auf Raspberry-Pi-Basis. Möglich macht das eine Spende der EduArt Robotik GmbH. Im März 2025 nehmen wir damit an der Rescue-Disziplin der Rapidly Manufactured Robot Challenge (RMRC) teil. Bei den German Open 2025 treten wir außerdem bei der Studica Smart Farming Challenge an und bauen dort einen zweiten Roboter, der uns weiter für Entwicklungsprojekte dient. Wir danken dem Förderverein des DBG und der Technischen Hochschule Nürnberg Georg Simon Ohm."
   },
   "projects": {
     "heading": "Projekte",
