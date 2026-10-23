@@ -26,8 +26,8 @@
         "text": "Einstieg ohne Vorwissen, zum Beispiel mit LEGO SPIKE.",
         "branches": [],
         "details": {
-          "who": "[Vorschlag] Jüngere Schüler:innen. Vorwissen brauchst du nicht.",
-          "doing": "[Vorschlag] Du programmierst LEGO-Roboter, zum Beispiel mit LEGO SPIKE, und löst Aufgaben im Team.",
+          "who": "[Vorschlag] Schüler:innen der 6. Klasse. Vorwissen brauchst du nicht.",
+          "doing": "[Vorschlag] Du programmierst LEGO-Roboter, zum Beispiel mit LEGO SPIKE, und löst Aufgaben im Team. [Lehrkraft] begleitet dich das ganze Schuljahr.",
           "learn": "[TODO: Text vom Team]"
         }
       },
@@ -37,7 +37,7 @@
         "text": "Eine Stufe höher, weiter mit LEGO, das ganze Schuljahr.",
         "branches": [],
         "details": {
-          "who": "[Vorschlag] Eine Stufe höher, für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
+          "who": "[Vorschlag] Ab Klasse [TODO: 7 oder 8], für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
           "doing": "[Vorschlag] Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der First Lego League an.",
           "learn": "[TODO: Text vom Team]"
         }
