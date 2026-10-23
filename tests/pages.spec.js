@@ -119,10 +119,10 @@ test('Blog: lange Wörter in Titel, Teaser, Termin und Baustein laufen nicht üb
 test('Mitmachen: Band, Treppe, Schritte, Fakten als Typenschild, Elternfragen aufklappbar', async ({ page }) => {
   await page.goto('/mitmachen/');
   await page.waitForSelector('.blocks');
-  await expect(page.locator('.blocks .stage')).toHaveCount(5);
+  await expect(page.locator('.blocks .plan-stage')).toHaveCount(5);
   await expect(page.locator('.blocks .step')).toHaveCount(0);
   await expect(page.locator('.page-grid h1')).toHaveText('Mitmachen');
-  await expect(page.locator('.blocks .stage').nth(2)).toContainText('RoboCup (RMRC, SML)');
+  await expect(page.locator('.blocks .plan-stage').nth(2)).toContainText('RoboCup (RMRC, SML)');
   await expect(page.locator('.blocks .process-steps li')).toHaveCount(3);
   await expect(page.locator('.blocks .facts.plate')).toBeVisible();
   const first = page.locator('.faq details').first();

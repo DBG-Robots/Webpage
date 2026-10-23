@@ -8,3 +8,7 @@ playwright-report/
 backup-*.zip
 docs/FRAGEN-AN-DIE-SCHULE.md
 .superpowers/
+
+# Demos werden aus dem Minigames-Repo geholt (npm run demos), nicht doppelt eingecheckt
+demos/pacman/
+demos/lidar-sim/

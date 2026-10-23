@@ -98,7 +98,7 @@ export function stagePlan(d, t) {
   const comps = clamp(d.competitions, d.steps.length);
   return el('ol', { class: 'stage-plan' }, d.steps.map((s, i) => {
     const [, dl] = panelContent(s, i + 1, comps, t);
-    return el('li', { class: 'stage', style: `--i: ${i + 1}` }, [
+    return el('li', { class: 'plan-stage', style: `--i: ${i + 1}` }, [
       el('div', { class: 'stage-head' }, [s.label ? el('span', { class: 'mono' }, [s.label]) : null, el('h3', {}, [s.title])].filter(Boolean)),
       el('div', { class: 'stage-body' }, [
         s.text ? el('p', { class: 'stage-text' }, [s.text]) : null,

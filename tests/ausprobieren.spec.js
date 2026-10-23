@@ -9,6 +9,7 @@ const withDemos = (page, data = demos) => page.route('**/demos/demos.json', (r) 
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 
 test('Übersicht ohne Demos: Leerzustand', async ({ page }) => {
+  await withDemos(page, { items: [] });
   await page.goto('/ausprobieren/');
   await page.waitForSelector('#page .empty');
   await expect(page.locator('.card')).toHaveCount(0);
@@ -88,4 +89,12 @@ test('Beispiel-Demo übernimmt das dunkle Theme und ist einzeln aufrufbar', asyn
   await page.goto('/demos/beispiel/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.getByRole('link', { name: /Zur Seite/ })).toHaveAttribute('href', '/ausprobieren/');
+});
+
+test('Rahmenseite: das Demo-Fenster füllt die Bühne (keine Kollision mit anderen Klassen)', async ({ page }) => {
+  await withDemos(page);
+  await page.goto('/ausprobieren/demo/?id=beispiel');
+  await page.waitForSelector('.stage iframe');
+  const [frame, stage] = await page.evaluate(() => [document.querySelector('.stage iframe').getBoundingClientRect().width, document.querySelector('.stage').getBoundingClientRect().width]);
+  expect(frame).toBeGreaterThan(stage * 0.95);
 });

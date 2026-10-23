@@ -1,0 +1,9 @@
+{
+  "hinweis": "Technik: Woher die Demos kommen. npm run demos holt den committeten Stand des Branches. Ordner unter demos/<id>/ werden dabei ersetzt. Pfad oder URL lässt sich mit der Umgebungsvariable MINIGAMES_REPO überschreiben.",
+  "repo": "git@github.com:Merlin2LmmL/Robotics-Minigames.git",
+  "branch": "main",
+  "items": [
+    { "id": "pacman", "from": "pacman", "exclude": [] },
+    { "id": "lidar-sim", "from": "lidar-sim", "exclude": ["tools"] }
+  ]
+}

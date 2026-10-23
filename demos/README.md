@@ -5,3 +5,10 @@
 - Eintrag in `demos/demos.json` (`items`): `id`, `visible`, `title`, `description`, `type` (`game` oder `simulation`), `difficulty` (`easy`, `medium`, `hard`), `image` (`src`, `alt`, `caption`), `path` (z. B. `/demos/<name>/`), `controls` (Steuerungshinweis). Im Admin unter „Ausprobieren“ pflegbar.
 - Level als `levels.json` im Demo-Ordner; pro Demo eine kurze README (Idee, Steuerung, Level hinzufügen).
 - `demos/beispiel/` ist nur zum Testen des Rahmens und steht nicht in `demos.json`.
+
+## Demos aus dem Minigames-Repo (automatisch)
+- Pac-Man und die LiDAR Sim kommen aus dem Repo `Robotics-Minigames`. Woher genau, steht in `demos/quellen.json` (Repo, Branch, Ordner, Ausschlüsse).
+- `npm run demos` holt den **committeten** Stand des Branches nach `demos/<id>/`. Halbfertige lokale Änderungen kommen nie mit. Für ein lokales Repo: `MINIGAMES_REPO=/pfad/zum/repo npm run demos`.
+- Die Ordner `demos/pacman/` und `demos/lidar-sim/` stehen in `.gitignore`: Der Code liegt nur im Minigames-Repo, der Upload auf den Schulserver holt ihn jedes Mal frisch. So kommen neue Commits automatisch mit.
+- Empfehlung: im Minigames-Repo einen Branch `live` anlegen und in `quellen.json` eintragen. Dann geht nur online, was bewusst nach `live` übernommen wird.
+- Neue Demo: in `quellen.json` eintragen. `npm run demos` legt sie in `demos.json` **versteckt** an; sichtbar wird sie erst, wenn im Admin Texte stehen und „Sichtbar“ angehakt ist.
