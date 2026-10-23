@@ -81,3 +81,6 @@ Feste Ablagepfade, Namensregeln und Formate: `assets/README.md`.
 
 ## Ausprobieren (Phase 7)
 `ausprobieren/index.html` (Übersicht, Filter nach Typ) und `ausprobieren/demo/index.html` (Rahmenseite, `?id=`), Renderer `src/js/ausprobieren.js`, Stil `src/css/ausprobieren.css` (nutzt Grundstile aus `projekte.css`). Daten: `demos/demos.json` (`{ items }`, im Admin pflegbar), Beschriftungen `content/de/ausprobieren-seite.json`, Route `routes.demo` in `site-config.json`. Die Demo läuft im `<iframe>`; Vollbild über die Fullscreen-API, auf dem iPhone als CSS-Vollbild mit Schließen-Knopf (Esc schließt ebenfalls). Konvention für neue Demos: `demos/README.md`. `demos/beispiel/` ist nur zum Testen des Rahmens und steht nicht in `demos.json`. Es gibt keine fertige Demo; die schreibt das Team.
+
+## Demos aus dem Minigames-Repo (Phase 8)
+`npm run demos` holt Pac-Man und LiDAR Sim (committeter Stand) aus dem Repo, das in `demos/quellen.json` steht, nach `demos/<id>/`. Diese Ordner sind gitignored; der spätere Upload muss vorher `npm run demos` ausführen. Lokales Repo: `MINIGAMES_REPO=/pfad npm run demos`. Details: `demos/README.md`.

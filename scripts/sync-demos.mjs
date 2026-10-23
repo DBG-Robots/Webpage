@@ -3,7 +3,7 @@
 // Quelle: lokaler Pfad (git archive) oder Git-URL (git clone --depth 1). Überschreiben mit MINIGAMES_REPO / MINIGAMES_BRANCH.
 // Aufruf: npm run demos   (optional: node scripts/sync-demos.mjs <projektordner>, für Tests)
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, relative, sep } from 'node:path';
 
@@ -36,7 +36,8 @@ try {
     const target = join(root, 'demos', item.id);
     const skip = (item.exclude || []).map((x) => join(from, x));
     rmSync(target, { recursive: true, force: true });
-    cpSync(from, target, { recursive: true, filter: (src) => !skip.some((x) => src === x || src.startsWith(x + sep)) });
+    // Symlinks werden nicht übernommen (sie könnten aus dem Demo-Ordner herauszeigen)
+    cpSync(from, target, { recursive: true, filter: (src) => !lstatSync(src).isSymbolicLink() && !skip.some((x) => src === x || src.startsWith(x + sep)) });
     // Neue Demo: versteckt anlegen, sichtbar erst nach Texten im Admin
     if (!list.items.some((d) => d.id === item.id)) {
       list.items.push({ id: item.id, visible: false, title: '[TODO: Titel]', description: '[TODO: Kurztext]', type: 'game', difficulty: null, image: { src: null, alt: '', caption: '[Platzhalter: Vorschaubild]' }, path: `/demos/${item.id}/`, controls: '[TODO: Steuerung]' });

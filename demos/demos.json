@@ -2,7 +2,7 @@
   "items": [
     {
       "id": "pacman",
-      "visible": true,
+      "visible": false,
       "title": "Programmable Pac-Man",
       "description": "Spiel Pac-Man selbst, schreib Regeln für ihn oder trainiere ein neuronales Netz, das für dich spielt.",
       "type": "game",
