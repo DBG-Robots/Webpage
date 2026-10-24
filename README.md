@@ -17,7 +17,7 @@ npm run serve      # Seite unter http://localhost:8080/
 Der Befehl `npm run demos` ist nur nötig, wenn du die Demos sehen willst. Er braucht Zugriff auf das Repo mit den Minigames. Liegt es bei dir schon lokal, geht es so: `MINIGAMES_REPO=/pfad/zum/repo npm run demos`.
 
 ### Inhalte bearbeiten
-1. `npm run serve` starten und `http://localhost:8080/admin/` öffnen (Chrome, Chromium oder Edge).
+1. `npm run serve` starten und `http://localhost:8080/admin/` öffnen. **Das geht nur in Chrome, Chromium oder Edge.** Firefox und Safari unterstützen den nötigen Dateizugriff nicht.
 2. „Work with Local Repository“ wählen und den Projektordner auswählen.
 3. Änderungen werden direkt in die Dateien geschrieben. Seite neu laden, fertig. Committet wird nichts automatisch.
 4. Seitentitel und Beschreibungen stehen fest im HTML. Nach einer Änderung in `content/de/meta.json` hilft `npm run meta`.
@@ -43,7 +43,13 @@ Unter Linux braucht WebKit Systempakete: `sudo npx playwright install-deps webki
 | **Mitmachen** `/mitmachen/` | Wie der Einstieg klappt, was man lernt, häufige Fragen und der Kontakt zur Anmeldung. | neue Mitglieder, Eltern |
 | **Kontakt** `/kontakt/` | E-Mail, Social Media und Links zu den wichtigsten Seiten. | alle |
 | **Impressum** und **Datenschutz** | Pflichtseiten, im Footer verlinkt. | alle |
+| **Projektdetail** `/projekte/projekt/?id=…` | Eine Seite pro Roboter mit Datenblatt, Baudokumentation und Stückliste. | andere Teams, Sponsoren |
+| **Beitrag** `/blog/beitrag/?id=…` | Ein einzelner Blogbeitrag. | alle |
+| **Demo-Rahmen** `/ausprobieren/demo/?id=…` | Rahmenseite einer einzelnen Demo mit Zurück-Knopf und Vollbild. | Neugierige |
 | **Weitere Textseiten** `/seite/?id=…` | Im Admin neu anlegbar, aus Bausteinen wie Text, Bild, Galerie, Button, Zitat. | je nach Inhalt |
+| **Fehlerseite** `/404.html` | Erscheint, wenn eine Adresse nicht existiert. | alle |
+| **Admin** `/admin/` | Bearbeitungsbereich für Inhalte, Bilder, Farben und Navigation. Nicht verlinkt, nur für das Team. | Redaktion und Technik |
+| **Styleguide** `/styleguide/` | Interne Kontrollseite mit Farben, Schriften und Bausteinen. Nicht verlinkt. | Team |
 
 ## Zielgruppen
 - **Eltern und neue Mitglieder:** Sie sollen sofort sehen, dass bei uns jede:r einsteigen kann, auch ohne Vorwissen und mit LEGO.
