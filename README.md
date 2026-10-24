@@ -1,7 +1,7 @@
 # DBG-Robots Website
 
 Website des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium. Reines HTML/CSS/JavaScript, **kein Build-Schritt**.
-Alle Regeln und Entscheidungen stehen in `CLAUDE.md`, der Arbeitsstand in `PROGRESS.md`.
+Regeln, Entscheidungen und Arbeitsstand liegen bewusst nur lokal beim Team (nicht im Repo, wegen Namen und Freigaben).
 
 ## Starten
 ```

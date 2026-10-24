@@ -12,3 +12,11 @@ docs/FRAGEN-AN-DIE-SCHULE.md
 # Demos werden aus dem Minigames-Repo geholt (npm run demos), nicht doppelt eingecheckt
 demos/pacman/
 demos/lidar-sim/
+
+# Interne Dokumente: enthalten Namen und Planung, nur lokal (Entscheidung des Projektleiters, 24.10.2026)
+CLAUDE.md
+PROGRESS.md
+docs/ENTSCHEIDUNGEN.md
+docs/FRAGEN-AN-HERRN-ROTH.md
+docs/FREIGABEN.md
+docs/superpowers/
