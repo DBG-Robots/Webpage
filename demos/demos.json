@@ -3,17 +3,17 @@
     {
       "id": "pacman",
       "visible": true,
-      "title": "Programmable Pac-Man",
+      "title": "Programmierbares Pac-Man Spiel",
       "description": "Spiel Pac-Man selbst, schreib Regeln für ihn oder trainiere ein neuronales Netz, das für dich spielt.",
       "type": "game",
       "difficulty": null,
-      "image": {
-        "src": null,
-        "alt": "",
-        "caption": "[Platzhalter: Vorschaubild Pac-Man]"
-      },
       "path": "/demos/pacman/",
-      "controls": "Pfeiltasten oder die Knöpfe auf dem Bildschirm."
+      "controls": "Pfeiltasten oder die Knöpfe auf dem Bildschirm.",
+      "image": {
+        "src": "/assets/img/pac-man.png",
+        "alt": "Die Pac-man Karte",
+        "caption": "[Platzhalter: Vorschaubild Pac-Man]"
+      }
     },
     {
       "id": "lidar-sim",
@@ -22,13 +22,13 @@
       "description": "Fahr einen Roboter mit LiDAR durch Labyrinthe, eine Schule und eine Lagerhalle und bau eigene Karten.",
       "type": "simulation",
       "difficulty": null,
+      "path": "/demos/lidar-sim/",
+      "controls": "W A S D oder Pfeiltasten: fahren und lenken.",
       "image": {
-        "src": null,
+        "src": "/assets/img/LiDAR.png",
         "alt": "",
         "caption": "[Platzhalter: Vorschaubild LiDAR Sim]"
-      },
-      "path": "/demos/lidar-sim/",
-      "controls": "W A S D oder Pfeiltasten: fahren und lenken."
+      }
     }
   ]
 }

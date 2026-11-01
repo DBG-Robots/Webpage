@@ -4,13 +4,46 @@
   "empty": "[Vorschlag] Hier stehen bald die Gesichter hinter den Robotern. Fotos und Namen erscheinen nur mit Einverständnis.",
   "free": "[Platzhalter: Foto und Vorname, nur mit Einverständnis]",
   "areas": [
-    { "id": "leitung", "title": "Projektleitung" },
-    { "id": "hardware", "title": "Hardware & Elektronik" },
-    { "id": "software", "title": "Software" },
-    { "id": "cad", "title": "Konstruktion (CAD)" },
-    { "id": "lego", "title": "LEGO-Robotik" }
+    {
+      "id": "leitung",
+      "title": "Projektleitung"
+    },
+    {
+      "id": "hardware",
+      "title": "Hardware & Elektronik"
+    },
+    {
+      "id": "software",
+      "title": "Software"
+    },
+    {
+      "id": "cad",
+      "title": "Konstruktion (CAD)"
+    },
+    {
+      "id": "lego",
+      "title": "LEGO-Robotik"
+    }
   ],
   "otherHeading": "Weitere",
-  "join": { "text": "[Vorschlag] Hier fehlt noch jemand. Vielleicht du.", "label": "Mitmachen", "href": "/mitmachen/" },
-  "members": []
+  "join": {
+    "text": "[Vorschlag] Hier fehlt noch jemand. Vielleicht du.",
+    "label": "Mitmachen",
+    "href": "/mitmachen/"
+  },
+  "members": [
+    {
+      "name": "Merlin",
+      "role": "Cheffe",
+      "since": "6",
+      "area": "leitung",
+      "consent": false,
+      "visible": true,
+      "image": {
+        "src": "/assets/img/Merlin.JPG",
+        "alt": "EIn Bild von Merlin",
+        "caption": "Merlin"
+      }
+    }
+  ]
 }

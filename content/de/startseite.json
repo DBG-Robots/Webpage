@@ -17,8 +17,8 @@
     }
   },
   "path": {
-    "heading": "[Vorschlag] Dein Weg bei uns",
-    "intro": "[Vorschlag] Du fängst ohne Vorwissen an und wächst Stufe für Stufe in echte Robotik hinein.",
+    "heading": "Dein Weg bei uns",
+    "intro": "Bei uns kann man ohne Vorwissen einsteigen und durch neue Erfahrungen hocharbeiten!",
     "steps": [
       {
         "label": "Stufe 1",
@@ -26,9 +26,9 @@
         "text": "Einstieg ohne Vorwissen, zum Beispiel mit LEGO SPIKE.",
         "branches": [],
         "details": {
-          "who": "[Vorschlag] Schüler:innen der 6. Klasse. Vorwissen brauchst du nicht.",
+          "who": "Für Schüler:innen ab der 6. Klasse ohne Vorkenntnisse",
           "doing": "[Vorschlag] Du programmierst LEGO-Roboter, zum Beispiel mit LEGO SPIKE, und löst Aufgaben im Team. [Lehrkraft] begleitet dich das ganze Schuljahr.",
-          "learn": "[TODO: Text vom Team]"
+          "learn": "Arbeiten mit der Lego Education Spike Reihe"
         }
       },
       {
@@ -45,12 +45,12 @@
       {
         "label": "Stufe 3",
         "title": "Übergang",
-        "text": "Kurz und angeleitet: erste echte Bauteile, Löten, Code und CAD-Grundlagen.",
+        "text": "Einführung zu echten Bauteilen, Löten, Coden, CAD-Grundlagen und 3d Druck",
         "branches": [],
         "details": {
           "who": "[Vorschlag] Für alle, die aus der LEGO-Gruppe weiter wollen. [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
           "doing": "[Vorschlag] Kurz und angeleitet steigst du von LEGO auf echte Roboter um. Ab hier bist du Teil des großen Teams.",
-          "learn": "[Vorschlag] Echte Bauteile, Löten, Programmieren und die Grundlagen der Konstruktion am Computer (CAD)."
+          "learn": "3d-Modellierung, 3d-Druck, Löten, Coden und Linux Nutzung"
         }
       },
       {
@@ -117,7 +117,7 @@
       "label": "Ausprobieren",
       "href": "/ausprobieren/"
     },
-    "sticker": null
+    "sticker": ""
   },
   "news": {
     "heading": "Neuigkeiten",
@@ -129,7 +129,7 @@
   },
   "sponsors": {
     "heading": "Sponsoren",
-    "text": "[TODO: Text vom Team]",
+    "text": "Hier könnt ihr Kontakt aufnehmen, wenn ihr uns unterstützen oder sponsoren wollt!",
     "button": {
       "label": "Kontakt aufnehmen",
       "href": "/kontakt/"
@@ -137,9 +137,9 @@
   },
   "join": {
     "heading": "Mitmachen",
-    "text": "[TODO: Text vom Team]",
-    "contactPerson": "[TODO: Ansprechperson]",
-    "course": "[TODO: Tag, Uhrzeit, Raum]",
+    "text": "[TODO]",
+    "contactPerson": "Herr Roth",
+    "course": "Jeden Freitag, ab 14 Uhr, N102",
     "button": {
       "label": "So kommst du dazu",
       "href": "/mitmachen/"

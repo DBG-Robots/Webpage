@@ -3,16 +3,16 @@
     {
       "id": "projekt-1",
       "visible": true,
-      "title": "[TODO: Name des Roboters]",
-      "teaser": "[TODO: Kurzbeschreibung]",
+      "title": "Lümmel Bot",
+      "teaser": "Der RMRC Roboter mit einer Federung",
       "image": {
         "src": null,
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
       "sheet": {
-        "rev": "[TODO]",
-        "year": "[TODO]",
+        "rev": "2026",
+        "year": "2024",
         "status": null
       },
       "specs": [
@@ -22,29 +22,29 @@
         },
         {
           "label": "Sensoren",
-          "value": "[TODO]"
+          "value": "LiDAR"
         },
         {
           "label": "Sprache",
-          "value": "[TODO]"
+          "value": "Deutsch"
         }
       ],
       "progress": {
         "items": [
           {
             "label": "Mechanik",
-            "percent": null
+            "percent": 80
           },
           {
             "label": "Elektronik",
-            "percent": null
+            "percent": 90
           },
           {
             "label": "Software",
-            "percent": null
+            "percent": 20
           }
         ],
-        "updated": null
+        "updated": "2026-10-31"
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
@@ -56,22 +56,22 @@
         "steps": [],
         "files": []
       },
-      "code": null
+      "code": ""
     },
     {
       "id": "projekt-2",
       "visible": true,
       "title": "[TODO: Name des Roboters]",
-      "teaser": "[TODO: Kurzbeschreibung]",
+      "teaser": "Der SML Roboter mit [Gestell]",
       "image": {
         "src": null,
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
       "sheet": {
-        "rev": "[TODO]",
-        "year": "[TODO]",
-        "status": null
+        "rev": "2026",
+        "year": "2026",
+        "status": "build"
       },
       "specs": [
         {
@@ -80,29 +80,29 @@
         },
         {
           "label": "Sensoren",
-          "value": "[TODO]"
+          "value": "LiDAR"
         },
         {
           "label": "Sprache",
-          "value": "[TODO]"
+          "value": "Deutsch und Englisch"
         }
       ],
       "progress": {
         "items": [
           {
             "label": "Mechanik",
-            "percent": null
+            "percent": 0
           },
           {
             "label": "Elektronik",
-            "percent": null
+            "percent": 0
           },
           {
             "label": "Software",
-            "percent": null
+            "percent": 0
           }
         ],
-        "updated": null
+        "updated": "2026-10-31"
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
@@ -114,7 +114,7 @@
         "steps": [],
         "files": []
       },
-      "code": null
+      "code": ""
     }
   ]
 }
