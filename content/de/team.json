@@ -1,6 +1,6 @@
 {
   "heading": "Team",
-  "intro": "[TODO: Text vom Team]",
+  "intro": "Wir haben ein kleines aber feines Team, aufgeteilt in verschiedene Gruppen.",
   "empty": "[Vorschlag] Hier stehen bald die Gesichter hinter den Robotern. Fotos und Namen erscheinen nur mit Einverständnis.",
   "free": "[Platzhalter: Foto und Vorname, nur mit Einverständnis]",
   "areas": [
@@ -27,7 +27,7 @@
   ],
   "otherHeading": "Weitere",
   "join": {
-    "text": "[Vorschlag] Hier fehlt noch jemand. Vielleicht du.",
+    "text": "Hier könntest auch du stehen!",
     "label": "Mitmachen",
     "href": "/mitmachen/"
   },
@@ -37,12 +37,25 @@
       "role": "Cheffe",
       "since": "6",
       "area": "leitung",
-      "consent": false,
+      "consent": true,
       "visible": true,
       "image": {
         "src": "/assets/img/Merlin.JPG",
         "alt": "EIn Bild von Merlin",
         "caption": "Merlin"
+      }
+    },
+    {
+      "name": "Clemens",
+      "role": "Nix",
+      "since": "3",
+      "area": "",
+      "consent": true,
+      "visible": true,
+      "image": {
+        "src": "/assets/img/Clemens.jpg",
+        "alt": "Ein Bild von Clemens",
+        "caption": "Clemens"
       }
     }
   ]

@@ -59,12 +59,12 @@
           "a": "[Vorschlag] Ja. In Stufe 1 und 2 die FIRST LEGO League (FLL), ab Stufe 3 den RoboCup in den Ligen RMRC und SML."
         },
         {
-          "q": "[Vorschlag] Wann und wo ist der Kurs?",
-          "a": "[TODO: Tag, Uhrzeit, Raum]"
+          "q": "Wann und wo ist der Kurs?",
+          "a": "Jeden Freitag, 13.55 bis 15.25 Uhr, N202"
         },
         {
-          "q": "[Vorschlag] Kostet das etwas?",
-          "a": "[TODO: Text vom Team]"
+          "q": "Kostet das etwas?",
+          "a": "Nein ;)"
         }
       ]
     },
