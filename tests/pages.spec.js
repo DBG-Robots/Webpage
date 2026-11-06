@@ -16,7 +16,7 @@ test('Textseiten: Mitmachen, Kontakt, Impressum, Datenschutz haben genau eine h1
 test('Mitmachen: Ansprechperson und Kurszeit kommen aus der Startseiten-Quelle', async ({ page }) => {
   await page.goto('/mitmachen/');
   await page.waitForSelector('.facts');
-  await expect(page.locator('.facts dd')).toHaveText(['Herr Roth', 'Freitags in der 8. und 9. Stunde (ab 13:55 Uhr), im ersten Stock. [TODO: Raumnummer]']);
+  await expect(page.locator('.facts dd')).toHaveText(['Herr Roth', 'Freitags in der 8. und 9. Stunde (ab 13:55 Uhr), Raum N102']);
 });
 
 test('Kontakt: ohne E-Mail Platzhalter, mit E-Mail mailto und Datenschutzhinweis', async ({ page }) => {

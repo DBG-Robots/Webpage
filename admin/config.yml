@@ -452,7 +452,7 @@ collections:
             name: "team"
             widget: object
             fields:
-              - { label: "Dabei seit", name: "since", widget: string, required: false, hint: "{year} wird durch das Jahr ersetzt." }
+              - { label: "Dabei seit", name: "since", widget: string, required: false, hint: "{year} wird durch die Angabe ersetzt, die beim Teammitglied steht (z. B. 2024 oder 3 Jahren)." }
           - label: "Nicht gefunden"
             name: "notFound"
             widget: object
@@ -512,7 +512,7 @@ collections:
             fields:
               - { label: "Name", name: name, widget: string }
               - { label: "Rolle", name: role, widget: string, required: false }
-              - { label: "Dabei seit (Jahr)", name: since, widget: string, required: false }
+              - { label: "Dabei seit (mit Einheit)", name: since, widget: string, required: false, hint: "Mit Einheit angeben, z. B. „2024“ (Jahr) oder „3 Jahren“. Auf der Seite steht dann „seit 2024“ bzw. „seit 3 Jahren“.", pattern: ["^(\\d{4}|\\d{1,2} (Jahr|Jahren|Monat|Monaten))$", "Bitte mit Einheit, z. B. 2024 oder 3 Jahren."] }
               - { label: "Bereich (Kennung)", name: area, widget: string, required: false, hint: "Kennung aus „Bereiche“, z. B. software. Leer = unter „Weitere“." }
               - { label: "Einverständnis liegt vor", name: consent, widget: boolean, default: false, hint: "Ohne Haken erscheint die Person nicht auf der Seite." }
               - { label: "Sichtbar", name: visible, widget: boolean, default: true }
