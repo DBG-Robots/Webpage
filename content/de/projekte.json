@@ -1,10 +1,10 @@
 {
   "items": [
     {
-      "id": "projekt-1",
+      "id": "luemmelbot",
       "visible": true,
-      "title": "[TODO: Name des Roboters]",
-      "teaser": "[TODO: Kurzbeschreibung]",
+      "title": "LümmelBot",
+      "teaser": "Unser aktueller Roboter für den RMRC. Er fährt und ist schon bei einem Wettbewerb angetreten, ist aber noch lange nicht fertig.",
       "image": {
         "src": null,
         "alt": "",
@@ -12,8 +12,8 @@
       },
       "sheet": {
         "rev": "[TODO]",
-        "year": "[TODO]",
-        "status": null
+        "year": "2026",
+        "status": "build"
       },
       "specs": [
         {
@@ -22,11 +22,11 @@
         },
         {
           "label": "Sensoren",
-          "value": "[TODO]"
+          "value": "LiDAR (noch nicht verbaut)"
         },
         {
-          "label": "Sprache",
-          "value": "[TODO]"
+          "label": "Software",
+          "value": "ROS, Python und C++"
         }
       ],
       "progress": {
@@ -48,7 +48,7 @@
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
-      "build": "[TODO: Text vom Team]",
+      "build": "Noch offen: LiDAR, Adapterplatine (bis dahin mit Jumperkabeln gelöst), Batteriehalterungen und eine Metall-Grundplatte.",
       "gallery": [],
       "docs": {
         "intro": "[TODO: Text vom Team]",
@@ -59,10 +59,10 @@
       "code": null
     },
     {
-      "id": "projekt-2",
+      "id": "rockbot",
       "visible": true,
-      "title": "[TODO: Name des Roboters]",
-      "teaser": "[TODO: Kurzbeschreibung]",
+      "title": "RockBot",
+      "teaser": "Mars-ähnlicher Roboter mit Rocker-Bogie-Fahrwerk, gebaut von Ende 2025 bis Anfang 2026. Nicht mehr einsatzfähig.",
       "image": {
         "src": null,
         "alt": "",
@@ -70,8 +70,8 @@
       },
       "sheet": {
         "rev": "[TODO]",
-        "year": "[TODO]",
-        "status": null
+        "year": "2025",
+        "status": "retired"
       },
       "specs": [
         {
@@ -83,25 +83,57 @@
           "value": "[TODO]"
         },
         {
-          "label": "Sprache",
-          "value": "[TODO]"
+          "label": "Software",
+          "value": "ROS, Python und C++"
         }
       ],
       "progress": {
-        "items": [
-          {
-            "label": "Mechanik",
-            "percent": null
-          },
-          {
-            "label": "Elektronik",
-            "percent": null
-          },
-          {
-            "label": "Software",
-            "percent": null
-          }
-        ],
+        "items": [],
+        "updated": null
+      },
+      "terminal": true,
+      "goal": "[TODO: Text vom Team]",
+      "build": "[TODO: Text vom Team]",
+      "gallery": [],
+      "docs": {
+        "intro": "[TODO: Text vom Team]",
+        "parts": [],
+        "steps": [],
+        "files": []
+      },
+      "code": null
+    },
+    {
+      "id": "schrottbot",
+      "visible": true,
+      "title": "SchrottBot",
+      "teaser": "Unser erster Roboter. Nicht mehr einsatzfähig.",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": "[Foto: Roboter]"
+      },
+      "sheet": {
+        "rev": "[TODO]",
+        "year": "[TODO]",
+        "status": "retired"
+      },
+      "specs": [
+        {
+          "label": "Antrieb",
+          "value": "[TODO]"
+        },
+        {
+          "label": "Sensoren",
+          "value": "[TODO]"
+        },
+        {
+          "label": "Software",
+          "value": "ROS, Python und C++"
+        }
+      ],
+      "progress": {
+        "items": [],
         "updated": null
       },
       "terminal": true,

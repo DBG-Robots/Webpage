@@ -11,7 +11,12 @@ media_folder: assets/img
 media_libraries:
   default:
     config:
-      max_file_size: 1500000   # 1,5 MB; größere Bilder vorher verkleinern (assets/README.md)
+      max_file_size: 20000000  # 20 MB Eingabe; Fotos werden beim Hochladen automatisch verkleinert (siehe transformations)
+      transformations:
+        raster_image:          # JPG/PNG werden beim Upload zu WebP, höchstens 1600 px breit
+          format: webp
+          quality: 82
+          width: 1600
 public_folder: /assets/img
 site_url: /
 display_url: /

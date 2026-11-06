@@ -8,14 +8,14 @@
     "favicon": null,
     "ogImage": null
   },
-  "preset": "cyan",
-  "presets": [
-    "cyan",
-    "orange",
-    "gelb"
+  "preset": "orange",
+  "contactEmail": "ortnermerlin@gmail.com",
+  "social": [
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/dbg_robots"
+    }
   ],
-  "contactEmail": null,
-  "social": [],
   "navigation": [
     {
       "id": "team",
@@ -60,10 +60,6 @@
       "visible": true
     }
   ],
-  "sponsorButton": {
-    "href": "/sponsoren/",
-    "visible": true
-  },
   "footerLinks": [
     {
       "id": "impressum",
@@ -112,6 +108,42 @@
       "visible": true
     }
   ],
+  "stats": [
+    {
+      "id": "mitglieder",
+      "label": "Mitglieder",
+      "value": "19"
+    },
+    {
+      "id": "wettbewerbe",
+      "label": "Wettbewerbe und Bootcamps",
+      "value": "4"
+    },
+    {
+      "id": "jahre",
+      "label": "Jahre LEGO-Robotik",
+      "value": "20"
+    },
+    {
+      "id": "jahre-werkstatt",
+      "label": "Jahre Robotik-Werkstatt",
+      "value": "2"
+    }
+  ],
+  "playful": {
+    "animations": true,
+    "stickers": true,
+    "easterEggs": false
+  },
+  "presets": [
+    "cyan",
+    "orange",
+    "gelb"
+  ],
+  "sponsorButton": {
+    "href": "/sponsoren/",
+    "visible": true
+  },
   "routes": {
     "project": "/projekte/projekt/?id={id}",
     "post": "/blog/beitrag/?id={id}",
@@ -120,27 +152,5 @@
     "blog": "/blog/",
     "demo": "/ausprobieren/demo/?id={id}",
     "ausprobieren": "/ausprobieren/"
-  },
-  "stats": [
-    {
-      "id": "mitglieder",
-      "label": "Mitglieder",
-      "value": null
-    },
-    {
-      "id": "wettbewerbe",
-      "label": "Wettbewerbe",
-      "value": null
-    },
-    {
-      "id": "jahre",
-      "label": "Jahre aktiv",
-      "value": null
-    }
-  ],
-  "playful": {
-    "animations": true,
-    "stickers": true,
-    "easterEggs": false
   }
 }

@@ -23,10 +23,10 @@ test('Ausgeblendete und umsortierte Abschnitte folgen der Config', async ({ page
   expect(ids).toEqual(['join', 'hero', 'about']);
 });
 
-test('Texte und Zahlen sind Platzhalter, nichts Erfundenes', async ({ page }) => {
+test('Kennzahlen kommen aus den Einstellungen, keine Sticker ohne Eintrag', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('#about');
-  await expect(page.locator('.datasheet dd')).toHaveText(['[TODO]', '[TODO]', '[TODO]']);
+  await expect(page.locator('.datasheet dd')).toHaveText(['19', '4', '20', '2']);
   await expect(page.locator('#hero h1')).toHaveText('Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium');
   await expect(page.locator('.sticker')).toHaveCount(0);
 });
@@ -125,7 +125,7 @@ test('Treppe ohne Wettbewerbe und mit langen Titeln läuft nicht über', async (
 test('Projekte als Zeichnungsblätter, Hero führt zu Mitmachen', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('#projects');
-  await expect(page.locator('#projects .sheet-no').first()).toHaveText('Blatt 1 / 2');
+  await expect(page.locator('#projects .sheet-no').first()).toHaveText('Blatt 1 / 3');
   await expect(page.locator('#projects .titleblock').first()).toContainText('Rev.');
   await expect(page.locator('#projects .terminal')).toHaveCount(0);
   await expect(page.locator('#hero a.btn-ghost')).toHaveAttribute('href', '/mitmachen/');

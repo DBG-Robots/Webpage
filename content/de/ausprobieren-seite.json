@@ -1,7 +1,8 @@
 {
   "heading": "Ausprobieren",
-  "intro": "[TODO: Text vom Team]",
+  "intro": "Hier findest du ein paar Spiele und Simulationen zum Ausprobieren.",
   "empty": "[Vorschlag] Noch keine Demos. Sie erscheinen hier, sobald die ersten fertig sind.",
+  "slot": "[Platzhalter] Steckplatz frei",
   "filterLabel": "Filter",
   "filterAll": "Alle",
   "types": {
@@ -15,7 +16,6 @@
     "hard": "schwer"
   },
   "more": "Ausprobieren",
-  "slot": "[Platzhalter] Steckplatz frei",
   "detail": {
     "breadcrumb": "Ausprobieren",
     "notFound": "Diese Demo gibt es nicht (mehr).",

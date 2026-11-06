@@ -16,11 +16,14 @@ test('Textseiten: Mitmachen, Kontakt, Impressum, Datenschutz haben genau eine h1
 test('Mitmachen: Ansprechperson und Kurszeit kommen aus der Startseiten-Quelle', async ({ page }) => {
   await page.goto('/mitmachen/');
   await page.waitForSelector('.facts');
-  await expect(page.locator('.facts dd')).toHaveText(['[TODO: Ansprechperson]', '[TODO: Tag, Uhrzeit, Raum]']);
+  await expect(page.locator('.facts dd')).toHaveText(['Herr Roth', 'Freitags in der 8. und 9. Stunde (ab 13:55 Uhr), im ersten Stock. [TODO: Raumnummer]']);
 });
 
 test('Kontakt: ohne E-Mail Platzhalter, mit E-Mail mailto und Datenschutzhinweis', async ({ page }) => {
   await page.goto('/kontakt/');
+  await page.waitForSelector('.blocks');
+  await route(page, '**/site-config.json', { ...config, contactEmail: null, social: [] });
+  await page.reload();
   await page.waitForSelector('.blocks');
   await expect(page.locator('.blocks a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.locator('.blocks')).toContainText('[TODO: Kontakt-E-Mail]');
@@ -59,10 +62,14 @@ test('Baukasten: neue Seite aus Bausteinen, unbekannte Seite zeigt Hinweis', asy
 
 test('Team: ohne Einträge Leerzustand, nur Mitglieder mit Einverständnis erscheinen', async ({ page }) => {
   await page.goto('/team/');
+  await page.waitForSelector('.members');
+  await expect(page.locator('.members > li')).toHaveCount(3);
+  await expect(page.locator('.team-join a.btn')).toHaveAttribute('href', '/mitmachen/');
+  await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: [] });
+  await page.reload();
   await page.waitForSelector('.empty');
   await expect(page.locator('.members')).toHaveCount(0);
   await expect(page.locator('.members-free .free-sheet')).toHaveCount(3);
-  await expect(page.locator('.team-join a.btn')).toHaveAttribute('href', '/mitmachen/');
   await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: [
     { name: 'Test A', role: 'Rolle', since: '2024', consent: true, image: { src: null, caption: '[Foto]' } }, { name: 'Test D', consent: true }, { name: 'Test B', consent: false }, { name: 'Test C' }] });
   await page.reload();

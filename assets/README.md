@@ -14,5 +14,7 @@ Feste Pfade, damit Redaktion und Admin immer wissen, wohin etwas gehört. In den
 
 `<projekt-id>` ist die `id` aus `content/de/projekte.json`, `<beitrag-id>` die `id` aus `content/de/blog.json`.
 
+**Automatische Verkleinerung:** Bilder, die im Admin hochgeladen werden, wandelt der Admin selbst in WebP um (höchstens 1600 px breit). Wer Dateien direkt ins Repo legt, verkleinert sie vorher selbst.
+
 **Formate:** Fotos als WebP (Breite höchstens 1600 px, Ziel unter 300 KB), Logos als SVG, sonst PNG. Dokumente als PDF. Kein Schullogo und keine Rohbilder ablegen (siehe `.gitignore` und Pre-Commit-Hook).
 **Alt-Text** gehört zu jedem Bild in die JSON (`alt`), Beschriftung in `caption`.
