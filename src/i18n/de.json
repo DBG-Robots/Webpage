@@ -43,7 +43,13 @@
     "updated": "zuletzt",
     "percent": "{n} Prozent",
     "percentShort": "{n} %",
-    "unknown": "[TODO]"
+    "unknown": "[TODO]",
+    "operational": "Einsatzfähig",
+    "operationalWords": {
+      "yes": "ja",
+      "partial": "eingeschränkt",
+      "no": "nein"
+    }
   },
   "team": {
     "since": "seit {year}"

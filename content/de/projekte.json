@@ -44,7 +44,8 @@
             "percent": null
           }
         ],
-        "updated": null
+        "updated": null,
+        "operational": "yes"
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
@@ -89,7 +90,8 @@
       ],
       "progress": {
         "items": [],
-        "updated": null
+        "updated": null,
+        "operational": "no"
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
@@ -134,7 +136,8 @@
       ],
       "progress": {
         "items": [],
-        "updated": null
+        "updated": null,
+        "operational": "no"
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",

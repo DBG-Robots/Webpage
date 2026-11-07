@@ -49,10 +49,12 @@ export function datasheet(p, t) {
   const s = t.sheet;
   const specs = (p.specs || []).filter((x) => x.label);
   const prog = (p.progress?.items || []).filter((x) => x.label);
-  if (!specs.length && !prog.length) return null;
   const val = (v) => (v === null || v === undefined || v === '' ? s.unknown : String(v));
   const pct = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : null);
   const pctText = (n) => (pct(n) === null ? s.unknown : fill(s.percent, { n: pct(n) }));
+  const opKey = p.progress?.operational;
+  const opRow = opKey ? [s.operational, s.operationalWords?.[opKey] || opKey] : null;
+  if (!specs.length && !prog.length && !opRow) return null;
   const status = p.sheet?.status ? s.statusWords?.[p.sheet.status] || p.sheet.status : null;
   const rows = [...specs.map((x) => [x.label, val(x.value)]), ...(status ? [[s.status, status]] : [])];
   const progRows = prog.map((x) => [x.label, pctText(x.percent), pct(x.percent)]);
@@ -62,21 +64,21 @@ export function datasheet(p, t) {
     const pair = ([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', { class: 'mono' }, [v])]);
     return el('div', { class: 'specs-list' }, [
       el('dl', {}, rows.map(pair)),
-      prog.length ? el('h3', {}, [s.progress]) : null,
-      prog.length ? el('dl', {}, [...progRows.map(pair), pair(updated)]) : null,
+      prog.length || opRow ? el('h3', {}, [s.progress]) : null,
+      prog.length || opRow ? el('dl', {}, [...progRows.map(pair), ...(opRow ? [pair(opRow)] : []), ...(updated ? [pair(updated)] : [])]) : null,
     ].filter(Boolean));
   }
 
   const bar = (n) => { const f = n === null ? 0 : Math.round(n / 10); return '█'.repeat(f) + '░'.repeat(10 - f); };
-  const width = Math.max(...[...rows, ...progRows, ...(updated ? [updated] : [])].map(([k]) => k.length)) + 2;
+  const width = Math.max(...[...rows, ...progRows, ...(opRow ? [opRow] : []), ...(updated ? [updated] : [])].map(([k]) => k.length)) + 2;
   const line = (k, v, cls = '') => el('div', { class: `tl ${cls}`.trim() }, [el('span', { class: 'k' }, [k]), el('span', { class: 'v' }, [v])]);
   const lines = [
     line('>', p.title, 'prompt'),
     ...rows.map(([k, v]) => line(k, v)),
-    ...(prog.length ? [line(s.progress, '', 'head'), ...progRows.map(([k, , n]) => line(k, `${bar(n)} ${n === null ? s.unknown : fill(s.percentShort, { n })}`)), line(...updated)] : []),
+    ...(prog.length || opRow ? [line(s.progress, '', 'head'), ...progRows.map(([k, , n]) => line(k, `${bar(n)} ${n === null ? s.unknown : fill(s.percentShort, { n })}`)), ...(opRow ? [line(...opRow)] : []), ...(updated ? [line(...updated)] : [])] : []),
     el('div', { class: 'tl prompt' }, [el('span', { class: 'k' }, ['>']), el('span', { class: 'cur' })]),
   ];
-  const sr = el('dl', { class: 'sr-only' }, [...rows, ...progRows, ...(updated ? [updated] : [])].map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
+  const sr = el('dl', { class: 'sr-only' }, [...rows, ...progRows, ...(opRow ? [opRow] : []), ...(updated ? [updated] : [])].map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
   const box = el('div', { class: 'terminal', role: 'group', 'aria-label': s.datasheet }, [
     el('div', { class: 'term-lines', 'aria-hidden': 'true', style: `--k: ${width}ch` }, lines), sr,
   ]);

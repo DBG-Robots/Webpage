@@ -66,9 +66,9 @@
       "consent": true,
       "visible": true,
       "image": {
-        "src": "/assets/img/team/clemens.webp",
-        "alt": "Foto von Clemens",
-        "caption": "Clemens"
+        "src": null,
+        "alt": "",
+        "caption": ""
       }
     }
   ]

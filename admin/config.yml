@@ -445,6 +445,14 @@ collections:
               - { label: "Datenblatt", name: "datasheet", widget: string, required: false }
               - { label: "Baustand", name: "progress", widget: string, required: false }
               - { label: "Zuletzt", name: "updated", widget: string, required: false }
+              - { label: "Einsatzfähig (Beschriftung)", name: "operational", widget: string, required: false }
+              - label: "Einsatzfähig (Wörter)"
+                name: "operationalWords"
+                widget: object
+                fields:
+                  - { label: "Ja", name: "yes", widget: string, required: false }
+                  - { label: "Eingeschränkt", name: "partial", widget: string, required: false }
+                  - { label: "Nein", name: "no", widget: string, required: false }
               - { label: "Prozent (für Screenreader)", name: "percent", widget: string, required: false }
               - { label: "Prozent (kurz, im Terminal)", name: "percentShort", widget: string, required: false }
               - { label: "Wert fehlt", name: "unknown", widget: string, required: false }
@@ -590,6 +598,7 @@ collections:
                       fields:
                         - { label: "Bereich", name: "label", widget: string }
                         - { label: "Fertig in Prozent", name: "percent", widget: number, value_type: int, min: 0, max: 100, required: false }
+                    - { label: "Einsatzfähig", name: "operational", widget: select, required: false, options: [{ label: "Ja", value: "yes" }, { label: "Eingeschränkt", value: "partial" }, { label: "Nein", value: "no" }], hint: "Erscheint nur auf der Detailseite des Roboters im Datenblatt. Leer = keine Angabe." }
                     - { label: "Zuletzt aktualisiert", name: "updated", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Bitte bei jeder Änderung am Baustand mitändern." }
                 - { label: "Datenblatt als Terminal", name: "terminal", widget: boolean, default: true, hint: "An: dunkles Terminal-Feld. Aus: normale Liste." }
                 - { label: "Ziel", name: "goal", widget: string, required: false }
