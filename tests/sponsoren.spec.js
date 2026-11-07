@@ -14,6 +14,7 @@ test('Seite zeigt Warum, Angebot, Ablauf und Kontakt, ohne Pakete und Preise', a
 });
 
 test('Ohne Kontakt-E-Mail: Platzhalter statt totem Link', async ({ page }) => {
+  await withConfig(page, { contactEmail: '' });
   await page.goto('/sponsoren/');
   await page.waitForSelector('.contact-card');
   await expect(page.locator('.contact-card .mail')).toHaveText('[TODO: Kontakt-E-Mail]');
@@ -50,13 +51,13 @@ test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Team auf einen Blick (kein
   await page.goto('/sponsoren/');
   await page.waitForSelector('.sp-band');
   await expect(page.locator('.sp-band .contact-card')).toBeVisible();
-  await expect(page.locator('.sp-robots .sheet')).toHaveCount(2);
+  await expect(page.locator('.sp-robots .sheet')).toHaveCount(3);
   await expect(page.locator('.sp-robots .bars dl div').first()).toContainText('[TODO]');
   await expect(page.locator('#sp-path .step')).toHaveCount(0);
   await expect(page.locator('#sp-path .summary')).toContainText('RoboCup (RMRC, SML)');
   await expect(page.locator('#sp-path .summary')).toContainText('Konstruktion (CAD)');
   await expect(page.locator('.process-steps')).toHaveCount(0);
-  await expect(page.locator('.wall .free a')).toHaveAttribute('href', '#contact');
+  await expect(page.locator('.wall .free a')).toHaveAttribute('href', /^(#contact|mailto:)/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 

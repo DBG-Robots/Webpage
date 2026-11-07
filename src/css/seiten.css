@@ -8,7 +8,7 @@
 .blocks h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: var(--space-6) 0 var(--space-3); overflow-wrap: anywhere; }
 .blocks > h2:first-child { margin-top: 0; }
 .blocks p { margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
-.blocks hr { border: 0; border-top: 1px dashed var(--line); margin: var(--space-5) 0; }
+.blocks hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
 .blocks blockquote { margin: var(--space-4) 0; padding-left: var(--space-3); border-left: 4px solid var(--primary); }
 .blocks blockquote footer { color: var(--muted); font-size: .875rem; }
 .blocks figure { margin: var(--space-4) 0; }
@@ -16,7 +16,7 @@
 .blocks figcaption.mono { font-size: .875rem; color: var(--muted); margin-top: var(--space-1); }
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 .facts { display: grid; gap: var(--space-2); margin: var(--space-4) 0; }
-.facts div { display: grid; gap: 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px dashed var(--line); }
+.facts div { display: grid; gap: 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
 @media (min-width: 40rem) { .facts div { grid-template-columns: minmax(8rem, auto) 1fr; } }
 .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
 .contact-plate { margin: var(--space-4) 0; }

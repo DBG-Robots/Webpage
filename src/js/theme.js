@@ -25,20 +25,23 @@ export function applyConfig(config) {
   root.dataset.easter = playful.easterEggs ? 'on' : 'off';
 }
 
+// Schieber Hell/Dunkel. Ohne gespeicherte Wahl zeigt er die Systemeinstellung; ein Klick speichert Hell oder Dunkel.
+const SUN = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
 export function createThemeSwitch(t) {
-  const group = document.createElement('div');
-  group.className = 'theme-switch';
-  group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', t.themeLabel);
-  const modes = [['system', t.themeSystem], ['light', t.themeLight], ['dark', t.themeDark]];
-  const buttons = modes.map(([mode, label]) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.textContent = label; b.dataset.mode = mode;
-    b.addEventListener('click', () => { setTheme(mode); sync(); });
-    return b;
-  });
-  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === stored())));
-  group.append(...buttons);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-switch';
+  btn.setAttribute('role', 'switch');
+  btn.setAttribute('aria-label', t.themeDark);
+  btn.innerHTML = `<span class="thumb">${SUN}${MOON}</span>`;
+  const isDark = () => {
+    const mode = stored();
+    return mode === 'system' ? matchMedia('(prefers-color-scheme: dark)').matches : mode === 'dark';
+  };
+  const sync = () => btn.setAttribute('aria-checked', String(isDark()));
+  btn.addEventListener('click', () => { setTheme(isDark() ? 'light' : 'dark'); sync(); });
   sync();
-  return group;
+  return btn;
 }

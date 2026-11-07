@@ -5,36 +5,37 @@ async function openMenu(page) {
   const toggle = page.locator('.nav-toggle');
   if (await toggle.isVisible()) await toggle.click();
 }
-const pick = async (page, mode) => { await openMenu(page); await page.locator(`.theme-switch [data-mode="${mode}"]`).click(); };
+const flip = async (page) => { await openMenu(page); await page.locator('.theme-switch').click(); };
 
 test('Dunkel folgt der Systemeinstellung', async ({ browser }) => {
   const ctx = await browser.newContext({ colorScheme: 'dark' });
   const page = await ctx.newPage();
   await page.goto('/');
-  expect(await bodyBg(page)).toBe('rgb(15, 20, 25)');
+  expect(await bodyBg(page)).toBe('rgb(19, 21, 19)');
   await ctx.close();
 });
 
-test('Schalter: Hell/Dunkel/System, Wahl bleibt nach dem Neuladen', async ({ page }) => {
+test('Schieber: Hell/Dunkel, Wahl bleibt nach dem Neuladen', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const light = await bodyBg(page);
-  await pick(page, 'dark');
-  expect(await bodyBg(page)).toBe('rgb(15, 20, 25)');
+  await flip(page);
+  expect(await bodyBg(page)).toBe('rgb(19, 21, 19)');
+  await expect(page.locator('.theme-switch')).toHaveAttribute('aria-checked', 'true');
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
-  expect(await bodyBg(page)).toBe('rgb(15, 20, 25)');
-  await pick(page, 'system');
+  expect(await bodyBg(page)).toBe('rgb(19, 21, 19)');
+  await flip(page);
   expect(await bodyBg(page)).toBe(light);
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
 });
 
 test('Explizit Hell gewinnt gegen ein dunkles System', async ({ browser }) => {
   const ctx = await browser.newContext({ colorScheme: 'dark' });
   const page = await ctx.newPage();
   await page.goto('/');
-  await pick(page, 'light');
-  expect(await bodyBg(page)).toBe('rgb(246, 247, 248)');
+  await flip(page);
+  expect(await bodyBg(page)).toBe('rgb(237, 238, 234)');
   await ctx.close();
 });
 

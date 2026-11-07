@@ -25,10 +25,10 @@
 
 /* Über uns: Text links, Typenschild rechts */
 .about-grid { display: grid; gap: var(--space-5); }
-.datasheet { margin: 0; align-self: start; padding: var(--space-4); background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.datasheet { margin: 0; align-self: start; padding: var(--space-4); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .datasheet div { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0; }
 .datasheet dt { color: var(--muted); font-size: .9375rem; }
-.datasheet .leader { flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); min-width: 1rem; }
+.datasheet .leader { flex: 1; border-bottom: 1px solid var(--line); transform: translateY(-4px); min-width: 1rem; }
 .datasheet dd { margin: 0; font-weight: 600; }
 
 /* Projekte: Zeichnungsblätter, das erste breit */
@@ -39,10 +39,9 @@
 .path, .news, .join { background: var(--card); }
 .path, .news { border-bottom: 1px solid var(--line); }
 
-/* Ausprobieren: leicht gekippte Karte auf Raster */
-.try { background-color: var(--primary-soft); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; overflow: hidden; }
-.try-card { position: relative; max-width: 34rem; padding: var(--space-5) var(--space-4); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; transform: rotate(-1deg); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
-.try-card:hover { transform: rotate(0deg) translateY(-2px); }
+/* Ausprobieren */
+.try { background-color: var(--primary-soft); overflow: hidden; }
+.try-card { position: relative; max-width: 34rem; padding: var(--space-5) var(--space-4); background: var(--card); border: 1px solid var(--ink); border-radius: 8px; }
 .try-card .sticker { position: absolute; top: calc(var(--space-3) * -1); right: var(--space-3); }
 
 /* Neuigkeiten und Termine */
@@ -62,7 +61,7 @@
 /* Mitmachen */
 .join h2 { font-size: clamp(2rem, 5vw, 3rem); }
 .facts { margin: var(--space-4) 0; display: grid; gap: var(--space-2); max-width: 36rem; }
-.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px dashed var(--line); }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-top: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 

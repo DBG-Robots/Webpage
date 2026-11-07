@@ -32,7 +32,7 @@ img { max-width: 100%; height: auto; }
 site-header { display: block; min-height: var(--header-h); border-bottom: 1px solid var(--line); background: var(--card); }
 .header-inner { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-3); min-height: calc(var(--header-h) - 1px); display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .wordmark { font-family: var(--font-head); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
-.nav-toggle { font: inherit; padding: var(--space-2) var(--space-3); background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.nav-toggle { font: inherit; padding: var(--space-2) var(--space-3); background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .nav-list { display: none; list-style: none; margin: 0; padding: 0 0 var(--space-3); width: 100%; flex-direction: column; gap: var(--space-1); }
 .nav-list[data-open="true"] { display: flex; }
 .nav-list a { display: block; padding: var(--space-2) 0; color: var(--ink); text-decoration: none; }

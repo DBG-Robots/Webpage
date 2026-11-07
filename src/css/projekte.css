@@ -8,7 +8,7 @@
 .detail-body { display: grid; gap: var(--space-3); padding-bottom: var(--space-3); }
 .detail-sheet .tb-name { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
 .specs-list dl { margin: 0; }
-.specs-list dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px dashed var(--line); }
+.specs-list dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .specs-list dt { color: var(--muted); }
 .specs-list dd { margin: 0; overflow-wrap: anywhere; }
 .specs-list h3 { margin: var(--space-4) 0 var(--space-1); font-size: 1.125rem; }
@@ -17,7 +17,7 @@
 .crumbs { font-size: .875rem; color: var(--muted); margin-bottom: var(--space-3); }
 .crumbs a { color: var(--link); display: inline-block; padding: var(--space-1) 0; }
 .detail-grid { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
-.block { padding: var(--space-4) 0; border-top: 1px dashed var(--line); }
+.block { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
 .block h2 { font-size: 1.5rem; }
 .block h3 { font-size: 1.125rem; margin: var(--space-4) 0 var(--space-2); }
 .block p { margin: 0; }

@@ -10,12 +10,12 @@
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 1 / 1); object-fit: cover; }
 .tb-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); margin: 0; padding: var(--space-1) var(--sheet-pad); border-top: 1px solid var(--ink); font-size: .8125rem; color: var(--muted); }
 /* Jede dritte Karte leicht gedreht, wie ein schief hingelegtes Blatt (aus mit Schalter „Animationen“) */
-.member:nth-child(3n) { transform: rotate(1.5deg); }
+
 :root[data-animations="off"] .member:nth-child(3n) { transform: none; }
 @media (prefers-reduced-motion: reduce) { .member:nth-child(3n) { transform: none; } }
 /* Freie Blätter: gestrichelt, ohne Schriftfeld */
-.free-sheet { border-style: dashed; border-color: var(--muted); padding-bottom: var(--space-3); }
-.free-sheet:nth-child(2) { transform: rotate(-1deg); }
+.free-sheet { border-color: var(--line); padding-bottom: var(--space-3); }
+
 :root[data-animations="off"] .free-sheet { transform: none; }
 .team-join { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 2px solid var(--ink); }
 .team-join p { margin: 0; font: 700 1.375rem/1.3 var(--font-head); }
