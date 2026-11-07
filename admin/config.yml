@@ -43,6 +43,39 @@ collections:
               - { label: "Vorschaubild für Social Media (vollständige Adresse nötig)", name: "ogImage", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
           - { label: "Farbe (Voreinstellung)", name: preset, widget: select, options: [{ label: "Cyan (Standard)", value: "cyan" }, { label: "Orange", value: "orange" }, { label: "Signalgelb", value: "gelb" }, { label: "Freie Farbe (unten wählen)", value: "custom" }], default: "cyan", hint: "custom = freie Farbe unten. Bei freier Farbe auf Kontrast achten: Text und Links müssen lesbar bleiben." }
           - { label: "Freie Farbe", name: customColor, widget: color, required: false, hint: "Nur bei Voreinstellung custom. Warnung: Sehr helle Farben sind als Textfarbe nicht lesbar." }
+          - label: "Grundfarben"
+            name: colors
+            widget: object
+            required: false
+            collapsed: true
+            hint: "Grautöne und Flächen, getrennt für Hell und Dunkel."
+            fields:
+              - label: "Hell"
+                name: light
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Eigene Farben für diesen Modus. Leer lassen = Standardfarbe."
+                fields:
+                  - { label: "Hintergrund (Seite)", name: bg, widget: color, required: false, hint: "Leer = Standard." }
+                  - { label: "Karten und Kopfzeile", name: card, widget: color, required: false }
+                  - { label: "Linien und Rahmen", name: line, widget: color, required: false }
+                  - { label: "Text", name: ink, widget: color, required: false, hint: "Muss auf Hintergrund und Karten gut lesbar bleiben." }
+                  - { label: "Nebentext (grau)", name: muted, widget: color, required: false, hint: "Muss auf dem Hintergrund lesbar bleiben." }
+                  - { label: "Dunkle Bänder (Hero, Footer)", name: surface, widget: color, required: false }
+              - label: "Dunkel"
+                name: dark
+                widget: object
+                required: false
+                collapsed: true
+                hint: "Eigene Farben für diesen Modus. Leer lassen = Standardfarbe."
+                fields:
+                  - { label: "Hintergrund (Seite)", name: bg, widget: color, required: false, hint: "Leer = Standard." }
+                  - { label: "Karten und Kopfzeile", name: card, widget: color, required: false }
+                  - { label: "Linien und Rahmen", name: line, widget: color, required: false }
+                  - { label: "Text", name: ink, widget: color, required: false, hint: "Muss auf Hintergrund und Karten gut lesbar bleiben." }
+                  - { label: "Nebentext (grau)", name: muted, widget: color, required: false, hint: "Muss auf dem Hintergrund lesbar bleiben." }
+                  - { label: "Dunkle Bänder (Hero, Footer)", name: surface, widget: color, required: false }
           - { label: "presets", name: "presets", widget: hidden, required: false }
           - { label: "Kontakt-E-Mail", name: contactEmail, widget: string, required: false, pattern: ["^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "Bitte eine gültige E-Mail-Adresse eintragen."], hint: "Leer lassen = Seite zeigt einen Platzhalter. Am besten ein Team-Postfach." }
           - label: "Social-Links"

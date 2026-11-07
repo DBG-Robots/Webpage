@@ -41,7 +41,8 @@
 
 /* Ausprobieren */
 .try { background-color: var(--primary-soft); overflow: hidden; }
-.try-card { position: relative; max-width: 34rem; padding: var(--space-5) var(--space-4); background: var(--card); border: 1px solid var(--ink); border-radius: 8px; }
+.try-card { position: relative; max-width: 34rem; padding: var(--space-5) var(--space-4); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; transform: rotate(-1deg); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
+.try-card:hover { transform: rotate(0deg) translateY(-2px); }
 .try-card .sticker { position: absolute; top: calc(var(--space-3) * -1); right: var(--space-3); }
 
 /* Neuigkeiten und Termine */

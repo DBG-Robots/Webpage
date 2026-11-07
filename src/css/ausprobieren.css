@@ -4,6 +4,7 @@
 
 /* Steckmodul */
 .module { position: relative; display: grid; gap: var(--space-2); align-content: start; border: 1px solid var(--line); border-radius: 8px; }
+a.card.module:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--primary); }
 
 .module-type { justify-self: start; padding: 0 var(--space-2); font-size: .8125rem; color: var(--on-primary); background: var(--primary); }
 .demo h2 { overflow-wrap: anywhere; font-size: 1.5rem; margin: var(--space-1) 0 0; }
@@ -48,4 +49,5 @@ html.stage-open { overflow: hidden; }
 .block p { margin: 0; }
 .stage iframe:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 @media (min-width: 52rem) { .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { a.card.module:hover { transform: none; } }
 :root[data-animations="off"] a.card.module:hover { transform: none; }

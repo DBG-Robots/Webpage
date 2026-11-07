@@ -11,7 +11,7 @@ test('Dunkel folgt der Systemeinstellung', async ({ browser }) => {
   const ctx = await browser.newContext({ colorScheme: 'dark' });
   const page = await ctx.newPage();
   await page.goto('/');
-  expect(await bodyBg(page)).toBe('rgb(19, 21, 19)');
+  expect(await bodyBg(page)).toBe('rgb(16, 18, 20)');
   await ctx.close();
 });
 
@@ -20,11 +20,11 @@ test('Schieber: Hell/Dunkel, Wahl bleibt nach dem Neuladen', async ({ page }) =>
   await page.goto('/');
   const light = await bodyBg(page);
   await flip(page);
-  expect(await bodyBg(page)).toBe('rgb(19, 21, 19)');
+  expect(await bodyBg(page)).toBe('rgb(16, 18, 20)');
   await expect(page.locator('.theme-switch')).toHaveAttribute('aria-checked', 'true');
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
-  expect(await bodyBg(page)).toBe('rgb(19, 21, 19)');
+  expect(await bodyBg(page)).toBe('rgb(16, 18, 20)');
   await flip(page);
   expect(await bodyBg(page)).toBe(light);
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
@@ -35,7 +35,7 @@ test('Explizit Hell gewinnt gegen ein dunkles System', async ({ browser }) => {
   const page = await ctx.newPage();
   await page.goto('/');
   await flip(page);
-  expect(await bodyBg(page)).toBe('rgb(237, 238, 234)');
+  expect(await bodyBg(page)).toBe('rgb(220, 221, 224)');
   await ctx.close();
 });
 

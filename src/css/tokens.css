@@ -7,24 +7,24 @@
   --primary: #14C8E0;        /* Flächen, Akzente, Buttons */
   --primary-strong: #066675; /* Text und Links auf HELLEM Grund (4,76:1 auf --bg) */
   --primary-soft: color-mix(in srgb, var(--primary) 12%, #fff);
-  --on-primary: #191C19;     /* Text AUF der Primärfarbe */
+  --on-primary: #101316;     /* Text AUF der Primärfarbe */
 
   /* Semantische Tokens */
-  --ink: #191C19;
-  --bg: #EDEEEA;
-  --card: #FAFAF8;
-  --line: #D2D5CD;
-  --muted: #585E55;
+  --ink: #101316;
+  --bg: #DCDDE0;
+  --card: #F3F3F1;
+  --line: #BCBFC5;
+  --muted: #454A52;
   --link: var(--primary-strong);
   --focus: var(--primary-strong);
   --logo-plate: #FFFFFF;             /* helle Fläche hinter Sponsorenlogos, in beiden Themes */
-  --surface-dark: #1F2B2E;           /* Hero, Footer */
-  --on-surface-dark: #EBEEE8;        /* Text auf --surface-dark */
-  --muted-on-surface-dark: #A0A89F;  /* Nebentext auf --surface-dark */
+  --surface-dark: #0F2B3A;           /* Hero, Footer */
+  --on-surface-dark: #E8ECEF;        /* Text auf --surface-dark */
+  --muted-on-surface-dark: #9FA8B0;  /* Nebentext auf --surface-dark */
 }
 
 /* Presets (site-config.json: "preset") */
-:root[data-preset="orange"] { --primary: #FF6B1A; --primary-strong: #B04100; }
+:root[data-preset="orange"] { --primary: #FF6B1A; --primary-strong: #9A3900; }
 :root[data-preset="gelb"]   { --primary: #FFD21F; --primary-strong: #755C00; }
 /* Eigene Farbe: nur --primary kommt aus der Config, der Rest wird abgeleitet */
 :root[data-preset="custom"] { --primary-strong: color-mix(in srgb, var(--primary) 55%, #000); }
@@ -34,26 +34,26 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ink: #EBEEE8;
-    --bg: #131513;
-    --card: #1F2B2E;
-    --line: #343933;
-    --muted: #A0A89F;
+    --ink: #E8ECEF;
+    --bg: #101214;
+    --card: #0F2B3A;
+    --line: #2C3238;
+    --muted: #9FA8B0;
     --link: var(--primary);
     --focus: var(--primary);
-    --primary-soft: color-mix(in srgb, var(--primary) 18%, #131513);
-    --surface-dark: #0C0F0E;
+    --primary-soft: color-mix(in srgb, var(--primary) 18%, #101214);
+    --surface-dark: #081821;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #EBEEE8;
-  --bg: #131513;
-  --card: #1F2B2E;
-  --line: #343933;
-  --muted: #A0A89F;
+  --ink: #E8ECEF;
+  --bg: #101214;
+  --card: #0F2B3A;
+  --line: #2C3238;
+  --muted: #9FA8B0;
   --link: var(--primary);
   --focus: var(--primary);
-  --primary-soft: color-mix(in srgb, var(--primary) 18%, #131513);
-  --surface-dark: #0C0F0E;
+  --primary-soft: color-mix(in srgb, var(--primary) 18%, #101214);
+  --surface-dark: #081821;
 }

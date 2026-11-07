@@ -8,7 +8,7 @@
     "favicon": null,
     "ogImage": null
   },
-  "preset": "orange",
+  "preset": "cyan",
   "contactEmail": "ortnermerlin@gmail.com",
   "social": [
     {
@@ -152,5 +152,23 @@
     "blog": "/blog/",
     "demo": "/ausprobieren/demo/?id={id}",
     "ausprobieren": "/ausprobieren/"
+  },
+  "colors": {
+    "light": {
+      "bg": "",
+      "card": "",
+      "line": "",
+      "ink": "",
+      "muted": "",
+      "surface": ""
+    },
+    "dark": {
+      "bg": "",
+      "card": "",
+      "line": "",
+      "ink": "",
+      "muted": "",
+      "surface": ""
+    }
   }
 }
