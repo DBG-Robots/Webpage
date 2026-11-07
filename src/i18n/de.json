@@ -41,15 +41,15 @@
     "datasheet": "Datenblatt",
     "progress": "Baustand",
     "updated": "zuletzt",
-    "percent": "{n} Prozent",
-    "percentShort": "{n} %",
-    "unknown": "[TODO]",
     "operational": "Einsatzfähig",
     "operationalWords": {
       "yes": "ja",
       "partial": "eingeschränkt",
       "no": "nein"
-    }
+    },
+    "percent": "{n} Prozent",
+    "percentShort": "{n} %",
+    "unknown": "[TODO]"
   },
   "team": {
     "since": "seit {year}"
@@ -58,9 +58,9 @@
     "title": "Seite nicht gefunden",
     "text": "Hier ist nichts. Unser Roboter hat die Seite gesucht und sich dabei ziemlich verrenkt. Prüf die Adresse oder geh zurück zur Startseite, bevor er sich endgültig verknotet.",
     "back": "Zur Startseite",
-    "imageCaption": "[Platzhalter: Bild für die 404-Seite]",
+    "imageCaption": "RockerBot verdreht",
     "image": "/assets/img/site/404-roboter.webp",
-    "imageAlt": "Unser Rocker-Bogie-Roboter steckt verdreht in einer Holzkiste, ein Brett hängt schräg über ihm."
+    "imageAlt": "Unser Rocker-Bogie-Roboter steckt verdreht im Parkour \"K-Rails\""
   },
   "themeLabel": "Farbschema",
   "themeSystem": "System",
@@ -75,36 +75,36 @@
     "contactLabel": "E-Mail"
   },
   "styleguide": {
-    "presetLabel": "Preset",
-    "card2Text": "Karten dürfen verschieden groß sein.",
-    "card2Title": "Karte",
-    "card1Text": "Kippt beim Hover leicht.",
-    "card1Title": "Karte als Link",
-    "phCaption": "[Platzhalter: Foto]",
-    "dim": "Maßlinie",
-    "sticker": "Sticker",
-    "button2": "Zweiter Button",
-    "button": "Button",
-    "blocksHeading": "Bausteine",
-    "fontMono": "JetBrains Mono für Kennzahlen und Beschriftungen: Abb. 1, Rev. 3",
-    "fontBody": "Instrument Sans für Fließtext. Äpfel, Öl, Übung, Straße: Umlaute und ß sind in allen Schnitten vorhanden.",
-    "fontHead": "Bricolage Grotesque: Übergrößen, Maß & Gewicht",
-    "fontsHeading": "Schriften",
-    "contrastHeading": "Kontraste (WCAG AA)",
-    "colorsHeading": "Farben",
-    "presetHeading": "Preset",
-    "intro": "Interne Kontrollseite, nicht verlinkt. Farben mit gemessenen Kontrasten, Schriften und Bausteine. Das Farbschema im Menü wechselt Hell und Dunkel.",
-    "title": "Styleguide",
-    "fail": "AA nicht bestanden",
-    "pass": "AA bestanden",
     "pairs": {
-      "footerMuted": "Footer-Nebentext",
-      "footer": "Footer-Text",
-      "onPrimary": "Text auf Primärfarbe",
-      "linkCard": "Link auf Karte",
-      "linkBg": "Link auf Hintergrund",
+      "inkBg": "Text auf Hintergrund",
       "mutedBg": "Nebentext auf Hintergrund",
-      "inkBg": "Text auf Hintergrund"
-    }
+      "linkBg": "Link auf Hintergrund",
+      "linkCard": "Link auf Karte",
+      "onPrimary": "Text auf Primärfarbe",
+      "footer": "Footer-Text",
+      "footerMuted": "Footer-Nebentext"
+    },
+    "pass": "AA bestanden",
+    "fail": "AA nicht bestanden",
+    "title": "Styleguide",
+    "intro": "Interne Kontrollseite, nicht verlinkt. Farben mit gemessenen Kontrasten, Schriften und Bausteine. Das Farbschema im Menü wechselt Hell und Dunkel.",
+    "presetHeading": "Preset",
+    "colorsHeading": "Farben",
+    "contrastHeading": "Kontraste (WCAG AA)",
+    "fontsHeading": "Schriften",
+    "fontHead": "Bricolage Grotesque: Übergrößen, Maß & Gewicht",
+    "fontBody": "Instrument Sans für Fließtext. Äpfel, Öl, Übung, Straße: Umlaute und ß sind in allen Schnitten vorhanden.",
+    "fontMono": "JetBrains Mono für Kennzahlen und Beschriftungen: Abb. 1, Rev. 3",
+    "blocksHeading": "Bausteine",
+    "button": "Button",
+    "button2": "Zweiter Button",
+    "sticker": "Sticker",
+    "dim": "Maßlinie",
+    "phCaption": "[Platzhalter: Foto]",
+    "card1Title": "Karte als Link",
+    "card1Text": "Kippt beim Hover leicht.",
+    "card2Title": "Karte",
+    "card2Text": "Karten dürfen verschieden groß sein.",
+    "presetLabel": "Preset"
   }
 }

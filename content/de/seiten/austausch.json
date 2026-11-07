@@ -5,13 +5,13 @@
   "blocks": [
     {
       "type": "image",
-      "src": "",
-      "alt": "",
-      "caption": "[TODO: Foto] Unser Roboter wird vom großen Rescue-Roboter der TH Ohm hochgehoben"
+      "src": "/assets/img/IMG_5592.webp",
+      "alt": "Unterstützung der TH Ohm",
+      "caption": "Schrödi hilft LümmelBot"
     },
     {
       "type": "text",
-      "text": "[Vorschlag] Auf dem Foto hilft der Rescue-Roboter der TH Ohm, der seit zehn Jahren im Dienst ist, unserem Roboter wieder hoch."
+      "text": "Auf dem Foto hilft der Rescue-Roboter der TH Ohm, der seit über zehn Jahren im Dienst ist, unserem Roboter über ein steiles Stück eines Parkour Elements der Major-Rescue League"
     },
     {
       "type": "heading",

@@ -35,7 +35,7 @@
     {
       "name": "Merlin",
       "role": "Projektleitung, Elektronik, Software",
-      "since": "",
+      "since": "2019",
       "area": "leitung",
       "consent": true,
       "visible": true,
@@ -48,7 +48,7 @@
     {
       "name": "Boris",
       "role": "Mechanik und Aufbau",
-      "since": "",
+      "since": "2022",
       "area": "hardware",
       "consent": true,
       "visible": true,
@@ -61,7 +61,7 @@
     {
       "name": "Clemens",
       "role": "Marketing",
-      "since": "",
+      "since": "2022",
       "area": "",
       "consent": true,
       "visible": true,
