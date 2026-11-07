@@ -56,9 +56,11 @@
   },
   "notFound": {
     "title": "Seite nicht gefunden",
-    "text": "Unter dieser Adresse liegt nichts. Prüf die Adresse oder geh zurück zur Startseite.",
+    "text": "Hier ist nichts. Unser Roboter hat die Seite gesucht und ist dabei umgekippt. Prüf die Adresse oder geh zurück zur Startseite, bevor er wieder aufsteht.",
     "back": "Zur Startseite",
-    "imageCaption": "[Platzhalter: Bild für die 404-Seite]"
+    "imageCaption": "[Platzhalter: Bild für die 404-Seite]",
+    "image": "/assets/img/site/404-roboter.webp",
+    "imageAlt": "Unser Roboter liegt umgekippt in einer Holzkiste, ein Brett hängt schräg über ihm."
   },
   "themeLabel": "Farbschema",
   "themeSystem": "System",

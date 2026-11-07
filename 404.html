@@ -23,10 +23,14 @@
   <a class="skip-link" href="#main" data-i18n="skipLink"></a>
   <site-header></site-header>
   <main id="main" tabindex="-1">
-    <h1 data-i18n="notFound.title"></h1>
-    <p data-i18n="notFound.text"></p>
-    <p><a class="btn" href="/" data-i18n="notFound.back"></a></p>
-    <figure class="ph" style="--ph-ratio: 16 / 7; max-width: 40rem"><figcaption data-i18n="notFound.imageCaption"></figcaption></figure>
+    <div class="nf">
+      <div class="nf-text">
+        <h1 data-i18n="notFound.title"></h1>
+        <p data-i18n="notFound.text"></p>
+        <p><a class="btn" href="/" data-i18n="notFound.back"></a></p>
+      </div>
+      <figure class="media nf-fig"><img data-i18n-src="notFound.image" data-i18n-alt="notFound.imageAlt" alt="" width="1000" height="1333"></figure>
+    </div>
   </main>
   <site-footer></site-footer>
 </body>

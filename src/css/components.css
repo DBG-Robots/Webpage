@@ -286,3 +286,9 @@ main.full { max-width: none; padding: 0; }
   .plan-stage { grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--space-5); }
   .stage-body dl div { grid-template-columns: 9rem minmax(0, 1fr); }
 }
+
+/* 404: Text neben dem Foto, auf dem Handy untereinander */
+.nf { display: grid; gap: var(--space-5); align-items: center; }
+.nf-fig { margin: 0; max-width: 24rem; }
+.nf-fig img { display: block; width: 100%; height: auto; }
+@media (min-width: 48rem) { .nf { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: var(--space-6); } }

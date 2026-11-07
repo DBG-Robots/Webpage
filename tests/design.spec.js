@@ -62,7 +62,8 @@ for (const preset of ['cyan', 'orange', 'gelb']) {
   }
 }
 
-test('404 zeigt ein Platzhalterbild mit Beschriftung', async ({ page }) => {
+test('404 zeigt das Roboterfoto mit Alt-Text', async ({ page }) => {
   await page.goto('/gibt-es-nicht/');
-  await expect(page.locator('.ph figcaption')).not.toBeEmpty();
+  await expect(page.locator('.nf-fig img')).toHaveAttribute('alt', /umgekippt/);
+  await expect.poll(() => page.locator('.nf-fig img').evaluate((i) => i.complete && i.naturalWidth)).toBeGreaterThan(0);
 });

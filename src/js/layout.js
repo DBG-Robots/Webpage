@@ -64,4 +64,6 @@ loadConfig().then(applyConfig).catch(() => {});
 // Texte einsetzen: <p data-i18n="home.hero"></p>
 loadTexts().then((t) => {
   document.querySelectorAll('[data-i18n]').forEach((node) => { node.textContent = text(t, node.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-src]').forEach((node) => { node.src = text(t, node.dataset.i18nSrc); });
+  document.querySelectorAll('[data-i18n-alt]').forEach((node) => { node.alt = text(t, node.dataset.i18nAlt); });
 }).catch(() => {});

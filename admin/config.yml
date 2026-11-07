@@ -502,6 +502,8 @@ collections:
               - { label: "Text", name: "text", widget: text, required: false }
               - { label: "Zurück-Button", name: "back", widget: string, required: false }
               - { label: "Bildunterschrift Platzhalter", name: "imageCaption", widget: string, required: false }
+              - { label: "Bild (404-Seite)", name: "image", widget: image, required: false }
+              - { label: "Bildbeschreibung (Alt-Text)", name: "imageAlt", widget: string, required: false }
           - { label: "Farbschema", name: "themeLabel", widget: string, required: false }
           - { label: "System", name: "themeSystem", widget: string, required: false }
           - { label: "Hell", name: "themeLight", widget: string, required: false }
