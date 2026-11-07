@@ -42,6 +42,12 @@
       "visible": true
     },
     {
+      "id": "austausch",
+      "label": "Austausch",
+      "href": "/austausch/",
+      "visible": true
+    },
+    {
       "id": "sponsoren",
       "label": "Sponsoren",
       "href": "/sponsoren/",

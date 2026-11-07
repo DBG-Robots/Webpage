@@ -1,0 +1,48 @@
+{
+  "heading": "Austausch",
+  "intro": "[Vorschlag] Wir bleiben nicht für uns. Wir sind mit anderen Schulen, Professoren und Teams von Hochschulen im Gespräch.",
+  "head": "plain",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "",
+      "alt": "",
+      "caption": "[TODO: Foto] Unser Roboter wird vom großen Rescue-Roboter der TH Ohm hochgehoben"
+    },
+    {
+      "type": "text",
+      "text": "[Vorschlag] Auf dem Foto hilft der Rescue-Roboter der TH Ohm, der seit zehn Jahren im Dienst ist, unserem Roboter wieder hoch."
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Mit wem wir uns austauschen"
+    },
+    {
+      "type": "text",
+      "text": "[Vorschlag] Wir stehen ständig mit anderen Schulen, Professoren und Universitätsteams in Kontakt. Wir fragen nach Rat, vergleichen unsere Lösungen und lernen von Teams, die schon länger dabei sind.\n\n[TODO: Text vom Team] Konkrete Schulen, Hochschulen und Teams nennen, sobald diese damit einverstanden sind."
+    },
+    {
+      "type": "heading",
+      "text": "[Vorschlag] Du willst dich mit uns austauschen?"
+    },
+    {
+      "type": "text",
+      "text": "[Vorschlag] Du bist Lehrkraft, Forscherin, Student oder Teil eines anderen Teams? Schreib uns. Unsere Baudokumentation findest du bei den Projekten."
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Kontakt",
+          "text": "[Vorschlag] Schreib uns direkt.",
+          "href": "/kontakt/"
+        },
+        {
+          "label": "Projekte und Baudokumentation",
+          "text": "[Vorschlag] So haben wir unsere Roboter gebaut.",
+          "href": "/projekte/"
+        }
+      ]
+    }
+  ]
+}
