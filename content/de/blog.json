@@ -1,6 +1,47 @@
 {
   "posts": [
     {
+      "id": "beispiel-wettbewerb",
+      "date": "2024-11-03",
+      "title": "Consumenta 2024 - Ohm Robotik Arena",
+      "teaser": "Unser erster RMRC-Workshop überhaupt: Hier wurde unser erster RMRC-Roboter gebaut.",
+      "visible": true,
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": "[Foto: Team beim Wettbewerb]"
+      },
+      "blocks": [
+        {
+          "type": "divider"
+        },
+        {
+          "type": "text",
+          "text": "Im Jahr 2024 entschieden wir uns, am Workshop der Ohm Robotik Arena teilzunehmen. Dort haben wir zusammen mit EduArt und der Ohm angefangen, unseren ersten RMRC-Roboter zu bauen."
+        },
+        {
+          "type": "text",
+          "text": "Der Workshop fing mit dem Bau eines 8-rädrigen LEGO-Technik-Roboters mit LEGO-Motoren und Fernbedienung an."
+        },
+        {
+          "type": "image",
+          "src": "/assets/img/Lego Consumenta 2024.jpg",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "type": "text",
+          "text": "Danach wurde dieser wieder abgebaut und wir fingen an mit dem Bau des \"Schrott-Bots\". Dieser war ein 4-rädriger Roboter auf einer Holzplatte mit Acryl-Dach und hatte den Standard-Raspberry PI 5 und das EduArt Kinematics Kit."
+        },
+        {
+          "type": "image",
+          "src": "/assets/img/Schrott Bot.jpg",
+          "alt": "",
+          "caption": ""
+        }
+      ]
+    },
+    {
       "id": "beispiel-werkstatt",
       "date": "2026-10-20",
       "title": "[Beispiel] Werkstatt-Update: so sieht ein Beitrag aus",
@@ -26,7 +67,7 @@
         },
         {
           "type": "image",
-          "src": null,
+          "src": "/assets/img/Schrott Bot.jpg",
           "alt": "",
           "caption": "[Foto: Roboter auf der Werkbank]"
         },
@@ -57,121 +98,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "beispiel-wettbewerb",
-      "date": "2026-10-10",
-      "title": "[Beispiel] Vorlage für einen Wettbewerbsbericht",
-      "teaser": "[Beispiel] Vorlage mit Fakten-Kasten, Galerie und den drei Fragen eines guten Berichts. Vor dem Go-live löschen.",
-      "visible": true,
-      "image": {
-        "src": null,
-        "alt": "",
-        "caption": "[Foto: Team beim Wettbewerb]"
-      },
-      "blocks": [
-        {
-          "type": "facts",
-          "source": "eigene",
-          "items": [
-            {
-              "label": "Wettbewerb",
-              "value": "[TODO]"
-            },
-            {
-              "label": "Liga",
-              "value": "[TODO]"
-            },
-            {
-              "label": "Ort und Datum",
-              "value": "[TODO]"
-            },
-            {
-              "label": "Ergebnis",
-              "value": "[TODO]"
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "[Beispiel] Die Vorbereitung"
-        },
-        {
-          "type": "text",
-          "text": "[TODO: Text vom Team]"
-        },
-        {
-          "type": "heading",
-          "text": "[Beispiel] Der Wettbewerbstag"
-        },
-        {
-          "type": "text",
-          "text": "[TODO: Text vom Team]"
-        },
-        {
-          "type": "gallery",
-          "items": [
-            {
-              "src": null,
-              "alt": "",
-              "caption": "[Foto: Aufbau am Tisch]"
-            },
-            {
-              "src": null,
-              "alt": "",
-              "caption": "[Foto: Roboter auf dem Parcours]"
-            }
-          ]
-        },
-        {
-          "type": "heading",
-          "text": "[Beispiel] Was wir mitnehmen"
-        },
-        {
-          "type": "text",
-          "text": "[TODO: Text vom Team]"
-        }
-      ]
-    },
-    {
-      "id": "beispiel-kurs",
-      "date": "2026-09-30",
-      "title": "[Beispiel] Vorlage für einen Aufruf zum Roboterkurs",
-      "teaser": "[Beispiel] Kurzer Aufruf mit Fragen und einem Button zur Mitmachen-Seite. Vor dem Go-live löschen.",
-      "visible": true,
-      "image": {
-        "src": null,
-        "alt": "",
-        "caption": "[Foto: Roboterkurs]"
-      },
-      "blocks": [
-        {
-          "type": "text",
-          "text": "[TODO: Text vom Team]"
-        },
-        {
-          "type": "facts",
-          "source": "join"
-        },
-        {
-          "type": "faq",
-          "items": [
-            {
-              "q": "[Beispiel] Für wen ist der Kurs?",
-              "a": "[TODO: Text vom Team]"
-            },
-            {
-              "q": "[Beispiel] Was muss ich mitbringen?",
-              "a": "[TODO: Text vom Team]"
-            }
-          ]
-        },
-        {
-          "type": "button",
-          "label": "Zur Mitmachen-Seite",
-          "href": "/mitmachen/"
-        }
-      ]
     }
   ],
   "events": [
@@ -183,11 +109,14 @@
     },
     {
       "date": "2026-11-27",
-      "title": "[Beispiel] Zweiter Termin im selben Monat (vor dem Go-live löschen)"
+      "title": "[Beispiel] Zweiter Termin im selben Monat (vor dem Go-live löschen)",
+      "time": "",
+      "place": ""
     },
     {
       "date": "2027-01-15",
       "title": "[Beispiel] Termin im nächsten Jahr (vor dem Go-live löschen)",
+      "time": "",
       "place": "[TODO: Ort]"
     }
   ]

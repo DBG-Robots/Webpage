@@ -6,7 +6,7 @@
       "title": "LümmelBot",
       "teaser": "Unser aktueller Roboter für den RMRC. Er fährt und ist schon bei einem Wettbewerb angetreten, ist aber noch lange nicht fertig.",
       "image": {
-        "src": null,
+        "src": "/assets/img/lümmelbot.JPG",
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
@@ -57,7 +57,7 @@
         "steps": [],
         "files": []
       },
-      "code": null
+      "code": ""
     },
     {
       "id": "rockbot",
@@ -103,7 +103,7 @@
         "steps": [],
         "files": []
       },
-      "code": null
+      "code": ""
     },
     {
       "id": "schrottbot",
@@ -111,13 +111,13 @@
       "title": "SchrottBot",
       "teaser": "Unser erster Roboter. Nicht mehr einsatzfähig.",
       "image": {
-        "src": null,
+        "src": "/assets/img/Schrott Bot.jpg",
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
       "sheet": {
         "rev": "[TODO]",
-        "year": "[TODO]",
+        "year": "2024",
         "status": "retired"
       },
       "specs": [
@@ -136,7 +136,7 @@
       ],
       "progress": {
         "items": [],
-        "updated": null,
+        "updated": "",
         "operational": "no"
       },
       "terminal": true,
@@ -149,7 +149,7 @@
         "steps": [],
         "files": []
       },
-      "code": null
+      "code": ""
     }
   ]
 }
