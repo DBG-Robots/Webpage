@@ -11,11 +11,11 @@
     "caption": ""
   },
   "bio": "[Vorschlag] Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",
-  "built": "[Vorschlag] Ich entwerfe die Platinen und das Chassis von LümmelBot und dem SML-Roboter und schreibe die gesamte Software dazu. Beim Zusammenbauen hilft mir Boris, ohne ihn würden die Roboter nicht so schnell fahren.",
+  "built": "[Vorschlag] Ich konstruiere das Chassis von LümmelBot und SML-Roboter, entwerfe die Platinen für die Roboter und schreibe die gesamte Software dazu. Beim Zusammenbauen hilft mir Boris.",
   "sections": [
     {
       "heading": "LümmelBot, SML-Roboter und eigene Platinen",
-      "text": "[Vorschlag] Der LümmelBot ist der Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis habe ich konstruiert, Elektronik und Software stammen von mir, gebaut haben wir ihn zusammen.\n\nDas Chassis des SML-Roboters ist ebenfalls von mir, auch hier entsteht die Software bei mir. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
+      "text": "[Vorschlag] Der LümmelBot ist der Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis, die Elektronik und die Software stammen von mir, beim Zusammenbauen hilft mir Boris.\n\nAuch das Chassis des SML-Roboters habe ich konstruiert, und die Software dafür schreibe ich ebenfalls. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
       "image": {
         "src": null,
         "alt": "",
