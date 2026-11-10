@@ -19,6 +19,9 @@ export function applyConfig(config) {
     const icon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }));
     icon.href = config.brand.favicon;
   }
+  // Farbkraft im hellen Modus (kraeftig ist der Standard aus tokens.css) und optionale Zweitfarbe
+  if (config.vivid === 'normal' || config.vivid === 'dezent') root.dataset.vivid = config.vivid; else root.removeAttribute('data-vivid');
+  if (/^#[0-9a-f]{3,8}$/i.test(config.accentColor || '')) root.style.setProperty('--accent', config.accentColor); else root.style.removeProperty('--accent');
   applyColors(config.colors);
   const playful = config.playful || {};
   root.dataset.animations = playful.animations ? 'on' : 'off';

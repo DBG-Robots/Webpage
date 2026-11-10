@@ -82,7 +82,11 @@
       "linkCard": "Link auf Karte",
       "onPrimary": "Text auf Primärfarbe",
       "footer": "Footer-Text",
-      "footerMuted": "Footer-Nebentext"
+      "footerMuted": "Footer-Nebentext",
+      "linkSoft": "Link auf heller Primärfläche",
+      "mutedCard": "Nebentext auf Karte",
+      "onAccent": "Text auf Zweitfarbe",
+      "inkBand": "Text auf farbigem Band"
     },
     "pass": "AA bestanden",
     "fail": "AA nicht bestanden",
@@ -92,7 +96,7 @@
     "colorsHeading": "Farben",
     "contrastHeading": "Kontraste (WCAG AA)",
     "fontsHeading": "Schriften",
-    "fontHead": "Bricolage Grotesque: Übergrößen, Maß & Gewicht",
+    "fontHead": "Archivo: Übergrößen, Maß & Gewicht",
     "fontBody": "Instrument Sans für Fließtext. Äpfel, Öl, Übung, Straße: Umlaute und ß sind in allen Schnitten vorhanden.",
     "fontMono": "JetBrains Mono für Kennzahlen und Beschriftungen: Abb. 1, Rev. 3",
     "blocksHeading": "Bausteine",

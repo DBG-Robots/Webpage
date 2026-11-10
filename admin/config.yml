@@ -43,6 +43,8 @@ collections:
               - { label: "Vorschaubild für Social Media (vollständige Adresse nötig)", name: "ogImage", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
           - { label: "Farbe (Voreinstellung)", name: preset, widget: select, options: [{ label: "Cyan (Standard)", value: "cyan" }, { label: "Orange", value: "orange" }, { label: "Signalgelb", value: "gelb" }, { label: "Freie Farbe (unten wählen)", value: "custom" }], default: "cyan", hint: "custom = freie Farbe unten. Bei freier Farbe auf Kontrast achten: Text und Links müssen lesbar bleiben." }
           - { label: "Freie Farbe", name: customColor, widget: color, required: false, hint: "Nur bei Voreinstellung custom. Warnung: Sehr helle Farben sind als Textfarbe nicht lesbar." }
+          - { label: "Farbkraft im hellen Modus", name: vivid, widget: select, options: [{ label: "Kräftig (Standard)", value: "kraeftig" }, { label: "Normal", value: "normal" }, { label: "Dezent (grau, wie früher)", value: "dezent" }], default: "kraeftig", hint: "Wie bunt die helle Ansicht ist. Kräftig: getönter Hintergrund, farbiges Band, Zweitfarbe. Dezent: graue Flächen ohne Zweitfarbe. Der dunkle Modus bleibt gleich." }
+          - { label: "Zweitfarbe (Sticker, Stempel, kleine Marken)", name: accentColor, widget: color, required: false, hint: "Leer = Standard (Orange, beim Orange-Preset Cyan). Die Schrift darauf ist dunkel, also eine helle, kräftige Farbe wählen." }
           - label: "Grundfarben"
             name: colors
             widget: object

@@ -27,7 +27,7 @@
 .parts { width: 100%; border-collapse: collapse; }
 .parts th, .parts td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }
 .parts th, .parts td:nth-child(2) { white-space: nowrap; }
-.parts th { font-family: var(--font-mono); font-size: .875rem; font-weight: 500; color: var(--muted); }
+.parts th { font-family: var(--font-body); font-size: .875rem; font-weight: 500; color: var(--muted); }
 .steps { margin: 0; padding-left: 1.5rem; display: grid; gap: var(--space-3); }
 .steps p { color: var(--muted); }
 .files { margin: 0; padding-left: 1.25rem; }

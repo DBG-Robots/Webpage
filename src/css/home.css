@@ -6,10 +6,10 @@
 .more::after { content: ""; }
 
 /* Hero: dunkles Band, das Bild ragt unten ins Raster */
-.hero { padding-bottom: 0; border-bottom: 1px solid var(--line); }
+.hero { padding-bottom: 0; border-bottom: 2px solid var(--ink); }
 .hero-grid { display: grid; gap: var(--space-5); }
 .hero-text { padding-top: var(--space-4); }
-.hero h1 { color: var(--on-surface-dark); font-size: clamp(2.25rem, 4.4vw, 3.5rem); overflow-wrap: anywhere; }
+.hero h1 { color: var(--on-surface-dark); font-size: clamp(2.25rem, 4.8vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; overflow-wrap: anywhere; }
 .hero-media { position: relative; margin-bottom: calc(var(--space-5) * -1); }
 .hero-media .dim { margin-top: var(--space-2); color: var(--muted-on-surface-dark); }
 .hero-media .ph::before { opacity: .35; }
@@ -17,7 +17,7 @@
 /* Passmarken in den Ecken */
 .hero-media::before, .hero-media::after {
   content: ""; position: absolute; width: 20px; height: 20px; z-index: 2; pointer-events: none;
-  border: 2px solid var(--primary);
+  border: 3px solid var(--accent);
 }
 .hero-media::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
 .hero-media::after { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
@@ -25,11 +25,11 @@
 
 /* Über uns: Text links, Typenschild rechts */
 .about-grid { display: grid; gap: var(--space-5); }
-.datasheet { margin: 0; align-self: start; padding: var(--space-4); background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.datasheet { margin: 0; align-self: start; padding: var(--space-4); background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--primary); }
 .datasheet div { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0; }
 .datasheet dt { color: var(--muted); font-size: .9375rem; }
 .datasheet .leader { flex: 1; border-bottom: 1px solid var(--line); transform: translateY(-4px); min-width: 1rem; }
-.datasheet dd { margin: 0; font-weight: 600; }
+.datasheet dd { margin: 0; font-weight: 700; font-size: 1.375rem; color: var(--link); }
 
 /* Projekte: Zeichnungsblätter, das erste breit */
 .cards { display: grid; gap: var(--space-5) var(--space-4); margin-top: var(--space-5); }
@@ -40,7 +40,7 @@
 .path, .news { border-bottom: 1px solid var(--line); }
 
 /* Ausprobieren */
-.try { background-color: var(--primary-soft); overflow: hidden; }
+.try { background-color: var(--band); overflow: hidden; border-block: 2px solid var(--ink); }
 .try-card { position: relative; max-width: 34rem; padding: var(--space-5) var(--space-4); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; transform: rotate(-1deg); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
 .try-card:hover { transform: rotate(0deg) translateY(-2px); }
 .try-card .sticker { position: absolute; top: calc(var(--space-3) * -1); right: var(--space-3); }
@@ -49,7 +49,7 @@
 .news-grid { display: grid; gap: var(--space-5); }
 .event time { display: block; color: var(--muted); font-size: .875rem; }
 .empty { color: var(--muted); }
-.event { align-self: start; padding: var(--space-4); border-left: 4px solid var(--primary); background: var(--card); }
+.event { align-self: start; padding: var(--space-4); border: 2px solid var(--ink); border-left: 8px solid var(--accent); background: var(--bg); }
 .event h3 { margin: 0 0 var(--space-2); }
 .event p { margin: var(--space-1) 0 0; }
 

@@ -15,15 +15,18 @@
   background: var(--primary); color: var(--on-primary); font: 600 1rem/1.4 var(--font-body); text-decoration: none; cursor: pointer;
   transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1);
 }
+/* Taste: harter Schatten wie bei den Zeichnungsblättern, beim Drücken sinkt sie ein */
+.btn:not(.btn-ghost) { border-color: var(--ink); }
 .btn:hover { transform: translateY(-2px) rotate(-1deg); }
 .btn:active { transform: translateY(1px); transition-duration: var(--t-fast); }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none; }
 .btn-ghost:hover { transform: translateY(-2px) rotate(1deg); }
 
 /* Sticker: höchstens 3° gedreht, höchstens zwei pro Seite (Admin: „Sticker“) */
 .sticker {
   display: inline-block; padding: var(--space-1) var(--space-3); border-radius: 6px; transform: rotate(-2deg);
-  background: var(--primary); color: var(--on-primary); font: 600 .875rem/1.4 var(--font-mono);
+  background: var(--accent); color: var(--on-accent); font: 600 .875rem/1.4 var(--font-mono);
+  border: 2px solid var(--ink);
 }
 :root[data-stickers="off"] .sticker { display: none; }
 
@@ -47,7 +50,8 @@ a.card:hover { transform: translateY(-3px) rotate(-.4deg); }
 .dim { display: flex; align-items: center; gap: var(--space-2); color: var(--muted); font: .8125rem/1.4 var(--font-mono); }
 .dim::before, .dim::after { content: ""; height: 9px; flex: 1; border-inline: 1px solid currentColor; background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
 .dim span { flex: none; }
-.mono { font-family: var(--font-mono); }
+/* .mono ist nur noch ein Name für „kleine Beschriftung“: normale Schrift, Ziffern gleich breit. Echte Mono-Schrift: Platzhalter, Maßlinie, Sticker, Terminal. */
+.mono { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
 
 /* Theme-Schalter im Header: ein Schieber (Sonne links, Mond rechts) */
 .theme-switch {
@@ -98,7 +102,8 @@ a.sheet:hover .more { text-decoration-thickness: 2px; }
 .tb-meta div + div { border-left: 1px solid var(--ink); }
 .tb-meta dt { font-size: .6875rem; color: var(--muted); }
 .tb-meta dd { margin: 0; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
-.tb-meta .stamp { text-transform: uppercase; color: var(--link); letter-spacing: .04em; }
+/* Status als Stempel in der Zweitfarbe */
+.tb-meta .stamp { display: inline-block; padding: 0 6px; text-transform: uppercase; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); transform: rotate(-1.5deg); }
 @container (min-width: 36rem) {
   .titleblock { grid-template-columns: minmax(0, 1fr) auto; }
   .tb-meta { border-top: 0; border-left: 1px solid var(--ink); }
@@ -108,7 +113,7 @@ a.sheet:hover .more { text-decoration-thickness: 2px; }
 /* Logbuch: schmale Liste an einer Linie, Datum vorn */
 .logbook { list-style: none; margin: 0 0 var(--space-3); padding: 0 0 0 var(--space-4); border-left: 2px solid var(--primary); }
 .logbook li { position: relative; display: grid; gap: var(--space-1); padding: var(--space-2) 0; border: 0; }
-.logbook li::before { content: ""; position: absolute; left: calc(var(--space-4) * -1 - 6px); top: calc(var(--space-2) + .55em); width: 10px; height: 10px; background: var(--primary); border-radius: 50%; }
+.logbook li::before { content: ""; position: absolute; left: calc(var(--space-4) * -1 - 7px); top: calc(var(--space-2) + .5em); width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--ink); }
 .logbook time { color: var(--muted); font-size: .875rem; }
 .logbook a { font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
 @media (min-width: 40rem) { .logbook li { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; } }
@@ -139,6 +144,7 @@ main.full { max-width: none; padding: 0; }
 .on-dark { background: var(--surface-dark); color: var(--on-surface-dark); --ph-bg: color-mix(in srgb, var(--on-surface-dark) 10%, var(--surface-dark)); --ph-line: var(--muted-on-surface-dark); --ph-cap-bg: var(--surface-dark); --ph-cap-ink: var(--muted-on-surface-dark); }
 .on-dark :focus-visible { outline-color: var(--primary); }
 .on-dark .btn-ghost { color: var(--on-surface-dark); border-color: var(--on-surface-dark); }
+.on-dark .btn:not(.btn-ghost) { border-color: var(--primary); }
 
 /* Die Treppe. Handy: Stufen untereinander, jede etwas weiter eingerückt, Wettbewerbe als Klammer rechts.
    Ab 56rem: Stufen nebeneinander und ansteigend, Wettbewerbe als Klammern darunter. Beide Listen teilen ein Raster (subgrid). */
@@ -152,15 +158,17 @@ main.full { max-width: none; padding: 0; }
 .stairs { grid-column: 1; grid-row: 1 / -1; grid-template-rows: subgrid; }
 .step {
   grid-row: var(--i); min-width: 0; margin-left: calc((var(--i) - 1) * var(--space-3));
-  padding: var(--space-3); background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
+  /* Die Fläche wird mit jeder Stufe kräftiger: unten Kartenfarbe, oben volle Primärfarbe (--step-max begrenzt das im Dunkeln) */
+  --fill: calc((var(--i) - 1) / max(var(--steps) - 1, 1) * var(--step-max, 100%));
+  padding: var(--space-3); background: color-mix(in srgb, var(--primary) var(--fill), var(--card)); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
 }
-.step:last-child { background: var(--primary); color: var(--on-primary); border-top-width: 2px; padding-top: calc(var(--space-3) + 4px); }
-.step-no { display: block; font-size: .8125rem; color: var(--muted); }
+.step:last-child { background: var(--primary); color: var(--on-primary); border-top-color: var(--ink); }
+.step-no { display: block; font-size: .8125rem; color: color-mix(in srgb, currentColor 80%, transparent); }
 .step:last-child .step-no { color: inherit; }
 .step h3 { margin: var(--space-1) 0; font-size: 1.1875rem; overflow-wrap: anywhere; hyphens: auto; }
 .step p { margin: 0; font-size: .9375rem; }
 .branches { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); }
-.branch { padding: var(--space-1) var(--space-2); border: 1px solid var(--line); background: var(--primary-soft); font-size: .875rem; overflow-wrap: anywhere; }
+.branch { padding: var(--space-1) var(--space-2); border: 1px solid var(--ink); background: var(--card); color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
 .competitions { grid-column: 2; grid-row: 1 / -1; grid-template-rows: subgrid; }
 .competition {
   position: relative; grid-row: var(--from) / var(--end); display: flex; gap: var(--space-1);
@@ -174,19 +182,19 @@ main.full { max-width: none; padding: 0; }
 .step.has-details { cursor: pointer; }
 .step-toggle {
   align-self: flex-start; margin-top: auto; padding: var(--space-2) 0 0; border: 0; background: none; cursor: pointer;
-  color: var(--link); font: 600 .875rem/1.4 var(--font-body); text-decoration: underline; text-underline-offset: 3px;
+  color: inherit; font: 600 .875rem/1.4 var(--font-body); text-decoration: underline; text-underline-offset: 3px;
 }
 .step-toggle::before { content: "+ "; font-family: var(--font-mono); }
 .step.is-open .step-toggle::before { content: "− "; }
 .step:last-child .step-toggle { color: var(--on-primary); }
 .step:last-child .step-toggle:focus-visible { outline-color: var(--on-primary); }
-.step.has-details:hover { box-shadow: 4px 4px 0 var(--primary); }
+.step.has-details:hover { box-shadow: 4px 4px 0 var(--ink); }
 .step:last-child.has-details:hover, .step.is-open, .step.is-open:hover { box-shadow: 6px 6px 0 var(--ink); }
 
 /* Infofeld zur Stufe: Blatt mit Zeiger auf die geöffnete Stufe (Computer) bzw. in der Stufe (Handy) */
 .step-panel { position: relative; margin-top: var(--space-3); padding: var(--space-3); background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
 .step-panel-title { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; margin: 0 0 var(--space-2); font: 700 1.125rem/1.3 var(--font-head); }
-.step-panel-title .mono { font: 400 .8125rem/1.4 var(--font-mono); color: var(--muted); }
+.step-panel-title .mono { font: 400 .8125rem/1.4 var(--font-body); color: var(--muted); }
 .step-panel dl { margin: 0; display: grid; gap: var(--space-2); }
 .step-panel dl div { display: grid; gap: 0 var(--space-3); align-content: start; }
 .path-block + p { margin-top: var(--space-4); }
@@ -260,7 +268,7 @@ main.full { max-width: none; padding: 0; }
 /* Seitenkopf „Hell mit Raster“ (Mitmachen): warm und offen, Rasterpapier wie beim Ausprobieren-Teaser */
 .page-grid {
   padding-block: var(--space-6); border-bottom: 2px solid var(--ink);
-  background-color: var(--primary-soft);
+  background-color: var(--band);
 }
 
 /* Stufenplan: senkrechte Linie, quadratische Marken, die mit jeder Stufe größer werden; die oberste gefüllt */

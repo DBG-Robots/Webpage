@@ -1,8 +1,8 @@
 /* Selbst gehostete Schriften (OFL, Texte in assets/fonts/LICENSE-OFL.txt). Nur Latin-Teilmenge: Umlaute und ß enthalten. */
 @font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
-  font-weight: 200 800; font-style: normal; font-display: swap;
+  font-family: "Archivo";
+  src: url("/assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Instrument Sans";

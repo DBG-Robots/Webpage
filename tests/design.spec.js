@@ -35,7 +35,7 @@ test('Explizit Hell gewinnt gegen ein dunkles System', async ({ browser }) => {
   const page = await ctx.newPage();
   await page.goto('/');
   await flip(page);
-  expect(await bodyBg(page)).toBe('rgb(220, 221, 224)');
+  expect(await bodyBg(page)).not.toBe('rgb(16, 18, 20)');
   await ctx.close();
 });
 
@@ -45,7 +45,7 @@ test('Selbst gehostete Schriften laden, ohne externe Anfragen', async ({ page })
   await page.goto('/styleguide/');
   await page.evaluate(() => document.fonts.ready);
   const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
-  expect(loaded).toEqual(expect.arrayContaining(['Bricolage Grotesque', 'Instrument Sans']));
+  expect(loaded).toEqual(expect.arrayContaining(['Archivo', 'Instrument Sans']));
   expect(external).toEqual([]);
 });
 

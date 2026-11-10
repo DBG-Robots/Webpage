@@ -5,12 +5,14 @@ const allTexts = await loadTexts();
 const texts = allTexts.styleguide;
 const config = await loadConfig();
 const root = document.documentElement;
-const SWATCHES = ['--primary', '--primary-strong', '--primary-soft', '--on-primary', '--ink', '--bg', '--card', '--line', '--muted', '--link', '--surface-dark', '--on-surface-dark', '--muted-on-surface-dark'];
+const SWATCHES = ['--primary', '--primary-strong', '--primary-soft', '--on-primary', '--accent', '--band', '--ink', '--bg', '--card', '--line', '--muted', '--link', '--surface-dark', '--on-surface-dark', '--muted-on-surface-dark'];
 const PAIRS = [ // [Text, Grund, Beschreibung]
   ['--ink', '--bg', texts.pairs.inkBg], ['--muted', '--bg', texts.pairs.mutedBg],
   ['--link', '--bg', texts.pairs.linkBg], ['--link', '--card', texts.pairs.linkCard],
   ['--on-primary', '--primary', texts.pairs.onPrimary],
   ['--on-surface-dark', '--surface-dark', texts.pairs.footer], ['--muted-on-surface-dark', '--surface-dark', texts.pairs.footerMuted],
+  ['--link', '--primary-soft', texts.pairs.linkSoft], ['--muted', '--card', texts.pairs.mutedCard],
+  ['--on-accent', '--accent', texts.pairs.onAccent], ['--ink', '--band', texts.pairs.inkBand],
 ];
 const PRESETS = config.presets;
 
@@ -60,7 +62,7 @@ presets.replaceChildren(...PRESETS.map((name) => {
 }));
 
 // Neu messen, wenn Theme oder Preset wechseln (z. B. über den Schalter im Header)
-new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-preset'] });
+new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['data-theme', 'data-preset', 'data-vivid'] });
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
 document.fonts.ready.then(render);
 render();

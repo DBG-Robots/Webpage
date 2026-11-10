@@ -79,4 +79,4 @@ Wichtigste Regel: Nichts Änderbares steht fest im Code. Texte, Links, Farben un
 Die Seite besteht nur aus statischen Dateien und kann auf jedem Webserver liegen. Pfade sind absolut (`/src/...`), die Seite muss also im Wurzelverzeichnis der (Sub-)Domain liegen. Vor dem Hochladen `npm run demos` ausführen, weil die Demo-Ordner nicht im Repo liegen.
 
 ## Lizenzen
-Schriften: Bricolage Grotesque, Instrument Sans und JetBrains Mono (SIL Open Font License, Lizenztext in `assets/fonts/`). Das Admin-CMS (Sveltia) liegt in `admin/vendor/`.
+Schriften: Archivo, Instrument Sans und JetBrains Mono (SIL Open Font License, Lizenztext in `assets/fonts/`). Das Admin-CMS (Sveltia) liegt in `admin/vendor/`.

@@ -49,7 +49,7 @@
 .wall li::after { right: 4px; bottom: 4px; border-left: 0; border-top: 0; }
 .wall img { display: block; max-width: 100%; max-height: 4rem; width: auto; }
 .wall .free { background: transparent; border: 1px solid var(--line); }
-.wall .free a { font-family: var(--font-mono); font-size: .875rem; text-align: center; color: var(--link); }
+.wall .free a { font-family: var(--font-body); font-size: .875rem; text-align: center; color: var(--link); }
 .wall .free a::after { content: ""; position: absolute; inset: 0; }
 
 @media (min-width: 52rem) {
@@ -69,6 +69,6 @@
 .summary { margin: 0; display: grid; gap: var(--space-3); }
 .summary div { display: grid; gap: var(--space-1); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
 .summary div:last-child { padding-bottom: 0; border-bottom: 0; }
-.summary dt { font: .8125rem/1.4 var(--font-mono); color: var(--muted); }
+.summary dt { font: .875rem/1.4 var(--font-body); color: var(--muted); }
 .summary dd { margin: 0; font: 700 1.125rem/1.4 var(--font-head); overflow-wrap: anywhere; }
 @media (min-width: 52rem) { .sp-path .wrap { grid-template-columns: 5fr 7fr; column-gap: var(--space-6); align-items: start; } }

@@ -5,29 +5,55 @@
 
   /* Marke (Preset oder eigene Farbe aus site-config.json, siehe theme.js) */
   --primary: #14C8E0;        /* Flächen, Akzente, Buttons */
-  --primary-strong: #066675; /* Text und Links auf HELLEM Grund (4,76:1 auf --bg) */
-  --primary-soft: color-mix(in srgb, var(--primary) 12%, #fff);
+  --primary-strong: #066675; /* Text und Links auf HELLEM Grund */
   --on-primary: #101316;     /* Text AUF der Primärfarbe */
+  --accent: #FF6B1A;         /* Zweitfarbe, nur für kleine Marken: Sticker, Stempel, Passmarken */
+  --on-accent: #101316;
 
-  /* Semantische Tokens */
+  /* Heller Modus, Farbkraft „kräftig“ (Standard). Flächen sind aus der Primärfarbe gemischt,
+     damit jedes Preset mitzieht. Admin: „Farbkraft im hellen Modus“ (data-vivid, siehe unten). */
+  --ink: #0B2230;
+  --bg: color-mix(in srgb, var(--primary) 14%, #EEF1F3);
+  --card: color-mix(in srgb, var(--primary) 3%, #FFFFFF);
+  --line: color-mix(in srgb, var(--primary) 22%, #A9B3BB);
+  --muted: #3A4A56;
+  --primary-soft: color-mix(in srgb, var(--primary) 34%, #fff);
+  --band: var(--primary);            /* farbiges Band (Ausprobieren-Teaser) */
+  --link: var(--primary-strong);
+  --focus: var(--primary-strong);
+  --logo-plate: #FFFFFF;             /* helle Fläche hinter Sponsorenlogos, in beiden Themes */
+  --surface-dark: #0A3145;           /* Hero, Footer */
+  --on-surface-dark: #E8ECEF;        /* Text auf --surface-dark */
+  --muted-on-surface-dark: #A6B3BC;  /* Nebentext auf --surface-dark */
+}
+
+/* Presets (site-config.json: "preset") */
+:root[data-preset="orange"] { --primary: #FF6B1A; --primary-strong: #9A3900; --accent: #14C8E0; }
+:root[data-preset="gelb"]   { --primary: #FFD21F; --primary-strong: #755C00; }
+/* Eigene Farbe: nur --primary kommt aus der Config, der Rest wird abgeleitet */
+:root[data-preset="custom"] { --primary-strong: color-mix(in srgb, var(--primary) 55%, #000); }
+
+/* Farbkraft im hellen Modus (site-config.json: "vivid"). Ohne Angabe gilt „kräftig“ von oben. */
+:root[data-vivid="normal"] {
+  --bg: color-mix(in srgb, var(--primary) 6%, #E9EBED);
+  --card: #FAFAF9;
+  --line: color-mix(in srgb, var(--primary) 10%, #B4BAC0);
+  --primary-soft: color-mix(in srgb, var(--primary) 20%, #fff);
+  --band: var(--primary-soft);
+  --surface-dark: #0F2B3A;
+}
+/* „dezent“ = die grauen Töne von vor November 2026, ohne Zweitfarbe und ohne Textmarker */
+:root[data-vivid="dezent"] {
   --ink: #101316;
   --bg: #DCDDE0;
   --card: #F3F3F1;
   --line: #BCBFC5;
   --muted: #454A52;
-  --link: var(--primary-strong);
-  --focus: var(--primary-strong);
-  --logo-plate: #FFFFFF;             /* helle Fläche hinter Sponsorenlogos, in beiden Themes */
-  --surface-dark: #0F2B3A;           /* Hero, Footer */
-  --on-surface-dark: #E8ECEF;        /* Text auf --surface-dark */
-  --muted-on-surface-dark: #9FA8B0;  /* Nebentext auf --surface-dark */
+  --primary-soft: color-mix(in srgb, var(--primary) 12%, #fff);
+  --band: var(--primary-soft);
+  --accent: var(--primary);
+  --surface-dark: #0F2B3A;
 }
-
-/* Presets (site-config.json: "preset") */
-:root[data-preset="orange"] { --primary: #FF6B1A; --primary-strong: #9A3900; }
-:root[data-preset="gelb"]   { --primary: #FFD21F; --primary-strong: #755C00; }
-/* Eigene Farbe: nur --primary kommt aus der Config, der Rest wird abgeleitet */
-:root[data-preset="custom"] { --primary-strong: color-mix(in srgb, var(--primary) 55%, #000); }
 
 /* Dunkel nach Systemeinstellung, außer der Nutzer hat „Hell“ gewählt.
    Zweiter Block: Nutzer hat „Dunkel“ gewählt. Beide Blöcke müssen gleich bleiben. */
@@ -42,6 +68,7 @@
     --link: var(--primary);
     --focus: var(--primary);
     --primary-soft: color-mix(in srgb, var(--primary) 18%, #101214);
+    --band: var(--primary-soft);
     --surface-dark: #081821;
   }
 }
@@ -55,5 +82,10 @@
   --link: var(--primary);
   --focus: var(--primary);
   --primary-soft: color-mix(in srgb, var(--primary) 18%, #101214);
+  --band: var(--primary-soft);
   --surface-dark: #081821;
 }
+
+/* Treppe im Dunkeln: Stufen nur bis 40 % einfärben, damit helle Schrift lesbar bleibt (die oberste Stufe ist immer voll) */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --step-max: 40%; } }
+:root[data-theme="dark"] { --step-max: 40%; }

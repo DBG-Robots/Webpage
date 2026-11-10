@@ -23,7 +23,7 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 | Titel und Beschreibung | Text in Google und bei Link-Vorschauen (wirkt nach dem Meta-Lauf, siehe unten) |
 
 ## Die Aufgaben aus dem Praxistest
-1. **Farbe ändern:** Einstellungen → Farbe. Voreinstellung wählen oder `custom` plus freie Farbe. Sehr helle Farben sind als Textfarbe schlecht lesbar. Danach die Vorschau ansehen.
+1. **Farbe ändern:** Einstellungen → Farbe. Voreinstellung wählen oder `custom` plus freie Farbe. Sehr helle Farben sind als Textfarbe schlecht lesbar. Danach die Vorschau ansehen. **Wie bunt die helle Ansicht ist:** Einstellungen → „Farbkraft im hellen Modus“ (Kräftig, Normal oder Dezent; Dezent ist die graue Ansicht von früher). Die kleine zweite Farbe für Sticker und Stempel steht darunter bei „Zweitfarbe“, leer = Standard.
 2. **Blogbeitrag schreiben:** Blog und Termine → Beiträge → Hinzufügen. Kennung (nur Kleinbuchstaben, Zahlen, Bindestrich), Datum, Titel, Kurztext, Bausteine.
 3. **Sponsor hinzufügen:** Sponsoren → Hinzufügen. Name, Logo hochladen, Link.
 4. **Navigationspunkt umbenennen:** Einstellungen → Navigation → Beschriftung ändern.
