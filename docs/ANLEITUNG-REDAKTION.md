@@ -3,7 +3,7 @@
 Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest, sobald der Login steht. Der Login hängt an der Hosting-Entscheidung (docs/ENTSCHEIDUNGEN.md).
 
 ## Admin öffnen
-- Live (später): `https://<unsere-adresse>/admin/` und mit GitHub anmelden. [TODO: Adresse, Konten]
+- Live (später): `https://<unsere-adresse>/admin/` und mit GitHub anmelden. Einrichtung des Logins (Cloudflare-Helfer, GitHub-App): `docs/ADMIN-LOGIN-CLOUDFLARE.md`. [TODO: Adresse, Konten]
 - Lokal zum Üben: Technik startet die Seite (`npm run serve`), du öffnest `http://localhost:8080/admin/`, klickst **Work with Local Repository** und wählst den Projektordner. Änderungen landen direkt in den Dateien.
 
 **Datenschutz-Hinweis:** Die Oberfläche des Admins lädt Schriften von Google Fonts und fragt den Status von GitHub ab. Das betrifft nur Redakteur:innen beim Bearbeiten, nie Besucher der Seite. Die Datenschutzerklärung der Schule soll es nennen. [TODO: Schule klären]

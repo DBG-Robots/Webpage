@@ -1,9 +1,11 @@
 # Admin-Konfiguration (Sveltia CMS, Decap-kompatibel). Bearbeitet die JSON-Dateien direkt.
-# [TODO: Team] backend.repo auf das echte Repository setzen, sobald Hosting entschieden ist (docs/ENTSCHEIDUNGEN.md).
+# Login über GitHub. base_url = Adresse des kleinen Login-Helfers bei Cloudflare (Anleitung: docs/ADMIN-LOGIN-CLOUDFLARE.md).
+# [TODO: Team] base_url eintragen, sobald der Helfer eingerichtet ist. Solange der Platzhalter steht, funktioniert der Login nicht.
 backend:
   name: github
-  repo: TODO-organisation/TODO-repository
+  repo: DBG-Robots/Webpage
   branch: main
+  base_url: https://sveltia-cms-auth.TODO.workers.dev
 
 publish_mode: editorial_workflow   # Entwurf, Vorschau, Veröffentlichen
 locale: de
