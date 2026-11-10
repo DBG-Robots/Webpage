@@ -11,8 +11,17 @@
     "caption": ""
   },
   "bio": "[Vorschlag] Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",
-  "built": "[Vorschlag] Ich arbeite viel an den Robotern des Teams, besonders an der Elektronik und an der Software, die sie steuert.",
+  "built": "[Vorschlag] Ich entwerfe die Platinen und das Chassis von LümmelBot und dem SML-Roboter und schreibe die gesamte Software dazu. Beim Zusammenbauen hilft mir Boris, ohne ihn würden die Roboter nicht so schnell fahren.",
   "sections": [
+    {
+      "heading": "LümmelBot, SML-Roboter und eigene Platinen",
+      "text": "[Vorschlag] Der LümmelBot ist der Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis habe ich konstruiert, Elektronik und Software stammen von mir, gebaut haben wir ihn zusammen.\n\nDas Chassis des SML-Roboters ist ebenfalls von mir, auch hier entsteht die Software bei mir. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": ""
+      }
+    },
     {
       "heading": "W-Seminar: Navigation eines Mars-Rovers",
       "text": "[Vorschlag] In meiner Seminararbeit im Fach Physik geht es um die Frage, wie ein Mars-Rover seine Position einschätzt und wie sicher er sich dabei ist. Funksignale brauchen zwischen Erde und Mars je nach Konstellation etwa 7 bis 20 Minuten pro Richtung. Fernsteuern in Echtzeit geht deshalb nicht, den Feinkurs muss der Rover selbst fahren.\n\nMeine Forschungsfrage: Verringert ein Rover, der sein Fahrverhalten an seiner eigenen Unsicherheit ausrichtet, den Fehler seiner Positionsschätzung gegenüber einer Fahrt mit festem Verhalten?",
