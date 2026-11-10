@@ -1,5 +1,5 @@
 {
-  "hinweis": "Wer darf was ändern? maintainers: alles. editors (Redaktion): Inhalte, Bilder, Einstellungen, Texte (siehe EDITOR_ERLAUBT in scripts/check-team-pr.mjs), aber keinen Code, keine Skripte, kein .github und kein Admin-Setup. members: GitHub-Name → Kennung(en) der eigenen Steckbriefe (content/de/team/<kennung>.json). Nur Maintainer ändern diese Datei.",
+  "hinweis": "Wer darf was ändern? maintainers: alles. editors (Redaktion): Inhalte, Bilder, Einstellungen, Texte (siehe EDITOR_ERLAUBT in scripts/check-team-pr.mjs), aber keinen Code, keine Skripte, kein .github und kein Admin-Setup. projectEditors: dürfen zusätzlich die Projekte und Roboter bearbeiten (content/de/projekte.json, assets/img/projekte/). members: GitHub-Name → Kennung(en) der eigenen Steckbriefe (content/de/team/<kennung>.json). Nur Maintainer ändern diese Datei.",
   "maintainers": [
     "Merlin2LmmL"
   ],
@@ -11,5 +11,8 @@
     "Riverdust621": "felix",
     "DieBastion": "sebastian",
     "ez-cyver": "boris"
-  }
+  },
+  "projectEditors": [
+    "ez-cyver"
+  ]
 }

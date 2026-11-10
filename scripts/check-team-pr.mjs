@@ -1,6 +1,7 @@
 // Prüft einen Pull Request nach drei Stufen (.github/team-owners.json):
 //   maintainers  alles
 //   editors      Inhalte, Bilder, Einstellungen, UI-Texte (EDITOR_ERLAUBT), keinen Code
+//   projectEditors  zusätzlich zu members: Projekte und Roboter (PROJEKT_ERLAUBT)
 //   members      nur den eigenen Steckbrief (content/de/team/<kennung>.json) und eigene Fotos
 //                (assets/img/team/<kennung>-….webp); Bereich, Einverständnis, Sichtbarkeit bleiben tabu
 // Regeln und Einrichtung: docs/TEAM-PRS.md.
@@ -14,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 export const PROTECTED = ['area', 'consent', 'visible'];
 // Was die Redaktion ändern darf. Alles andere (Code, Skripte, .github, Admin-Setup, Tests, Doku) nicht.
 export const EDITOR_ERLAUBT = [/^content\//, /^assets\/img\//, /^site-config\.json$/, /^src\/i18n\/de\.json$/, /^demos\/demos\.json$/];
+// Zusätzlich für projectEditors: die Projekte und ihre Bilder
+export const PROJEKT_ERLAUBT = [/^content\/de\/projekte\.json$/, /^assets\/img\/projekte\/[^/]+\.(webp|jpg|jpeg|png)$/];
 const PROFILE = /^content\/de\/team\/([a-z0-9-]+)\.json$/;
 const IMAGE = /^assets\/img\/team\/([a-z0-9-]+?)(?:[-.][^/]*)?\.(webp|jpg|jpeg|png)$/;
 
@@ -34,14 +37,16 @@ export async function checkPr({ author, files, read, owners }) {
       .map((name) => `${name}: Diese Datei darf nur ein Maintainer ändern (Redaktion darf Inhalte, Bilder, Einstellungen und UI-Texte).`);
   }
   const mine = idsOf(owners, author);
-  if (!mine.length) return [`„${author}“ steht nicht in .github/team-owners.json. Ein Maintainer muss den GitHub-Namen zuerst eintragen.`];
+  const projekt = listed(owners.projectEditors, author);
+  if (!mine.length && !projekt) return [`„${author}“ steht nicht in .github/team-owners.json. Ein Maintainer muss den GitHub-Namen zuerst eintragen.`];
   const problems = [];
   for (const f of files) {
     const name = f.filename;
+    if (projekt && [f.filename, f.previous_filename].filter(Boolean).every((n) => PROJEKT_ERLAUBT.some((re) => re.test(n)))) continue;
     if (f.previous_filename) { problems.push(`${name}: Umbenennen oder Verschieben ist nicht erlaubt.`); continue; }
     const profile = name.match(PROFILE);
     if (profile) {
-      if (!mine.includes(profile[1])) { problems.push(`${name}: Das ist nicht dein Steckbrief (erlaubt: ${mine.join(', ')}).`); continue; }
+      if (!mine.includes(profile[1])) { problems.push(`${name}: Das ist nicht dein Steckbrief (erlaubt: ${mine.join(', ') || 'keiner'}).`); continue; }
       if (f.status !== 'modified') { problems.push(`${name}: Steckbriefe legt nur die Redaktion an oder löscht sie.`); continue; }
       let before, after;
       try { before = JSON.parse(await read(name, 'base')); after = JSON.parse(await read(name, 'head')); } catch { problems.push(`${name}: Die Datei ist kein gültiges JSON.`); continue; }
@@ -52,7 +57,7 @@ export async function checkPr({ author, files, read, owners }) {
     }
     const image = name.match(IMAGE);
     if (image) {
-      if (!mine.includes(image[1])) problems.push(`${name}: Der Dateiname muss mit deiner Kennung beginnen (${mine.join(' oder ')}), z. B. ${mine[0]}-1.webp.`);
+      if (!mine.includes(image[1])) problems.push(`${name}: Der Dateiname muss mit deiner Kennung beginnen (${mine.join(' oder ') || 'keine'}), z. B. ${mine[0] || 'name'}-1.webp.`);
       continue;
     }
     problems.push(`${name}: Diese Datei darfst du nicht ändern. Erlaubt sind nur dein Steckbrief und deine Fotos.`);

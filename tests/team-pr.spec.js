@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const load = new Function('p', 'return import(p)');
 const checkPr = async (args) => (await load(pathToFileURL(`${process.cwd()}/scripts/check-team-pr.mjs`).href)).checkPr(args);
 
-const owners = { maintainers: ['Boss'], editors: ['Redakteur'], members: { Anna: 'anna', Ben: ['ben', 'ben2'] } };
+const owners = { maintainers: ['Boss'], editors: ['Redakteur'], projectEditors: ['Ben', 'Projekt'], members: { Anna: 'anna', Ben: ['ben', 'ben2'] } };
 const base = { name: 'Anna', area: 'software', consent: true, visible: true, bio: '' };
 const run = (author, files, head = base) => checkPr({ author, files, owners, read: async (p, side) => JSON.stringify(side === 'base' ? base : head) });
 const mod = (filename) => ({ filename, status: 'modified' });
@@ -21,6 +21,13 @@ test('Redaktion darf Inhalte, Bilder, Einstellungen und UI-Texte, aber keinen Co
   const bad = ['.github/team-owners.json', '.github/workflows/team-pr-check.yml', 'scripts/check-team-pr.mjs', 'src/js/team.js', 'src/css/tokens.css', 'admin/config.yml', 'index.html', 'tests/x.spec.js', 'CLAUDE.md', 'content/../scripts/x.mjs'];
   expect(await run('REDAKTEUR', bad.map(mod))).toHaveLength(bad.length);
   expect(await run('redakteur', [{ filename: 'scripts/a.mjs', status: 'renamed', previous_filename: 'content/de/a.json' }])).toHaveLength(1);
+});
+test('Projekt-Zugriff: Projekte und Bilder zusätzlich zum eigenen Steckbrief, sonst nichts', async () => {
+  expect(await run('ben', [mod('content/de/projekte.json'), mod('content/de/team/ben.json'), { filename: 'assets/img/projekte/lb-1.webp', status: 'added' }])).toEqual([]);
+  expect(await run('projekt', [mod('content/de/projekte.json')])).toEqual([]);
+  expect(await run('ben', [mod('content/de/projekte-seite.json'), mod('content/de/sponsoren.json'), mod('assets/img/projekte/x/y.webp'), mod('assets/img/projekte/a.svg')])).toHaveLength(4);
+  expect(await run('projekt', [mod('content/de/team/anna.json')])).toHaveLength(1);
+  expect(await run('anna', [mod('content/de/projekte.json')])).toHaveLength(1);
 });
 test('Mitglied darf eigenen Steckbrief und eigene Fotos ändern', async () => {
   expect(await run('anna', [mod('content/de/team/anna.json'), { filename: 'assets/img/team/anna-1.webp', status: 'added' }, { filename: 'assets/img/team/anna.png', status: 'added' }], { ...base, bio: 'Hallo' })).toEqual([]);
