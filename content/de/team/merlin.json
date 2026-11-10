@@ -10,7 +10,35 @@
     "alt": "",
     "caption": ""
   },
-  "bio": "",
-  "built": "",
-  "sections": []
+  "bio": "[Vorschlag] Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",
+  "built": "[Vorschlag] Ich konstruiere das Chassis von LümmelBot und SML-Roboter, entwerfe die Platinen für die Roboter und schreibe die gesamte Software dazu. Beim Zusammenbauen hilft mir Boris.",
+  "sections": [
+    {
+      "heading": "LümmelBot, SML-Roboter und eigene Platinen",
+      "text": "[Vorschlag] Der LümmelBot ist der Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis, die Elektronik und die Software stammen von mir, beim Zusammenbauen hilft mir Boris.\n\nAuch das Chassis des SML-Roboters habe ich konstruiert, und die Software dafür schreibe ich ebenfalls. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": ""
+      }
+    },
+    {
+      "heading": "W-Seminar: Navigation eines Mars-Rovers",
+      "text": "[Vorschlag] In meiner Seminararbeit im Fach Physik geht es um die Frage, wie ein Mars-Rover seine Position einschätzt und wie sicher er sich dabei ist. Funksignale brauchen zwischen Erde und Mars je nach Konstellation etwa 7 bis 20 Minuten pro Richtung. Fernsteuern in Echtzeit geht deshalb nicht, den Feinkurs muss der Rover selbst fahren.\n\nMeine Forschungsfrage: Verringert ein Rover, der sein Fahrverhalten an seiner eigenen Unsicherheit ausrichtet, den Fehler seiner Positionsschätzung gegenüber einer Fahrt mit festem Verhalten?",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": ""
+      }
+    },
+    {
+      "heading": "Aufbau und Messung",
+      "text": "[Vorschlag] Der Rover verrechnet die Daten eines LiDAR (Livox Mid-360), einer IMU und der Radencodern in einem Kalman-Filter (EKF). Aufeinanderfolgende LiDAR-Scans werden per ICP übereinandergelegt. Aus dem Filter und einer Karte der Umgebung berechne ich zwei Unsicherheitsmaße, sogenannte Entropien. Die tatsächliche Position misst ein RTK-GPS auf etwa 1 bis 2 Zentimeter genau.\n\nGeplant ist ein formbares Außengelände von etwa 3x3 bis 5x5 Metern aus Sand oder Kies, dessen Hügel sich über verstellbare Streben verändern lassen. Jede Geländeform wird mit und ohne Unsicherheitssteuerung mehrfach befahren und statistisch ausgewertet. Das Gelände bildet nur die Rauheit im Kleinen nach und ist keine vollständige Marsumgebung.",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": ""
+      }
+    }
+  ]
 }
