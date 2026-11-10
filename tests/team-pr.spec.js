@@ -1,0 +1,61 @@
+// Prüf-Logik für Steckbrief-PRs (ohne Netzwerk) und die Team-Daten.
+import { test, expect } from '@playwright/test';
+import { readFileSync, readdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+// Playwright wandelt Testdateien in CommonJS um; das Skript ist ein ES-Modul und wird deshalb echt dynamisch geladen.
+const load = new Function('p', 'return import(p)');
+const checkPr = async (args) => (await load(pathToFileURL(`${process.cwd()}/scripts/check-team-pr.mjs`).href)).checkPr(args);
+
+const owners = { maintainers: ['Boss'], editors: ['Redakteur'], members: { Anna: 'anna', Ben: ['ben', 'ben2'] } };
+const base = { name: 'Anna', area: 'software', consent: true, visible: true, bio: '' };
+const run = (author, files, head = base) => checkPr({ author, files, owners, read: async (p, side) => JSON.stringify(side === 'base' ? base : head) });
+const mod = (filename) => ({ filename, status: 'modified' });
+
+test('Maintainer dürfen alles', async () => {
+  expect(await run('boss', [mod('site-config.json')])).toEqual([]);
+});
+test('Redaktion darf Inhalte, Bilder, Einstellungen und UI-Texte, aber keinen Code', async () => {
+  const ok = ['content/de/blog/x.json', 'content/de/team/anna.json', 'assets/img/blog/a.webp', 'site-config.json', 'src/i18n/de.json', 'demos/demos.json'];
+  expect(await run('redakteur', ok.map(mod))).toEqual([]);
+  const bad = ['.github/team-owners.json', '.github/workflows/team-pr-check.yml', 'scripts/check-team-pr.mjs', 'src/js/team.js', 'src/css/tokens.css', 'admin/config.yml', 'index.html', 'tests/x.spec.js', 'CLAUDE.md', 'content/../scripts/x.mjs'];
+  expect(await run('REDAKTEUR', bad.map(mod))).toHaveLength(bad.length);
+  expect(await run('redakteur', [{ filename: 'scripts/a.mjs', status: 'renamed', previous_filename: 'content/de/a.json' }])).toHaveLength(1);
+});
+test('Mitglied darf eigenen Steckbrief und eigene Fotos ändern', async () => {
+  expect(await run('anna', [mod('content/de/team/anna.json'), { filename: 'assets/img/team/anna-1.webp', status: 'added' }, { filename: 'assets/img/team/anna.png', status: 'added' }], { ...base, bio: 'Hallo' })).toEqual([]);
+  expect(await run('BEN', [mod('content/de/team/ben2.json')])).toEqual([]);
+});
+test('Unbekannter Account, fremde Dateien und Umbenennen werden abgelehnt', async () => {
+  expect((await run('fremd', [mod('content/de/team/anna.json')]))[0]).toContain('team-owners.json');
+  expect((await run('anna', [mod('content/de/team/ben.json')]))[0]).toContain('nicht dein Steckbrief');
+  expect((await run('anna', [mod('site-config.json')]))[0]).toContain('nicht ändern');
+  expect((await run('anna', [mod('.github/team-owners.json')]))).toHaveLength(1);
+  expect((await run('anna', [mod('scripts/check-team-pr.mjs')]))).toHaveLength(1);
+  expect((await run('anna', [{ filename: 'content/de/team/anna.json', status: 'renamed', previous_filename: 'content/de/team/x.json' }]))[0]).toContain('Umbenennen');
+  expect((await run('anna', [{ filename: 'content/de/team/anna.json', status: 'removed' }]))[0]).toContain('nur die Redaktion');
+  expect((await run('anna', [{ filename: 'content/de/team/neu.json', status: 'added' }]))[0]).toContain('nicht dein Steckbrief');
+});
+test('Fremde Fotos und falsche Dateinamen werden abgelehnt', async () => {
+  expect((await run('anna', [{ filename: 'assets/img/team/ben-1.webp', status: 'added' }]))[0]).toContain('Kennung');
+  expect((await run('anna', [{ filename: 'assets/img/team/foto.webp', status: 'added' }]))[0]).toContain('Kennung');
+  expect((await run('anna', [{ filename: 'assets/img/team/anna-1.svg', status: 'added' }]))[0]).toContain('nicht ändern');
+  expect((await run('anna', [{ filename: 'assets/img/team/../site/anna-1.webp', status: 'added' }]))).toHaveLength(1);
+});
+test('Bereich, Einverständnis und Sichtbarkeit sind geschützt', async () => {
+  for (const [key, value] of [['consent', false], ['visible', false], ['area', 'leitung']]) {
+    const problems = await run('anna', [mod('content/de/team/anna.json')], { ...base, [key]: value });
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain(`„${key}“`);
+  }
+});
+test('Kaputtes JSON wird abgelehnt', async () => {
+  const bad = await checkPr({ author: 'anna', owners, files: [mod('content/de/team/anna.json')], read: async (p, side) => (side === 'base' ? JSON.stringify(base) : '{kaputt') });
+  expect(bad[0]).toContain('kein gültiges JSON');
+});
+
+test('Team-Daten: jede gelistete Kennung hat eine Datei, Dateinamen passen zur Kennung', () => {
+  const team = JSON.parse(readFileSync('content/de/team.json', 'utf8'));
+  const files = readdirSync('content/de/team').map((f) => f.replace(/\.json$/, ''));
+  for (const id of team.members) { expect(id).toMatch(/^[a-z0-9-]+$/); expect(files).toContain(id); }
+});

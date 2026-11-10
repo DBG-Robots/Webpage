@@ -1,0 +1,16 @@
+{
+  "name": "Merlin",
+  "role": "Projektleitung, Elektronik, Software",
+  "since": "2019",
+  "area": "leitung",
+  "consent": true,
+  "visible": true,
+  "image": {
+    "src": null,
+    "alt": "",
+    "caption": ""
+  },
+  "bio": "",
+  "built": "",
+  "sections": []
+}

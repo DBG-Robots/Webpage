@@ -210,3 +210,59 @@ test('Blog: Termin-Leiter gruppiert nach Monat, nächster Termin hervorgehoben, 
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Neuigkeiten');
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
+
+// Steckbriefe: Daten pro Person in content/de/team/<kennung>.json, Kennungen in team.json
+const profileData = (over = {}) => ({ name: 'Anna', role: 'Software', since: '2023', area: '', consent: true, visible: true, image: { src: null, caption: '[Foto]' }, bio: 'Erster Absatz.\n\nZweiter Absatz.', built: 'Einen Roboter.', ...over });
+async function withProfiles(page, people) {
+  await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: Object.keys(people) });
+  for (const [id, data] of Object.entries(people)) await route(page, `**/content/de/team/${id}.json`, data);
+}
+
+test('Team: nur Personen mit Text bekommen einen Link, fehlende Dateien werden übersprungen', async ({ page }) => {
+  await withProfiles(page, { anna: profileData(), ben: profileData({ name: 'Ben', bio: '', built: '' }) });
+  await page.goto('/team/');
+  await page.waitForSelector('.members');
+  await expect(page.locator('.members > li')).toHaveCount(2);
+  await expect(page.locator('.members .tb-name a')).toHaveCount(1);
+  await expect(page.locator('.members .tb-name a')).toHaveAttribute('href', '/team/mitglied/?id=anna');
+  await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: ['anna', 'gibtsnicht'] });
+  await page.reload();
+  await page.waitForSelector('.members');
+  await expect(page.locator('.members > li')).toHaveCount(1);
+});
+
+test('Steckbrief: Name, Rolle, seit, Absätze, Zurück-Link, Titel', async ({ page }) => {
+  await withProfiles(page, { anna: profileData() });
+  await page.goto('/team/mitglied/?id=anna');
+  await page.waitForSelector('.profile');
+  await expect(page.locator('h1')).toHaveText('Anna');
+  await expect(page.locator('.profile-facts')).toHaveText('Software · seit 2023');
+  await expect(page.locator('.profile-text section').first().locator('p')).toHaveCount(2);
+  await expect(page.locator('.profile-text h2')).toHaveText(['Über mich', 'Was ich gebaut habe']);
+  await expect(page.locator('.profile-text a.btn')).toHaveAttribute('href', '/team/');
+  await expect(page).toHaveTitle('Anna – DBG-Robots');
+});
+
+test('Steckbrief: ohne Einverständnis, unsichtbar oder unbekannt gibt es nur den Hinweis', async ({ page }) => {
+  await withProfiles(page, { anna: profileData({ consent: false }), ben: profileData({ name: 'Ben', visible: false }) });
+  for (const id of ['anna', 'ben', 'unbekannt', '']) {
+    await page.goto(`/team/mitglied/?id=${id}`);
+    await page.waitForSelector('#page h1');
+    await expect(page.locator('#page h1')).toHaveText('Diesen Steckbrief gibt es nicht');
+    await expect(page.locator('.profile')).toHaveCount(0);
+  }
+});
+
+test('Steckbrief: weitere Abschnitte mit Text und Bild, Link auch ohne Über-mich-Text', async ({ page }) => {
+  const sections = [{ heading: 'W-Seminar', text: 'Erster.\n\nZweiter.', image: { src: '/assets/img/IMG_5592.webp', alt: 'Roboter', caption: 'Mein Roboter' } }, { heading: 'Nur Bild', text: '', image: { src: '/assets/img/IMG_5592.webp', alt: '' } }, { heading: '', text: 'ohne Überschrift' }];
+  await withProfiles(page, { anna: profileData({ bio: '', built: '', sections }) });
+  await page.goto('/team/');
+  await page.waitForSelector('.members');
+  await expect(page.locator('.members .tb-name a')).toHaveCount(1);
+  await page.goto('/team/mitglied/?id=anna');
+  await page.waitForSelector('.profile');
+  await expect(page.locator('.profile-text h2')).toHaveText(['W-Seminar', 'Nur Bild']);
+  await expect(page.locator('.profile-text section').first().locator('p')).toHaveCount(2);
+  await expect(page.locator('.profile-fig')).toHaveCount(2);
+  await expect(page.locator('.profile-fig figcaption')).toHaveText('Mein Roboter');
+});

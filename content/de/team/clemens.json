@@ -1,0 +1,16 @@
+{
+  "name": "Clemens",
+  "role": "Marketing",
+  "since": "2022",
+  "area": "",
+  "consent": true,
+  "visible": true,
+  "image": {
+    "src": "/assets/img/Clemens.webp",
+    "alt": "Ein Wunderschönes Bild von Clemens",
+    "caption": "Clemens, wenn neues Basti video raus gekommen ist"
+  },
+  "bio": "",
+  "built": "",
+  "sections": []
+}

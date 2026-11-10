@@ -496,6 +496,16 @@ collections:
             widget: object
             fields:
               - { label: "Dabei seit", name: "since", widget: string, required: false, hint: "{year} wird durch die Angabe ersetzt, die beim Teammitglied steht (z. B. 2024 oder 3 Jahren)." }
+              - label: "Steckbrief-Seite"
+                name: "profile"
+                widget: object
+                required: false
+                fields:
+                  - { label: "Brotkrumen „Team“", name: "breadcrumb", widget: string, required: false }
+                  - { label: "Überschrift „Über mich“", name: "about", widget: string, required: false }
+                  - { label: "Überschrift „Was ich gebaut habe“", name: "built", widget: string, required: false }
+                  - { label: "Zurück-Button", name: "back", widget: string, required: false }
+                  - { label: "Hinweis, wenn es den Steckbrief nicht gibt", name: "notFound", widget: string, required: false }
           - label: "Nicht gefunden"
             name: "notFound"
             widget: object
@@ -550,25 +560,57 @@ collections:
               - { label: "Text", name: text, widget: string, required: false }
               - { label: "Button", name: label, widget: string, required: false }
               - { label: "Link", name: href, widget: string, required: false }
-          - label: Mitglieder
+          - label: Mitglieder (Reihenfolge)
             name: members
             widget: list
             required: false
+            hint: "Reihenfolge innerhalb der Bereiche. Die Kennung ist der Dateiname unter „Steckbriefe“ (z. B. merlin). Neue Person: erst dort anlegen, dann hier eintragen. Das macht nur die Redaktion."
+            field: { label: "Kennung", name: id, widget: string, pattern: ["^[a-z0-9-]+$", "Nur Kleinbuchstaben, Zahlen und Bindestrich."] }
+  - name: steckbriefe
+    label: "Steckbriefe"
+    description: "Eine Datei pro Person. Jede Person ändert nur die eigene (Pull Request, siehe docs/TEAM-PRS.md). Bereich, Einverständnis und Sichtbarkeit setzt nur die Redaktion."
+    folder: "content/de/team"
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    media_folder: /assets/img/team
+    public_folder: /assets/img/team
+    fields:
+      - { label: "Name (Vorname)", name: name, widget: string }
+      - { label: "Rolle", name: role, widget: string, required: false }
+      - { label: "Dabei seit (mit Einheit)", name: since, widget: string, required: false, hint: "Mit Einheit angeben, z. B. „2024“ (Jahr) oder „3 Jahren“.", pattern: ["^(\\d{4}|\\d{1,2} (Jahr|Jahren|Monat|Monaten))$", "Bitte mit Einheit, z. B. 2024 oder 3 Jahren."] }
+      - { label: "Über mich", name: bio, widget: text, required: false, hint: "Ein paar eigene Sätze. Leerzeile = neuer Absatz. Ohne Text (hier, bei „Was ich gebaut habe“ und in den weiteren Abschnitten) gibt es keine Steckbrief-Seite." }
+      - { label: "Was ich gebaut habe", name: built, widget: text, required: false }
+      - label: "Weitere Abschnitte"
+        name: sections
+        widget: list
+        required: false
+        summary: "{{fields.heading}}"
+        hint: "Beliebig viele eigene Abschnitte auf deiner Seite, z. B. „W-Seminar“ oder einzelne Roboter. Reihenfolge = Reihenfolge auf der Seite."
+        fields:
+          - { label: "Überschrift", name: heading, widget: string }
+          - { label: "Text", name: text, widget: text, required: false, hint: "Leerzeile = neuer Absatz." }
+          - label: Bild
+            name: image
+            widget: object
+            required: false
             fields:
-              - { label: "Name", name: name, widget: string }
-              - { label: "Rolle", name: role, widget: string, required: false }
-              - { label: "Dabei seit (mit Einheit)", name: since, widget: string, required: false, hint: "Mit Einheit angeben, z. B. „2024“ (Jahr) oder „3 Jahren“. Auf der Seite steht dann „seit 2024“ bzw. „seit 3 Jahren“.", pattern: ["^(\\d{4}|\\d{1,2} (Jahr|Jahren|Monat|Monaten))$", "Bitte mit Einheit, z. B. 2024 oder 3 Jahren."] }
-              - { label: "Bereich (Kennung)", name: area, widget: string, required: false, hint: "Kennung aus „Bereiche“, z. B. software. Leer = unter „Weitere“." }
-              - { label: "Einverständnis liegt vor", name: consent, widget: boolean, default: false, hint: "Ohne Haken erscheint die Person nicht auf der Seite." }
-              - { label: "Sichtbar", name: visible, widget: boolean, default: true }
-              - label: Foto
-                name: image
-                widget: object
-                required: false
-                fields:
-                  - { label: "Bild", name: src, widget: image, required: false, hint: "Ablage: assets/img/team/" }
-                  - { label: "Alt-Text", name: alt, widget: string, required: false }
-                  - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+              - { label: "Bild", name: src, widget: image, required: false, hint: "Dateiname bitte mit deiner Kennung beginnen, z. B. merlin-wseminar.webp." }
+              - { label: "Alt-Text", name: alt, widget: string, required: false }
+              - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+      - label: Foto
+        name: image
+        widget: object
+        required: false
+        fields:
+          - { label: "Bild", name: src, widget: image, required: false, hint: "Dateiname bitte mit deiner Kennung beginnen, z. B. merlin-1.webp. Ablage: assets/img/team/" }
+          - { label: "Alt-Text", name: alt, widget: string, required: false, hint: "Beschreibe kurz, was zu sehen ist." }
+          - { label: "Bildunterschrift", name: caption, widget: string, required: false }
+      - { label: "Bereich (Kennung) [nur Redaktion]", name: area, widget: string, required: false, hint: "Nur die Redaktion ändert das. Kennung aus Team → Bereiche. Leer = unter „Weitere“." }
+      - { label: "Einverständnis liegt vor [nur Redaktion]", name: consent, widget: boolean, default: false, hint: "Nur die Redaktion ändert das. Ohne Haken erscheint die Person nicht auf der Seite." }
+      - { label: "Sichtbar [nur Redaktion]", name: visible, widget: boolean, default: true }
   - name: sponsoren
     label: "Sponsoren"
     description: "Logos nur mit Erlaubnis des Sponsors."

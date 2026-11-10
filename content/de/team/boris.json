@@ -1,0 +1,16 @@
+{
+  "name": "Boris",
+  "role": "Mechanik und Aufbau",
+  "since": "2022",
+  "area": "hardware",
+  "consent": true,
+  "visible": true,
+  "image": {
+    "src": null,
+    "alt": "",
+    "caption": ""
+  },
+  "bio": "",
+  "built": "",
+  "sections": []
+}

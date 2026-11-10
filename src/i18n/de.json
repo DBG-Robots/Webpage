@@ -52,7 +52,14 @@
     "unknown": "[TODO]"
   },
   "team": {
-    "since": "seit {year}"
+    "since": "seit {year}",
+    "profile": {
+      "breadcrumb": "Team",
+      "about": "Über mich",
+      "built": "Was ich gebaut habe",
+      "back": "Zurück zum Team",
+      "notFound": "Diesen Steckbrief gibt es nicht"
+    }
   },
   "notFound": {
     "title": "Seite nicht gefunden",

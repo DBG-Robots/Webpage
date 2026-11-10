@@ -1,0 +1,25 @@
+# Prüft jeden Pull Request: Mitglieder dürfen nur den eigenen Steckbrief ändern (docs/TEAM-PRS.md).
+# pull_request_target: läuft mit der Fassung aus dem Hauptzweig, ein PR kann die Prüfung also nicht selbst umgehen.
+# Es wird KEIN Code aus dem PR ausgeführt oder ausgecheckt, das Skript liest den PR nur über die GitHub-API.
+name: Steckbrief-Prüfung
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  steckbrief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4        # Hauptzweig, nicht der PR
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/check-team-pr.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}

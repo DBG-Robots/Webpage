@@ -159,6 +159,7 @@
     "home": "/",
     "blog": "/blog/",
     "demo": "/ausprobieren/demo/?id={id}",
+    "member": "/team/mitglied/?id={id}",
     "ausprobieren": "/ausprobieren/"
   },
   "colors": {

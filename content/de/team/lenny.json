@@ -1,0 +1,16 @@
+{
+  "name": "Lenny",
+  "role": "",
+  "since": "",
+  "area": "",
+  "consent": false,
+  "visible": true,
+  "image": {
+    "src": null,
+    "alt": "",
+    "caption": ""
+  },
+  "bio": "",
+  "built": "",
+  "sections": []
+}

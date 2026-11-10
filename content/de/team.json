@@ -32,44 +32,11 @@
     "href": "/mitmachen/"
   },
   "members": [
-    {
-      "name": "Merlin",
-      "role": "Projektleitung, Elektronik, Software",
-      "since": "2019",
-      "area": "leitung",
-      "consent": true,
-      "visible": true,
-      "image": {
-        "src": null,
-        "alt": "",
-        "caption": ""
-      }
-    },
-    {
-      "name": "Boris",
-      "role": "Mechanik und Aufbau",
-      "since": "2022",
-      "area": "hardware",
-      "consent": true,
-      "visible": true,
-      "image": {
-        "src": null,
-        "alt": "",
-        "caption": ""
-      }
-    },
-    {
-      "name": "Clemens",
-      "role": "Marketing",
-      "since": "2022",
-      "area": "",
-      "consent": true,
-      "visible": true,
-      "image": {
-        "src": null,
-        "alt": "",
-        "caption": ""
-      }
-    }
+    "merlin",
+    "boris",
+    "clemens",
+    "lenny",
+    "felix",
+    "sebastian"
   ]
 }

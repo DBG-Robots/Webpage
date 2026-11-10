@@ -33,6 +33,9 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 8. **Änderung rückgängig machen:** Bei Hosting über GitHub steht jede Änderung im Verlauf (Commit). Dort „Revert“ wählen. [TODO: Schritte mit Screenshots, wenn der Live-Betrieb steht]
 9. **Backup herunterladen:** Technik führt `npm run backup` aus und erhält eine ZIP-Datei. Zum Wiederherstellen die ZIP im Projektordner entpacken. Das Gesamtrepository bei GitHub ist zusätzlich ein vollständiges Backup.
 
+## Team und Steckbriefe
+Jede Person hat eine eigene Datei unter Admin → Steckbriefe und ändert nur diese (per PR). Reihenfolge der Karten: Admin → Team → Mitglieder. Neue Person aufnehmen, Rechte und GitHub-Einstellungen: `docs/TEAM-PRS.md`.
+
 ## Treppe, Roboter-Blätter, Baustand
 - **Treppe (Startseite):** Seitentexte → Startseite → „Treppe“. Stufen (Titel, eine Zeile, optional Arbeitsbereiche) und Wettbewerbe (Name, ab Stufe, bis Stufe, Ligen). Nur echte Angaben, keine Erfolge erfinden.
 - **Roboter als Zeichnungsblatt:** Projekte → Roboter → „Zeichnungsblatt“. Revision, Jahr und Status (Im Bau, In Betrieb, Außer Dienst). Leere Felder erscheinen nicht.
