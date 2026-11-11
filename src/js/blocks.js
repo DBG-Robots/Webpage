@@ -9,7 +9,20 @@ import { stairs, stagePlan } from './path.js';
 // Links aus dem Admin: nur http(s), mailto, tel und Pfade auf der eigenen Seite (kein javascript: o. Ä.)
 const safeHref = (href) => (/^(https?:|mailto:|tel:|\/(?![\/\\])|#|\?)/i.test(String(href || '').trim()) ? String(href).trim() : null);
 
-const paragraphs = (text) => String(text).split(/\n{2,}/).map((p) => el('p', {}, [p]));
+// Links im Fließtext: [Wort](https://…). Ohne innerHTML gebaut, unsichere Ziele bleiben als Text stehen.
+const withLinks = (s) => {
+  const out = [];
+  let last = 0;
+  for (const m of s.matchAll(/\[([^\]\n]+)\]\(([^)\s]+)\)/g)) {
+    out.push(s.slice(last, m.index));
+    const href = safeHref(m[2]);
+    out.push(href ? el('a', { href }, [m[1]]) : m[0]);
+    last = m.index + m[0].length;
+  }
+  out.push(s.slice(last));
+  return out.filter((x) => x !== '');
+};
+const paragraphs = (text) => String(text).split(/\n{2,}/).map((p) => el('p', {}, withLinks(p)));
 
 const BLOCKS = {
   heading: (b) => [el('h2', {}, [b.text])],

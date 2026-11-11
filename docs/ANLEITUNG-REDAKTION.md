@@ -44,6 +44,7 @@ Jede Person hat eine eigene Datei unter Admin → Steckbriefe und ändert nur di
 - **Team:** Feld „Dabei seit (Jahr)“ ist freiwillig.
 - **Details zu den Stufen:** Seitentexte → Startseite → Treppe → Stufe → „Details“ (Für wen, Was du machst, Was du lernst). Sie erscheinen beim Klick auf die Stufe. Leere Felder fehlen, ohne Details hat die Stufe keinen Button. Der passende Wettbewerb wird automatisch ergänzt.
 - **Neue Bausteine für Textseiten und Blogbeiträge:** „Treppe“ (zeigt die Treppe der Startseite), „Schritte“ (nummerierte Reihenfolge), „Fragen und Antworten“ (zum Aufklappen), „Wegweiser“ (große Link-Kacheln). Kontaktdaten und Fakten erscheinen als eingerahmtes Feld.
+- **Link im Text:** Im Baustein „Text“ (und in Antworten bei „Fragen und Antworten“) wird `[Wort](https://adresse)` zu einem Link auf „Wort“. Erlaubt sind Adressen mit https://, http://, mailto: und Pfade der eigenen Seite (z. B. `/mitmachen/`).
 - **Seitenkopf:** Bei jeder Textseite (und der Blog-Seite) unter „Seitenkopf“ wählbar: „Schlicht“, „Dunkles Band“ oder „Hell mit Raster“. Tipp: Das dunkle Band ist für Startseite und Sponsoren reserviert, damit nicht jede Seite gleich aussieht.
 - **Stufenplan:** Baustein, der alle Stufen der Treppe senkrecht mit allen Details zeigt (steht auf Mitmachen). Die Treppe selbst gehört auf die Startseite.
 - **Team-Bereiche:** Team → „Bereiche“ legt die Gruppen fest, bei jedem Mitglied trägst du unter „Bereich“ die Kennung ein (z. B. `software`). Ohne Mitglieder zeigt die Seite freie Blätter.

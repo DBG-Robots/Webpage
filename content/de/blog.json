@@ -48,7 +48,7 @@
         },
         {
           "type": "text",
-          "text": "Mitgebracht haben wir die Entwürfe und vorab gedruckte Chassis-Teile. Daraus ist auf der Messe der LümmelBot entstanden, unser Roboter für den RMRC. Er fährt, wettbewerbssicher ist er aber noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit für den Frame und hängt bisher mit Kabelbindern darin, genauso Not-Aus, Ladebuchse und Schalter. Eine Platine, die das Oberteil um 90° dreht, ist fertig entworfen, aber noch nicht verbaut. Die Grundplatte aus gebogenem Aluminiumblech fehlt auch noch.\n\nWeil die Vorbereitung knapp war, haben wir noch gebaut, als die anderen Teams schon ihre Wettbewerbsläufe fuhren. Am Ende waren es drei Läufe am letzten Wettbewerbstag, die anderen Teams fuhren zweistellig viele pro Tag."
+          "text": "Mitgebracht haben wir die Entwürfe und vorab gedruckte Chassis-Teile. Daraus ist auf der Messe der LümmelBot entstanden, unser Roboter für den RMRC. Er fährt, wettbewerbssicher ist er aber noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit für den Frame und hängt bisher mit Kabelbindern darin, genauso Not-Aus, Ladebuchse und Schalter. Eine [Platine, die das Oberteil um 90° dreht](https://github.com/DBG-Robots/PI5-HAT-relocator), ist fertig entworfen, aber noch nicht verbaut. Die Grundplatte aus gebogenem Aluminiumblech fehlt auch noch.\n\nWeil die Vorbereitung knapp war, haben wir noch gebaut, als die anderen Teams schon ihre Wettbewerbsläufe fuhren. Am Ende waren es drei Läufe am letzten Wettbewerbstag, die anderen Teams fuhren zweistellig viele pro Tag."
         },
         {
           "type": "gallery",

@@ -735,7 +735,7 @@ collections:
                     name: text
                     widget: object
                     fields:
-                      - { label: "Text", name: text, widget: text, hint: "Leerzeile = neuer Absatz" }
+                      - { label: "Text", name: text, widget: text, hint: "Leerzeile = neuer Absatz. Link: [Wort](https://adresse)" }
                   - label: Bild
                     name: image
                     widget: object
@@ -817,7 +817,7 @@ collections:
                         widget: list
                         fields:
                           - { label: "Frage", name: q, widget: string }
-                          - { label: "Antwort", name: a, widget: text, required: false, hint: "Leerzeile = neuer Absatz" }
+                          - { label: "Antwort", name: a, widget: text, required: false, hint: "Leerzeile = neuer Absatz. Link: [Wort](https://adresse)" }
                   - label: Wegweiser (große Links)
                     name: links
                     widget: object
@@ -866,7 +866,7 @@ collections:
             name: text
             widget: object
             fields:
-              - { label: "Text", name: text, widget: text, hint: "Leerzeile = neuer Absatz" }
+              - { label: "Text", name: text, widget: text, hint: "Leerzeile = neuer Absatz. Link: [Wort](https://adresse)" }
           - label: Bild
             name: image
             widget: object
@@ -948,7 +948,7 @@ collections:
                 widget: list
                 fields:
                   - { label: "Frage", name: q, widget: string }
-                  - { label: "Antwort", name: a, widget: text, required: false, hint: "Leerzeile = neuer Absatz" }
+                  - { label: "Antwort", name: a, widget: text, required: false, hint: "Leerzeile = neuer Absatz. Link: [Wort](https://adresse)" }
           - label: Wegweiser (große Links)
             name: links
             widget: object
