@@ -1,11 +1,11 @@
 # Admin-Konfiguration (Sveltia CMS, Decap-kompatibel). Bearbeitet die JSON-Dateien direkt.
 # Login über GitHub. base_url = Adresse des kleinen Login-Helfers bei Cloudflare (Anleitung: docs/ADMIN-LOGIN-CLOUDFLARE.md).
-# [TODO: Team] base_url eintragen, sobald der Helfer eingerichtet ist. Solange der Platzhalter steht, funktioniert der Login nicht.
+# base_url ist die Adresse des eingerichteten Workers (Stand 11.11.2026). Der Login geht erst, wenn in Cloudflare auch GITHUB_CLIENT_ID und GITHUB_CLIENT_SECRET gesetzt sind.
 backend:
   name: github
   repo: DBG-Robots/Webpage
   branch: main
-  base_url: https://sveltia-cms-auth.TODO.workers.dev
+  base_url: https://sveltia-cms-auth.ortnermerlin.workers.dev
 
 publish_mode: editorial_workflow   # Entwurf, Vorschau, Veröffentlichen
 locale: de
