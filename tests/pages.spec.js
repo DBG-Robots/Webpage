@@ -254,7 +254,7 @@ test('Steckbrief: ohne Einverständnis, unsichtbar oder unbekannt gibt es nur de
 });
 
 test('Steckbrief: weitere Abschnitte mit Text und Bild, Link auch ohne Über-mich-Text', async ({ page }) => {
-  const sections = [{ heading: 'W-Seminar', text: 'Erster.\n\nZweiter.', image: { src: '/assets/img/IMG_5592.webp', alt: 'Roboter', caption: 'Mein Roboter' } }, { heading: 'Nur Bild', text: '', image: { src: '/assets/img/IMG_5592.webp', alt: '' } }, { heading: '', text: 'ohne Überschrift' }];
+  const sections = [{ heading: 'W-Seminar', text: 'Erster.\n\nZweiter.', image: { src: '/assets/img/site/austausch-rescue-roboter-hilft-luemmelbot.webp', alt: 'Roboter', caption: 'Mein Roboter' } }, { heading: 'Nur Bild', text: '', image: { src: '/assets/img/site/austausch-rescue-roboter-hilft-luemmelbot.webp', alt: '' } }, { heading: '', text: 'ohne Überschrift' }];
   await withProfiles(page, { anna: profileData({ bio: '', built: '', sections }) });
   await page.goto('/team/');
   await page.waitForSelector('.members');

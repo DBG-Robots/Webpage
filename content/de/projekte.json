@@ -4,7 +4,7 @@
       "id": "luemmelbot",
       "visible": true,
       "title": "LümmelBot",
-      "teaser": "Unser aktueller Roboter für den RMRC. Er fährt und ist schon bei einem Wettbewerb angetreten, ist aber noch lange nicht fertig.",
+      "teaser": "Unser RMRC-Roboter: sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter. Auf der Consumenta 2026 gebaut, fährt, ist aber noch nicht wettbewerbssicher.",
       "image": {
         "src": null,
         "alt": "",
@@ -17,8 +17,16 @@
       },
       "specs": [
         {
+          "label": "Fahrwerk",
+          "value": "6 Räder, Doppelquerlenker-Aufhängung neben dem Frame, keine Lenkung"
+        },
+        {
+          "label": "Maße",
+          "value": "30 × 40 × 20 cm (RMRC-Grenze: 30 cm Breite)"
+        },
+        {
           "label": "Antrieb",
-          "value": "[TODO]"
+          "value": "Faulhaber-Motoren"
         },
         {
           "label": "Sensoren",
@@ -26,7 +34,7 @@
         },
         {
           "label": "Software",
-          "value": "ROS, Python und C++"
+          "value": "ROS2, Python und C++, dazu eine Simulation des Roboters"
         }
       ],
       "progress": {
@@ -45,11 +53,74 @@
           }
         ],
         "updated": null,
-        "operational": "yes"
+        "operational": "partial"
       },
       "terminal": true,
-      "goal": "[TODO: Text vom Team]",
-      "build": "Noch offen: LiDAR, Adapterplatine (bis dahin mit Jumperkabeln gelöst), Batteriehalterungen und eine Metall-Grundplatte.",
+      "goal": "[Vorschlag] Ein RMRC-Roboter, der Rampen, Schienen und Labyrinth des Parcours zuverlässig schafft. Die Aufhängung neben dem Frame senkt den Schwerpunkt, das soll die Fahrt stabiler machen. Der Preis dafür ist weniger Breite im Frame.",
+      "build": "Der Roboter ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR. Am letzten Wettbewerbstag sind wir drei Runs gefahren.",
+      "gallery": [],
+      "docs": {
+        "intro": "[TODO: Text vom Team]",
+        "parts": [],
+        "steps": [],
+        "files": []
+      },
+      "code": null
+    },
+    {
+      "id": "sml-roboter",
+      "visible": true,
+      "title": "SML-Roboter",
+      "teaser": "Unser Roboter für die Smart Manufacturing League. Er fährt auf Mecanum-Rädern. SLAM haben wir schon getestet, die Ergebnisse sind noch begrenzt.",
+      "image": {
+        "src": null,
+        "alt": "",
+        "caption": "[Foto: Roboter]"
+      },
+      "sheet": {
+        "rev": "[TODO]",
+        "year": "2026",
+        "status": "build"
+      },
+      "specs": [
+        {
+          "label": "Chassis",
+          "value": "MakerBeam-Profile 10 × 10 mm, 3D-Druck"
+        },
+        {
+          "label": "Antrieb",
+          "value": "Mecanum-Räder"
+        },
+        {
+          "label": "Sensoren",
+          "value": "LiDAR (bisher ein älteres Modell, neue sind angekommen), IMU"
+        },
+        {
+          "label": "Software",
+          "value": "ROS2, SLAM in Erprobung"
+        }
+      ],
+      "progress": {
+        "items": [
+          {
+            "label": "Mechanik",
+            "percent": null
+          },
+          {
+            "label": "Elektronik",
+            "percent": null
+          },
+          {
+            "label": "Software",
+            "percent": null
+          }
+        ],
+        "updated": null,
+        "operational": "partial"
+      },
+      "terminal": true,
+      "goal": "[Vorschlag] Aufträge der SML selbstständig abarbeiten: Boxen aus einem Lager holen und zwischen Stationen transportieren. Im ersten Jahr ist laut Liga (vorläufig) kein Greifarm vorgesehen.",
+      "build": "Der Roboter fährt. Es fehlt die Alu-Grundplatte, die wir 3D-drucken müssen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
       "gallery": [],
       "docs": {
         "intro": "[TODO: Text vom Team]",
