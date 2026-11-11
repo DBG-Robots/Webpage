@@ -18,6 +18,13 @@ export function applyConfig(config) {
   if (config.brand?.favicon) {
     const icon = document.querySelector('link[rel~="icon"]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'icon' }));
     icon.href = config.brand.favicon;
+    // SVG-Favicon: Standard-Akzent (Cyan) durch die aktuelle Primärfarbe ersetzen, damit der Tab zur Seite passt
+    if (/\.svg(\?.*)?$/i.test(config.brand.favicon)) {
+      fetch(config.brand.favicon).then((r) => r.text()).then((svg) => {
+        const primary = getComputedStyle(root).getPropertyValue('--primary').trim();
+        if (/^#[0-9a-f]{3,8}$/i.test(primary)) icon.href = `data:image/svg+xml,${encodeURIComponent(svg.replace(/#14C8E0/gi, primary))}`;
+      }).catch(() => {});
+    }
   }
   // Farbkraft im hellen Modus (kraeftig ist der Standard aus tokens.css) und optionale Zweitfarbe
   if (config.vivid === 'normal' || config.vivid === 'dezent') root.dataset.vivid = config.vivid; else root.removeAttribute('data-vivid');

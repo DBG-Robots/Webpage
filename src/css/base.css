@@ -59,7 +59,10 @@ site-footer :focus-visible { outline-color: var(--primary); }
 .footer-note { color: var(--muted-on-surface-dark); margin: 0; }
 
 /* Logo aus site-config.json (brand): im Dunkelmodus die dunkle Variante */
-.wordmark .logo { display: block; height: 2rem; width: auto; max-width: 12rem; }
+.wordmark .logo { display: block; height: 3rem; width: auto; max-width: 14rem; }
+/* SVG-Logo inline: Tinte folgt dem Theme, Akzent ist die Primärfarbe aus dem Admin */
+.wordmark .logo-inline .ink { fill: var(--ink); stroke: var(--ink); }
+.wordmark .logo-inline .acc { fill: var(--primary); stroke: var(--primary); }
 .wordmark .logo-dark { display: none; }
 :root[data-theme="dark"] .wordmark .logo-light { display: none; }
 :root[data-theme="dark"] .wordmark .logo-dark { display: block; }
