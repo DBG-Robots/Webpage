@@ -1,6 +1,130 @@
 {
   "posts": [
     {
+      "id": "consumenta-2026",
+      "date": "2026-11-11",
+      "title": "Neun Tage Bootcamp auf der Consumenta",
+      "teaser": "Vom 31. Oktober bis 8. November haben wir in der Messe Nürnberg gebaut: erst den LümmelBot für den RMRC, danach den SML-Roboter.",
+      "visible": true,
+      "image": {
+        "src": "/assets/img/blog/consumenta-2026/zwei-am-chassis.webp",
+        "alt": "Zwei Teammitglieder arbeiten gleichzeitig am Fahrwerk des LümmelBots, daneben stehen ein 3D-Drucker und Werkzeug",
+        "caption": ""
+      },
+      "blocks": [
+        {
+          "type": "facts",
+          "source": "eigene",
+          "items": [
+            {
+              "label": "Veranstaltung",
+              "value": "Bootcamp auf der Consumenta"
+            },
+            {
+              "label": "Ort",
+              "value": "Messe Nürnberg"
+            },
+            {
+              "label": "Zeitraum",
+              "value": "31.10.–08.11.2026, 9 Tage"
+            },
+            {
+              "label": "Ligen",
+              "value": "RoboCup RMRC und SML"
+            },
+            {
+              "label": "Roboter",
+              "value": "LümmelBot, SML-Roboter"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "Neun Tage lang haben wir auf der Consumenta an unseren Robotern gearbeitet. Beim Bootcamp saßen wir mit anderen Schulteams zusammen, dazu kamen Professor:innen und Doktorand:innen der TH Nürnberg Georg Simon Ohm und das Uni-Team autonohm."
+        },
+        {
+          "type": "heading",
+          "text": "Der LümmelBot fährt"
+        },
+        {
+          "type": "text",
+          "text": "Mitgebracht haben wir die Entwürfe und vorab gedruckte Chassis-Teile. Daraus ist auf der Messe der LümmelBot entstanden, unser Roboter für den RMRC. Er fährt, wettbewerbssicher ist er aber noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit für den Frame und hängt bisher mit Kabelbindern darin, genauso Not-Aus, Ladebuchse und Schalter. Eine Platine, die das Oberteil um 90° dreht, ist fertig entworfen, aber noch nicht verbaut. Die Alu-Grundplatte fehlt auch noch.\n\nWeil die Vorbereitung knapp war, haben wir noch gebaut, als die anderen Teams schon ihre Wettbewerbsläufe fuhren. Am Ende waren es drei Läufe am letzten Wettbewerbstag, die anderen Teams fuhren zweistellig viele pro Tag."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/img/blog/consumenta-2026/montage-am-chassis.webp",
+              "alt": "Ein Teammitglied schraubt am LümmelBot, einem Fahrwerk mit sechs orangen Rädern und offener Elektronik",
+              "caption": "Montage am LümmelBot"
+            },
+            {
+              "src": "/assets/img/blog/consumenta-2026/platine-und-jumper.webp",
+              "alt": "Ein Teammitglied hält eine Platine mit vielen bunten Jumperkabeln hoch und prüft die Verbindungen",
+              "caption": "Verkabelung prüfen"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Danach: der SML-Roboter"
+        },
+        {
+          "type": "text",
+          "text": "In den Tagen danach haben wir den SML-Roboter fahrbereit gemacht. Er fährt auf Mecanum-Rädern, die beim Seitwärtsfahren allerdings stark rutschen. Seine Grundplatte fehlt noch, sie wird 3D-gedruckt.\n\nZum ersten Mal haben wir auch SLAM getestet, also eine Karte bauen und sich gleichzeitig darin orten. Das hat nur zum Teil geklappt. Die Odometrie ist ungenau, weil es zu den günstigen Motoren kein Datenblatt gibt und wir die Übersetzung der Encoder erst messen müssen. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde, und dabei hatten wir nur unser altes LiDAR. Die neuen LiDARs sind inzwischen angekommen."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/img/blog/consumenta-2026/laptop-werkstatt.webp",
+              "alt": "Ein Teammitglied sitzt am Laptop und programmiert, im Hintergrund stehen Kisten und ein 3D-Drucker",
+              "caption": "Software am Messetisch"
+            },
+            {
+              "src": "/assets/img/blog/consumenta-2026/elektronik-aufbau.webp",
+              "alt": "Elektronik auf dem Tisch: Platinen, Kabel, ein Netzteil und ein Akkupack, dahinter steht ein Teammitglied",
+              "caption": "Elektronik im Testaufbau"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Was als Nächstes kommt"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "LümmelBot fertig machen",
+              "text": "Platine für den Pi-HAT bestellen und einbauen, Alu-Grundplatte fertigen, Not-Aus und Schalter fest montieren."
+            },
+            {
+              "title": "SML-Roboter verbessern",
+              "text": "Neue LiDARs einbauen, IMU-Firmware reparieren, Encoder-Übersetzung messen."
+            },
+            {
+              "title": "SLAM noch einmal testen",
+              "text": "Mit den neuen Sensoren und genauerer Odometrie."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Zum LümmelBot",
+              "href": "/projekte/projekt/?id=luemmelbot"
+            },
+            {
+              "label": "Zum SML-Roboter",
+              "href": "/projekte/projekt/?id=sml-roboter"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "beispiel-werkstatt",
       "date": "2026-10-20",
       "title": "[Beispiel] Werkstatt-Update: so sieht ein Beitrag aus",
