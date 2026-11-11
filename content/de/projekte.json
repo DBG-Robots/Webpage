@@ -6,9 +6,9 @@
       "title": "LümmelBot",
       "teaser": "Unser RMRC-Roboter: sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter. Auf der Consumenta 2026 gebaut, fährt, ist aber noch nicht wettbewerbssicher.",
       "image": {
-        "src": null,
-        "alt": "",
-        "caption": "[Foto: Roboter]"
+        "src": "/assets/img/projekte/luemmelbot/titel.webp",
+        "alt": "LümmelBot von der Seite: sechs Räder mit orangen Felgen, schwarzer Aluprofil-Rahmen, Federbeine",
+        "caption": ""
       },
       "sheet": {
         "rev": "[TODO]",
@@ -58,7 +58,13 @@
       "terminal": true,
       "goal": "[Vorschlag] Ein RMRC-Roboter, der Rampen, Schienen und Labyrinth des Parcours zuverlässig schafft. Die Aufhängung neben dem Frame senkt den Schwerpunkt, das soll die Fahrt stabiler machen. Der Preis dafür ist weniger Breite im Frame.",
       "build": "Der Roboter ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR. Am letzten Wettbewerbstag sind wir drei Runs gefahren.",
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/img/projekte/luemmelbot/01.webp",
+          "alt": "Zwei Teammitglieder beugen sich über den LümmelBot und verkabeln ihn, auf dem Tisch liegen Werkzeug und Ersatzrad",
+          "caption": "Zusammenbau auf der Consumenta 2026"
+        }
+      ],
       "docs": {
         "intro": "[TODO: Text vom Team]",
         "parts": [],

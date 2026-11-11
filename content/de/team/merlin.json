@@ -6,8 +6,8 @@
   "consent": true,
   "visible": true,
   "image": {
-    "src": null,
-    "alt": "",
+    "src": "/assets/img/team/merlin.webp",
+    "alt": "Merlin mit runder Brille, Blick nach unten",
     "caption": ""
   },
   "bio": "[Vorschlag] Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",

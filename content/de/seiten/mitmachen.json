@@ -40,6 +40,12 @@
       ]
     },
     {
+      "type": "image",
+      "src": "/assets/img/site/mitmachen-erklaeren.webp",
+      "alt": "Ein Teammitglied erklärt einem anderen ein Bauteil mit Kabeln, im Hintergrund steht ein Roboter auf dem Tisch",
+      "caption": ""
+    },
+    {
       "type": "facts",
       "source": "join"
     },
