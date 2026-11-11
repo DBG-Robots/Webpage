@@ -6,8 +6,8 @@
   "consent": true,
   "visible": true,
   "image": {
-    "src": null,
-    "alt": "",
+    "src": "/assets/img/team/boris.webp",
+    "alt": "Boris sitzt an einem Tisch und baut ein Fahrwerksmodul zusammen",
     "caption": ""
   },
   "bio": "",
