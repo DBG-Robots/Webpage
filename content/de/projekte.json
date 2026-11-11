@@ -71,7 +71,7 @@
         "steps": [],
         "files": []
       },
-      "code": null
+      "code": "https://github.com/DBG-Robots/PI5-HAT-relocator"
     },
     {
       "id": "sml-roboter",
@@ -126,7 +126,7 @@
       },
       "terminal": true,
       "goal": "[Vorschlag] Aufträge der SML selbstständig abarbeiten: Boxen aus einem Lager holen und zwischen Stationen transportieren. Im ersten Jahr ist laut Liga (vorläufig) kein Greifarm vorgesehen.",
-      "build": "Der Roboter fährt. Es fehlt die Alu-Grundplatte, die wir 3D-drucken müssen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
+      "build": "Der Roboter fährt. Die Grundplatte ist vorerst 3D-gedruckt, die endgültige wird aus Aluminiumblech zugeschnitten und gebogen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
       "gallery": [],
       "docs": {
         "intro": "[TODO: Text vom Team]",

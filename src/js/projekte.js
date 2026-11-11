@@ -5,6 +5,11 @@ import { el } from './dom.js';
 import { route, media, sheet, titleblock, datasheet, fill } from './ui.js';
 
 const textOrNull = (v) => (v ? el('p', {}, [v]) : null);
+// Code-Link: der Admin speichert ihn als Text, ältere Daten als { href }. Nur http(s) zulassen.
+const codeHref = (code) => {
+  const h = String((typeof code === 'string' ? code : code?.href) || '').trim();
+  return /^https?:\/\//i.test(h) ? h : null;
+};
 
 function overview(c, config, list, t) {
   const items = list.filter((p) => p.visible);
@@ -94,7 +99,7 @@ function detail(c, config, list, t) {
     ]),
     gallery(d, p),
     docsSection(d, docs),
-    p.code?.href ? sectionOf('code', d.code, [el('p', {}, [el('a', { class: 'btn', href: p.code.href }, [d.codeLink])])]) : null,
+    codeHref(p.code) ? sectionOf('code', d.code, [el('p', {}, [el('a', { class: 'btn', href: codeHref(p.code) }, [d.codeLink])])]) : null,
   ].filter(Boolean);
 }
 

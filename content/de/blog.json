@@ -48,7 +48,7 @@
         },
         {
           "type": "text",
-          "text": "Mitgebracht haben wir die Entwürfe und vorab gedruckte Chassis-Teile. Daraus ist auf der Messe der LümmelBot entstanden, unser Roboter für den RMRC. Er fährt, wettbewerbssicher ist er aber noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit für den Frame und hängt bisher mit Kabelbindern darin, genauso Not-Aus, Ladebuchse und Schalter. Eine Platine, die das Oberteil um 90° dreht, ist fertig entworfen, aber noch nicht verbaut. Die Alu-Grundplatte fehlt auch noch.\n\nWeil die Vorbereitung knapp war, haben wir noch gebaut, als die anderen Teams schon ihre Wettbewerbsläufe fuhren. Am Ende waren es drei Läufe am letzten Wettbewerbstag, die anderen Teams fuhren zweistellig viele pro Tag."
+          "text": "Mitgebracht haben wir die Entwürfe und vorab gedruckte Chassis-Teile. Daraus ist auf der Messe der LümmelBot entstanden, unser Roboter für den RMRC. Er fährt, wettbewerbssicher ist er aber noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit für den Frame und hängt bisher mit Kabelbindern darin, genauso Not-Aus, Ladebuchse und Schalter. Eine Platine, die das Oberteil um 90° dreht, ist fertig entworfen, aber noch nicht verbaut. Die Grundplatte aus gebogenem Aluminiumblech fehlt auch noch.\n\nWeil die Vorbereitung knapp war, haben wir noch gebaut, als die anderen Teams schon ihre Wettbewerbsläufe fuhren. Am Ende waren es drei Läufe am letzten Wettbewerbstag, die anderen Teams fuhren zweistellig viele pro Tag."
         },
         {
           "type": "gallery",
@@ -71,7 +71,7 @@
         },
         {
           "type": "text",
-          "text": "In den Tagen danach haben wir den SML-Roboter fahrbereit gemacht. Er fährt auf Mecanum-Rädern, die beim Seitwärtsfahren allerdings stark rutschen. Seine Grundplatte fehlt noch, sie wird 3D-gedruckt.\n\nZum ersten Mal haben wir auch SLAM getestet, also eine Karte bauen und sich gleichzeitig darin orten. Das hat nur zum Teil geklappt. Die Odometrie ist ungenau, weil es zu den günstigen Motoren kein Datenblatt gibt und wir die Übersetzung der Encoder erst messen müssen. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde, und dabei hatten wir nur unser altes LiDAR. Die neuen LiDARs sind inzwischen angekommen."
+          "text": "In den Tagen danach haben wir den SML-Roboter fahrbereit gemacht. Er fährt auf Mecanum-Rädern, die beim Seitwärtsfahren allerdings stark rutschen. Seine Grundplatte ist vorerst 3D-gedruckt. Die endgültige wird wie beim LümmelBot aus Aluminiumblech zugeschnitten und gebogen.\n\nZum ersten Mal haben wir auch SLAM getestet, also eine Karte bauen und sich gleichzeitig darin orten. Das hat nur zum Teil geklappt. Die Odometrie ist ungenau, weil es zu den günstigen Motoren kein Datenblatt gibt und wir die Übersetzung der Encoder erst messen müssen. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde, und dabei hatten wir nur unser altes LiDAR. Die neuen LiDARs sind inzwischen angekommen."
         },
         {
           "type": "gallery",
@@ -101,7 +101,7 @@
             },
             {
               "title": "SML-Roboter verbessern",
-              "text": "Neue LiDARs einbauen, IMU-Firmware reparieren, Encoder-Übersetzung messen."
+              "text": "Alu-Grundplatte fertigen, neue LiDARs einbauen, IMU-Firmware reparieren, Encoder-Übersetzung messen."
             },
             {
               "title": "SLAM noch einmal testen",
@@ -119,6 +119,11 @@
             {
               "label": "Zum SML-Roboter",
               "href": "/projekte/projekt/?id=sml-roboter"
+            },
+            {
+              "label": "Platine auf GitHub",
+              "href": "https://github.com/DBG-Robots/PI5-HAT-relocator",
+              "text": "Dreht das Oberteil des Pi-HATs um 90°, damit es in den LümmelBot passt"
             }
           ]
         }
