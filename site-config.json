@@ -2,10 +2,10 @@
   "teamName": "DBG-Robots",
   "slogan": "",
   "brand": {
-    "logoLight": null,
-    "logoDark": null,
+    "logoLight": "/assets/img/site/logo/dbg-robots-signet.svg",
+    "logoDark": "/assets/img/site/logo/dbg-robots-signet.svg",
     "logoAlt": "",
-    "favicon": null,
+    "favicon": "/assets/img/site/logo/dbg-robots-favicon.svg",
     "ogImage": null
   },
   "preset": "cyan",

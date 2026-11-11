@@ -13,16 +13,44 @@ function navLinks(items) {
   });
 }
 
+// SVG-Logos werden direkt in die Seite gesetzt (nicht als <img>), damit sie Primärfarbe und Theme der Seite übernehmen:
+// Gruppen mit class="ink" folgen --ink, class="acc" folgt --primary (siehe base.css). Andere Formate bleiben <img>.
+const isSvg = (src) => /\.svg(\?.*)?$/i.test(src);
+
+async function inlineSvg(src, alt) {
+  const res = await fetch(src);
+  if (!res.ok) throw new Error(`Logo nicht ladbar: ${src}`);
+  const doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
+  const svg = doc.documentElement;
+  if (svg.localName !== 'svg' || doc.querySelector('parsererror')) throw new Error('Logo ist kein gültiges SVG');
+  // Nur Zeichenbefehle zulassen: keine Skripte, Event-Attribute oder fremden Adressen
+  svg.querySelectorAll('script, foreignObject, image, a').forEach((n) => n.remove());
+  svg.querySelectorAll('*').forEach((n) => [...n.attributes].forEach((at) => {
+    if (/^on/i.test(at.name) || /^\s*javascript:/i.test(at.value)) n.removeAttribute(at.name);
+  }));
+  svg.querySelectorAll('title, style').forEach((n) => n.remove());
+  const node = document.importNode(svg, true);
+  node.classList.add('logo', 'logo-inline');
+  node.removeAttribute('width'); node.removeAttribute('height');
+  if (alt) { node.setAttribute('role', 'img'); node.setAttribute('aria-label', alt); } else node.setAttribute('aria-hidden', 'true');
+  return node;
+}
+
 // Logo aus den Daten (hell/dunkel); ohne Logo steht die Wortmarke. Der Alt-Text ist der Teamname, wenn keiner gepflegt ist.
 function brand(config) {
   const b = config.brand || {};
   const link = el('a', { class: 'wordmark', href: config.routes.home }, []);
   if (!b.logoLight && !b.logoDark) { link.append(config.teamName); return link; }
   const alt = b.logoAlt || config.teamName;
-  link.append(
-    el('img', { class: 'logo logo-light', src: b.logoLight || b.logoDark, alt }),
-    el('img', { class: 'logo logo-dark', src: b.logoDark || b.logoLight, alt: '' }),
-  );
+  const light = b.logoLight || b.logoDark, dark = b.logoDark || b.logoLight;
+  const asImg = (src, cls, a) => el('img', { class: `logo ${cls}`, src, alt: a });
+  if (isSvg(light) && light === dark) {
+    // ein SVG für beide Themes: Farben kommen aus CSS-Variablen. Bis es geladen ist, steht der Teamname als Text (nur für Screenreader sichtbar).
+    link.append(el('span', { class: 'sr-only' }, [alt]));
+    inlineSvg(light, '').then((node) => link.append(node)).catch(() => { link.replaceChildren(asImg(light, 'logo-light', alt)); });
+    return link;
+  }
+  link.append(asImg(light, 'logo-light', alt), asImg(dark, 'logo-dark', ''));
   return link;
 }
 

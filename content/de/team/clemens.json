@@ -6,9 +6,9 @@
   "consent": true,
   "visible": true,
   "image": {
-    "src": "/assets/img/Clemens.webp",
-    "alt": "Ein Wunderschönes Bild von Clemens",
-    "caption": "Clemens, wenn neues Basti video raus gekommen ist"
+    "src": null,
+    "alt": "",
+    "caption": ""
   },
   "bio": "",
   "built": "",

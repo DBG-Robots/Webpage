@@ -11,11 +11,11 @@
     "caption": ""
   },
   "bio": "[Vorschlag] Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",
-  "built": "[Vorschlag] Ich konstruiere das Chassis von LümmelBot und SML-Roboter, entwerfe die Platinen für die Roboter und schreibe die gesamte Software dazu. Beim Zusammenbauen hilft mir Boris.",
+  "built": "[Vorschlag] Ich konstruiere das Chassis von LümmelBot und SML-Roboter, entwerfe die Platinen für die Roboter, schreibe die Software dazu und habe den LümmelBot als Simulation nachgebaut. Beim Zusammenbauen hilft mir Boris.",
   "sections": [
     {
       "heading": "LümmelBot, SML-Roboter und eigene Platinen",
-      "text": "[Vorschlag] Der LümmelBot ist der Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis, die Elektronik und die Software stammen von mir, beim Zusammenbauen hilft mir Boris.\n\nAuch das Chassis des SML-Roboters habe ich konstruiert, und die Software dafür schreibe ich ebenfalls. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
+      "text": "[Vorschlag] Der LümmelBot ist unser Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis, die Elektronik und die Software stammen von mir, beim Zusammenbauen hilft mir Boris. Seine Besonderheit: Die Radaufhängung sitzt neben dem Frame statt darunter. Das senkt den Schwerpunkt, kostet aber Breite im Frame. Fertig geworden ist er auf der Consumenta 2026, zusammen mit anderen Schulteams und dem Ohm-Bootcamp.\n\nAuch das Chassis des SML-Roboters habe ich konstruiert, die Software dafür schreibe ich ebenfalls. Er fährt auf Mecanum-Rädern, erste SLAM-Tests liefen schon. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
       "image": {
         "src": null,
         "alt": "",
@@ -33,7 +33,7 @@
     },
     {
       "heading": "Aufbau und Messung",
-      "text": "[Vorschlag] Der Rover verrechnet die Daten eines LiDAR (Livox Mid-360), einer IMU und der Radencodern in einem Kalman-Filter (EKF). Aufeinanderfolgende LiDAR-Scans werden per ICP übereinandergelegt. Aus dem Filter und einer Karte der Umgebung berechne ich zwei Unsicherheitsmaße, sogenannte Entropien. Die tatsächliche Position misst ein RTK-GPS auf etwa 1 bis 2 Zentimeter genau.\n\nGeplant ist ein formbares Außengelände von etwa 3x3 bis 5x5 Metern aus Sand oder Kies, dessen Hügel sich über verstellbare Streben verändern lassen. Jede Geländeform wird mit und ohne Unsicherheitssteuerung mehrfach befahren und statistisch ausgewertet. Das Gelände bildet nur die Rauheit im Kleinen nach und ist keine vollständige Marsumgebung.",
+      "text": "[Vorschlag] Der Rover verrechnet die Daten von LiDAR, Beschleunigungssensor und Radencodern in einem Kalman-Filter. Aus dem Filter und seiner Karte berechne ich Unsicherheitsmaße, sogenannte Entropien.\n\nVerglichen wird dieselbe Hardware mit und ohne unsicherheitsgesteuertes Fahren auf Testgelände, das ich selbst aufbaue. Als Referenz für die tatsächliche Position ist unter anderem ein hochgenaues Satellitennavigationssystem (RTK-GPS) im Gespräch. Wie die Versuchsanlage genau aussieht, steht noch nicht fest.",
       "image": {
         "src": null,
         "alt": "",
