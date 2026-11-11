@@ -74,18 +74,26 @@ def poly(p):
 
 
 # ---------- D: Roboterarm ----------
+# Varianten: Gelenkpunkte J (vom Sockel aus) und Spitze des Greifers. Vergleich: scripts/logo-varianten.py
+D_VARIANTS = {
+    # Standard seit 11.11.2026 (Entwurf „H“, vom Team gewählt): wie "alt", aber Oberarm flacher und rechte Seite
+    # steiler, damit es als D lesbar ist; Greifer greift schräg nach unten zum Boden
+    "a": ([(JR, H - JR), (JR, JR), (78, 30), (86, 82)], (44, 112)),
+    # bis 11.11.2026: schräges Dach, Greifer flacher
+    "alt": ([(JR, H - JR), (JR, JR), (86, 42), (80, 92)], (38, 106)),
+    # verworfen: Bauch aus zwei Gliedern, Greifer zeigt waagerecht zum Sockel (wirkte überstreckt)
+    "lang": ([(JR, H - JR), (JR, JR), (66, 17), (88, 62), (80, 100)], (34, 104)),
+    # drei Gelenke, Dreiecksform
+    "b": ([(JR, H - JR), (JR, JR), (88, 62)], (40, 105)),
+    # wie erster Entwurf: nur der Bogen
+    "c": ([(JR, H - JR), (84, 66), (44, JR)], (4, 40)),
+}
+
+
 def letter_D(v="a", am="j"):
     g = G()
     r = JR
-    if v == "a":      # Sockel unten links, Säule, zwei Gelenke rechts, Greifer zurück zum Sockel
-        J = [(r, H - r), (r, r), (86, 42), (80, 92)]
-        tip = (38, 106)
-    elif v == "b":    # drei Gelenke, Dreiecksform
-        J = [(r, H - r), (r, r), (88, 62)]
-        tip = (40, 105)
-    else:             # wie Entwurf: nur der Bogen
-        J = [(r, H - r), (84, 66), (44, r)]
-        tip = (4, 40)
+    J, tip = D_VARIANTS[v]
     g.ink.append(line(J))
     W = J[-1]
     dx, dy = tip[0] - W[0], tip[1] - W[1]
@@ -189,10 +197,10 @@ def wordmark(width, cap=23, text="ROBOTS"):
     return "".join(d), cap
 
 
-def build(ink="#101316", accent="#E3241B", bg=None, pad=14, gap=26, word=True, only=None):
+def build(ink="#101316", accent="#E3241B", bg=None, pad=14, gap=26, word=True, only=None, d="a"):
     G.n = 0
     x, parts = 0, []
-    letters = [(letter_D, ("a", "j")), (letter_B, ("a",)), (letter_G, ("a",))]
+    letters = [(letter_D, (d, "j")), (letter_B, ("a",)), (letter_G, ("a",))]
     if only is not None:
         letters = [letters[only]]
     for fn, args in letters:

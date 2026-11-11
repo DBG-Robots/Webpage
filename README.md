@@ -69,9 +69,17 @@ Unter Linux braucht WebKit Systempakete: `sudo npx playwright install-deps webki
 | `assets/` | Bilder und selbst gehostete Schriften |
 | `demos/` | Liste der Demos (`demos.json`) und die Quelle der Spiele (`quellen.json`) |
 | `admin/` | Admin-Bereich (Sveltia CMS) |
-| `scripts/` | Lokaler Server, Meta-Abgleich, Backup, Demo-Sync |
+| `scripts/` | Lokaler Server, Meta-Abgleich, Backup, Demo-Sync, Logo-Generator (siehe unten) |
 | `tests/` | Playwright-Tests |
 | `styleguide/` | Interne Kontrollseite für Farben, Schriften und Bausteine (nicht verlinkt) |
+
+### Logo
+Alle Logo-Dateien in `assets/img/site/logo/` (Logo, Signet, Icon, Favicon, jeweils hell, dunkel, einfarbig) werden aus `scripts/logo.py` erzeugt, nicht von Hand bearbeitet. Braucht Python 3 und `fontTools` (für den Schriftzug ROBOTS).
+```
+python3 scripts/logo.py assets/img/site/logo            # alle Logo-Dateien neu schreiben
+python3 scripts/logo-varianten.py /tmp/logo-varianten   # D-Varianten vergleichen, dann vergleich.html öffnen
+```
+Das D ist ein Roboterarm, seine Form steht in `D_VARIANTS` in `scripts/logo.py` (Gelenkpunkte und Greiferspitze). Neue Form: Eintrag ergänzen, mit `logo-varianten.py` vergleichen, als `"a"` übernehmen, Logo neu erzeugen. Im Admin lässt sich das Logo als fertige SVG-Datei austauschen.
 
 Wichtigste Regel: Nichts Änderbares steht fest im Code. Texte, Links, Farben und Navigation kommen aus den JSON-Dateien. Nur Titel, Beschreibung und Link-Vorschau jeder Seite stehen im HTML.
 
