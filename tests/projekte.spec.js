@@ -21,9 +21,12 @@ test('Übersicht: ausgeblendete Projekte fehlen, ohne Projekte ein Leerzustand',
 });
 
 test('Detail: Ziel, Aufbau und Baudokumentation-Vorlage mit Platzhaltern', async ({ page }) => {
-  await page.goto(`/projekte/projekt/?id=${visible[0].id}`);
+  // ein Roboter ohne Galerie und Code-Link (echte Daten ändern sich, daher nicht fest der erste)
+  const bare = visible.find((p) => !p.gallery?.length && !p.code);
+  test.skip(!bare, 'kein sichtbarer Roboter ohne Galerie und Code-Link in den Daten');
+  await page.goto(`/projekte/projekt/?id=${bare.id}`);
   await page.waitForSelector('#docs-h');
-  await expect(page.locator('h1')).toHaveText(visible[0].title);
+  await expect(page.locator('h1')).toHaveText(bare.title);
   for (const id of ['goal-h', 'build-h', 'docs-h']) await expect(page.locator(`#${id}`)).toBeVisible();
   await expect(page.locator('.block .empty')).toHaveCount(3);
   await expect(page.locator('#gallery-h')).toHaveCount(0);

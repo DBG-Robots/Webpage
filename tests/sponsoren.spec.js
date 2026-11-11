@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import config from '../site-config.json' with { type: 'json' };
+import projectData from '../content/de/projekte.json' with { type: 'json' };
 
 const withConfig = (page, patch) => page.route('**/site-config.json', (route) => route.fulfill({ json: { ...config, ...patch } }));
 
@@ -51,7 +52,7 @@ test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Team auf einen Blick (kein
   await page.goto('/sponsoren/');
   await page.waitForSelector('.sp-band');
   await expect(page.locator('.sp-band .contact-card')).toBeVisible();
-  await expect(page.locator('.sp-robots .sheet')).toHaveCount(3);
+  await expect(page.locator('.sp-robots .sheet')).toHaveCount(projectData.items.filter((p) => p.visible).length);
   await expect(page.locator('.sp-robots .bars dl div').first()).toContainText('[TODO]');
   await expect(page.locator('#sp-path .step')).toHaveCount(0);
   await expect(page.locator('#sp-path .summary')).toContainText('RoboCup (RMRC, SML)');
