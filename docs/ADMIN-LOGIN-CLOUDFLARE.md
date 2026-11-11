@@ -52,6 +52,17 @@ Die Zeile `base_url` durch die echte **Worker-Adresse** ersetzen (ohne `/callbac
 3. Mit einem Mitglieds-Konto (z. B. Lenny) wiederholen. **Wichtig:** Ob das CMS bei Konten ohne Schreibrechte selbst einen Fork anlegt, ist nicht getestet. Geht es nicht, bleibt der Weg über einen Fork direkt auf GitHub (siehe `docs/TEAM-PRS.md`).
 4. Damit der Zugriff beschränkt bleibt: Branch-Schutz auf `main` einstellen, siehe `docs/TEAM-PRS.md`, Abschnitt „Einmalig auf GitHub einrichten“.
 
+## Umzug auf den Schulserver (später)
+Der Admin läuft dann unter der Schul-Subdomain statt unter `localhost`. Das ist zu ändern:
+1. **`ALLOWED_DOMAINS` im Worker:** Hostname der Schulseite eintragen, z. B. `npx wrangler secret put ALLOWED_DOMAINS --name sveltia-cms-auth` mit dem Wert `robotik.schule-beispiel.de, localhost`. `localhost` danach entfernen. Ohne diesen Eintrag bleibt der Admin nach dem Login leer.
+2. **HTTPS:** Der Admin muss über `https://` aufgerufen werden.
+3. **Unverändert bleiben:** `base_url` in `admin/config.yml` und die Callback-URL der GitHub-App. Beide zeigen auf den Worker, nicht auf die Schule.
+4. **Hochladen:** Den Ordner `admin/` mit `vendor/` und `config.yml` mit auf den Server legen. Die Datei `config.yml` muss abrufbar sein (nicht blockiert, nicht umgeschrieben).
+5. **Sicherheitsregeln der Schule:** Setzt der Server eine Content-Security-Policy, müssen `api.github.com`, `github.com`, die Worker-Adresse sowie `fonts.googleapis.com` und `fonts.gstatic.com` erlaubt sein.
+6. **Datenschutz:** In die Erklärung gehört, dass beim Anmelden im Admin Cloudflare beteiligt ist und der Admin Schriften von Google Fonts lädt. Besucher der Seite sind nicht betroffen.
+7. **Eigentum:** OAuth-App in die Organisation übertragen, im Cloudflare-Konto eine zweite Person eintragen.
+8. **Veröffentlichen:** Ein Merge nach `main` ändert nur GitHub. Auf den Schulserver kommt die Seite erst durch einen Upload (SFTP oder GitHub Action, offene Frage an die Schule).
+
 ## Wenn etwas nicht klappt
 - **Fenster zeigt „redirect_uri mismatch“:** Die Callback-Adresse in der GitHub-App stimmt nicht genau mit der Worker-Adresse plus `/callback` überein.
 - **Anmeldung öffnet sich, aber der Admin bleibt leer:** `ALLOWED_DOMAINS` enthält die Adresse nicht, von der aus ihr den Admin aufruft (bei lokalem Test `localhost`).
