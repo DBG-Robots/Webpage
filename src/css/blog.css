@@ -40,3 +40,4 @@ time.mono { font-size: .875rem; color: var(--muted); }
 /* Handy: Termine zuerst (sie veralten schneller als Beiträge) */
 .events-plate { order: -1; }
 @media (min-width: 52rem) { .blog-grid { grid-template-columns: 7fr 5fr; gap: var(--space-6); } .events-plate { order: 0; } }
+.page-head .byline { color: var(--muted); margin-top: var(--space-3); }

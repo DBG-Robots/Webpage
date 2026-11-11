@@ -185,12 +185,31 @@ test('Team: Mitglieder nach Bereichen gruppiert, ohne Bereich unter „Weitere�
   await expect(page.locator('.members-free')).toHaveCount(0);
 });
 
-test('Blog: Beispiel-Beiträge sind als [Beispiel] markiert und rendern alle Bausteine', async ({ page }) => {
-  await page.goto('/blog/beitrag/?id=beispiel-wettbewerb');
+test('Blog: Beitrag rendert Bausteine, Links im Text und die Autorenzeile mit Link zum Steckbrief', async ({ page }) => {
+  const post = { id: 'p', date: '2026-01-01', author: 'merlin', title: 'T', visible: true, blocks: [
+    { type: 'facts', source: 'eigene', items: [{ label: 'Ort', value: 'Nürnberg' }] },
+    { type: 'text', text: 'Eine [Platine](https://example.org/x) und [böse](javascript:alert(1)).' },
+    { type: 'gallery', items: [{ src: null, alt: '', caption: 'a' }, { src: null, alt: '', caption: 'b' }] }] };
+  await route(page, '**/content/de/blog.json', { posts: [post], events: [] });
+  await route(page, '**/content/de/team/merlin.json', { name: 'Merlin', consent: true });
+  await page.goto('/blog/beitrag/?id=p');
   await page.waitForSelector('.blocks');
-  await expect(page.locator('h1')).toContainText('[Beispiel]');
-  await expect(page.locator('.blocks .facts')).toContainText('Wettbewerb');
+  await expect(page.locator('.blocks .facts')).toContainText('Nürnberg');
   await expect(page.locator('.blocks .gallery li')).toHaveCount(2);
+  await expect(page.locator('.blocks p a')).toHaveCount(1);
+  await expect(page.locator('.blocks p a')).toHaveAttribute('href', 'https://example.org/x');
+  await expect(page.locator('.blocks p').nth(0)).toContainText('[böse](javascript:alert(1))');
+  await expect(page.locator('.byline')).toHaveText('Von Merlin');
+  await expect(page.locator('.byline a')).toHaveAttribute('href', '/team/mitglied/?id=merlin');
+});
+
+test('Blog: ohne Einverständnis erscheint keine Autorenzeile', async ({ page }) => {
+  await route(page, '**/content/de/blog.json', { posts: [{ id: 'p', date: '2026-01-01', author: 'merlin', title: 'T', visible: true, blocks: [] }], events: [] });
+  await route(page, '**/content/de/team/merlin.json', { name: 'Merlin', consent: false });
+  await page.goto('/blog/beitrag/?id=p');
+  await page.waitForSelector('h1');
+  await expect(page.locator('h1')).toHaveText('T');
+  await expect(page.locator('.byline')).toHaveCount(0);
 });
 
 test('Blog: Termin-Leiter gruppiert nach Monat, nächster Termin hervorgehoben, Navigation zeigt Neuigkeiten', async ({ page }) => {

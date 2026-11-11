@@ -384,6 +384,7 @@ collections:
               - { label: "Brotkrumen-Beschriftung", name: "breadcrumb", widget: string, required: false }
               - { label: "Nicht gefunden", name: "notFound", widget: string, required: false }
               - { label: "Zurück zur Liste", name: "backToList", widget: string, required: false }
+              - { label: "Wort vor dem Namen der Autorin/des Autors", name: "byLabel", widget: string, required: false, hint: "z. B. „Von“" }
       - name: ausprobieren_seite
         label: "Ausprobieren-Seite"
         file: "content/de/ausprobieren-seite.json"
@@ -710,6 +711,7 @@ collections:
               - { label: "Kennung (nicht ändern)", name: id, widget: string, hint: "Nur Kleinbuchstaben, Zahlen und Bindestrich. Wird im Link verwendet." }
               - { label: "Datum", name: date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
               - { label: "Titel", name: title, widget: string }
+              - { label: "Geschrieben von", name: author, widget: relation, collection: steckbriefe, search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], required: false, hint: "Person aus dem Team. Name und Link zum Steckbrief erscheinen nur, wenn die Person auf der Seite sichtbar ist und ihr Einverständnis vorliegt." }
               - { label: "Kurztext", name: teaser, widget: text, required: false }
               - { label: "Sichtbar", name: visible, widget: boolean, default: true }
               - label: Titelbild

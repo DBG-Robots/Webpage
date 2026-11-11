@@ -1,5 +1,5 @@
 // Blog: Übersicht (/blog/) und Beitrag (/blog/beitrag/?id=). Daten: content/de/blog.json { posts, events }, Beschriftungen: blog-seite.json.
-// Ein Beitrag ist { id, date, title, teaser, visible, image, blocks[] }, der Text besteht aus denselben Bausteinen wie Textseiten.
+// Ein Beitrag ist { id, date, author, title, teaser, visible, image, blocks[] } (author = Kennung eines Steckbriefs), der Text besteht aus denselben Bausteinen wie Textseiten.
 import { loadConfig, loadTexts, loadJSON } from './data.js';
 import { el } from './dom.js';
 import { route, media, pageHead } from './ui.js';
@@ -57,6 +57,15 @@ function overview(c, config, data) {
   ];
 }
 
+// Autor:in eines Beitrags: Kennung eines Team-Steckbriefs (content/de/team/<kennung>.json).
+// Name und Link erscheinen nur, wenn der Steckbrief sichtbar ist und das Einverständnis vorliegt.
+async function byline(id, d, config) {
+  if (!id) return null;
+  const m = await loadJSON(`/content/de/team/${encodeURIComponent(id)}.json`).catch(() => null);
+  if (!m?.name || m.consent !== true || m.visible === false) return null;
+  return el('p', { class: 'byline' }, [`${d.byLabel || ''} `, el('a', { href: route(config, 'member', id) }, [m.name])]);
+}
+
 async function detail(c, config, data, t) {
   const d = c.detail;
   const id = new URLSearchParams(location.search).get('id');
@@ -65,8 +74,11 @@ async function detail(c, config, data, t) {
   if (!p) return [pageHead({ heading: d.notFound, before: [crumbs] }), body([el('p', {}, [el('a', { class: 'btn', href: config.routes.blog }, [d.backToList])])])];
   document.title = `${p.title} – ${config.teamName}`;
   crumbs.append(' / ', el('span', { 'aria-current': 'page' }, [p.title]));
+  const head = pageHead({ heading: p.title, intro: p.teaser, before: [crumbs, time(p.date)] });
+  const by = await byline(p.author, d, config);
+  if (by) head.firstChild.append(by);
   return [
-    pageHead({ heading: p.title, intro: p.teaser, before: [crumbs, time(p.date)] }),
+    head,
     body([
       p.image?.src ? media(p.image, '16 / 9', t) : null,
       el('div', { class: 'blocks' }, await renderBlocks(p.blocks, { config, t })),

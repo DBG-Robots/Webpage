@@ -24,7 +24,7 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 
 ## Die Aufgaben aus dem Praxistest
 1. **Farbe ändern:** Einstellungen → Farbe. Voreinstellung wählen oder `custom` plus freie Farbe. Sehr helle Farben sind als Textfarbe schlecht lesbar. Danach die Vorschau ansehen. **Wie bunt die helle Ansicht ist:** Einstellungen → „Farbkraft im hellen Modus“ (Kräftig, Normal oder Dezent; Dezent ist die graue Ansicht von früher). Die kleine zweite Farbe für Sticker und Stempel steht darunter bei „Zweitfarbe“, leer = Standard.
-2. **Blogbeitrag schreiben:** Blog und Termine → Beiträge → Hinzufügen. Kennung (nur Kleinbuchstaben, Zahlen, Bindestrich), Datum, Titel, Kurztext, Bausteine.
+2. **Blogbeitrag schreiben:** Blog und Termine → Beiträge → Hinzufügen. Kennung (nur Kleinbuchstaben, Zahlen, Bindestrich), Datum, Titel, Kurztext, Bausteine. Unter „Geschrieben von“ eine Person aus den Steckbriefen wählen: Dann steht unter dem Titel „Von Name“ mit Link zum Steckbrief (nur wenn die Person sichtbar ist und ihr Einverständnis vorliegt).
 3. **Sponsor hinzufügen:** Sponsoren → Hinzufügen. Name, Logo hochladen, Link.
 4. **Navigationspunkt umbenennen:** Einstellungen → Navigation → Beschriftung ändern.
 5. **Startseiten-Abschnitt ausblenden:** Einstellungen → Startseiten-Abschnitte → Haken „Sichtbar“ entfernen. Reihenfolge per Ziehen.

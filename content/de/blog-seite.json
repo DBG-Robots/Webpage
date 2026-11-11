@@ -9,6 +9,7 @@
   "detail": {
     "breadcrumb": "Neuigkeiten",
     "notFound": "Diesen Beitrag gibt es nicht (mehr).",
-    "backToList": "Alle Beiträge"
+    "backToList": "Alle Beiträge",
+    "byLabel": "Von"
   }
 }
