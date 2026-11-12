@@ -126,7 +126,7 @@ test('Projekte als Zeichnungsblätter, Hero führt zu Mitmachen', async ({ page 
   await page.goto('/');
   await page.waitForSelector('#projects');
   await expect(page.locator('#projects .sheet-no').first()).toHaveText(/^Blatt 1 \/ \d+$/);
-  await expect(page.locator('#projects .titleblock').first()).toContainText('Rev.');
+  await expect(page.locator('#projects .titleblock').first()).toContainText('Jahr'); // Rev. erscheint nur, wenn eingetragen (projekte.spec.js)
   await expect(page.locator('#projects .terminal')).toHaveCount(0);
   await expect(page.locator('#hero a.btn-ghost')).toHaveAttribute('href', '/mitmachen/');
 });
