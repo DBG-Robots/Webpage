@@ -193,9 +193,9 @@
       "title": "BlueBot",
       "teaser": "Unser Roboter aus einem Studica-Bausatz, gebaut für die Smart Farming Challenge bei den German Open 2025. Die ROS2-Software des Herstellers war damals sehr fehlerhaft. Außer Dienst.",
       "image": {
-        "src": null,
-        "alt": "",
-        "caption": "[Foto: Roboter]"
+        "src": "/assets/img/projekte/bluebot/titel.webp",
+        "alt": "BlueBot auf dem Boden: Fahrgestell aus blauen Aluminium-Profilen mit vier Geländereifen, obenauf der VMX-Controller von Studica und ein blauer Akku",
+        "caption": ""
       },
       "sheet": {
         "rev": "[TODO]",
@@ -232,7 +232,23 @@
       "terminal": true,
       "goal": "Gebaut für die Studica Smart Farming Challenge bei den German Open 2025 in Nürnberg.",
       "build": "Ein Bausatz von Studica: Raspberry Pi 4B mit dem VMX-Pi-Aufsatz, dazu der Motorcontroller Titan Quad, Maverick-Motoren und Servos. Die ROS2-Software des Herstellers war zu der Zeit sehr fehlerhaft: Ein Update hat das ganze System abstürzen lassen, also mussten wir auf eine ältere, halb funktionierende Version zurück. Die lief nur mit Root-Rechten und musste zweimal gebaut werden, bevor sie erkannt wurde. Unsere Erfahrungen haben wir in einer eigenen Anleitung festgehalten.",
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/img/projekte/bluebot/hubwerk.webp",
+          "alt": "Aufbau des BlueBots mit senkrechter und waagrechter Zahnstange, großem Zahnrad und Servo",
+          "caption": "Aufbau mit Zahnstangen und Servo"
+        },
+        {
+          "src": "/assets/img/projekte/bluebot/motorcontroller.webp",
+          "alt": "Blick von oben in das Fahrgestell, in der Mitte der Motorcontroller Titan Quad, eine Hand schraubt am Rahmen",
+          "caption": "Titan Quad im Fahrgestell, Juli 2025"
+        },
+        {
+          "src": "/assets/img/projekte/bluebot/aufbau.webp",
+          "alt": "Zwei Hände schrauben blaue Aluminium-Profile an das Fahrgestell, darunter liegt eine bunte Wettbewerbsmatte",
+          "caption": "Zusammenbau"
+        }
+      ],
       "docs": {
         "intro": "[TODO: Text vom Team]",
         "parts": [],
@@ -286,7 +302,23 @@
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
       "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Gebaut haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten.",
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/img/projekte/schrottbot/webcam-oben.webp",
+          "alt": "SchrottBot mit einer Webcam auf dem Akku, der mit Klebeband befestigt ist, im Hintergrund unscharf Kabel auf einer Werkbank",
+          "caption": "Mit Webcam und viel Klebeband, März 2025"
+        },
+        {
+          "src": "/assets/img/projekte/schrottbot/zwei-webcams.webp",
+          "alt": "SchrottBot schräg von vorn mit zwei Webcams, offener Platine und vielen Kabeln",
+          "caption": "Zwei Webcams, März 2025"
+        },
+        {
+          "src": "/assets/img/projekte/schrottbot/parcours.webp",
+          "alt": "Mehrere Roboter auf einem Parcours aus Holzplatten, rechts der SchrottBot",
+          "caption": "Rechts der SchrottBot zwischen anderen Robotern, März 2025"
+        }
+      ],
       "docs": {
         "intro": "[TODO: Text vom Team]",
         "parts": [],
