@@ -188,13 +188,13 @@
       "code": null
     },
     {
-      "id": "bluebot",
+      "id": "studica-roboter",
       "visible": true,
-      "title": "BlueBot",
+      "title": "Studica-Roboter",
       "teaser": "Unser Roboter aus einem Studica-Bausatz für die Smart Farming Challenge bei den German Open 2025. Zum Wettbewerb ist er nicht rechtzeitig fertig geworden, in den Wochen danach haben wir ihn zum Laufen gebracht. Die ROS2-Software des Herstellers war damals sehr fehlerhaft.",
       "image": {
-        "src": "/assets/img/projekte/bluebot/titel.webp",
-        "alt": "BlueBot von schräg vorn: blaues Aluminium-Fahrgestell mit Geländereifen, darauf ein senkrechtes Hubwerk mit Zahnstange und Servo-Kabeln",
+        "src": "/assets/img/projekte/studica-roboter/titel.webp",
+        "alt": "Studica-Roboter von schräg vorn: blaues Aluminium-Fahrgestell mit Geländereifen, darauf ein senkrechtes Hubwerk mit Zahnstange und Servo-Kabeln",
         "caption": ""
       },
       "sheet": {
@@ -234,17 +234,17 @@
       "build": "Ein Bausatz von Studica: Raspberry Pi 4B mit dem VMX-Pi-Aufsatz, dazu der Motorcontroller Titan Quad, Maverick-Motoren und Servos. Bis zum Wettbewerb ist er nicht fertig geworden, funktionstüchtig gemacht haben wir ihn in den Wochen danach. Die ROS2-Software des Herstellers war zu der Zeit sehr fehlerhaft: Ein Update hat das ganze System abstürzen lassen, also mussten wir auf eine ältere, halb funktionierende Version zurück. Die lief nur mit Root-Rechten und musste zweimal gebaut werden, bevor sie erkannt wurde. Unsere Erfahrungen haben wir in einer eigenen Anleitung festgehalten.",
       "gallery": [
         {
-          "src": "/assets/img/projekte/bluebot/fahrgestell.webp",
-          "alt": "Fahrgestell des BlueBots auf dem Boden: blaue Aluminium-Profile, vier Geländereifen, obenauf der VMX-Controller von Studica und ein blauer Akku",
+          "src": "/assets/img/projekte/studica-roboter/fahrgestell.webp",
+          "alt": "Fahrgestell des Studica-Roboters auf dem Boden: blaue Aluminium-Profile, vier Geländereifen, obenauf der VMX-Controller von Studica und ein blauer Akku",
           "caption": "Fahrgestell mit VMX und Akku"
         },
         {
-          "src": "/assets/img/projekte/bluebot/motorcontroller.webp",
+          "src": "/assets/img/projekte/studica-roboter/motorcontroller.webp",
           "alt": "Blick von oben in das Fahrgestell, in der Mitte der Motorcontroller Titan Quad, eine Hand schraubt am Rahmen",
           "caption": "Titan Quad im Fahrgestell, Juli 2025"
         },
         {
-          "src": "/assets/img/projekte/bluebot/aufbau.webp",
+          "src": "/assets/img/projekte/studica-roboter/aufbau.webp",
           "alt": "Zwei Hände schrauben blaue Aluminium-Profile an das Fahrgestell, darunter liegt eine bunte Wettbewerbsmatte",
           "caption": "Zusammenbau"
         }
