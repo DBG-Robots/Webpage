@@ -191,7 +191,7 @@
       "id": "bluebot",
       "visible": true,
       "title": "BlueBot",
-      "teaser": "Unser Roboter aus einem Studica-Bausatz, gebaut für die Smart Farming Challenge bei den German Open 2025. Die ROS2-Software des Herstellers war damals sehr fehlerhaft. Außer Dienst.",
+      "teaser": "Unser Roboter aus einem Studica-Bausatz für die Smart Farming Challenge bei den German Open 2025. Zum Wettbewerb ist er nicht rechtzeitig fertig geworden, in den Wochen danach haben wir ihn zum Laufen gebracht. Die ROS2-Software des Herstellers war damals sehr fehlerhaft.",
       "image": {
         "src": "/assets/img/projekte/bluebot/titel.webp",
         "alt": "BlueBot auf dem Boden: Fahrgestell aus blauen Aluminium-Profilen mit vier Geländereifen, obenauf der VMX-Controller von Studica und ein blauer Akku",
@@ -227,11 +227,11 @@
       "progress": {
         "items": [],
         "updated": null,
-        "operational": "no"
+        "operational": "partial"
       },
       "terminal": true,
-      "goal": "Gebaut für die Studica Smart Farming Challenge bei den German Open 2025 in Nürnberg.",
-      "build": "Ein Bausatz von Studica: Raspberry Pi 4B mit dem VMX-Pi-Aufsatz, dazu der Motorcontroller Titan Quad, Maverick-Motoren und Servos. Die ROS2-Software des Herstellers war zu der Zeit sehr fehlerhaft: Ein Update hat das ganze System abstürzen lassen, also mussten wir auf eine ältere, halb funktionierende Version zurück. Die lief nur mit Root-Rechten und musste zweimal gebaut werden, bevor sie erkannt wurde. Unsere Erfahrungen haben wir in einer eigenen Anleitung festgehalten.",
+      "goal": "Gebaut für die Studica Smart Farming Challenge bei den German Open 2025 (12. bis 16. März 2025, Messe Nürnberg).",
+      "build": "Ein Bausatz von Studica: Raspberry Pi 4B mit dem VMX-Pi-Aufsatz, dazu der Motorcontroller Titan Quad, Maverick-Motoren und Servos. Bis zum Wettbewerb ist er nicht fertig geworden, funktionstüchtig gemacht haben wir ihn in den Wochen danach. Die ROS2-Software des Herstellers war zu der Zeit sehr fehlerhaft: Ein Update hat das ganze System abstürzen lassen, also mussten wir auf eine ältere, halb funktionierende Version zurück. Die lief nur mit Root-Rechten und musste zweimal gebaut werden, bevor sie erkannt wurde. Unsere Erfahrungen haben wir in einer eigenen Anleitung festgehalten.",
       "gallery": [
         {
           "src": "/assets/img/projekte/bluebot/hubwerk.webp",
@@ -261,7 +261,7 @@
       "id": "schrottbot",
       "visible": true,
       "title": "SchrottBot",
-      "teaser": "Unser erster Roboter, 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta gebaut. Nicht mehr einsatzfähig.",
+      "teaser": "Unser erster Roboter: 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta angefangen, auf den German Open 2025 weitergebaut. Nicht mehr einsatzfähig.",
       "image": {
         "src": "/assets/img/projekte/schrottbot/titel.webp",
         "alt": "SchrottBot auf einem Tisch: vier Räder mit blauen Felgen, Grundplatte aus Holz, darüber ein dunkles Acryl-Dach mit Akku und Platine",
@@ -287,7 +287,7 @@
         },
         {
           "label": "Sensoren",
-          "value": "[TODO]"
+          "value": "zwei Webcams"
         },
         {
           "label": "Software",
@@ -301,22 +301,22 @@
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
-      "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Gebaut haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten.",
+      "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Angefangen haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten. Auf den German Open 2025 in Nürnberg haben wir an ihm weitergebaut und zwei Webcams montiert.",
       "gallery": [
         {
           "src": "/assets/img/projekte/schrottbot/webcam-oben.webp",
           "alt": "SchrottBot mit einer Webcam auf dem Akku, der mit Klebeband befestigt ist, im Hintergrund unscharf Kabel auf einer Werkbank",
-          "caption": "Mit Webcam und viel Klebeband, März 2025"
+          "caption": "Mit Webcam und viel Klebeband auf den German Open 2025"
         },
         {
           "src": "/assets/img/projekte/schrottbot/zwei-webcams.webp",
           "alt": "SchrottBot schräg von vorn mit zwei Webcams, offener Platine und vielen Kabeln",
-          "caption": "Zwei Webcams, März 2025"
+          "caption": "Zwei Webcams, German Open 2025"
         },
         {
           "src": "/assets/img/projekte/schrottbot/parcours.webp",
           "alt": "Mehrere Roboter auf einem Parcours aus Holzplatten, rechts der SchrottBot",
-          "caption": "Rechts der SchrottBot zwischen anderen Robotern, März 2025"
+          "caption": "Rechts der SchrottBot zwischen anderen Robotern, German Open 2025"
         }
       ],
       "docs": {
