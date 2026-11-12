@@ -48,6 +48,14 @@ function parts(d, docs) {
 }
 
 function docsSection(d, docs) {
+  // Schalter im Admin: ohne Vorlage nur Einleitung und Links (z. B. eine fertige Anleitung auf GitHub)
+  if (docs.template === false) {
+    const links = (docs.files || []).filter((f) => f.href);
+    return sectionOf('docs', d.docsHeading, [
+      textOrNull(docs.intro),
+      links.length ? el('ul', { class: 'files' }, links.map((f) => el('li', {}, [el('a', { href: f.href }, [f.label || f.href])]))) : el('p', { class: 'empty' }, [d.filesEmpty]),
+    ].filter(Boolean));
+  }
   const steps = docs.steps?.length
     ? el('ol', { class: 'steps' }, docs.steps.map((s) => el('li', {}, [el('strong', {}, [s.title]), s.text ? el('p', {}, [s.text]) : null].filter(Boolean))))
     : el('p', { class: 'empty' }, [d.stepsEmpty]);

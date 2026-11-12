@@ -250,12 +250,18 @@
         }
       ],
       "docs": {
-        "intro": "[TODO: Text vom Team]",
+        "template": false,
+        "intro": "",
         "parts": [],
         "steps": [],
-        "files": []
+        "files": [
+          {
+            "label": "Unsere Anleitung zum Studica-Roboter auf GitHub (Hardware, Verkabelung, Installation von ROS2, Fehlerbehebung)",
+            "href": "https://github.com/DBG-Robots/Studica_Robot"
+          }
+        ]
       },
-      "code": "https://github.com/DBG-Robots/Studica_Robot"
+      "code": null
     },
     {
       "id": "schrottbot",

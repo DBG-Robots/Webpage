@@ -48,6 +48,16 @@ test('Detail: Stückliste, Bauschritte, Dateien, Galerie und Code-Link aus Testd
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 
+test('Detail: Baudokumentation ohne Vorlage zeigt nur die Links', async ({ page }) => {
+  const p = { ...visible[0], docs: { template: false, intro: '', parts: [], steps: [], files: [{ label: 'Anleitung', href: 'https://example.org/doku' }] } };
+  await withProjects(page, [p]);
+  await page.goto(`/projekte/projekt/?id=${p.id}`);
+  await page.waitForSelector('#docs-h');
+  await expect(page.locator('.files a')).toHaveAttribute('href', 'https://example.org/doku');
+  await expect(page.locator('.parts, .steps')).toHaveCount(0);
+  await expect(page.locator('.block .empty')).toHaveCount(0);
+});
+
 test('Detail: unbekannte oder versteckte ID zeigt Hinweis mit Rückweg', async ({ page }) => {
   await page.goto('/projekte/projekt/?id=gibt-es-nicht');
   await page.waitForSelector('#page a.btn');

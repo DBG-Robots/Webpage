@@ -144,8 +144,8 @@
       "teaser": "Beim Workshop der Ohm Robotik Arena auf der Consumenta 2024 haben wir angefangen, unseren ersten Roboter für den RMRC zu bauen.",
       "visible": true,
       "image": {
-        "src": "/assets/img/projekte/schrottbot/titel.webp",
-        "alt": "SchrottBot auf einem Tisch: vier Räder mit blauen Felgen, Grundplatte aus Holz, darüber ein dunkles Acryl-Dach mit Akku und Platine",
+        "src": "/assets/img/blog/consumenta-2024/lego-fahrzeug.webp",
+        "alt": "Fahrzeug aus LEGO Technik mit acht Rädern und gelben Felgen auf einem Tisch, daneben eine LEGO-Fernbedienung",
         "caption": ""
       },
       "blocks": [
@@ -188,18 +188,18 @@
           "text": "Los ging es mit einem Fahrzeug aus LEGO Technik: acht Räder, LEGO-Motoren und eine Fernbedienung."
         },
         {
-          "type": "image",
-          "src": "/assets/img/blog/consumenta-2024/lego-fahrzeug.webp",
-          "alt": "Fahrzeug aus LEGO Technik mit acht Rädern und gelben Felgen auf einem Tisch, daneben eine LEGO-Fernbedienung",
-          "caption": "Das LEGO-Fahrzeug vom Anfang des Workshops"
-        },
-        {
           "type": "heading",
           "text": "Dann der SchrottBot"
         },
         {
           "type": "text",
           "text": "Danach haben wir das LEGO-Fahrzeug wieder zerlegt und mit dem SchrottBot angefangen: vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit."
+        },
+        {
+          "type": "image",
+          "src": "/assets/img/projekte/schrottbot/titel.webp",
+          "alt": "SchrottBot auf einem Tisch: vier Räder mit blauen Felgen, Grundplatte aus Holz, darüber ein dunkles Acryl-Dach mit Akku und Platine",
+          "caption": "Der SchrottBot"
         },
         {
           "type": "links",

@@ -690,10 +690,30 @@ collections:
                   name: "docs"
                   widget: object
                   fields:
+                    - { label: "Vorlage zeigen (Stückliste, Bauschritte, Dateien)", name: "template", widget: boolean, default: true, required: false, hint: "Aus: Es erscheinen nur die Einleitung und die Links unter „Dateien“, z. B. eine fertige Anleitung." }
                     - { label: "Einleitung", name: "intro", widget: string, required: false }
-                    - { label: "Stückliste", name: "parts", widget: list, required: false }
-                    - { label: "Bauschritte", name: "steps", widget: list, required: false }
-                    - { label: "Dateien (CAD, Schaltplan, Stückliste)", name: "files", widget: list, required: false }
+                    - label: "Stückliste"
+                      name: "parts"
+                      widget: list
+                      required: false
+                      fields:
+                        - { label: "Teil", name: name, widget: string }
+                        - { label: "Anzahl", name: amount, widget: string, required: false }
+                        - { label: "Bemerkung", name: note, widget: string, required: false }
+                    - label: "Bauschritte"
+                      name: "steps"
+                      widget: list
+                      required: false
+                      fields:
+                        - { label: "Schritt", name: title, widget: string }
+                        - { label: "Text", name: text, widget: text, required: false }
+                    - label: "Dateien und Links (CAD, Schaltplan, Anleitung)"
+                      name: "files"
+                      widget: list
+                      required: false
+                      fields:
+                        - { label: "Beschriftung", name: label, widget: string }
+                        - { label: "Link oder Datei", name: href, widget: string, hint: "Adresse (https://…) oder Pfad zu einer hochgeladenen Datei" }
                 - { label: "Code-Link", name: "code", widget: string, required: false }
   - name: blog
     label: "Blog und Termine"
