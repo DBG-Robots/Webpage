@@ -258,6 +258,22 @@
           {
             "label": "Unsere Anleitung zum Studica-Roboter auf GitHub (Hardware, Verkabelung, Installation von ROS2, Fehlerbehebung)",
             "href": "https://github.com/DBG-Robots/Studica_Robot"
+          },
+          {
+            "label": "Studica: ROS2-Treiber für den VMX (Anleitung, englisch)",
+            "href": "https://learn.studica.com/docs/ws/ros2/intro"
+          },
+          {
+            "label": "Studica: ROS2-Paket auf GitHub",
+            "href": "https://github.com/Studica-Robotics/ROS2"
+          },
+          {
+            "label": "Studica: Doku zum VMX-Pi (englisch)",
+            "href": "https://docs.dev.studica.com/en/latest/docs/VMX/"
+          },
+          {
+            "label": "Studica: Doku zum Titan Quad (englisch)",
+            "href": "https://docs.dev.studica.com/en/latest/docs/Titan/"
           }
         ]
       },
