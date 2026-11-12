@@ -150,6 +150,38 @@
         "files": []
       },
       "code": ""
+    },
+    {
+      "id": "studica",
+      "visible": true,
+      "title": "Blue Bot",
+      "teaser": "Der dreckss nicht funktionierende Studica Roboter der nicht mal fürs Teile auschlachten geeignet ist.",
+      "image": {
+        "src": "",
+        "alt": "",
+        "caption": ""
+      },
+      "sheet": {
+        "rev": "2026",
+        "year": "2025",
+        "status": "retired"
+      },
+      "specs": [],
+      "progress": {
+        "items": [],
+        "updated": ""
+      },
+      "terminal": true,
+      "goal": "",
+      "build": "",
+      "gallery": [],
+      "docs": {
+        "intro": "",
+        "parts": [],
+        "steps": [],
+        "files": []
+      },
+      "code": ""
     }
   ]
 }
