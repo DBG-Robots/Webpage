@@ -63,6 +63,11 @@
           "src": "/assets/img/projekte/luemmelbot/01.webp",
           "alt": "Zwei Teammitglieder beugen sich über den LümmelBot und verkabeln ihn, auf dem Tisch liegen Werkzeug und Ersatzrad",
           "caption": "Zusammenbau auf der Consumenta 2026"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/aufhaengung.webp",
+          "alt": "Nahaufnahme des LümmelBots von vorn: Querlenker und rote Federbeine sitzen außen neben dem schwarzen Rahmen, die Räder haben orange Felgen",
+          "caption": "Doppelquerlenker-Aufhängung neben dem Frame"
         }
       ],
       "docs": {
@@ -183,10 +188,10 @@
       "code": null
     },
     {
-      "id": "schrottbot",
+      "id": "bluebot",
       "visible": true,
-      "title": "SchrottBot",
-      "teaser": "Unser erster Roboter. Nicht mehr einsatzfähig.",
+      "title": "BlueBot",
+      "teaser": "Unser Roboter aus einem Studica-Bausatz, gebaut für die Smart Farming Challenge bei den German Open 2025. Die ROS2-Software des Herstellers war damals sehr fehlerhaft. Außer Dienst.",
       "image": {
         "src": null,
         "alt": "",
@@ -194,10 +199,72 @@
       },
       "sheet": {
         "rev": "[TODO]",
-        "year": "[TODO]",
+        "year": "2025",
         "status": "retired"
       },
       "specs": [
+        {
+          "label": "Steuerung",
+          "value": "Raspberry Pi 4B mit VMX-Pi"
+        },
+        {
+          "label": "Antrieb",
+          "value": "bis zu 4 Maverick-Motoren mit Encodern, Motorcontroller Titan Quad (CAN-Bus)"
+        },
+        {
+          "label": "Servos",
+          "value": "6 (3 × Torque, 3 × Fast)"
+        },
+        {
+          "label": "Akku",
+          "value": "2 × 12 V NiMH, 3000 mAh"
+        },
+        {
+          "label": "Software",
+          "value": "Ubuntu 22.04, ROS2 Humble, ROS2-Paket von Studica"
+        }
+      ],
+      "progress": {
+        "items": [],
+        "updated": null,
+        "operational": "no"
+      },
+      "terminal": true,
+      "goal": "Gebaut für die Studica Smart Farming Challenge bei den German Open 2025 in Nürnberg.",
+      "build": "Ein Bausatz von Studica: Raspberry Pi 4B mit dem VMX-Pi-Aufsatz, dazu der Motorcontroller Titan Quad, Maverick-Motoren und Servos. Die ROS2-Software des Herstellers war zu der Zeit sehr fehlerhaft: Ein Update hat das ganze System abstürzen lassen, also mussten wir auf eine ältere, halb funktionierende Version zurück. Die lief nur mit Root-Rechten und musste zweimal gebaut werden, bevor sie erkannt wurde. Unsere Erfahrungen haben wir in einer eigenen Anleitung festgehalten.",
+      "gallery": [],
+      "docs": {
+        "intro": "[TODO: Text vom Team]",
+        "parts": [],
+        "steps": [],
+        "files": []
+      },
+      "code": null
+    },
+    {
+      "id": "schrottbot",
+      "visible": true,
+      "title": "SchrottBot",
+      "teaser": "Unser erster Roboter, 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta gebaut. Nicht mehr einsatzfähig.",
+      "image": {
+        "src": "/assets/img/projekte/schrottbot/titel.webp",
+        "alt": "SchrottBot auf einem Tisch: vier Räder mit blauen Felgen, Grundplatte aus Holz, darüber ein dunkles Acryl-Dach mit Akku und Platine",
+        "caption": ""
+      },
+      "sheet": {
+        "rev": "[TODO]",
+        "year": "2024",
+        "status": "retired"
+      },
+      "specs": [
+        {
+          "label": "Fahrwerk",
+          "value": "4 Räder, Grundplatte aus Holz, Dach aus Acryl"
+        },
+        {
+          "label": "Steuerung",
+          "value": "Raspberry Pi 5 mit dem EduArt Kinematics Kit"
+        },
         {
           "label": "Antrieb",
           "value": "[TODO]"
@@ -218,7 +285,7 @@
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
-      "build": "[TODO: Text vom Team]",
+      "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Gebaut haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten.",
       "gallery": [],
       "docs": {
         "intro": "[TODO: Text vom Team]",

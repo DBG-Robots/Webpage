@@ -135,6 +135,82 @@
           ]
         }
       ]
+    },
+    {
+      "id": "consumenta-2024",
+      "date": "2024-11-03",
+      "author": "clemens",
+      "title": "Consumenta 2024: unser erster RMRC-Workshop",
+      "teaser": "Beim Workshop der Ohm Robotik Arena auf der Consumenta 2024 haben wir angefangen, unseren ersten Roboter für den RMRC zu bauen.",
+      "visible": true,
+      "image": {
+        "src": "/assets/img/projekte/schrottbot/titel.webp",
+        "alt": "SchrottBot auf einem Tisch: vier Räder mit blauen Felgen, Grundplatte aus Holz, darüber ein dunkles Acryl-Dach mit Akku und Platine",
+        "caption": ""
+      },
+      "blocks": [
+        {
+          "type": "facts",
+          "source": "eigene",
+          "items": [
+            {
+              "label": "Veranstaltung",
+              "value": "Workshop der Ohm Robotik Arena auf der Consumenta"
+            },
+            {
+              "label": "Ort",
+              "value": "Messe Nürnberg"
+            },
+            {
+              "label": "Jahr",
+              "value": "2024"
+            },
+            {
+              "label": "Liga",
+              "value": "RoboCup RMRC"
+            },
+            {
+              "label": "Roboter",
+              "value": "SchrottBot"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "2024 haben wir uns entschieden, beim Workshop der Ohm Robotik Arena auf der Consumenta mitzumachen. Zusammen mit EduArt und der TH Nürnberg Georg Simon Ohm haben wir dort angefangen, unseren ersten Roboter für den RMRC zu bauen."
+        },
+        {
+          "type": "heading",
+          "text": "Erst LEGO"
+        },
+        {
+          "type": "text",
+          "text": "Los ging es mit einem Fahrzeug aus LEGO Technik: acht Räder, LEGO-Motoren und eine Fernbedienung."
+        },
+        {
+          "type": "image",
+          "src": "/assets/img/blog/consumenta-2024/lego-fahrzeug.webp",
+          "alt": "Fahrzeug aus LEGO Technik mit acht Rädern und gelben Felgen auf einem Tisch, daneben eine LEGO-Fernbedienung",
+          "caption": "Das LEGO-Fahrzeug vom Anfang des Workshops"
+        },
+        {
+          "type": "heading",
+          "text": "Dann der SchrottBot"
+        },
+        {
+          "type": "text",
+          "text": "Danach haben wir das LEGO-Fahrzeug wieder zerlegt und mit dem SchrottBot angefangen: vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Zum SchrottBot",
+              "href": "/projekte/projekt/?id=schrottbot"
+            }
+          ]
+        }
+      ]
     }
   ],
   "events": [
@@ -152,6 +228,12 @@
       "date": "2027-01-15",
       "title": "[Beispiel] Termin im nächsten Jahr (vor dem Go-live löschen)",
       "place": "[TODO: Ort]"
+    },
+    {
+      "date": "2027-06-15",
+      "title": "RoboCup-WM 2027",
+      "time": "15. bis 21. Juni",
+      "place": "Messe Nürnberg"
     }
   ]
 }
