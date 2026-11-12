@@ -11,7 +11,7 @@
         "caption": ""
       },
       "sheet": {
-        "rev": "[TODO]",
+        "rev": "",
         "year": "2026",
         "status": "build"
       },
@@ -35,6 +35,10 @@
         {
           "label": "Software",
           "value": "ROS2, Python und C++, dazu eine Simulation des Roboters"
+        },
+        {
+          "label": "Vorgänger",
+          "value": "RockBot"
         }
       ],
       "progress": {
@@ -57,7 +61,7 @@
       },
       "terminal": true,
       "goal": "[Vorschlag] Ein RMRC-Roboter, der Rampen, Schienen und Labyrinth des Parcours zuverlässig schafft. Die Aufhängung neben dem Frame senkt den Schwerpunkt, das soll die Fahrt stabiler machen. Der Preis dafür ist weniger Breite im Frame.",
-      "build": "Der Roboter ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR. Am letzten Wettbewerbstag sind wir drei Runs gefahren.",
+      "build": "Der LümmelBot ist der Nachfolger des RockBots. Er ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR. Am letzten Wettbewerbstag sind wir drei Runs gefahren.",
       "gallery": [
         {
           "src": "/assets/img/projekte/luemmelbot/01.webp",
@@ -89,7 +93,7 @@
         "caption": "[Foto: Roboter]"
       },
       "sheet": {
-        "rev": "[TODO]",
+        "rev": "",
         "year": "2026",
         "status": "build"
       },
@@ -145,14 +149,14 @@
       "id": "rockbot",
       "visible": true,
       "title": "RockBot",
-      "teaser": "Mars-ähnlicher Roboter mit Rocker-Bogie-Fahrwerk, gebaut von Ende 2025 bis Anfang 2026. Nicht mehr einsatzfähig.",
+      "teaser": "Mars-ähnlicher Roboter mit Rocker-Bogie-Fahrwerk, gebaut von Ende 2025 bis Anfang 2026. Nachfolger des SchrottBots und Vorgänger des LümmelBots. Nicht mehr einsatzfähig.",
       "image": {
         "src": null,
         "alt": "",
         "caption": "[Foto: Roboter]"
       },
       "sheet": {
-        "rev": "[TODO]",
+        "rev": "",
         "year": "2025",
         "status": "retired"
       },
@@ -168,6 +172,14 @@
         {
           "label": "Software",
           "value": "ROS, Python und C++"
+        },
+        {
+          "label": "Vorgänger",
+          "value": "SchrottBot"
+        },
+        {
+          "label": "Nachfolger",
+          "value": "LümmelBot"
         }
       ],
       "progress": {
@@ -198,7 +210,7 @@
         "caption": ""
       },
       "sheet": {
-        "rev": "[TODO]",
+        "rev": "",
         "year": "2025",
         "status": "retired"
       },
@@ -290,7 +302,7 @@
         "caption": ""
       },
       "sheet": {
-        "rev": "[TODO]",
+        "rev": "",
         "year": "2024",
         "status": "retired"
       },
@@ -314,6 +326,10 @@
         {
           "label": "Software",
           "value": "ROS, Python und C++"
+        },
+        {
+          "label": "Nachfolger",
+          "value": "RockBot"
         }
       ],
       "progress": {
@@ -323,7 +339,7 @@
       },
       "terminal": true,
       "goal": "[TODO: Text vom Team]",
-      "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Angefangen haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten. Auf den German Open 2025 in Nürnberg haben wir an ihm weitergebaut und zwei Webcams montiert.",
+      "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Angefangen haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten. Auf den German Open 2025 in Nürnberg haben wir an ihm weitergebaut und zwei Webcams montiert. Sein Nachfolger ist der RockBot.",
       "gallery": [
         {
           "src": "/assets/img/projekte/schrottbot/webcam-oben.webp",

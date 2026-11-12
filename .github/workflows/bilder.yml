@@ -1,0 +1,26 @@
+# Wandelt Bilder, die als JPG/PNG oder zu groß ins Repo gekommen sind, automatisch in WebP um,
+# bereinigt Dateinamen und passt die Verweise in den Inhalten an (scripts/bilder.py).
+# Absicherung für den Admin: Der wandelt beim Hochladen selbst um, aber nicht, wenn ein Bild am Upload vorbei im Ordner landet.
+name: Bilder aufräumen
+on:
+  push:
+    branches: [main]
+    paths: ['assets/img/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bilder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python scripts/bilder.py
+      - run: |
+          git config user.name "bilder-aufraeumen"
+          git config user.email "noreply@github.com"
+          git add -A assets/img content site-config.json demos src/i18n
+          git add -A -- '*.html'
+          git diff --cached --quiet || (git commit -m "Bilder automatisch umgewandelt und umbenannt" && git push)
