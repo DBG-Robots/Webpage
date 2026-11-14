@@ -57,20 +57,15 @@ function brand(config) {
 class SiteHeader extends HTMLElement {
   async connectedCallback() {
     const [config, t] = await Promise.all([loadConfig(), loadTexts()]);
+    // Alle Seiten immer sichtbar (kein Menü-Knopf): unter 80rem als eigene, waagerecht wischbare Leiste (base.css)
     const list = el('ul', { class: 'nav-list', id: 'nav-list' }, [...navLinks(config.navigation), el('li', {}, [createThemeSwitch(t)])]);
-    const toggle = el('button', { class: 'nav-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'nav-list' }, [t.menuOpen]);
-    toggle.addEventListener('click', () => {
-      const open = list.dataset.open !== 'true';
-      list.dataset.open = String(open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.textContent = open ? t.menuClose : t.menuOpen;
-    });
     this.replaceChildren(el('div', { class: 'header-inner' }, [
       brand(config),
-      toggle,
       el('nav', { 'aria-label': t.navLabel }, [list]),
       ...(config.sponsorButton.visible ? [el('a', { class: 'btn', href: config.sponsorButton.href }, [t.sponsorButton])] : []),
     ]));
+    // Leiste beginnt immer links (Anfang der Liste sichtbar). Ist sie weggewischt, blendet links ein Verlauf ein (base.css).
+    list.addEventListener('scroll', () => { list.dataset.scrolled = String(list.scrollLeft > 2); }, { passive: true });
   }
 }
 

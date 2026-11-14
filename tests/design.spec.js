@@ -1,11 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-async function openMenu(page) {
-  const toggle = page.locator('.nav-toggle');
-  if (await toggle.isVisible()) await toggle.click();
-}
-const flip = async (page) => { await openMenu(page); await page.locator('.theme-switch').click(); };
+const flip = async (page) => { await page.locator('.theme-switch').click(); };
 
 test('Dunkel folgt der Systemeinstellung', async ({ browser }) => {
   const ctx = await browser.newContext({ colorScheme: 'dark' });

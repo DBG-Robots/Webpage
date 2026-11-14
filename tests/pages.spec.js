@@ -67,9 +67,13 @@ test('Baukasten: neue Seite aus Bausteinen, unbekannte Seite zeigt Hinweis', asy
 });
 
 test('Team: ohne Einträge Leerzustand, nur Mitglieder mit Einverständnis erscheinen', async ({ page }) => {
+  // Erwartete Zahl aus den echten Daten: nur Einträge mit Einverständnis und nicht ausgeblendet
+  const ids = (await (await page.request.get('/content/de/team.json')).json()).members;
+  const people = await Promise.all(ids.map(async (id) => { const r = await page.request.get(`/content/de/team/${id}.json`); return r.ok() ? r.json() : null; }));
+  const shown = people.filter((p) => p && p.consent === true && p.visible !== false).length;
   await page.goto('/team/');
   await page.waitForSelector('.members');
-  await expect(page.locator('.members > li')).toHaveCount(3);
+  await expect(page.locator('.members > li')).toHaveCount(shown);
   await expect(page.locator('.team-join a.btn')).toHaveAttribute('href', '/mitmachen/');
   await route(page, '**/content/de/team.json', { heading: 'Team', intro: 'x', empty: 'leer', members: [] });
   await page.reload();
@@ -230,8 +234,6 @@ test('Blog: Termin-Leiter gruppiert nach Monat, nächster Termin hervorgehoben, 
   await expect(page.locator('.rung.is-next')).toContainText('in 3 Tagen');
   await expect(page.locator('.rung.is-next')).toContainText('14 Uhr, Raum 1');
   expect(await page.locator('.ladder-month').count()).toBeGreaterThanOrEqual(2);
-  const toggle = page.locator('.nav-toggle');
-  if (await toggle.isVisible()) await toggle.click();
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Neuigkeiten');
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });

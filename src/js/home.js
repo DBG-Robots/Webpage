@@ -4,6 +4,7 @@ import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
 import { route, media, sheet } from './ui.js';
 import { stairs } from './path.js';
+import { swipe } from './swipe.js';
 
 const dateFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const optional = (path, fallback) => loadJSON(path).catch(() => fallback);
@@ -32,8 +33,12 @@ function about({ c, config, t }) {
     if (Number.isFinite(Number(s.value)) && s.value !== null) dd.dataset.count = String(s.value);
     return el('div', {}, [el('dt', {}, [s.label]), el('span', { class: 'leader', 'aria-hidden': 'true' }), dd]);
   }));
+  // Mit Kurzfassung: nur sie, der ganze Text klappt auf. Ohne: der ganze Text wie bisher.
+  const body = c.about.short
+    ? [el('p', { class: 'about-short' }, [c.about.short]), el('details', { class: 'about-more' }, [el('summary', {}, [t.home.aboutMore]), el('p', {}, [c.about.text])])]
+    : [el('p', {}, [c.about.text])];
   return section('about', 'about', [wrap([
-    el('div', { class: 'about-text' }, [heading('about', c.about.heading), el('p', {}, [c.about.text])]),
+    el('div', { class: 'about-text' }, [heading('about', c.about.heading), ...body]),
     stats,
   ], 'about-grid')]);
 }
@@ -56,7 +61,11 @@ function projects({ c, config, projects: list, t }) {
     href: route(config, 'project', p.id), n: i + 1, m: items.length, image: p.image, ratio: i === 0 ? '16 / 9' : '4 / 3',
     title: p.title, teaser: p.teaser, more: c.projects.more, data: p.sheet, t, cls: `project${i === 0 ? ' featured' : ''}`,
   }));
-  return section('projects', 'projects', [wrap([heading('projects', c.projects.heading), el('div', { class: 'cards' }, cards)])]);
+  // Auf dem Handy zum Wischen (Kurztext dort ausgeblendet, home.css), am Computer als Raster
+  const grid = el('div', { class: 'cards' }, cards);
+  const children = [heading('projects', c.projects.heading), swipe(grid, { label: t.swipe.robotsLabel, counter: t.swipe.robotOf, items: '.sheet', t })];
+  if (c.projects.all?.href) children.push(el('p', { class: 'projects-all' }, [link('more', c.projects.all)]));
+  return section('projects', 'projects', [wrap(children)]);
 }
 
 function tryOut({ c }) {

@@ -2,9 +2,9 @@
   "hero": {
     "text": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium",
     "image": {
-      "src": null,
-      "alt": "",
-      "caption": "[Foto: Team in der Werkstatt]",
+      "src": "/assets/img/site/hero-team-roboter.webp",
+      "alt": "Zwei Schüler bauen gemeinsam an einem Roboter mit sechs orangen Rädern",
+      "caption": "",
       "figure": ""
     },
     "primary": {
@@ -23,18 +23,18 @@
       {
         "label": "Stufe 1",
         "title": "LEGO-Robotik",
-        "text": "Einstieg ohne Vorwissen, mit LEGO SPIKE oder MINDSTORMS (NXT, EV3, Robot Inventor).",
+        "text": "Hier steht der Spaß im Vordergrund: Du baust mit LEGO deinen ersten Roboter und bringst ihn zum Fahren, ganz ohne Vorwissen.",
         "branches": [],
         "details": {
           "who": "Für Schüler:innen ab der 6. Klasse, ohne Vorkenntnisse.",
-          "doing": "Du programmierst LEGO-Roboter und löst im Team Aufgaben, zum Beispiel einer Linie folgen, Bälle transportieren oder Farben erkennen. Eine Lehrkraft (KRC) begleitet dich das ganze Schuljahr.",
-          "learn": "Logisches und algorithmisches Denken und wie ein Roboter mechanisch funktioniert."
+          "doing": "Du baust und programmierst LEGO-Roboter (LEGO SPIKE oder MINDSTORMS) und tüftelst mit anderen an Aufgaben, zum Beispiel einer Linie folgen, Bälle transportieren oder Farben erkennen. Ausprobieren und Danebenliegen gehören dazu. Eine Lehrkraft (KRC) begleitet dich das ganze Schuljahr.",
+          "learn": "Ganz nebenbei: logisches Denken und wie ein Roboter mechanisch funktioniert."
         }
       },
       {
         "label": "Stufe 2",
         "title": "Fortgeschrittene Robotik",
-        "text": "Eine Stufe höher, weiter mit LEGO, das ganze Schuljahr.",
+        "text": "Kniffligere Aufgaben, größere Roboter und mit dem Team zum ersten Wettbewerb, weiter mit LEGO.",
         "branches": [],
         "details": {
           "who": "Ab Klasse 7 oder 8, für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
@@ -45,7 +45,7 @@
       {
         "label": "Stufe 3",
         "title": "Übergang",
-        "text": "Einführung in echte Bauteile, Löten, Programmieren, CAD-Grundlagen und 3D-Druck.",
+        "text": "Endlich echte Bauteile: Du lötest, programmierst, konstruierst am Computer und druckst Teile in 3D, bis dein erster selbst gebauter Roboter fährt.",
         "branches": [],
         "details": {
           "who": "Für alle, die aus der LEGO-Gruppe weiter wollen. Herr Roth begleitet dich auch hier.",
@@ -108,11 +108,16 @@
   },
   "about": {
     "heading": "Über uns",
+    "short": "Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO. Seit 2024 bauen wir zusätzlich eigene Roboter, und 2027 treten wir bei der RoboCup-Weltmeisterschaft in Nürnberg an.",
     "text": "Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO-Robotern wie LEGO MINDSTORMS (NXT, EV3, Robot Inventor) und LEGO SPIKE. Damit treten wir bei der FIRST LEGO League Challenge an. Seit zwei Jahren bauen wir zusätzlich echte Roboter. Beim Ohm-Robotik-Bootcamp im Oktober 2024 bauten wir zum ersten Mal einen Roboter auf Raspberry-Pi-Basis. Möglich machte das eine Spende der EduArt Robotik GmbH. Seit 2025 sind wir jedes Jahr bei den RoboCup German Open in der Liga RMRC (Rapidly Manufactured Robot Challenge) dabei, zuletzt in Köln. Nächstes Jahr treten wir bei der RoboCup-Weltmeisterschaft in Nürnberg an, in der RMRC und zusätzlich in der neuen Liga SML. Wir danken dem Förderverein des DBG und der Technischen Hochschule Nürnberg Georg Simon Ohm."
   },
   "projects": {
     "heading": "Projekte",
-    "more": "Zum Projekt"
+    "more": "Zum Projekt",
+    "all": {
+      "label": "Alle Roboter",
+      "href": "/projekte/"
+    }
   },
   "try": {
     "heading": "Ausprobieren",

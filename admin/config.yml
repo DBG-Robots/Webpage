@@ -205,6 +205,7 @@ collections:
             widget: object
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Kurzfassung für die Startseite", name: "short", widget: text, required: false, hint: "Zwei, drei Sätze. Ist sie ausgefüllt, zeigt die Startseite nur sie und einen Knopf, der den ganzen Text aufklappt. Leer: Der ganze Text steht direkt da." }
               - { label: "Text", name: "text", widget: string, required: false }
           - label: "Projekte"
             name: "projects"
@@ -212,6 +213,13 @@ collections:
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
               - { label: "Beschriftung \"Mehr\"", name: "more", widget: string, required: false }
+              - label: "Link unter den Robotern"
+                name: "all"
+                widget: object
+                required: false
+                fields:
+                  - { label: "Beschriftung", name: "label", widget: string, required: false }
+                  - { label: "Link", name: "href", widget: string, required: false }
           - label: "Ausprobieren"
             name: "try"
             widget: object
@@ -440,8 +448,6 @@ collections:
         fields:
           - { label: "Skip-Link (Zum Inhalt springen)", name: "skipLink", widget: string, required: false }
           - { label: "Button im Header (Unterstützen)", name: "sponsorButton", widget: string, required: false }
-          - { label: "Menü öffnen", name: "menuOpen", widget: string, required: false }
-          - { label: "Menü schließen", name: "menuClose", widget: string, required: false }
           - { label: "Navigations-Beschriftung", name: "navLabel", widget: string, required: false }
           - { label: "Footer-Zeile Schule", name: "footerSchool", widget: string, required: false }
           - { label: "Platzhalter-Text", name: "todoText", widget: string, required: false }
@@ -470,6 +476,19 @@ collections:
                   - { label: "Was du machst", name: "doing", widget: string, required: false }
                   - { label: "Was du lernst", name: "learn", widget: string, required: false }
                   - { label: "Wettbewerb", name: "competition", widget: string, required: false }
+              - { label: "Knopf „Ganze Geschichte lesen“ (Über uns)", name: "aboutMore", widget: string, required: false }
+          - label: "Wischbereiche (Treppe und Roboter auf dem Handy)"
+            name: "swipe"
+            widget: object
+            hint: "{n} und {m} werden automatisch durch Zahlen ersetzt."
+            fields:
+              - { label: "Hinweis zum Wischen", name: "hint", widget: string, required: false }
+              - { label: "Knopf zurück (für Screenreader)", name: "prev", widget: string, required: false }
+              - { label: "Knopf weiter (für Screenreader)", name: "next", widget: string, required: false }
+              - { label: "Zähler Stufen", name: "stepOf", widget: string, required: false }
+              - { label: "Zähler Roboter", name: "robotOf", widget: string, required: false }
+              - { label: "Name des Bereichs Stufen (für Screenreader)", name: "stepsLabel", widget: string, required: false }
+              - { label: "Name des Bereichs Roboter (für Screenreader)", name: "robotsLabel", widget: string, required: false }
           - label: "Zeichnungsblätter (Roboter)"
             name: "sheet"
             widget: object

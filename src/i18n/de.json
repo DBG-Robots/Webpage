@@ -1,8 +1,6 @@
 {
   "skipLink": "Zum Inhalt springen",
   "sponsorButton": "Unterstützen",
-  "menuOpen": "Menü öffnen",
-  "menuClose": "Menü schließen",
   "navLabel": "Hauptnavigation",
   "footerSchool": "Teil des Dietrich-Bonhoeffer-Gymnasiums",
   "todoText": "[TODO: Text vom Team]",
@@ -25,7 +23,17 @@
       "doing": "Was du machst",
       "learn": "Was du lernst",
       "competition": "Wettbewerb"
-    }
+    },
+    "aboutMore": "Ganze Geschichte lesen"
+  },
+  "swipe": {
+    "hint": "Wischen →",
+    "prev": "Vorherige",
+    "next": "Nächste",
+    "stepOf": "Stufe {n} von {m}",
+    "robotOf": "Roboter {n} von {m}",
+    "stepsLabel": "Stufen, zum Wischen",
+    "robotsLabel": "Roboter, zum Wischen"
   },
   "sheet": {
     "sheetOf": "Blatt {n} / {m}",

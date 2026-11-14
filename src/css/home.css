@@ -5,12 +5,20 @@
 .more { font-weight: 600; }
 .more::after { content: ""; }
 
+/* Kein doppelter Unterstützen-Button: Solange der Hero mit seinen Buttons da ist, bleibt der im Header verborgen
+   (Platz bleibt reserviert, nichts springt). Ist der Hero im Admin ausgeblendet, erscheint der Header-Button wieder. */
+body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
+
 /* Hero: dunkles Band, das Bild ragt unten ins Raster */
 .hero { padding-bottom: 0; border-bottom: 2px solid var(--ink); }
 .hero-grid { display: grid; gap: var(--space-5); }
 .hero-text { padding-top: var(--space-4); }
-.hero h1 { color: var(--on-surface-dark); font-size: clamp(2.25rem, 4.8vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.hero h1 { color: var(--on-surface-dark); font-size: clamp(1.75rem, 4.8vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: break-word; hyphens: manual; }
+/* Handy: weniger Luft über dem Satz, damit das Foto schon im ersten Bildschirm erscheint */
+.hero.section { padding-top: var(--space-4); }
+.hero .actions { margin-top: var(--space-3); }
 .hero-media { position: relative; margin-bottom: calc(var(--space-5) * -1); }
+.hero-media .media { margin: 0; }
 .hero-media .dim { margin-top: var(--space-2); color: var(--muted-on-surface-dark); }
 .hero-media .ph::before { opacity: .35; }
 .hero-media .ph::after { opacity: .35; }
@@ -31,17 +39,44 @@
 .datasheet .leader { flex: 1; border-bottom: 1px solid var(--line); transform: translateY(-4px); min-width: 1rem; }
 .datasheet dd { margin: 0; font-weight: 700; font-size: 1.375rem; color: var(--link); }
 
-/* Projekte: Zeichnungsblätter, das erste breit */
-.cards { display: grid; gap: var(--space-5) var(--space-4); margin-top: var(--space-5); }
+/* Über uns: Kurzfassung, der ganze Text klappt auf */
+.about-short { font-size: 1.125rem; }
+.about-more summary { cursor: pointer; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.about-more summary::marker { content: ""; }
+.about-more summary::before { content: "+ "; font-family: var(--font-mono); }
+.about-more[open] summary::before { content: "− "; }
+.about-more p { margin-top: var(--space-3); }
+.about-text:has(.about-more[open]) .about-short { display: none; } /* aufgeklappt: Kurzfassung nicht doppelt */
+/* Kennzahlen auf dem Handy als 2 × 2 */
+@media (max-width: 47.99rem) {
+  .datasheet { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .datasheet div { flex-direction: column-reverse; align-items: flex-start; gap: 0; padding: 0; }
+  .datasheet .leader { display: none; }
+  .datasheet dt { font-size: .8125rem; line-height: 1.3; }
+  .datasheet dd { font-size: 1.75rem; line-height: 1.1; }
+}
+
+/* Projekte: am Computer Zeichnungsblätter im Raster, das erste breit. Auf dem Handy nebeneinander zum Wischen, ohne Kurztext. */
+.projects .swipe { margin-top: var(--space-4); }
+.cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 18rem); gap: var(--space-3); align-items: stretch; }
+.cards .sheet { scroll-snap-align: start; }
+@media (max-width: 47.99rem) {
+  .cards .sheet-teaser, .cards .sheet > .more { display: none; }
+  .cards .media, .cards .ph { --ph-ratio: 4 / 3 !important; } /* alle Blätter gleich hoch, auch das breite erste */
+}
+.projects-all { margin: var(--space-3) 0 0; }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 
 /* Flächen im Wechsel, damit nicht jeder Abschnitt gleich aussieht */
 .path, .news, .join { background: var(--card); }
 .path, .news { border-bottom: 1px solid var(--line); }
 
+/* Hintergrund für den Verlauf am Rand der Wischbereiche */
+.path { --swipe-bg: var(--card); }
+
 /* Ausprobieren */
 .try { background-color: var(--band); overflow: hidden; border-block: 2px solid var(--ink); }
-.try-card { position: relative; max-width: 34rem; padding: var(--space-5) var(--space-4); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; transform: rotate(-1deg); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
+.try-card { position: relative; max-width: 34rem; padding: var(--space-4) var(--space-3); background: var(--card); border: 2px solid var(--ink); border-radius: 12px; transform: rotate(-1deg); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
 .try-card:hover { transform: rotate(0deg) translateY(-2px); }
 .try-card .sticker { position: absolute; top: calc(var(--space-3) * -1); right: var(--space-3); }
 
@@ -73,7 +108,10 @@
   .hero + .section { padding-top: calc(var(--space-6) + var(--space-6)); }
   .about-grid { grid-template-columns: 6fr 4fr; gap: var(--space-6); }
   .about-text { padding-top: var(--space-4); }
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .hero.section { padding-top: var(--space-6); }
+  .cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-5) var(--space-4); }
+  .cards.swipe-track { margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
+  .try-card { padding: var(--space-5) var(--space-4); }
   .project.featured { grid-column: span 2; }
   .project.featured .tb-name { font-size: 1.75rem; }
   .news-grid { grid-template-columns: 9fr 4fr; gap: var(--space-6); }

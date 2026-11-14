@@ -13,7 +13,7 @@ Stand Phase 6. **Screenshots fehlen noch** [TODO], sie entstehen beim Praxistest
 |---|---|
 | Einstellungen | Teamname, Farbe, Kontakt-E-Mail, Social-Links, Navigation, Footer-Links, Startseiten-Abschnitte, Kennzahlen, Verspieltheits-Schalter |
 | Seitentexte | Texte der Startseite, der Sponsoren-, Projekte- und Blog-Seite |
-| Beschriftungen und Hinweise | Buttons, Menütexte, 404-Seite, Hinweise |
+| Beschriftungen und Hinweise | Buttons, Navigation, Wisch-Hinweise, 404-Seite, Hinweise |
 | Team | Mitglieder. **Nur mit Haken bei „Einverständnis“ erscheint jemand auf der Seite.** |
 | Sponsoren | Logos, Link, Reihenfolge. Logos nur mit Erlaubnis des Sponsors. |
 | Projekte | Roboter und Baudokumentation (Teile, Bauschritte, Dateien), Schriftfeld (Revision, Jahr, Status), Datenblatt, Baustand |
@@ -46,6 +46,8 @@ Jede Person hat eine eigene Datei unter Admin → Steckbriefe und ändert nur di
 - **Neue Bausteine für Textseiten und Blogbeiträge:** „Treppe“ (zeigt die Treppe der Startseite), „Schritte“ (nummerierte Reihenfolge), „Fragen und Antworten“ (zum Aufklappen), „Wegweiser“ (große Link-Kacheln). Kontaktdaten und Fakten erscheinen als eingerahmtes Feld.
 - **Link im Text:** Im Baustein „Text“ (und in Antworten bei „Fragen und Antworten“) wird `[Wort](https://adresse)` zu einem Link auf „Wort“. Erlaubt sind Adressen mit https://, http://, mailto: und Pfade der eigenen Seite (z. B. `/mitmachen/`).
 - **Seitenkopf:** Bei jeder Textseite (und der Blog-Seite) unter „Seitenkopf“ wählbar: „Schlicht“, „Dunkles Band“ oder „Hell mit Raster“. Tipp: Das dunkle Band ist für Startseite und Sponsoren reserviert, damit nicht jede Seite gleich aussieht.
+- **Über uns, Kurzfassung:** Seitentexte → Startseite → Über uns → „Kurzfassung für die Startseite“. Ist sie ausgefüllt, zeigt die Startseite nur diese zwei, drei Sätze und den Knopf „Ganze Geschichte lesen“, der den vollen Text aufklappt. Leer lassen = ganzer Text wie früher.
+- **Handy: Wischen und Seitenleiste:** Auf dem Handy stehen alle Seiten als Leiste unter dem Logo (kein Menü-Knopf). Treppe und Roboter lassen sich dort waagerecht wischen, mit Hinweis „Wischen →“, Zähler und Pfeil-Knöpfen. Die Texte dazu: Beschriftungen → „Wischbereiche“. Der Link unter den Robotern („Alle Roboter“): Seitentexte → Startseite → Projekte.
 - **Stufenplan:** Baustein, der alle Stufen der Treppe senkrecht mit allen Details zeigt (steht auf Mitmachen). Die Treppe selbst gehört auf die Startseite.
 - **Team-Bereiche:** Team → „Bereiche“ legt die Gruppen fest, bei jedem Mitglied trägst du unter „Bereich“ die Kennung ein (z. B. `software`). Ohne Mitglieder zeigt die Seite freie Blätter.
 - **Termine:** Blog und Termine → Termine. Datum und Titel sind Pflicht, Uhrzeit und Ort freiwillig. Auf der Neuigkeiten-Seite erscheinen alle kommenden Termine als Leiter, nach Monaten gruppiert. Vergangene Termine verschwinden von selbst.

@@ -18,10 +18,17 @@ for (const path of ['/', '/gibt-es-nicht/', '/styleguide/', '/sponsoren/', '/pro
 
 test('Navigation stammt aus site-config.json', async ({ page }) => {
   await page.goto('/');
-  const toggle = page.locator('.nav-toggle');
-  if (await toggle.isVisible()) await toggle.click();
   const labels = await page.locator('.nav-list a').allTextContents();
   expect(labels).toEqual(visibleNav.map((n) => n.label));
+});
+
+test('Alle Seiten ohne Menü-Knopf sichtbar, Leiste scrollt nur in sich', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.nav-toggle')).toHaveCount(0);
+  await expect(page.locator('.nav-list a').first()).toBeVisible();
+  const box = await page.locator('.nav-list a').first().boundingBox();
+  expect(box.y).toBeLessThan(140); // gleich unter Logo und Unterstützen, nicht weiter unten
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 
 test('Tastaturfokus ist sichtbar', async ({ page }) => {

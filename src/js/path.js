@@ -1,14 +1,10 @@
 // Die Treppe (Startseite, Sponsoren-Seite). Daten: content/de/startseite.json (path), Beschriftungen: src/i18n/de.json (home).
 // Stufen von links (Einstieg) nach rechts (Oberstufe), darunter Wettbewerbe als Klammern über ihren Stufen.
-// Auf dem Handy stehen die Stufen untereinander, die Klammern am rechten Rand (CSS, gleiche Daten).
-// Ein Klick auf eine Stufe öffnet ein Infofeld: am Computer unter der Treppe, am Handy direkt unter der Stufe.
+// Auf dem Handy dieselbe ansteigende Treppe, aber zum Wischen (swipe.js), mit Hinweis, Zähler und Knöpfen.
+// Ein Klick auf eine Stufe öffnet ein Infofeld unter der Treppe.
 import { el } from './dom.js';
 import { fill } from './ui.js';
-
-const wide = matchMedia('(min-width: 56rem)');
-// Ein Listener für alle Treppen der Seite: offenes Infofeld beim Wechsel Handy/Computer neu platzieren
-const placers = new Set();
-wide.addEventListener('change', () => placers.forEach((f) => f()));
+import { swipe } from './swipe.js';
 
 function clamp(comps, count) {
   return (comps || []).filter((x) => x.name && x.from && x.to).map((x) => {
@@ -36,17 +32,22 @@ export function stairs(d, t, prefix = 'path') {
   const panel = el('div', { class: 'step-panel', id: `${prefix}-panel`, hidden: '' });
   let open = null;
 
-  const close = () => {
+  // back: ganz geschlossen (nicht nur Wechsel zu einer anderen Stufe). Dann die Treppe wieder ins Bild holen,
+  // damit man nach dem Schließen nicht unter ihr landet. Die gewischte Position bleibt erhalten.
+  const close = (back = false) => {
     if (!open) return;
     open.btn.setAttribute('aria-expanded', 'false');
     open.li.classList.remove('is-open');
     panel.hidden = true;
     open = null;
+    if (back) {
+      const top = grid.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * .6) grid.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   };
-  // Am Computer unter dem ganzen Raster, am Handy in der geöffneten Stufe
-  const place = () => { if (open) (wide.matches ? grid.after(panel) : open.li.append(panel)); };
-  placers.add(place);
 
+  const openers = [];
+  let lock = null; // Stufe, zu der gerade nach einem Klick gescrollt wird
   const items = d.steps.map((s, i) => {
     const li = el('li', { class: 'step', style: `--i: ${i + 1}; --rise: ${(i + 1) / count}` }, [
       s.label ? el('span', { class: 'step-no mono' }, [s.label]) : null,
@@ -58,24 +59,33 @@ export function stairs(d, t, prefix = 'path') {
       const btn = el('button', { type: 'button', class: 'step-toggle', 'aria-expanded': 'false', 'aria-controls': panel.id }, [
         t.home.stepDetails.toggle, el('span', { class: 'sr-only' }, [`: ${s.title}`]),
       ]);
-      btn.addEventListener('click', () => {
-        const same = open?.li === li;
+      // scroll: Infofeld ins Bild holen (beim Klick); beim Wischen nicht, da bleibt die Seite stehen
+      const show = (scroll) => {
         close();
-        if (same) return;
         open = { li, btn };
         btn.setAttribute('aria-expanded', 'true');
         li.classList.add('is-open');
         const shut = el('button', { type: 'button', class: 'step-close' }, [t.home.stepDetails.close]);
-        shut.addEventListener('click', () => { const b = open.btn; close(); b.focus(); });
+        shut.addEventListener('click', () => { const b = open.btn; close(true); b.focus({ preventScroll: true }); });
         panel.replaceChildren(...panelContent(s, i + 1, comps, t), shut);
         panel.style.setProperty('--i', i + 1);
         panel.hidden = false;
-        place();
+        if (scroll) {
+          // Angetippte Stufe nach vorne holen; bis sie dort ist, das Mitwandern des Infofelds aussetzen
+          lock = i;
+          swiper.swipeTo(li);
+          panel.scrollIntoView({ block: 'nearest' });
+        }
+      };
+      openers[i] = show;
+      btn.addEventListener('click', () => {
+        if (open?.li === li) close(true);
+        else show(true);
       });
       li.classList.add('has-details');
       li.append(btn);
-      // Ganze Stufe klickbar, außer im Infofeld (am Handy liegt es in der Stufe)
-      li.addEventListener('click', (e) => { if (e.target !== btn && !btn.contains(e.target) && !panel.contains(e.target)) btn.click(); });
+      // Ganze Stufe klickbar
+      li.addEventListener('click', (e) => { if (e.target !== btn && !btn.contains(e.target)) btn.click(); });
     }
     return li;
   });
@@ -88,8 +98,18 @@ export function stairs(d, t, prefix = 'path') {
       el('span', { class: 'range mono' }, [fill(t.home.range, { from: x.from, to: x.to })]),
     ].filter(Boolean)))));
   }
-  const block = el('div', { class: 'path-block', style: `--steps: ${count}` }, [grid, panel]);
-  block.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open.btn; close(); b.focus(); } });
+  // Ist ein Infofeld offen und wird zu einer anderen Stufe gewischt (oder per Pfeil gewechselt), zeigt es die neue Stufe
+  grid.addEventListener('swipechange', (e) => {
+    if (lock !== null) { if (e.detail.index === lock) lock = null; return; }
+    const show = openers[e.detail.index];
+    if (open && show && open.li !== items[e.detail.index]) show(false);
+  });
+  const swiper = swipe(grid, { label: t.swipe.stepsLabel, counter: t.swipe.stepOf, items: '.step', t });
+  // Eigenes Wischen beendet die Sperre sofort
+  ['touchstart', 'wheel', 'keydown'].forEach((ev) => grid.addEventListener(ev, () => { lock = null; }, { passive: true }));
+  swiper.querySelectorAll('.swipe-btn').forEach((b) => b.addEventListener('click', () => { lock = null; }, { capture: true }));
+  const block = el('div', { class: 'path-block', style: `--steps: ${count}` }, [swiper, panel]);
+  block.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open.btn; close(true); b.focus({ preventScroll: true }); } });
   return block;
 }
 

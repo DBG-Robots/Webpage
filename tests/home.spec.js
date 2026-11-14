@@ -132,6 +132,7 @@ test('Projekte als Zeichnungsblätter, Hero führt zu Mitmachen', async ({ page 
 });
 
 test('Treppe: Klick auf eine Stufe öffnet Details, zweiter Klick und Escape schließen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // die Stufe rückt nach vorne; ohne Animation klickt der Test nicht ins Gleiten
   await page.goto('/');
   await page.waitForSelector('#path');
   const step = page.locator('#path .step').nth(2);
@@ -164,6 +165,7 @@ test('Treppe: Stufen ohne Details haben keinen Button', async ({ page }) => {
 });
 
 test('Treppe: andere Stufe öffnen schließt die erste, Fokus-Rahmen sichtbar', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.waitForSelector('#path');
   const steps = page.locator('#path .step');
@@ -177,4 +179,95 @@ test('Treppe: andere Stufe öffnen schließt die erste, Fokus-Rahmen sichtbar', 
   await page.keyboard.press('Tab');
   const outline = await steps.nth(0).locator('.step-toggle').evaluate((n) => getComputedStyle(n).outlineStyle);
   expect(outline).toBe('solid');
+});
+
+// Wischbereiche: Bedienleiste nur, wenn der Inhalt überläuft (Handy), am Computer unsichtbar
+test('Treppe und Roboter: auf dem Handy zum Wischen mit Hinweis, Zähler und Knöpfen', async ({ page }, info) => {
+  await page.goto('/');
+  await page.waitForSelector('#path .swipe');
+  const bar = page.locator('#path .swipe-bar');
+  const wide = (info.project.use.viewport?.width || 0) >= 896;
+  if (wide) {
+    await expect(bar).toBeHidden();
+    await expect(page.locator('#projects .swipe-bar')).toBeHidden();
+    return;
+  }
+  await expect(bar).toBeVisible();
+  await expect(bar).toContainText('Wischen');
+  const count = page.locator('#path .swipe-count');
+  await expect(count).toHaveText('Stufe 1 von 5');
+  await expect(bar.getByRole('button', { name: 'Vorherige' })).toBeDisabled();
+  await bar.getByRole('button', { name: 'Nächste' }).click();
+  await expect(count).toHaveText('Stufe 2 von 5');
+  // Details erscheinen unter dem Wischbereich, nicht in der Stufe
+  await page.locator('#path .step').nth(0).locator('.step-toggle').click();
+  await expect(page.locator('#path .step #path-panel')).toHaveCount(0);
+  await expect(page.locator('#path-panel')).toBeVisible();
+  // Tastatur: Bereich ist fokussierbar und hat einen Namen
+  await expect(page.locator('#path .swipe-track')).toHaveAttribute('tabindex', '0');
+  await expect(page.locator('#path .swipe-track')).toHaveAttribute('aria-label', /Stufen/);
+  if ((info.project.use.viewport?.width || 0) < 768) {
+    await expect(page.locator('#projects .swipe-count')).toHaveText(/^Roboter 1 von \d+$/);
+    await expect(page.locator('#projects .sheet-teaser').first()).toBeHidden();
+  }
+  await expect(page.locator('#projects .projects-all a')).toHaveAttribute('href', '/projekte/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+});
+
+test('Über uns: Kurzfassung mit aufklappbarem ganzen Text, ohne Kurzfassung wie bisher', async ({ page }) => {
+  await withHome(page, (d) => ({ about: { heading: 'Über uns', short: 'Kurz.', text: 'Ganz lang.' } }));
+  await page.goto('/');
+  await page.waitForSelector('#about');
+  await expect(page.locator('#about .about-short')).toHaveText('Kurz.');
+  await expect(page.locator('#about details p')).toBeHidden();
+  await page.locator('#about summary').click();
+  await expect(page.locator('#about details p')).toHaveText('Ganz lang.');
+  await withHome(page, (d) => ({ about: { heading: 'Über uns', short: '', text: 'Ganz lang.' } }));
+  await page.reload();
+  await page.waitForSelector('#about');
+  await expect(page.locator('#about details')).toHaveCount(0);
+  await expect(page.locator('#about .about-text p')).toHaveText('Ganz lang.');
+});
+
+test('Startseite: Unterstützen nur einmal oben (Header-Button verborgen, solange der Hero da ist)', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#hero .actions .btn');
+  await expect(page.locator('site-header .btn')).toBeHidden();
+  await expect(page.locator('#hero .actions .btn').first()).toBeVisible();
+  await page.goto('/team/');
+  await expect(page.locator('site-header .btn')).toBeVisible();
+});
+
+test('Treppe: nach dem Schließen der Details ist die Treppe wieder im Bild', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  const step = page.locator('#path .step').nth(4);
+  await step.locator('.step-toggle').click();
+  const panel = page.locator('#path-panel');
+  await expect(panel).toBeVisible();
+  await panel.scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollBy(0, 300)); // wie beim Lesen weiter nach unten
+  await panel.locator('.step-close').click();
+  await expect(panel).toBeHidden();
+  await expect(step.locator('.step-toggle')).toBeFocused();
+  const top = await page.locator('#path .stairs').evaluate((n) => n.getBoundingClientRect().top);
+  const vh = await page.evaluate(() => innerHeight);
+  expect(top).toBeGreaterThanOrEqual(-1);
+  expect(top).toBeLessThan(vh);
+});
+
+test('Treppe (Handy): offenes Infofeld folgt beim Wechseln der Stufe per Pfeil', async ({ page }, info) => {
+  test.skip((info.project.use.viewport?.width || 0) >= 896, 'nur mit Wischbereich');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForSelector('#path .swipe');
+  await page.locator('#path .step').nth(0).locator('.step-toggle').click();
+  const panel = page.locator('#path-panel');
+  await expect(panel).toContainText('LEGO-Robotik');
+  await page.locator('#path .swipe-bar').getByRole('button', { name: 'Nächste' }).click();
+  await expect(page.locator('#path .swipe-count')).toHaveText('Stufe 2 von 5');
+  await expect(panel).toContainText('Fortgeschrittene Robotik');
+  await expect(page.locator('#path .step').nth(1).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#path .step').nth(0).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'false');
 });

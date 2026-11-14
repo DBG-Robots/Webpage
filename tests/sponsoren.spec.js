@@ -70,8 +70,6 @@ test('Ohne Förderer und Partner fällt der Abschnitt weg', async ({ page }) => 
 
 test('Navigation markiert Sponsoren als aktuelle Seite', async ({ page }) => {
   await page.goto('/sponsoren/');
-  const toggle = page.locator('.nav-toggle');
-  if (await toggle.isVisible()) await toggle.click();
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Sponsoren');
 });
 

@@ -4,7 +4,7 @@
   --font-head: "Archivo", system-ui, sans-serif;
   --font-body: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --header-h: 102px; /* Handy: Wortmarke + Menü, darunter Sponsor-Button */
+  --header-h: 102px; /* Handy: Wortmarke und Unterstützen, darunter die Seitenleiste; ab 80rem eine Zeile (66px) */
   --footer-h: 205px;
   --t-fast: 150ms; --t-mid: 280ms;
 }
@@ -33,21 +33,33 @@ img { max-width: 100%; height: auto; }
 site-header { display: block; min-height: var(--header-h); border-bottom: 2px solid var(--ink); background: var(--card); }
 .header-inner { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-3); min-height: calc(var(--header-h) - 2px); display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .wordmark { font-family: var(--font-head); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
-.nav-toggle { font: inherit; padding: var(--space-2) var(--space-3); background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-.nav-list { display: none; list-style: none; margin: 0; padding: 0 0 var(--space-3); width: 100%; flex-direction: column; gap: var(--space-1); }
-.nav-list[data-open="true"] { display: flex; }
-.nav-list a { display: block; padding: var(--space-2) 0; color: var(--ink); text-decoration: none; }
+/* Mobil: Logo und Unterstützen in einer Zeile, darunter alle Seiten als waagerecht wischbare Leiste.
+   Dass es weitergeht, zeigen der angeschnittene letzte Punkt und der Verlauf am rechten Rand. */
+.header-inner { gap: 0 var(--space-2); }
+.header-inner .btn { order: 2; padding: var(--space-2) var(--space-3); font-size: .9375rem; }
+.header-inner .wordmark { padding-block: var(--space-2); }
+.header-inner nav { order: 3; width: calc(100% + 2 * var(--space-3)); margin: 0 calc(var(--space-3) * -1); border-top: 1px solid var(--line); }
+.nav-list {
+  list-style: none; margin: 0; padding: 0 var(--space-5) 0 var(--space-3); display: flex; align-items: center; gap: var(--space-4);
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+.nav-list[data-scrolled="true"] { -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 3rem), transparent); }
+.nav-list::-webkit-scrollbar { display: none; }
+.nav-list li { flex: none; }
+.nav-list a { display: block; padding: var(--space-2) 0; color: var(--ink); text-decoration: none; white-space: nowrap; font-weight: 500; }
 .nav-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .nav-list a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--primary); }
 
 /* Volle Navigation erst ab 80rem: mit sieben Punkten, Theme-Schalter und Button wird es darunter zu eng */
 @media (min-width: 80rem) {
   :root { --header-h: 66px; }
-  .nav-toggle { display: none; }
-  .nav-list { display: flex; flex-direction: row; align-items: center; width: auto; padding: 0; gap: 12px; order: 2; margin-left: auto; }
+  .nav-list, .nav-list[data-scrolled="true"] { gap: 12px; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .nav-list a { font-weight: 400; }
   .wordmark { margin-right: 0; }
-  .header-inner { flex-wrap: nowrap; }
-  .header-inner .btn { order: 3; }
+  .header-inner { flex-wrap: nowrap; gap: var(--space-3); }
+  .header-inner .btn { order: 3; padding: var(--space-2) var(--space-4); font-size: 1rem; }
+  .header-inner nav { order: 2; width: auto; margin: 0 0 0 auto; border-top: 0; }
 }
 
 /* Footer */
@@ -59,7 +71,7 @@ site-footer :focus-visible { outline-color: var(--primary); }
 .footer-note { color: var(--muted-on-surface-dark); margin: 0; }
 
 /* Logo aus site-config.json (brand): im Dunkelmodus die dunkle Variante */
-.wordmark .logo { display: block; height: 3rem; width: auto; max-width: 14rem; }
+.wordmark .logo { display: block; height: 2.5rem; width: auto; max-width: 14rem; }
 /* SVG-Logo inline: Tinte folgt dem Theme, Akzent ist die Primärfarbe aus dem Admin */
 .wordmark .logo-inline .ink { fill: var(--ink); stroke: var(--ink); }
 .wordmark .logo-inline .acc { fill: var(--primary); stroke: var(--primary); }
@@ -70,3 +82,4 @@ site-footer :focus-visible { outline-color: var(--primary); }
   :root:not([data-theme="light"]) .wordmark .logo-light { display: none; }
   :root:not([data-theme="light"]) .wordmark .logo-dark { display: block; }
 }
+@media (min-width: 80rem) { .wordmark .logo { height: 3rem; } }
