@@ -23,6 +23,10 @@
     {
       "id": "lego",
       "title": "LEGO-Robotik"
+    },
+    {
+      "id": "ehemalige",
+      "title": "Ehemalige Mitglieder"
     }
   ],
   "otherHeading": "Weitere",
@@ -37,6 +41,8 @@
     "clemens",
     "lenny",
     "felix",
-    "sebastian"
+    "sebastian",
+    "stefan",
+    "anton"
   ]
 }
