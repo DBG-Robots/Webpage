@@ -116,7 +116,7 @@
   },
   "try": {
     "heading": "Ausprobieren",
-    "text": "Falls du Lust hast, dir im Bereich MINT viel Wissen anzuhäufen, und du dir nicht zu schade bist, einiges an Arbeit zu leisten, dann schau doch mal vorbei!",
+    "text": "Hier kannst du ausprobieren, wie wir denken: Programmiere einen Pac-Man oder fahr einen Roboter mit LiDAR durch ein Labyrinth.",
     "button": {
       "label": "Ausprobieren",
       "href": "/ausprobieren/"
@@ -141,7 +141,7 @@
   },
   "join": {
     "heading": "Mitmachen",
-    "text": "Du hast Lust auf Robotik? Komm freitags vorbei. Vorwissen brauchst du nicht.",
+    "text": "Trag dich am Anfang des Schuljahres für das Wahlfach ein und komm zum Anmeldetermin. Vorwissen brauchst du nicht.",
     "contactPerson": "Herr Roth",
     "course": "Freitags in der 8. und 9. Stunde (ab 13:55 Uhr), Raum N102",
     "button": {

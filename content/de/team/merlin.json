@@ -10,12 +10,12 @@
     "alt": "Merlin mit runder Brille, Blick nach unten",
     "caption": ""
   },
-  "bio": "[Vorschlag] Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",
-  "built": "[Vorschlag] Ich konstruiere das Chassis von LümmelBot und SML-Roboter, entwerfe die Platinen für die Roboter, schreibe die Software dazu und habe den LümmelBot als Simulation nachgebaut. Beim Zusammenbauen hilft mir Boris.",
+  "bio": "Ich bin seit 2019 im Robotik-Wahlfach und leite heute das Projekt. Bei den Robotern kümmere ich mich vor allem um Elektronik und Software.",
+  "built": "Ich konstruiere das Chassis von LümmelBot und SML-Roboter, entwerfe die Platinen, schreibe die Software dazu und habe den LümmelBot als Simulation nachgebaut. Beim Zusammenbauen hilft mir Boris.",
   "sections": [
     {
       "heading": "LümmelBot, SML-Roboter und eigene Platinen",
-      "text": "[Vorschlag] Der LümmelBot ist unser Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Das Chassis, die Elektronik und die Software stammen von mir, beim Zusammenbauen hilft mir Boris. Seine Besonderheit: Die Radaufhängung sitzt neben dem Frame statt darunter. Das senkt den Schwerpunkt, kostet aber Breite im Frame. Fertig geworden ist er auf der Consumenta 2026, zusammen mit anderen Schulteams und dem Ohm-Bootcamp.\n\nAuch das Chassis des SML-Roboters habe ich konstruiert, die Software dafür schreibe ich ebenfalls. Er fährt auf Mecanum-Rädern, erste SLAM-Tests liefen schon. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
+      "text": "Der LümmelBot ist unser Roboter für den RMRC. Boris und Clemens haben ihn nach meinem Gamertag benannt: „LmmL“ steht für Lümmel. Chassis, Elektronik und Software stammen von mir, beim Zusammenbauen hilft mir Boris. Seine Besonderheit: Die Radaufhängung sitzt neben dem Frame statt darunter. Das senkt den Schwerpunkt, kostet aber Breite im Frame. Entstanden ist er beim Bootcamp auf der Consumenta 2026, zusammen mit anderen Schulteams und dem Ohm-Bootcamp. Er fährt, für den Wettbewerb fehlen noch ein paar Teile, zum Beispiel die Aluminium-Grundplatte.\n\nAuch das Chassis des SML-Roboters habe ich konstruiert, die Software dafür schreibe ich ebenfalls. Er fährt auf Mecanum-Rädern, erste SLAM-Tests liefen schon. Dazu entwerfe ich eigene Platinen, für die großen Roboter und für kleinere Projekte, zum Beispiel einen Mini-Roboter mit ESP32 und micro-ROS.",
       "image": {
         "src": null,
         "alt": "",
@@ -24,7 +24,7 @@
     },
     {
       "heading": "W-Seminar: Navigation eines Mars-Rovers",
-      "text": "[Vorschlag] In meiner Seminararbeit im Fach Physik geht es um die Frage, wie ein Mars-Rover seine Position einschätzt und wie sicher er sich dabei ist. Funksignale brauchen zwischen Erde und Mars je nach Konstellation etwa 7 bis 20 Minuten pro Richtung. Fernsteuern in Echtzeit geht deshalb nicht, den Feinkurs muss der Rover selbst fahren.\n\nMeine Forschungsfrage: Verringert ein Rover, der sein Fahrverhalten an seiner eigenen Unsicherheit ausrichtet, den Fehler seiner Positionsschätzung gegenüber einer Fahrt mit festem Verhalten?",
+      "text": "In meiner Seminararbeit im Fach Physik geht es um die Frage, wie ein Mars-Rover seine Position einschätzt und wie sicher er sich dabei ist. Funksignale brauchen zwischen Erde und Mars je nach Konstellation etwa 7 bis 20 Minuten pro Richtung. Fernsteuern in Echtzeit geht deshalb nicht, den Feinkurs muss der Rover selbst fahren.\n\nMeine Forschungsfrage: Verringert ein Rover, der sein Fahrverhalten an seiner eigenen Unsicherheit ausrichtet, den Fehler seiner Positionsschätzung gegenüber einer Fahrt mit festem Verhalten?",
       "image": {
         "src": null,
         "alt": "",
@@ -33,7 +33,7 @@
     },
     {
       "heading": "Aufbau und Messung",
-      "text": "[Vorschlag] Der Rover verrechnet die Daten von LiDAR, Beschleunigungssensor und Radencodern in einem Kalman-Filter. Aus dem Filter und seiner Karte berechne ich Unsicherheitsmaße, sogenannte Entropien.\n\nVerglichen wird dieselbe Hardware mit und ohne unsicherheitsgesteuertes Fahren auf Testgelände, das ich selbst aufbaue. Als Referenz für die tatsächliche Position ist unter anderem ein hochgenaues Satellitennavigationssystem (RTK-GPS) im Gespräch. Wie die Versuchsanlage genau aussieht, steht noch nicht fest.",
+      "text": "Der Rover verrechnet die Daten von LiDAR, Beschleunigungssensor und Radencodern in einem Kalman-Filter. Aus dem Filter und seiner Karte berechne ich Unsicherheitsmaße, sogenannte Entropien.\n\nVerglichen wird dieselbe Hardware mit und ohne unsicherheitsgesteuertes Fahren. Wo und wie genau getestet wird, steht noch nicht fest.",
       "image": {
         "src": null,
         "alt": "",

@@ -8,24 +8,24 @@
     },
     {
       "type": "heading",
-      "text": "[Vorschlag] Direkt zum Thema"
+      "text": "Direkt zum Thema"
     },
     {
       "type": "links",
       "items": [
         {
           "label": "Sponsoring",
-          "text": "[Vorschlag] Für Firmen und Förderer: so läuft eine Unterstützung ab.",
+          "text": "Für Firmen und Förderer: So läuft eine Unterstützung ab.",
           "href": "/sponsoren/"
         },
         {
           "label": "Mitmachen",
-          "text": "[Vorschlag] Für Schüler:innen und Eltern: Stufen, Kurs und Fragen.",
+          "text": "Für Schüler:innen und Eltern: Stufen, Kurs und häufige Fragen.",
           "href": "/mitmachen/"
         },
         {
           "label": "Baudokumentation",
-          "text": "[Vorschlag] Für andere Teams: die Baudokumentation steht bei den einzelnen Projekten.",
+          "text": "Für andere Teams: Die Baudokumentation steht bei den einzelnen Projekten.",
           "href": "/projekte/"
         }
       ]

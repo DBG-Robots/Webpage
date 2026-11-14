@@ -60,7 +60,7 @@
         "operational": "partial"
       },
       "terminal": true,
-      "goal": "[Vorschlag] Ein RMRC-Roboter, der Rampen, Schienen und Labyrinth des Parcours zuverlässig schafft. Die Aufhängung neben dem Frame senkt den Schwerpunkt, das soll die Fahrt stabiler machen. Der Preis dafür ist weniger Breite im Frame.",
+      "goal": "Ein Roboter für den RMRC-Parcours mit Rampen, Schienen und Labyrinth. Die Aufhängung sitzt neben dem Frame statt darunter. Das senkt den Schwerpunkt und soll die Fahrt stabiler machen, kostet aber Breite im Frame, und die ist durch die 300-mm-Grenze der Liga ohnehin knapp.",
       "build": "Der LümmelBot ist der Nachfolger des RockBots. Er ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR. Am letzten Wettbewerbstag sind wir drei Runs gefahren.",
       "gallery": [
         {
@@ -134,7 +134,7 @@
         "operational": "partial"
       },
       "terminal": true,
-      "goal": "[Vorschlag] Aufträge der SML selbstständig abarbeiten: Boxen aus einem Lager holen und zwischen Stationen transportieren. Im ersten Jahr ist laut Liga (vorläufig) kein Greifarm vorgesehen.",
+      "goal": "Aufträge der SML selbstständig abarbeiten: Boxen aus einem Lager holen, zur Werkbank und zur Kundentheke bringen. Die Aufträge kommen per ROS2. Im ersten Jahr ist laut Liga (vorläufig) kein Greifarm vorgesehen.",
       "build": "Der Roboter fährt. Die Grundplatte ist vorerst 3D-gedruckt, die endgültige wird aus Aluminiumblech zugeschnitten und gebogen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
       "gallery": [],
       "docs": {

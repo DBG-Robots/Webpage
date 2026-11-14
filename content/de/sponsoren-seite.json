@@ -2,12 +2,12 @@
   "heading": "Sponsoren",
   "intro": "[TODO: Text vom Team]",
   "projects": {
-    "heading": "[Vorschlag] Woran wir gerade bauen",
+    "heading": "Woran wir gerade bauen",
     "text": "[TODO: Text vom Team]"
   },
   "path": {
-    "heading": "[Vorschlag] Das Team auf einen Blick",
-    "text": "[Vorschlag] Eure Unterstützung kommt allen Stufen zugute, vom LEGO-Einstieg bis zur Oberstufe.",
+    "heading": "Das Team auf einen Blick",
+    "text": "Vom LEGO-Einstieg in Klasse 6 bis zur Oberstufe: So ist unser Team aufgebaut.",
     "labels": {
       "steps": "Stufen",
       "areas": "Schwerpunkte",
@@ -33,7 +33,7 @@
   },
   "wall": {
     "heading": "Unsere Sponsoren",
-    "free": "[Vorschlag] Platz für euer Logo"
+    "free": "Platz für euer Logo"
   },
   "contact": {
     "heading": "Kontakt",

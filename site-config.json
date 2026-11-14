@@ -113,7 +113,7 @@
     },
     {
       "id": "join",
-      "visible": true
+      "visible": false
     }
   ],
   "stats": [

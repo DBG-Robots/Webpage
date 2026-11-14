@@ -1,6 +1,6 @@
 {
   "heading": "Austausch",
-  "intro": "[Vorschlag] Wir bleiben nicht für uns. Wir sind mit anderen Schulen, Professoren und Teams von Hochschulen im Gespräch.",
+  "intro": "Wir bauen nicht allein. Bei den Bootcamps arbeiten wir mit anderen Schulteams, der TH Nürnberg und Uni-Teams zusammen.",
   "head": "plain",
   "blocks": [
     {
@@ -15,31 +15,31 @@
     },
     {
       "type": "heading",
-      "text": "[Vorschlag] Mit wem wir uns austauschen"
+      "text": "Mit wem wir uns austauschen"
     },
     {
       "type": "text",
-      "text": "[Vorschlag] Wir stehen ständig mit anderen Schulen, Professoren und Universitätsteams in Kontakt. Wir fragen nach Rat, vergleichen unsere Lösungen und lernen von Teams, die schon länger dabei sind.\n\n[TODO: Text vom Team] Konkrete Schulen, Hochschulen und Teams nennen, sobald diese damit einverstanden sind."
+      "text": "Seit dem Ohm-Robotik-Bootcamp 2024 arbeiten wir mit der TH Nürnberg Georg Simon Ohm und EduArt zusammen. Auf der Consumenta bauen wir neben anderen Schulteams und Uni-Teams, fragen Professor:innen und Doktorand:innen um Rat und vergleichen unsere Lösungen. Auch mit der Liga stehen wir im Austausch, zum Beispiel wegen der Regeln der SML.\n\n[TODO: Text vom Team] Konkrete Schulen, Hochschulen und Teams nennen, sobald diese damit einverstanden sind."
     },
     {
       "type": "heading",
-      "text": "[Vorschlag] Du willst dich mit uns austauschen?"
+      "text": "Schreib uns"
     },
     {
       "type": "text",
-      "text": "[Vorschlag] Du bist Lehrkraft, Forscherin, Student oder Teil eines anderen Teams? Schreib uns. Unsere Baudokumentation findest du bei den Projekten."
+      "text": "Ob Lehrkraft, Studentin oder anderes Team: Schreib uns, wenn du Fragen hast oder Ideen austauschen willst. Wie wir unsere Roboter gebaut haben, steht in der Baudokumentation bei den Projekten."
     },
     {
       "type": "links",
       "items": [
         {
           "label": "Kontakt",
-          "text": "[Vorschlag] Schreib uns direkt.",
+          "text": "Schreib uns direkt.",
           "href": "/kontakt/"
         },
         {
           "label": "Projekte und Baudokumentation",
-          "text": "[Vorschlag] So haben wir unsere Roboter gebaut.",
+          "text": "Baudokumentation unserer Roboter.",
           "href": "/projekte/"
         }
       ]

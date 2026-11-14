@@ -5,37 +5,37 @@
   "blocks": [
     {
       "type": "heading",
-      "text": "[Vorschlag] Die Stufen im Detail"
+      "text": "Die Stufen im Detail"
     },
     {
       "type": "stages"
     },
     {
       "type": "heading",
-      "text": "[Vorschlag] Was du lernst"
+      "text": "Was du bei uns mitnimmst"
     },
     {
       "type": "text",
-      "text": "[TODO: Text vom Team]"
+      "text": "In den LEGO-Gruppen lernst du, ein Problem in kleine Schritte zu zerlegen und als Programm aufzuschreiben. Dazu kommt, wie ein Roboter mechanisch funktioniert und wie ein Team sich eine Aufgabe teilt.\n\nAb dem Übergang kommt echte Technik dazu: Teile in CAD konstruieren und 3D-drucken, Elektronik löten, Roboter unter Linux programmieren. Im Werkstatt-Team vertiefst du einen Bereich, zum Beispiel Platinen entwerfen, Software mit ROS2 schreiben oder Roboter konstruieren. Unsere großen Roboter erkennen ihre Umgebung mit LiDAR und finden sich per SLAM darin zurecht. Auch das lernst du bei uns kennen.\n\nNebenbei lernst du Dinge, die in keinem Lehrplan stehen: Fehler suchen, wenn der Roboter nicht fährt, mit knapper Zeit planen, deinen Bau so dokumentieren, dass andere Teams ihn nachbauen können, und dein Wissen an Jüngere weitergeben."
     },
     {
       "type": "heading",
-      "text": "[Vorschlag] So kommst du dazu"
+      "text": "So kommst du dazu"
     },
     {
       "type": "steps",
       "items": [
         {
-          "title": "[Vorschlag] Sprich uns an oder schreib uns",
-          "text": ""
+          "title": "Trag dich für das Wahlfach ein",
+          "text": "Am Anfang des Schuljahres trägst du dich für das Wahlfach ein."
         },
         {
-          "title": "[Vorschlag] Komm zum Roboterkurs",
-          "text": ""
+          "title": "Komm zum Anmeldetermin",
+          "text": "Zum Anmeldetermin musst du erscheinen. Wenn du vorher Fragen hast, schreib uns oder sprich Herrn Roth in der Schule an."
         },
         {
-          "title": "[Vorschlag] Fang auf deiner Stufe an",
-          "text": ""
+          "title": "Starte auf deiner Stufe",
+          "text": "In Klasse 6 beginnst du in Stufe 1. Ab Klasse 7 oder 8 ist Stufe 2 für alle, die schon mit LEGO gearbeitet haben. Der Kurs ist freitags in der 8. und 9. Stunde in Raum N102."
         }
       ]
     },
@@ -57,20 +57,40 @@
       "type": "faq",
       "items": [
         {
-          "q": "[Vorschlag] Braucht mein Kind Vorwissen?",
-          "a": "[Vorschlag] Nein. Stufe 1 ist für den Einstieg ohne Vorwissen gedacht, zum Beispiel mit LEGO SPIKE."
-        },
-        {
-          "q": "[Vorschlag] Gibt es Wettbewerbe?",
-          "a": "[Vorschlag] Ja. In Stufe 1 und 2 die FIRST LEGO League (FLL), ab Stufe 3 den RoboCup in den Ligen RMRC und SML."
+          "q": "Brauche ich Vorwissen?",
+          "a": "Nein. Stufe 1 ist für den Einstieg ohne Vorwissen gedacht, wir arbeiten dort mit LEGO SPIKE."
         },
         {
           "q": "Wann und wo ist der Kurs?",
           "a": "Jeden Freitag in der 8. und 9. Stunde, ab 13:55 Uhr, Raum N102."
         },
         {
+          "q": "Wie melde ich mich an?",
+          "a": "Am Anfang des Schuljahres trägst du dich für das Wahlfach ein und erscheinst zum Anmeldetermin. Wenn du vorher Fragen hast, schreib uns."
+        },
+        {
           "q": "Kostet das etwas?",
           "a": "Nein, die Teilnahme kostet nichts."
+        },
+        {
+          "q": "Was ist der Unterschied zwischen LEGO-Robotik und der Werkstatt?",
+          "a": "Bei LEGO baust du mit fertigen Teilen und programmierst einen Hub, in den man nicht hineinschauen kann. In der Werkstatt arbeitest du mit echter Elektronik, zum Beispiel mit einem Raspberry Pi, lötest, konstruierst Teile in CAD und druckst sie selbst."
+        },
+        {
+          "q": "Muss ich später von LEGO zu echter Robotik wechseln?",
+          "a": "Nein. Der Übergang ist für alle da, die aus der LEGO-Gruppe weiter wollen."
+        },
+        {
+          "q": "Gibt es Wettbewerbe?",
+          "a": "Ja. In Stufe 1 und 2 treten wir bei der FIRST LEGO League (FLL) an, ab Stufe 3 beim RoboCup in den Ligen RMRC und SML. 2027 findet die RoboCup-Weltmeisterschaft in Nürnberg statt."
+        },
+        {
+          "q": "Was sind RMRC und SML?",
+          "a": "Zwei Ligen des RoboCup. Beim RMRC (Rapidly Manufactured Robot Challenge) muss ein Roboter einen Parcours mit Rampen und Hindernissen schaffen. In der SML (Smart Manufacturing League) arbeitet ein Roboter wie in einer kleinen Fabrik: Er holt Boxen aus einem Lager, bringt sie zur Werkbank und zur Kundentheke."
+        },
+        {
+          "q": "Was ist ROS2?",
+          "a": "Eine Software-Sammlung für Roboter (Robot Operating System). Mit ihr sprechen Sensoren, Motoren und Navigation miteinander. Unsere großen Roboter laufen damit."
         }
       ]
     },

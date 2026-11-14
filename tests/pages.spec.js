@@ -139,7 +139,7 @@ test('Mitmachen: Band, Treppe, Schritte, Fakten als Typenschild, Elternfragen au
   await expect(page.locator('.blocks .process-steps li')).toHaveCount(3);
   await expect(page.locator('.blocks .facts.plate')).toBeVisible();
   const first = page.locator('.faq details').first();
-  await expect(page.locator('.faq details')).toHaveCount(4);
+  await expect(page.locator('.faq details')).toHaveCount(9);
   await expect(first.locator('div')).toBeHidden();
   await first.locator('summary').click();
   await expect(first.locator('div')).toContainText('ohne Vorwissen');
