@@ -23,12 +23,12 @@
       {
         "label": "Stufe 1",
         "title": "LEGO-Robotik",
-        "text": "Einstieg ohne Vorwissen, zum Beispiel mit LEGO SPIKE.",
+        "text": "Einstieg ohne Vorwissen, mit LEGO SPIKE oder MINDSTORMS (NXT, EV3, Robot Inventor).",
         "branches": [],
         "details": {
           "who": "Für Schüler:innen ab der 6. Klasse, ohne Vorkenntnisse.",
-          "doing": "[Vorschlag] Du programmierst LEGO-Roboter, zum Beispiel mit LEGO SPIKE, und löst Aufgaben im Team. [Lehrkraft] begleitet dich das ganze Schuljahr.",
-          "learn": "Arbeiten mit LEGO Education SPIKE."
+          "doing": "Du programmierst LEGO-Roboter und löst im Team Aufgaben, zum Beispiel einer Linie folgen, Bälle transportieren oder Farben erkennen. Eine Lehrkraft (KRC) begleitet dich das ganze Schuljahr.",
+          "learn": "Logisches und algorithmisches Denken und wie ein Roboter mechanisch funktioniert."
         }
       },
       {
@@ -37,9 +37,9 @@
         "text": "Eine Stufe höher, weiter mit LEGO, das ganze Schuljahr.",
         "branches": [],
         "details": {
-          "who": "[Vorschlag] Ab Klasse [TODO: 7 oder 8], für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
-          "doing": "[Vorschlag] Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der First Lego League an. [Lehrkraft: Name nach Freigabe] begleitet dich.",
-          "learn": "[TODO: Text vom Team]"
+          "who": "Ab Klasse 7 oder 8, für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
+          "doing": "Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der FIRST LEGO League an. Herr Roth begleitet dich.",
+          "learn": "Aufgaben im Team lösen und die Anforderungen eines Wettbewerbs erfüllen."
         }
       },
       {
@@ -48,8 +48,8 @@
         "text": "Einführung in echte Bauteile, Löten, Programmieren, CAD-Grundlagen und 3D-Druck.",
         "branches": [],
         "details": {
-          "who": "[Vorschlag] Für alle, die aus der LEGO-Gruppe weiter wollen. [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
-          "doing": "[Vorschlag] Kurz und angeleitet steigst du von LEGO auf echte Roboter um. Ab hier bist du Teil des großen Teams.",
+          "who": "Für alle, die aus der LEGO-Gruppe weiter wollen. Herr Roth begleitet dich auch hier.",
+          "doing": "Kurz und angeleitet steigst du von LEGO auf echte Roboter um. Zum ersten Mal arbeitest du mit echter Elektronik statt mit LEGO-Hubs, in die man nicht hineinschauen kann. Ab hier bist du Teil des großen Teams.",
           "learn": "3D-Modellierung, 3D-Druck, Löten, Programmieren und die Arbeit mit Linux."
         }
       },
@@ -63,20 +63,24 @@
           "Konstruktion (CAD)"
         ],
         "details": {
-          "who": "[Vorschlag] [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
-          "doing": "[Vorschlag] Du arbeitest selbstständig in einem von drei Bereichen: Hardware und Elektronik, Software oder Konstruktion (CAD).",
-          "learn": "[TODO: Text vom Team]"
+          "who": "Organisiert von Herrn Roth, angeleitet von der Projektleitung aus der Oberstufe.",
+          "doing": "Du arbeitest selbstständig in einem Bereich, zum Beispiel Hardware und Elektronik, Software, Konstruktion (CAD) oder Marketing und Networking.",
+          "learn": "Selbstständig arbeiten, Probleme eigenständig lösen und Verantwortung übernehmen."
         }
       },
       {
         "label": "Stufe 5",
         "title": "Oberstufe",
-        "text": "Projektleitung und eigene Forschung, zum Beispiel im W-Seminar.",
-        "branches": [],
+        "text": "Verantwortung fürs ganze Projekt, zum Beispiel mit einer Forschungsarbeit im W-Seminar.",
+        "branches": [
+          "Projektleitung",
+          "Anleiten der Jüngeren",
+          "Eigene Forschung"
+        ],
         "details": {
-          "who": "[Vorschlag] [Lehrkraft: Name nach Freigabe] begleitet dich auch hier.",
-          "doing": "[Vorschlag] Du leitest das Projekt mit und forschst selbst, zum Beispiel in einem W-Seminar.",
-          "learn": "[TODO: Text vom Team]"
+          "who": "Du arbeitest eigenständig, in Absprache mit Herrn Roth.",
+          "doing": "Du leitest das Projekt, gibst dein Wissen an die Jüngeren weiter und forschst selbstständig an einem Thema deiner Wahl.",
+          "learn": "Wissenschaftlich arbeiten und dein Wissen verständlich weitergeben."
         }
       }
     ],
@@ -98,13 +102,13 @@
       }
     ],
     "moreLink": {
-      "label": "Mehr zum Mitmachen",
-      "href": "/mitmachen/"
+      "label": "",
+      "href": ""
     }
   },
   "about": {
     "heading": "Über uns",
-    "text": "[Vorschlag] Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO-Robotern und der First Lego League. Seit zwei Jahren bauen wir zusätzlich echte Roboter. Beim Ohm-Robotik-Bootcamp im Oktober 2024 bauten wir gemeinsam mit dem Physik-W-Seminar „Luft- und Raumfahrt“ einen Roboter auf Raspberry-Pi-Basis. Möglich machte das eine Spende der EduArt Robotik GmbH. 2025 traten wir bei den German Open in Nürnberg in der Liga RMRC (Rapidly Manufactured Robot Challenge) an und bauten dort außerdem einen Roboter für die Studica Smart Farming Challenge. 2026 waren wir wieder bei den German Open, diesmal in Köln, und beim Ohm-Bootcamp. Wir danken dem Förderverein des DBG und der Technischen Hochschule Nürnberg Georg Simon Ohm."
+    "text": "Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO-Robotern wie LEGO MINDSTORMS (NXT, EV3, Robot Inventor) und LEGO SPIKE. Damit treten wir bei der FIRST LEGO League Challenge an. Seit zwei Jahren bauen wir zusätzlich echte Roboter. Beim Ohm-Robotik-Bootcamp im Oktober 2024 bauten wir zum ersten Mal einen Roboter auf Raspberry-Pi-Basis. Möglich machte das eine Spende der EduArt Robotik GmbH. Seit 2025 sind wir jedes Jahr bei den RoboCup German Open in der Liga RMRC (Rapidly Manufactured Robot Challenge) dabei, zuletzt in Köln. Nächstes Jahr treten wir bei der RoboCup-Weltmeisterschaft in Nürnberg an, in der RMRC und zusätzlich in der neuen Liga SML. Wir danken dem Förderverein des DBG und der Technischen Hochschule Nürnberg Georg Simon Ohm."
   },
   "projects": {
     "heading": "Projekte",
@@ -112,7 +116,7 @@
   },
   "try": {
     "heading": "Ausprobieren",
-    "text": "[TODO: Text vom Team]",
+    "text": "Falls du Lust hast, dir im Bereich MINT viel Wissen anzuhäufen, und du dir nicht zu schade bist, einiges an Arbeit zu leisten, dann schau doch mal vorbei!",
     "button": {
       "label": "Ausprobieren",
       "href": "/ausprobieren/"
@@ -137,7 +141,7 @@
   },
   "join": {
     "heading": "Mitmachen",
-    "text": "[Vorschlag] Du hast Lust auf Robotik? Komm freitags vorbei. Vorwissen brauchst du nicht.",
+    "text": "Du hast Lust auf Robotik? Komm freitags vorbei. Vorwissen brauchst du nicht.",
     "contactPerson": "Herr Roth",
     "course": "Freitags in der 8. und 9. Stunde (ab 13:55 Uhr), Raum N102",
     "button": {

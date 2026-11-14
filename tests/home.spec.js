@@ -110,7 +110,7 @@ test('Treppe: fünf Stufen, Stufe 4 verzweigt, Wettbewerbe mit Ligen', async ({ 
   await expect(page.locator('#path .competition')).toHaveCount(2);
   await expect(page.locator('#path .competition').nth(1)).toContainText('RMRC');
   await expect(page.locator('#path .competition').first()).toContainText('Stufe 1–2');
-  await expect(page.locator('#path a.more')).toHaveAttribute('href', '/mitmachen/');
+  await expect(page.locator('#path a.more')).toHaveCount(0); // Mitmachen hat Hero-Button und Abschnitt unten, kein dritter Link
 });
 
 test('Treppe ohne Wettbewerbe und mit langen Titeln läuft nicht über', async ({ page }) => {

@@ -207,8 +207,10 @@ main.full { max-width: none; padding: 0; }
   .step-panel::before { content: ""; position: absolute; top: -13px; left: calc((var(--i) - .5) / var(--steps) * 100% - 12px); width: 22px; height: 22px; background: var(--card); border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
   .step-panel dl { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
   .path-grid { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: var(--space-3); }
-  .stairs { grid-column: 1 / -1; grid-row: 1; grid-template-columns: subgrid; grid-template-rows: none; align-items: end; }
-  .step { grid-row: auto; grid-column: var(--i); margin-left: 0; min-height: calc(8rem + var(--rise) * 14rem); }
+  /* Treppe: (Stufen) feste Zeilen für den Höhenunterschied plus eine Zeile für den Inhalt der niedrigsten Stufe.
+     Stufe i reicht von Zeile --r bis unten, ist also immer genau eine Stufenhöhe höher als die vorige, egal wie viel Text drinsteht. */
+  .stairs { grid-column: 1 / -1; grid-row: 1; grid-template-columns: subgrid; grid-template-rows: repeat(var(--steps), 2.75rem) minmax(8rem, auto); }
+  .step { grid-row: calc(var(--steps) - var(--i) + 1) / -1; grid-column: var(--i); margin-left: 0; }
   .competitions { grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; grid-template-rows: none; }
   .competition { grid-row: auto; grid-column: var(--from) / var(--end); writing-mode: horizontal-tb; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-3); padding: var(--space-4) 0 0; }
   .competition::before { top: 0; bottom: auto; left: 0; right: 0; width: auto; height: 12px; border: 2px solid var(--ink); border-top: 0; }
