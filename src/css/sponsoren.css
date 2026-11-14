@@ -22,7 +22,8 @@
 .sp-band + .section { padding-top: calc(var(--space-6) + var(--space-5)); }
 
 /* Roboter mit Baustand */
-.sp-robots, .sp-reasons, .wall-section { background: var(--card); }
+.sp-robots, .sp-reasons, .wall-section, .supporters-section { background: var(--card); }
+.supporters-section { padding-top: 0; }
 .sp-robots, .sp-reasons { border-bottom: 1px solid var(--line); }
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
@@ -47,7 +48,9 @@
 .wall li::before, .wall li::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--muted); }
 .wall li::before { top: 4px; left: 4px; border-right: 0; border-bottom: 0; }
 .wall li::after { right: 4px; bottom: 4px; border-left: 0; border-top: 0; }
-.wall img { display: block; max-width: 100%; max-height: 4rem; width: auto; }
+.wall li:not(.free) > a { display: block; width: 100%; text-decoration: none; }
+.wall img { display: block; width: 100%; max-width: 11rem; height: 4rem; margin-inline: auto; object-fit: contain; } /* feste Fläche: auch SVGs ohne eigene Größe erscheinen */
+.wall .name { display: block; font-family: var(--font-head); font-weight: 700; font-size: 1rem; line-height: 1.25; text-align: center; color: var(--on-logo-plate); }
 .wall .free { background: transparent; border: 1px solid var(--line); }
 .wall .free a { font-family: var(--font-body); font-size: .875rem; text-align: center; color: var(--link); }
 .wall .free a::after { content: ""; position: absolute; inset: 0; }

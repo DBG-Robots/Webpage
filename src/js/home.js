@@ -93,7 +93,7 @@ function news({ c, config, posts, events, t }) {
 }
 
 function sponsors({ c, sponsors: list }) {
-  const visible = list.filter((s) => s.visible !== false);
+  const visible = list.filter((s) => s.visible !== false && s.group !== 'supporter' && s.logo);
   const children = [heading('sponsors', c.sponsors.heading), el('p', {}, [c.sponsors.text])];
   if (visible.length) {
     children.push(el('ul', { class: 'logos' }, visible.map((s) => {

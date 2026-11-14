@@ -1,9 +1,9 @@
 {
   "heading": "Sponsoren",
-  "intro": "[TODO: Text vom Team]",
+  "intro": "Wir sind Schüler:innen am Dietrich-Bonhoeffer-Gymnasium und bauen unsere Roboter selbst: konstruiert in CAD, gedruckt, gelötet und programmiert. 2027 treten wir damit bei der RoboCup-Weltmeisterschaft in Nürnberg an.",
   "projects": {
     "heading": "Woran wir gerade bauen",
-    "text": "[TODO: Text vom Team]"
+    "text": "Diese Roboter haben wir gebaut oder bauen gerade daran. Die Balken zeigen, wie weit Mechanik, Elektronik und Software sind."
   },
   "path": {
     "heading": "Das Team auf einen Blick",
@@ -20,11 +20,11 @@
   },
   "why": {
     "heading": "Warum sponsern",
-    "text": "[TODO: Text vom Team]"
+    "text": "Echte Roboter kosten Geld: LiDAR-Sensoren, Motoren, Platinen, Filament für den 3D-Drucker und die Fahrten zu Wettbewerben. Bisher hilft uns vor allem der Förderverein, manches strecken wir auch selbst vor. Eure Unterstützung geht direkt in Bauteile und Wettbewerbe, und Schüler:innen lernen damit Technik, die sie später im Studium und im Beruf brauchen."
   },
   "offer": {
     "heading": "Was wir bieten",
-    "text": "[TODO: Text vom Team]"
+    "text": "Wir nennen euch auf dieser Seite mit Logo und in unseren Beiträgen über die Wettbewerbe, für die ihr uns unterstützt habt. Ob Geld, Bauteile oder Fertigung, zum Beispiel Platinen oder 3D-Druck: Was zu euch passt, besprechen wir gemeinsam."
   },
   "process": {
     "heading": "So läuft es ab",
@@ -34,6 +34,10 @@
   "wall": {
     "heading": "Unsere Sponsoren",
     "free": "Platz für euer Logo"
+  },
+  "supporters": {
+    "heading": "Förderer und Partner",
+    "text": "Sie haben uns mit Geld, Bauteilen und Wissen geholfen. Ohne sie gäbe es unsere Roboter so nicht."
   },
   "contact": {
     "heading": "Kontakt",

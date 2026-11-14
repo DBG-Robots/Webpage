@@ -1,3 +1,25 @@
 {
-  "items": []
+  "items": [
+    {
+      "name": "Verein der Freunde des DBG",
+      "logo": "",
+      "href": "https://www.gym-oberasbach.de/personen/verein-der-freunde/",
+      "group": "supporter",
+      "visible": true
+    },
+    {
+      "name": "Technische Hochschule Nürnberg Georg Simon Ohm",
+      "logo": "/assets/img/sponsoren/th-ohm.svg",
+      "href": "https://www.th-nuernberg.de/",
+      "group": "supporter",
+      "visible": true
+    },
+    {
+      "name": "EduArt Robotik GmbH",
+      "logo": "/assets/img/sponsoren/eduart-robotik.svg",
+      "href": "https://eduart-robotik.com/",
+      "group": "supporter",
+      "visible": true
+    }
+  ]
 }

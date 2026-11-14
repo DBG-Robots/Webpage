@@ -1,5 +1,5 @@
 // Sponsoren-Seite: baut alles aus Daten (content/de/sponsoren-seite.json, sponsoren.json, projekte.json, startseite.json (Treppe), site-config.json, de.json).
-// Aufbau: dunkles Band mit Kontakt, Roboter mit Baustand, Treppe, Warum/Angebot, Ablauf, Logo-Wall.
+// Aufbau: dunkles Band mit Kontakt, Roboter mit Baustand, Treppe, Warum/Angebot, Ablauf, Logo-Wall, darunter Förderer und Partner.
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
 import { route, sheet, progressBars } from './ui.js';
@@ -80,18 +80,35 @@ function process(c) {
   return el('section', { class: 'section sp-process' }, [wrap([box])]);
 }
 
+// Ein Logo-Feld: Logo (mit Link, falls vorhanden) oder, solange kein Logo da ist, der Name als Text
+function tile(s) {
+  const inner = s.logo ? el('img', { src: s.logo, alt: s.name, loading: 'lazy' }) : el('span', { class: 'name' }, [s.name]);
+  return el('li', {}, [s.href ? el('a', { href: s.href }, [inner]) : inner]);
+}
+
+// Gruppe „supporter“ = Förderer und Partner (eigene Wand unter den Sponsoren), alles andere = Sponsoren
+const isSupporter = (s) => s.group === 'supporter';
+
 function wall(c, config, list, t) {
-  const visible = list.filter((s) => s.visible !== false);
-  const tiles = visible.map((s) => {
-    const img = el('img', { src: s.logo, alt: s.name, loading: 'lazy' });
-    return el('li', {}, [s.href ? el('a', { href: s.href }, [img]) : img]);
-  });
+  const visible = list.filter((s) => s.visible !== false && !isSupporter(s));
+  const tiles = visible.map(tile);
   // Freier Platz: führt zum Kontakt (E-Mail, sonst Kontakt-Typenschild oben)
   if (c.wall.free) tiles.push(el('li', { class: 'free' }, [el('a', { href: config.contactEmail ? `mailto:${config.contactEmail}` : '#contact' }, [c.wall.free])]));
   const children = [heading('wall', c.wall.heading)];
   if (tiles.length) children.push(el('ul', { class: 'wall' }, tiles));
   if (!visible.length) children.push(el('p', { class: 'empty' }, [t.sponsorPage.wallEmpty]));
   return el('section', { class: 'section wall-section', 'aria-labelledby': 'wall-h' }, [wrap(children)]);
+}
+
+// Förderer und Partner: nur, wenn es sichtbare Einträge gibt
+function supporters(c, list) {
+  const visible = list.filter((s) => s.visible !== false && isSupporter(s));
+  if (!visible.length || !c.supporters) return null;
+  return el('section', { id: 'supporters', class: 'section supporters-section', 'aria-labelledby': 'supporters-h' }, [wrap([
+    heading('supporters', c.supporters.heading),
+    textOrNull(c.supporters.text),
+    el('ul', { class: 'wall' }, visible.map(tile)),
+  ].filter(Boolean))]);
 }
 
 async function render() {
@@ -108,6 +125,7 @@ async function render() {
       reasons(c),
       process(c),
       wall(c, config, sponsorList, t),
+      supporters(c, sponsorList),
     ].filter(Boolean));
     root.removeAttribute('aria-busy');
   } catch (err) {

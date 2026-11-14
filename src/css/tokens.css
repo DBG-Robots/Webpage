@@ -22,6 +22,7 @@
   --link: var(--primary-strong);
   --focus: var(--primary-strong);
   --logo-plate: #FFFFFF;             /* helle Fläche hinter Sponsorenlogos, in beiden Themes */
+  --on-logo-plate: #12171B;          /* Name statt Logo auf dieser Fläche, in beiden Themes */
   --surface-dark: #0A3145;           /* Hero, Footer */
   --on-surface-dark: #E8ECEF;        /* Text auf --surface-dark */
   --muted-on-surface-dark: #A6B3BC;  /* Nebentext auf --surface-dark */

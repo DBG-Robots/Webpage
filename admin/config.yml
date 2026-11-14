@@ -328,6 +328,13 @@ collections:
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
               - { label: "Freier Platz (Text)", name: "free", widget: string, required: false, hint: "Leer lassen, um den freien Platz auszublenden." }
+          - label: "Förderer und Partner"
+            name: "supporters"
+            widget: object
+            hint: "Die Logos kommen aus „Sponsoren“ (Gruppe „Förderer und Partner“). Ohne sichtbare Einträge fällt der Abschnitt weg."
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Text", name: "text", widget: string, required: false }
           - label: "Kontakt"
             name: "contact"
             widget: object
@@ -628,8 +635,9 @@ collections:
             hint: "Reihenfolge = Reihenfolge der Logo-Wall."
             fields:
               - { label: "Name", name: name, widget: string }
-              - { label: "Logo", name: logo, widget: image, hint: "SVG oder PNG. Ablage: assets/img/sponsoren/" }
+              - { label: "Logo", name: logo, widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/sponsoren/. Ohne Logo erscheint der Name als Text." }
               - { label: "Link", name: href, widget: string, required: false }
+              - { label: "Gruppe", name: group, widget: select, default: "sponsor", options: [{ label: "Sponsor", value: "sponsor" }, { label: "Förderer und Partner", value: "supporter" }], hint: "Förderer und Partner stehen in einer eigenen Logo-Wand unter den Sponsoren und nicht auf der Startseite." }
               - { label: "Sichtbar", name: visible, widget: boolean, default: true }
   - name: projekte
     label: "Projekte"

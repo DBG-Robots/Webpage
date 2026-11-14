@@ -41,6 +41,33 @@ test('Logo-Wall: Leerzustand und Einträge aus den Daten', async ({ page }) => {
   await expect(page.locator('.wall img')).toHaveAttribute('alt', 'Test-Sponsor');
 });
 
+test('Förderer und Partner: eigene Wand unter den Sponsoren, Name statt fehlendem Logo, nicht auf der Startseite', async ({ page }) => {
+  await page.route('**/content/de/sponsoren.json', (route) => route.fulfill({ json: [
+    { name: 'Sponsor A', logo: '/assets/img/sponsoren/th-ohm.svg', visible: true },
+    { name: 'Partner B', logo: '/assets/img/sponsoren/eduart-robotik.svg', group: 'supporter', visible: true },
+    { name: 'Verein C', logo: '', group: 'supporter', visible: true },
+    { name: 'Versteckt', group: 'supporter', visible: false },
+  ] }));
+  await page.goto('/sponsoren/');
+  await page.waitForSelector('#supporters');
+  await expect(page.locator('.wall-section .wall li:not(.free)')).toHaveCount(1);
+  await expect(page.locator('#supporters .wall li')).toHaveCount(2);
+  await expect(page.locator('#supporters .wall img')).toHaveAttribute('alt', 'Partner B');
+  await expect(page.locator('#supporters .wall .name')).toHaveText('Verein C');
+  const box = await page.locator('.wall-section').boundingBox();
+  expect((await page.locator('#supporters').boundingBox()).y).toBeGreaterThan(box.y);
+  await page.goto('/');
+  await page.waitForSelector('#sponsors');
+  await expect(page.locator('#sponsors .logos img')).toHaveCount(1);
+});
+
+test('Ohne Förderer und Partner fällt der Abschnitt weg', async ({ page }) => {
+  await page.route('**/content/de/sponsoren.json', (route) => route.fulfill({ json: [] }));
+  await page.goto('/sponsoren/');
+  await page.waitForSelector('.wall-section');
+  await expect(page.locator('#supporters')).toHaveCount(0);
+});
+
 test('Navigation markiert Sponsoren als aktuelle Seite', async ({ page }) => {
   await page.goto('/sponsoren/');
   const toggle = page.locator('.nav-toggle');

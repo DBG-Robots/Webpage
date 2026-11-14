@@ -57,7 +57,7 @@
 .sponsors { border-block: 1px solid var(--line); }
 .sponsors .wrap > * { max-width: 44rem; }
 .logos { list-style: none; margin: var(--space-4) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; max-width: none; }
-.logos img { display: block; max-height: 3.5rem; width: auto; }
+.logos img { display: block; height: 3.5rem; width: 10rem; object-fit: contain; object-position: left center; } /* feste Fläche: auch SVGs ohne eigene Größe erscheinen */
 
 /* Mitmachen */
 .join h2 { font-size: clamp(2rem, 5vw, 3rem); }
