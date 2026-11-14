@@ -3,7 +3,7 @@
   "role": "",
   "since": "",
   "area": "ehemalige",
-  "consent": false,
+  "consent": true,
   "visible": true,
   "image": {
     "src": "",
