@@ -37,7 +37,7 @@ test('Leerzustand: keine Beiträge, kein Termin, keine Sponsorenlogos', async ({
   await page.waitForSelector('#news');
   await expect(page.locator('#news .empty')).toBeVisible();
   await expect(page.locator('.event')).toHaveCount(0);
-  await expect(page.locator('.logos')).toHaveCount(0);
+  await expect(page.locator('.logos img')).toHaveCount(0);
 });
 
 test('Termine: nur kommende, der nächste zuerst; Beiträge: neueste drei', async ({ page }) => {
@@ -66,7 +66,7 @@ test('Sponsorenlogos erscheinen, wenn Daten vorhanden sind', async ({ page }) =>
   await page.route('**/content/de/sponsoren.json', (route) => route.fulfill({ json: [{ name: 'Test-Sponsor', logo: '/assets/img/gibt-es-nicht.svg', href: 'https://example.org', visible: true }, { name: 'Versteckt', logo: '/x.svg', visible: false }] }));
   await page.goto('/');
   await page.waitForSelector('#sponsors');
-  await expect(page.locator('.logos li')).toHaveCount(1);
+  await expect(page.locator('.logos li:not(.slot)')).toHaveCount(1);
   await expect(page.locator('.logos img')).toHaveAttribute('alt', 'Test-Sponsor');
 });
 
@@ -270,4 +270,52 @@ test('Treppe (Handy): offenes Infofeld folgt beim Wechseln der Stufe per Pfeil',
   await expect(panel).toContainText('Fortgeschrittene Robotik');
   await expect(page.locator('#path .step').nth(1).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('#path .step').nth(0).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('Werkbank: Laufzettel mit Aufgaben, Projekt-Link einmal pro Projekt, Erledigtes abgehakt', async ({ page }) => {
+  await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(0), items: [
+    { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Motorhalterung neu drucken', done: true },
+    { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Grundplatte neu designen' },
+    { project: 'LümmelBot', task: 'Räder tauschen' },
+  ] } }));
+  await page.goto('/');
+  await expect(page.locator('#workbench .ticket-list li')).toHaveCount(3);
+  await expect(page.locator('#workbench .ticket-proj')).toHaveText(['SML-Roboter', 'LümmelBot']);
+  await expect(page.locator('#workbench .ticket-proj a')).toHaveAttribute('href', '/projekte/projekt/?id=sml-roboter');
+  await expect(page.locator('#workbench li.is-done')).toHaveCount(1);
+  await expect(page.locator('#workbench li.is-done')).toContainText('erledigt');
+});
+
+test('Werkbank: veralteter Stand und leere Liste blenden den Abschnitt aus', async ({ page }) => {
+  await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(-90), hideAfterDays: 60 } }));
+  await page.goto('/');
+  await page.waitForSelector('#path');
+  await expect(page.locator('#workbench')).toHaveCount(0);
+  await page.unrouteAll();
+  await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(0), items: [] } }));
+  await page.reload();
+  await page.waitForSelector('#path');
+  await expect(page.locator('#workbench')).toHaveCount(0);
+});
+
+test('Treppe: Markierung an Stufe 1, freie Plätze bei den Sponsoren', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.step').first().locator('.step-start')).toHaveText('Du startest hier');
+  await expect(page.locator('.step-start')).toHaveCount(1);
+  await expect(page.locator('#sponsors .slot').first()).toBeVisible();
+  await expect(page.locator('#sponsors .slot').first()).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('Footer: Logo und Revision aus Git', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('site-footer .footer-logo svg')).toBeVisible();
+  await expect(page.locator('site-footer .footer-rev')).toHaveText(/^Rev\. \d+ · Stand \d{2}\.\d{2}\.\d{4}$/);
+});
+
+test('Footer: ohne version.json bleibt die Revisionszeile leer', async ({ page }) => {
+  await page.route('**/version.json', (route) => route.fulfill({ status: 404, body: '' }));
+  await page.goto('/');
+  await expect(page.locator('site-footer .footer-logo')).toBeVisible();
+  await expect(page.locator('site-footer .footer-rev')).toBeEmpty();
+  await expect(page.locator('site-footer .footer-rev')).toBeHidden();
 });

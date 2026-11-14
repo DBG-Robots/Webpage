@@ -6,7 +6,8 @@
     "logoDark": "/assets/img/site/logo/dbg-robots-signet.svg",
     "logoAlt": "",
     "favicon": "/assets/img/site/logo/dbg-robots-favicon.svg",
-    "ogImage": null
+    "ogImage": null,
+    "footerLogo": "/assets/img/site/logo/dbg-robots-logo.svg"
   },
   "preset": "cyan",
   "vivid": "kraeftig",
@@ -85,6 +86,10 @@
   "homeSections": [
     {
       "id": "hero",
+      "visible": true
+    },
+    {
+      "id": "workbench",
       "visible": true
     },
     {

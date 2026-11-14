@@ -31,6 +31,34 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
 .hero-media::after { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
 .hero + .section { padding-top: calc(var(--space-6) + var(--space-5)); }
 
+/* Gerade auf der Werkbank: Laufzettel aus der Werkstatt, links gelocht wie Endlospapier.
+   Am Computer steht er links neben dem Hero-Foto, das von oben hineinragt. */
+.workbench .ticket {
+  position: relative; max-width: 34rem; padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 18px);
+  background: var(--card); border: 2px solid var(--ink); border-left-style: dashed;
+}
+/* Lochrand: Löcher in Hintergrundfarbe des Abschnitts */
+.workbench .ticket::before {
+  content: ""; position: absolute; top: 6px; bottom: 6px; left: 6px; width: 10px;
+  background: radial-gradient(circle at 5px 5px, var(--bg) 4px, var(--ink) 4.5px, var(--ink) 5.5px, transparent 6px) 0 0 / 10px 22px;
+  background-repeat: no-repeat space; /* nur ganze Löcher */
+}
+.ticket-proj { margin: var(--space-3) 0 0; font-size: .8125rem; color: var(--muted); }
+.ticket-proj a { color: var(--link); }
+.ticket-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink); }
+.ticket-head h2 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.625rem); }
+.ticket-head time { color: var(--muted); font-size: .8125rem; }
+.ticket-list { list-style: none; margin: 0; padding: 0; }
+.ticket-list li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: 0 var(--space-3); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px dashed var(--line); }
+.ticket-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ticket-proj + .ticket-list li:first-child { padding-top: var(--space-1); }
+.ticket-box { width: 1rem; height: 1rem; border: 2px solid var(--ink); align-self: start; margin-top: .3rem; position: relative; }
+.is-done .ticket-box::after { content: ""; position: absolute; left: 3px; top: -1px; width: 5px; height: 10px; border: solid var(--ink); border-width: 0 3px 3px 0; transform: rotate(40deg); }
+.is-done .ticket-task { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--muted); }
+/* Der Hero ragt hinein: auf dem Handy etwas Abstand zum Foto, am Computer sitzt der Zettel neben dem Foto */
+.hero + .workbench { padding-top: calc(var(--space-5) + var(--space-4)); }
+.workbench { padding-bottom: var(--space-5); }
+
 /* Über uns: Text links, Typenschild rechts */
 .about-grid { display: grid; gap: var(--space-5); }
 .datasheet { margin: 0; align-self: start; padding: var(--space-4); background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--primary); }
@@ -93,6 +121,22 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
 .sponsors .wrap > * { max-width: 44rem; }
 .logos { list-style: none; margin: var(--space-4) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; max-width: none; }
 .logos img { display: block; height: 3.5rem; width: 10rem; object-fit: contain; object-position: left center; } /* feste Fläche: auch SVGs ohne eigene Größe erscheinen */
+/* Freier Platz: leere Montageplatte mit vier Bohrlöchern */
+.logos .slot {
+  display: grid; place-items: center; width: 10rem; height: 4.5rem; padding: 0 var(--space-3); text-align: center;
+  border: 2px dashed color-mix(in srgb, var(--muted) 55%, transparent); color: var(--muted); font-size: .75rem; line-height: 1.3;
+  background:
+    radial-gradient(circle, var(--muted) 2.5px, transparent 3px) left 5px top 5px / 8px 8px no-repeat,
+    radial-gradient(circle, var(--muted) 2.5px, transparent 3px) right 5px top 5px / 8px 8px no-repeat,
+    radial-gradient(circle, var(--muted) 2.5px, transparent 3px) left 5px bottom 5px / 8px 8px no-repeat,
+    radial-gradient(circle, var(--muted) 2.5px, transparent 3px) right 5px bottom 5px / 8px 8px no-repeat;
+}
+/* Handy: zwei freie Plätze nebeneinander reichen */
+@media (max-width: 47.99rem) {
+  .logos:has(.slot) { gap: var(--space-3); }
+  .logos .slot { width: calc(50% - var(--space-2)); }
+  .logos .slot ~ .slot ~ .slot { display: none; }
+}
 
 /* Mitmachen */
 .join h2 { font-size: clamp(2rem, 5vw, 3rem); }
@@ -106,6 +150,9 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
   .hero-text { padding-bottom: var(--space-6); }
   .hero-media { margin-bottom: calc(var(--space-6) * -1); }
   .hero + .section { padding-top: calc(var(--space-6) + var(--space-6)); }
+  /* Zettel links neben dem Foto (Foto: rechte 6 von 11 Spalten, ragt 64 px herein) */
+  .hero + .workbench { padding-top: 0; }
+  .hero + .workbench .ticket { max-width: calc((100% - var(--space-6)) * 5 / 11); margin-top: calc(var(--space-5) * -1); } /* ragt wie das Foto ins dunkle Band */
   .about-grid { grid-template-columns: 6fr 4fr; gap: var(--space-6); }
   .about-text { padding-top: var(--space-4); }
   .hero.section { padding-top: var(--space-6); }

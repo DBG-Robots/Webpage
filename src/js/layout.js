@@ -1,5 +1,6 @@
 // Header und Footer als Web Components (Light DOM). Alle Inhalte kommen aus site-config.json und de.json.
-import { loadConfig, loadTexts, text } from './data.js';
+import { loadConfig, loadTexts, loadJSON, text } from './data.js';
+import { fill } from './ui.js';
 import { applyConfig, createThemeSwitch } from './theme.js';
 import { el } from './dom.js';
 
@@ -72,11 +73,28 @@ class SiteHeader extends HTMLElement {
 class SiteFooter extends HTMLElement {
   async connectedCallback() {
     const [config, t] = await Promise.all([loadConfig(), loadTexts()]);
-    const children = [el('p', {}, [config.teamName]), el('p', { class: 'footer-note' }, [t.footerSchool])];
+    const children = [el('p', { class: 'footer-name' }, [config.teamName]), el('p', { class: 'footer-note' }, [t.footerSchool])];
     if (config.contactEmail) children.push(el('a', { href: `mailto:${config.contactEmail}` }, [config.contactEmail]));
     children.push(el('ul', {}, navLinks(config.footerLinks)));
-    this.replaceChildren(el('div', { class: 'footer-inner' }, children));
+    const rev = el('p', { class: 'footer-rev mono' }, []);
+    children.push(rev);
+    const inner = el('div', { class: 'footer-inner' }, [footerLogo(config), el('div', { class: 'footer-info' }, children)]);
+    this.replaceChildren(inner);
+    // Revision der Seite: version.json entsteht beim Hochladen aus Git (scripts/version.mjs). Fehlt sie, bleibt die Zeile leer.
+    loadJSON('/version.json').then((v) => {
+      if (v?.rev && t.footerRevision) rev.textContent = fill(t.footerRevision, { n: v.rev, date: String(v.date || '').split('-').reverse().join('.') });
+    }).catch(() => {});
   }
+}
+
+// Großes Logo im Footer (site-config.json: brand.footerLogo). SVG wird eingesetzt, damit es die Farben des dunklen Footers übernimmt.
+function footerLogo(config) {
+  const src = config.brand?.footerLogo;
+  const box = el('a', { class: 'footer-logo', href: config.routes.home, 'aria-label': config.brand?.logoAlt || config.teamName }, []);
+  if (!src) return el('span', {});
+  if (!isSvg(src)) { box.append(el('img', { src, alt: '' })); return box; }
+  inlineSvg(src, '').then((node) => box.append(node)).catch(() => box.append(el('img', { src, alt: '' })));
+  return box;
 }
 
 customElements.define('site-header', SiteHeader);

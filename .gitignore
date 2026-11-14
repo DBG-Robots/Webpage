@@ -21,3 +21,6 @@ docs/FRAGEN-AN-HERRN-ROTH.md
 docs/FREIGABEN.md
 docs/superpowers/
 .claude/
+
+# Revision für den Footer, entsteht beim Upload (scripts/version.mjs)
+version.json

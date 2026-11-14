@@ -16,6 +16,31 @@
       "href": "/mitmachen/"
     }
   },
+  "workbench": {
+    "heading": "Gerade auf der Werkbank",
+    "date": "2026-11-14",
+    "hideAfterDays": 60,
+    "items": [
+      {
+        "project": "SML-Roboter",
+        "projectId": "sml-roboter",
+        "task": "Motorhalterung neu drucken",
+        "done": false
+      },
+      {
+        "project": "SML-Roboter",
+        "projectId": "sml-roboter",
+        "task": "Grundplatte neu designen",
+        "done": false
+      },
+      {
+        "project": "SML-Roboter",
+        "projectId": "sml-roboter",
+        "task": "LiDAR-Sensoren auf der Grundplatte befestigen",
+        "done": false
+      }
+    ]
+  },
   "path": {
     "heading": "Dein Weg bei uns",
     "intro": "Bei uns kannst du ohne Vorwissen einsteigen und dich mit jeder Stufe weiterentwickeln.",
@@ -142,6 +167,10 @@
     "button": {
       "label": "Kontakt aufnehmen",
       "href": "/kontakt/"
+    },
+    "slots": {
+      "count": 3,
+      "label": "Platz für dein Logo"
     }
   },
   "join": {

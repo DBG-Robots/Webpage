@@ -55,6 +55,8 @@ export function stairs(d, t, prefix = 'path') {
       s.text ? el('p', {}, [s.text]) : null,
       s.branches?.length ? el('ul', { class: 'branches' }, s.branches.map((b) => el('li', { class: 'branch' }, [b]))) : null,
     ].filter(Boolean));
+    // Markierung wie auf einem Lageplan: hier fängt der Weg an (Text in de.json, leer = keine Markierung)
+    if (i === 0 && t.home.youAreHere) li.prepend(el('span', { class: 'step-start mono' }, [t.home.youAreHere]));
     if (hasDetails(s)) {
       const btn = el('button', { type: 'button', class: 'step-toggle', 'aria-expanded': 'false', 'aria-controls': panel.id }, [
         t.home.stepDetails.toggle, el('span', { class: 'sr-only' }, [`: ${s.title}`]),

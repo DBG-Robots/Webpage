@@ -2,7 +2,7 @@
 // Texte: content/de/startseite.json und src/i18n/de.json. Projekte, Beiträge, Termine, Sponsoren: eigene JSON-Dateien.
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
-import { route, media, sheet } from './ui.js';
+import { route, media, sheet, fill } from './ui.js';
 import { stairs } from './path.js';
 import { swipe } from './swipe.js';
 
@@ -25,6 +25,36 @@ function hero({ c, t }) {
     ]),
     figure,
   ], 'hero-grid')]);
+}
+
+// Gerade auf der Werkbank: ein Laufzettel mit dem, woran das Team gerade baut. Ist der Stand älter als
+// hideAfterDays (Admin), verschwindet der Abschnitt von selbst, damit kein veralteter Stand stehen bleibt.
+function workbench({ c, config, t }) {
+  const w = c.workbench;
+  const list = (w?.items || []).filter((x) => x.task);
+  if (!list.length) return null;
+  let date = w.date ? new Date(w.date) : null;
+  if (date && Number.isNaN(date.getTime())) date = null; // ungültiges Datum: ohne Stand anzeigen statt die Seite zu stören
+  const maxAge = w.hideAfterDays ?? 60;
+  if (date && maxAge > 0 && (Date.now() - date) / 864e5 > maxAge) return null;
+  const head = el('div', { class: 'ticket-head' }, [heading('workbench', w.heading)]);
+  if (date) head.append(el('time', { class: 'mono', datetime: w.date }, [fill(t.home.workbenchDate, { date: dateFmt.format(date) })]));
+  // Aufeinanderfolgende Aufgaben desselben Projekts stehen unter einer Projekt-Zeile
+  const groups = [];
+  list.forEach((x) => {
+    const last = groups.at(-1);
+    if (last && last.project === (x.project || '')) last.items.push(x);
+    else groups.push({ project: x.project || '', projectId: x.projectId, items: [x] });
+  });
+  const task = (x) => el('li', x.done ? { class: 'is-done' } : {}, [
+    el('span', { class: 'ticket-box', 'aria-hidden': 'true' }),
+    el('span', { class: 'ticket-task' }, [el('span', { class: 'sr-only' }, [`${x.done ? t.home.workbenchDone : t.home.workbenchOpen}: `]), x.task]),
+  ]);
+  const body = groups.flatMap((g) => [
+    g.project ? el('p', { class: 'ticket-proj mono' }, [g.projectId ? el('a', { href: route(config, 'project', g.projectId) }, [g.project]) : g.project]) : null,
+    el('ul', { class: 'ticket-list' }, g.items.map(task)),
+  ].filter(Boolean));
+  return section('workbench', 'workbench', [wrap([el('div', { class: 'ticket' }, [head, ...body])])]);
 }
 
 function about({ c, config, t }) {
@@ -104,11 +134,15 @@ function news({ c, config, posts, events, t }) {
 function sponsors({ c, sponsors: list }) {
   const visible = list.filter((s) => s.visible !== false && s.group !== 'supporter' && s.logo);
   const children = [heading('sponsors', c.sponsors.heading), el('p', {}, [c.sponsors.text])];
-  if (visible.length) {
-    children.push(el('ul', { class: 'logos' }, visible.map((s) => {
+  // Freie Plätze: leere Montageplatten mit Bohrlöchern hinter den echten Logos (Anzahl und Text im Admin, 0 = keine)
+  const slots = Array.from({ length: Math.max(0, Math.min(Number(c.sponsors.slots?.count) || 0, 6)) }, () => (
+    el('li', { class: 'slot', 'aria-hidden': 'true' }, [el('span', { class: 'mono' }, [c.sponsors.slots.label || ''])])
+  ));
+  if (visible.length || slots.length) {
+    children.push(el('ul', { class: 'logos' }, [...visible.map((s) => {
       const img = el('img', { src: s.logo, alt: s.name, loading: 'lazy' });
       return el('li', {}, [s.href ? el('a', { href: s.href }, [img]) : img]);
-    })));
+    }), ...slots]));
   }
   children.push(el('p', {}, [link('btn', c.sponsors.button)]));
   return section('sponsors', 'sponsors', [wrap(children)]);
@@ -126,7 +160,7 @@ function join({ c, t }) {
   ])]);
 }
 
-const RENDERERS = { hero, path, about, projects, try: tryOut, news, sponsors, join };
+const RENDERERS = { hero, workbench, path, about, projects, try: tryOut, news, sponsors, join };
 
 // Kennzahlen hochzählen, wenn Zahlen vorhanden sind (nur mit Animationen, nie bei reduzierter Bewegung)
 function animateCounters(root) {

@@ -41,6 +41,7 @@ collections:
               - { label: "Logo (für hellen Hintergrund)", name: "logoLight", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
               - { label: "Logo (für dunklen Hintergrund, optional)", name: "logoDark", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
               - { label: "Logo-Beschreibung (Alt-Text)", name: "logoAlt", widget: string, required: false }
+              - { label: "Großes Logo im Footer", name: "footerLogo", widget: image, required: false, hint: "Am besten das SVG-Logo mit Schriftzug (assets/img/site/logo/dbg-robots-logo.svg), es übernimmt dann die Farben des dunklen Footers. Leer = kein Logo im Footer." }
               - { label: "Favicon (kleines Symbol im Browser-Tab)", name: "favicon", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
               - { label: "Vorschaubild für Social Media (vollständige Adresse nötig)", name: "ogImage", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
           - { label: "Farbe (Voreinstellung)", name: preset, widget: select, options: [{ label: "Cyan (Standard)", value: "cyan" }, { label: "Orange", value: "orange" }, { label: "Signalgelb", value: "gelb" }, { label: "Freie Farbe (unten wählen)", value: "custom" }], default: "cyan", hint: "custom = freie Farbe unten. Bei freier Farbe auf Kontrast achten: Text und Links müssen lesbar bleiben." }
@@ -160,6 +161,22 @@ collections:
                 fields:
                   - { label: "Beschriftung", name: "label", widget: string, required: false }
                   - { label: "Link", name: "href", widget: string, required: false }
+          - label: "Gerade auf der Werkbank"
+            name: "workbench"
+            widget: object
+            hint: "Laufzettel unter dem Hero: woran das Team gerade baut. Kurz halten, ab und zu aktualisieren. Ein- und ausblenden unter Einstellungen → Startseiten-Abschnitte (Kennung workbench)."
+            fields:
+              - { label: "Überschrift", name: "heading", widget: string, required: false }
+              - { label: "Stand (Datum)", name: "date", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Bei jeder Änderung auf heute setzen." }
+              - { label: "Automatisch ausblenden nach (Tagen)", name: "hideAfterDays", widget: number, value_type: int, min: 0, default: 60, required: false, hint: "Ist der Stand älter, verschwindet der Zettel von selbst, damit nichts Veraltetes stehen bleibt. 0 = nie ausblenden." }
+              - label: "Aufgaben"
+                name: "items"
+                widget: list
+                fields:
+                  - { label: "Aufgabe", name: "task", widget: string, required: true }
+                  - { label: "Projekt (kurz, z. B. SML-Roboter)", name: "project", widget: string, required: false }
+                  - { label: "Projekt-Kennung für den Link (optional)", name: "projectId", widget: string, required: false, hint: "Kennung aus Projekte, z. B. sml-roboter. Leer = kein Link." }
+                  - { label: "Erledigt", name: "done", widget: boolean, default: false, required: false, hint: "Erledigte Aufgaben werden abgehakt und durchgestrichen." }
           - label: "Treppe (Dein Weg bei uns)"
             name: "path"
             widget: object
@@ -257,6 +274,12 @@ collections:
                 fields:
                   - { label: "Beschriftung", name: "label", widget: string, required: false }
                   - { label: "Link", name: "href", widget: string, required: false }
+              - label: "Freie Plätze (leere Felder neben den Logos)"
+                name: "slots"
+                widget: object
+                fields:
+                  - { label: "Anzahl", name: "count", widget: number, value_type: int, min: 0, max: 6, default: 3, required: false, hint: "0 = keine freien Plätze zeigen." }
+                  - { label: "Text im Feld", name: "label", widget: string, required: false }
           - label: "Mitmachen"
             name: "join"
             widget: object
@@ -450,6 +473,7 @@ collections:
           - { label: "Button im Header (Unterstützen)", name: "sponsorButton", widget: string, required: false }
           - { label: "Navigations-Beschriftung", name: "navLabel", widget: string, required: false }
           - { label: "Footer-Zeile Schule", name: "footerSchool", widget: string, required: false }
+          - { label: "Footer-Zeile Revision", name: "footerRevision", widget: string, required: false, hint: "{n} = Revisionsnummer, {date} = Datum der letzten Änderung. Beides kommt automatisch aus Git. Leer = keine Zeile." }
           - { label: "Platzhalter-Text", name: "todoText", widget: string, required: false }
           - { label: "Fehlermeldung Laden", name: "loadError", widget: string, required: false }
           - label: "Startseite Hinweise"
@@ -477,6 +501,10 @@ collections:
                   - { label: "Was du lernst", name: "learn", widget: string, required: false }
                   - { label: "Wettbewerb", name: "competition", widget: string, required: false }
               - { label: "Knopf „Ganze Geschichte lesen“ (Über uns)", name: "aboutMore", widget: string, required: false }
+              - { label: "Markierung an Stufe 1 (Treppe)", name: "youAreHere", widget: string, required: false, hint: "Leer = keine Markierung." }
+              - { label: "Werkbank: Datum", name: "workbenchDate", widget: string, required: false, hint: "{date} wird durch das Datum ersetzt." }
+              - { label: "Werkbank: erledigt (für Screenreader)", name: "workbenchDone", widget: string, required: false }
+              - { label: "Werkbank: offen (für Screenreader)", name: "workbenchOpen", widget: string, required: false }
           - label: "Wischbereiche (Treppe und Roboter auf dem Handy)"
             name: "swipe"
             widget: object

@@ -165,6 +165,14 @@ main.full { max-width: none; padding: 0; }
   --fill: calc((var(--i) - 1) / max(var(--steps) - 1, 1) * var(--step-max, 100%));
   padding: var(--space-3); background: color-mix(in srgb, var(--primary) var(--fill), var(--card)); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
 }
+/* „Du startest hier“: Markierung über Stufe 1 wie auf einem Lageplan (Punkt in der Zweitfarbe, gestrichelt zur Stufe) */
+.step:first-child { position: relative; }
+.step-start {
+  position: absolute; left: -2px; bottom: calc(100% + 10px); display: flex; align-items: center; gap: var(--space-2);
+  font-size: .75rem; line-height: 1; white-space: nowrap; color: var(--ink); pointer-events: none;
+}
+.step-start::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--ink); flex: none; }
+.step-start::after { content: ""; position: absolute; left: 7px; top: calc(100% - 1px); height: 9px; border-left: 2px dotted var(--ink); }
 .step:last-child { background: var(--primary); color: var(--on-primary); border-top-color: var(--ink); }
 .step-no { display: block; font-size: .8125rem; color: color-mix(in srgb, currentColor 80%, transparent); }
 .step:last-child .step-no { color: inherit; }

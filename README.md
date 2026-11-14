@@ -84,7 +84,7 @@ Das D ist ein Roboterarm, seine Form steht in `D_VARIANTS` in `scripts/logo.py` 
 Wichtigste Regel: Nichts Änderbares steht fest im Code. Texte, Links, Farben und Navigation kommen aus den JSON-Dateien. Nur Titel, Beschreibung und Link-Vorschau jeder Seite stehen im HTML.
 
 ## Veröffentlichen
-Die Seite besteht nur aus statischen Dateien und kann auf jedem Webserver liegen. Pfade sind absolut (`/src/...`), die Seite muss also im Wurzelverzeichnis der (Sub-)Domain liegen. Vor dem Hochladen `npm run demos` ausführen, weil die Demo-Ordner nicht im Repo liegen.
+Die Seite besteht nur aus statischen Dateien und kann auf jedem Webserver liegen. Pfade sind absolut (`/src/...`), die Seite muss also im Wurzelverzeichnis der (Sub-)Domain liegen. Vor dem Hochladen `npm run demos` ausführen, weil die Demo-Ordner nicht im Repo liegen. Außerdem `node scripts/version.mjs` ausführen (in einer GitHub Action mit `actions/checkout` und `fetch-depth: 0`, sonst fehlt der Verlauf und das Skript bricht ab): Das schreibt `version.json` (Revisionsnummer = Zahl der Commits, Datum des letzten Commits) für die Zeile „Rev. … · Stand …“ im Footer. Die Datei liegt nicht im Repo, der lokale Server (`npm run serve`) liefert sie direkt aus Git. Fehlt sie auf dem Server, bleibt die Zeile einfach leer.
 
 ## Lizenzen
 Schriften: Archivo, Instrument Sans und JetBrains Mono (SIL Open Font License, Lizenztext in `assets/fonts/`). Das Admin-CMS (Sveltia) liegt in `admin/vendor/`.

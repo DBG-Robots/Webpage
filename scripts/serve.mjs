@@ -3,6 +3,7 @@
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
+import { version } from './version.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const port = Number(process.env.PORT) || 8080;
@@ -26,6 +27,13 @@ async function resolveFile(urlPath) {
 
 createServer(async (req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost');
+  // Revision für den Footer direkt aus Git (auf dem Schulserver liegt dafür eine Datei, scripts/version.mjs)
+  if (pathname === '/version.json') {
+    const v = version();
+    res.writeHead(v ? 200 : 404, { 'Content-Type': types['.json'] });
+    res.end(v ? JSON.stringify(v) : '{}');
+    return;
+  }
   let file = await resolveFile(pathname);
   let status = 200;
   if (!file) { file = join(root, '404.html'); status = 404; }

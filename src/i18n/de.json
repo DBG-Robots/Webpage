@@ -3,6 +3,7 @@
   "sponsorButton": "Unterstützen",
   "navLabel": "Hauptnavigation",
   "footerSchool": "Teil des Dietrich-Bonhoeffer-Gymnasiums",
+  "footerRevision": "Rev. {n} · Stand {date}",
   "todoText": "[TODO: Text vom Team]",
   "loadError": "Daten konnten nicht geladen werden.",
   "home": {
@@ -24,7 +25,11 @@
       "learn": "Was du lernst",
       "competition": "Wettbewerb"
     },
-    "aboutMore": "Ganze Geschichte lesen"
+    "aboutMore": "Ganze Geschichte lesen",
+    "youAreHere": "Du startest hier",
+    "workbenchDate": "Stand {date}",
+    "workbenchDone": "erledigt",
+    "workbenchOpen": "in Arbeit"
   },
   "swipe": {
     "hint": "Wischen →",
