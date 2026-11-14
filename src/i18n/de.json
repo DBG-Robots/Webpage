@@ -26,7 +26,6 @@
       "competition": "Wettbewerb"
     },
     "aboutMore": "Ganze Geschichte lesen",
-    "youAreHere": "Du startest hier",
     "workbenchDate": "Stand {date}",
     "workbenchDone": "erledigt",
     "workbenchOpen": "in Arbeit"
@@ -122,8 +121,6 @@
     "blocksHeading": "Bausteine",
     "button": "Button",
     "button2": "Zweiter Button",
-    "sticker": "Sticker",
-    "dim": "Maßlinie",
     "phCaption": "[Platzhalter: Foto]",
     "card1Title": "Karte als Link",
     "card1Text": "Kippt beim Hover leicht.",

@@ -1,4 +1,4 @@
-/* Projekte: Übersicht und Detailseite mit Baudokumentation (Konstruktionszeichnung-Motiv: Mono-Beschriftungen, gestrichelte Linien). */
+/* Projekte: Übersicht und Detailseite mit Baudokumentation. */
 #page { min-height: 100vh; }
 #page h1, .intro, .crumbs { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }

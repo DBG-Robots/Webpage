@@ -5,7 +5,7 @@
   --font-body: "Instrument Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --header-h: 102px; /* Handy: Wortmarke und Unterstützen, darunter die Seitenleiste; ab 80rem eine Zeile (66px) */
-  --footer-h: 382px; /* ab 48rem 270px, siehe Footer */
+  --footer-h: 358px; /* ab 48rem 246px, siehe Footer */
   --t-fast: 150ms; --t-mid: 280ms;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,17 +63,9 @@ site-header { display: block; min-height: var(--header-h); border-bottom: 2px so
 }
 
 /* Footer */
-/* Oberkante als Maßband (Striche alle 8 px, lange alle 40 px), wie die Skala im B des Logos */
-site-footer {
-  display: block; min-height: var(--footer-h); background: var(--surface-dark); color: var(--on-surface-dark);
-  border-top: 4px solid var(--primary);
-  background-image:
-    repeating-linear-gradient(to right, var(--primary) 0 2px, transparent 2px 40px),
-    repeating-linear-gradient(to right, var(--primary) 0 1px, transparent 1px 8px);
-  background-size: 100% 14px, 100% 7px; background-repeat: no-repeat; background-position: var(--space-3) 0;
-}
+site-footer { display: block; min-height: var(--footer-h); background: var(--surface-dark); color: var(--on-surface-dark); border-top: 4px solid var(--primary); }
 site-footer :focus-visible { outline-color: var(--primary); }
-.footer-inner { max-width: 72rem; margin: 0 auto; padding: var(--space-6) var(--space-3) var(--space-5); display: grid; gap: var(--space-4); }
+.footer-inner { max-width: 72rem; margin: 0 auto; padding: var(--space-5) var(--space-3); display: grid; gap: var(--space-4); }
 .footer-info { display: grid; gap: var(--space-2); align-content: start; }
 .footer-info p { margin: 0; }
 .footer-inner a { color: inherit; }
@@ -89,7 +81,7 @@ site-footer :focus-visible { outline-color: var(--primary); }
 .footer-logo .acc { fill: var(--primary); stroke: var(--primary); }
 @media (min-width: 48rem) {
   .footer-inner { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
-  :root { --footer-h: 270px; }
+  :root { --footer-h: 246px; }
   .footer-logo svg, .footer-logo img { height: 7rem; }
 }
 

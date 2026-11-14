@@ -17,7 +17,7 @@
     }
   },
   "workbench": {
-    "heading": "Gerade auf der Werkbank",
+    "heading": "Was wir momentan machen",
     "date": "2026-11-14",
     "hideAfterDays": 60,
     "items": [
@@ -150,8 +150,7 @@
     "button": {
       "label": "Ausprobieren",
       "href": "/ausprobieren/"
-    },
-    "sticker": ""
+    }
   },
   "news": {
     "heading": "Neuigkeiten",
@@ -167,10 +166,6 @@
     "button": {
       "label": "Kontakt aufnehmen",
       "href": "/kontakt/"
-    },
-    "slots": {
-      "count": 3,
-      "label": "Platz für dein Logo"
     }
   },
   "join": {

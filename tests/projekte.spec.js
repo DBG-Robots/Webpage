@@ -106,7 +106,7 @@ test('Detail: Schalter „Datenblatt als Terminal“ aus zeigt normale Liste', a
 });
 
 test('Detail: ohne Animationen steht der Terminal-Text sofort komplett da', async ({ page }) => {
-  await page.route('**/site-config.json', async (route) => { const res = await route.fetch(); route.fulfill({ json: { ...(await res.json()), playful: { animations: false, stickers: true, easterEggs: false } } }); });
+  await page.route('**/site-config.json', async (route) => { const res = await route.fetch(); route.fulfill({ json: { ...(await res.json()), playful: { animations: false, easterEggs: false } } }); });
   await withProjects(page, [full]);
   await page.goto(`/projekte/projekt/?id=${full.id}`);
   await page.waitForSelector('.terminal');

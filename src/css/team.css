@@ -13,7 +13,7 @@
 
 :root[data-animations="off"] .member:nth-child(3n) { transform: none; }
 @media (prefers-reduced-motion: reduce) { .member:nth-child(3n) { transform: none; } }
-/* Freie Blätter: gestrichelt, ohne Schriftfeld */
+/* Freie Blätter: ohne Schriftfeld */
 .free-sheet { border-color: var(--line); padding-bottom: var(--space-3); }
 
 :root[data-animations="off"] .free-sheet { transform: none; }

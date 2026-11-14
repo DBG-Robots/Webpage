@@ -17,7 +17,7 @@ const wrap = (children, cls = '') => el('div', { class: `wrap ${cls}`.trim() }, 
 function hero({ c, t }) {
   const h = c.hero;
   const figure = el('div', { class: 'hero-media' }, [media(h.image, '4 / 3', t)]);
-  if (h.image?.figure) figure.append(el('div', { class: 'dim' }, [el('span', {}, [h.image.figure])]));
+  if (h.image?.figure) figure.append(el('p', { class: 'dim' }, [h.image.figure]));
   return el('section', { id: 'hero', class: 'section hero on-dark' }, [wrap([
     el('div', { class: 'hero-text' }, [
       el('h1', {}, [h.text]),
@@ -27,7 +27,7 @@ function hero({ c, t }) {
   ], 'hero-grid')]);
 }
 
-// Gerade auf der Werkbank: ein Laufzettel mit dem, woran das Team gerade baut. Ist der Stand älter als
+// Gerade auf der Werkbank: eine Liste mit dem, woran das Team gerade baut. Ist der Stand älter als
 // hideAfterDays (Admin), verschwindet der Abschnitt von selbst, damit kein veralteter Stand stehen bleibt.
 function workbench({ c, config, t }) {
   const w = c.workbench;
@@ -37,7 +37,7 @@ function workbench({ c, config, t }) {
   if (date && Number.isNaN(date.getTime())) date = null; // ungültiges Datum: ohne Stand anzeigen statt die Seite zu stören
   const maxAge = w.hideAfterDays ?? 60;
   if (date && maxAge > 0 && (Date.now() - date) / 864e5 > maxAge) return null;
-  const head = el('div', { class: 'ticket-head' }, [heading('workbench', w.heading)]);
+  const head = el('div', { class: 'workbench-head' }, [heading('workbench', w.heading)]);
   if (date) head.append(el('time', { class: 'mono', datetime: w.date }, [fill(t.home.workbenchDate, { date: dateFmt.format(date) })]));
   // Aufeinanderfolgende Aufgaben desselben Projekts stehen unter einer Projekt-Zeile
   const groups = [];
@@ -47,20 +47,19 @@ function workbench({ c, config, t }) {
     else groups.push({ project: x.project || '', projectId: x.projectId, items: [x] });
   });
   const task = (x) => el('li', x.done ? { class: 'is-done' } : {}, [
-    el('span', { class: 'ticket-box', 'aria-hidden': 'true' }),
-    el('span', { class: 'ticket-task' }, [el('span', { class: 'sr-only' }, [`${x.done ? t.home.workbenchDone : t.home.workbenchOpen}: `]), x.task]),
+    el('span', { class: 'task-box', 'aria-hidden': 'true' }),
+    el('span', { class: 'task-text' }, [el('span', { class: 'sr-only' }, [`${x.done ? t.home.workbenchDone : t.home.workbenchOpen}: `]), x.task]),
   ]);
   const body = groups.flatMap((g) => [
-    g.project ? el('p', { class: 'ticket-proj mono' }, [g.projectId ? el('a', { href: route(config, 'project', g.projectId) }, [g.project]) : g.project]) : null,
-    el('ul', { class: 'ticket-list' }, g.items.map(task)),
+    g.project ? el('p', { class: 'workbench-proj' }, [g.projectId ? el('a', { href: route(config, 'project', g.projectId) }, [g.project]) : g.project]) : null,
+    el('ul', { class: 'workbench-list', role: 'list' }, g.items.map(task)),
   ].filter(Boolean));
-  return section('workbench', 'workbench', [wrap([el('div', { class: 'ticket' }, [head, ...body])])]);
+  return section('workbench', 'workbench', [wrap([head, ...body])]);
 }
 
 function about({ c, config, t }) {
   const stats = el('dl', { class: 'datasheet', 'aria-label': t.home.statsHeading }, config.stats.map((s) => {
     const dd = el('dd', { class: 'mono' }, [s.value === null || s.value === undefined ? t.home.todoValue : String(s.value)]);
-    if (Number.isFinite(Number(s.value)) && s.value !== null) dd.dataset.count = String(s.value);
     return el('div', {}, [el('dt', {}, [s.label]), el('span', { class: 'leader', 'aria-hidden': 'true' }), dd]);
   }));
   // Mit Kurzfassung: nur sie, der ganze Text klappt auf. Ohne: der ganze Text wie bisher.
@@ -104,7 +103,6 @@ function tryOut({ c }) {
     el('p', {}, [c.try.text]),
     link('btn', c.try.button),
   ]);
-  if (c.try.sticker) box.prepend(el('span', { class: 'sticker' }, [c.try.sticker]));
   return section('try', 'try', [wrap([box])]);
 }
 
@@ -134,15 +132,11 @@ function news({ c, config, posts, events, t }) {
 function sponsors({ c, sponsors: list }) {
   const visible = list.filter((s) => s.visible !== false && s.group !== 'supporter' && s.logo);
   const children = [heading('sponsors', c.sponsors.heading), el('p', {}, [c.sponsors.text])];
-  // Freie Plätze: leere Montageplatten mit Bohrlöchern hinter den echten Logos (Anzahl und Text im Admin, 0 = keine)
-  const slots = Array.from({ length: Math.max(0, Math.min(Number(c.sponsors.slots?.count) || 0, 6)) }, () => (
-    el('li', { class: 'slot', 'aria-hidden': 'true' }, [el('span', { class: 'mono' }, [c.sponsors.slots.label || ''])])
-  ));
-  if (visible.length || slots.length) {
-    children.push(el('ul', { class: 'logos' }, [...visible.map((s) => {
+  if (visible.length) {
+    children.push(el('ul', { class: 'logos' }, visible.map((s) => {
       const img = el('img', { src: s.logo, alt: s.name, loading: 'lazy' });
       return el('li', {}, [s.href ? el('a', { href: s.href }, [img]) : img]);
-    }), ...slots]));
+    })));
   }
   children.push(el('p', {}, [link('btn', c.sponsors.button)]));
   return section('sponsors', 'sponsors', [wrap(children)]);
@@ -162,25 +156,6 @@ function join({ c, t }) {
 
 const RENDERERS = { hero, workbench, path, about, projects, try: tryOut, news, sponsors, join };
 
-// Kennzahlen hochzählen, wenn Zahlen vorhanden sind (nur mit Animationen, nie bei reduzierter Bewegung)
-function animateCounters(root) {
-  const animate = document.documentElement.dataset.animations === 'on' && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!animate || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    io.unobserve(entry.target);
-    const end = Number(entry.target.dataset.count);
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - t0) / 800, 1);
-      entry.target.textContent = String(Math.round(end * p));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }));
-  root.querySelectorAll('[data-count]').forEach((n) => io.observe(n));
-}
-
 async function render() {
   const root = document.getElementById('home');
   try {
@@ -192,7 +167,6 @@ async function render() {
     const sections = config.homeSections.filter((s) => s.visible && RENDERERS[s.id]).map((s) => RENDERERS[s.id](ctx)).filter(Boolean);
     root.replaceChildren(...sections);
     root.removeAttribute('aria-busy');
-    animateCounters(root);
   } catch (err) {
     console.error(err);
     const t = await loadTexts().catch(() => ({}));

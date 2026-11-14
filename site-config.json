@@ -106,7 +106,7 @@
     },
     {
       "id": "try",
-      "visible": true
+      "visible": false
     },
     {
       "id": "news",
@@ -145,7 +145,6 @@
   ],
   "playful": {
     "animations": true,
-    "stickers": true,
     "easterEggs": false
   },
   "presets": [

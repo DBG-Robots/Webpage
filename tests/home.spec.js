@@ -23,12 +23,11 @@ test('Ausgeblendete und umsortierte Abschnitte folgen der Config', async ({ page
   expect(ids).toEqual(['join', 'hero', 'about']);
 });
 
-test('Kennzahlen kommen aus den Einstellungen, keine Sticker ohne Eintrag', async ({ page }) => {
+test('Kennzahlen kommen aus den Einstellungen', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('#about');
   await expect(page.locator('.datasheet dd')).toHaveText(['19', '4', '20', '2']);
   await expect(page.locator('#hero h1')).toHaveText('Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium');
-  await expect(page.locator('.sticker')).toHaveCount(0);
 });
 
 test('Leerzustand: keine Beiträge, kein Termin, keine Sponsorenlogos', async ({ page }) => {
@@ -66,22 +65,15 @@ test('Sponsorenlogos erscheinen, wenn Daten vorhanden sind', async ({ page }) =>
   await page.route('**/content/de/sponsoren.json', (route) => route.fulfill({ json: [{ name: 'Test-Sponsor', logo: '/assets/img/gibt-es-nicht.svg', href: 'https://example.org', visible: true }, { name: 'Versteckt', logo: '/x.svg', visible: false }] }));
   await page.goto('/');
   await page.waitForSelector('#sponsors');
-  await expect(page.locator('.logos li:not(.slot)')).toHaveCount(1);
+  await expect(page.locator('.logos li')).toHaveCount(1);
   await expect(page.locator('.logos img')).toHaveAttribute('alt', 'Test-Sponsor');
 });
 
-test('Kennzahlen zählen auf den Endwert', async ({ page }) => {
+test('Kennzahlen stehen sofort da, ohne Hochzählen', async ({ page }) => {
   await withConfig(page, { stats: [{ id: 'm', label: 'Mitglieder', value: 12 }] });
   await page.goto('/');
   await page.locator('.datasheet').scrollIntoViewIfNeeded();
   await expect(page.locator('.datasheet dd')).toHaveText('12');
-});
-
-test('Verspieltheits-Schalter: Animationen aus zeigt Zahlen sofort', async ({ page }) => {
-  await withConfig(page, { stats: [{ id: 'm', label: 'Mitglieder', value: 7 }], playful: { animations: false, stickers: true, easterEggs: false } });
-  await page.goto('/');
-  await page.waitForSelector('.datasheet');
-  await expect(page.locator('.datasheet dd')).toHaveText('7');
 });
 
 test('Hell und Dunkel: Hero-Text bleibt lesbar', async ({ browser }) => {
@@ -272,16 +264,16 @@ test('Treppe (Handy): offenes Infofeld folgt beim Wechseln der Stufe per Pfeil',
   await expect(page.locator('#path .step').nth(0).locator('.step-toggle')).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('Werkbank: Laufzettel mit Aufgaben, Projekt-Link einmal pro Projekt, Erledigtes abgehakt', async ({ page }) => {
+test('Werkbank: Liste mit Aufgaben, Projekt-Link einmal pro Projekt, Erledigtes abgehakt', async ({ page }) => {
   await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(0), items: [
     { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Motorhalterung neu drucken', done: true },
     { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Grundplatte neu designen' },
     { project: 'LümmelBot', task: 'Räder tauschen' },
   ] } }));
   await page.goto('/');
-  await expect(page.locator('#workbench .ticket-list li')).toHaveCount(3);
-  await expect(page.locator('#workbench .ticket-proj')).toHaveText(['SML-Roboter', 'LümmelBot']);
-  await expect(page.locator('#workbench .ticket-proj a')).toHaveAttribute('href', '/projekte/projekt/?id=sml-roboter');
+  await expect(page.locator('#workbench .workbench-list li')).toHaveCount(3);
+  await expect(page.locator('#workbench .workbench-proj')).toHaveText(['SML-Roboter', 'LümmelBot']);
+  await expect(page.locator('#workbench .workbench-proj a')).toHaveAttribute('href', '/projekte/projekt/?id=sml-roboter');
   await expect(page.locator('#workbench li.is-done')).toHaveCount(1);
   await expect(page.locator('#workbench li.is-done')).toContainText('erledigt');
 });
@@ -296,14 +288,6 @@ test('Werkbank: veralteter Stand und leere Liste blenden den Abschnitt aus', asy
   await page.reload();
   await page.waitForSelector('#path');
   await expect(page.locator('#workbench')).toHaveCount(0);
-});
-
-test('Treppe: Markierung an Stufe 1, freie Plätze bei den Sponsoren', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.step').first().locator('.step-start')).toHaveText('Du startest hier');
-  await expect(page.locator('.step-start')).toHaveCount(1);
-  await expect(page.locator('#sponsors .slot').first()).toBeVisible();
-  await expect(page.locator('#sponsors .slot').first()).toHaveAttribute('aria-hidden', 'true');
 });
 
 test('Footer: Logo und Revision aus Git', async ({ page }) => {

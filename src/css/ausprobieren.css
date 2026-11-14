@@ -30,17 +30,13 @@ a.card.module:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--pri
 .chip[aria-pressed="true"]:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
 .cards { margin-top: 0; }
 
-/* Rahmenseite: Bühne mit Passmarken in den Ecken */
+/* Rahmenseite: Bühne */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-4); }
 .stage { position: relative; background: var(--card); border: 2px solid var(--ink); }
-.stage::before, .stage::after { content: ""; position: absolute; width: 18px; height: 18px; border: 2px solid var(--primary); pointer-events: none; z-index: 1; }
-.stage::before { top: -9px; left: -9px; border-right: 0; border-bottom: 0; }
-.stage::after { bottom: -9px; right: -9px; border-left: 0; border-top: 0; }
 .stage iframe { display: block; width: 100%; height: min(70vh, 40rem); min-height: 20rem; border: 0; }
 .stage-close { position: fixed; top: var(--space-3); right: var(--space-3); z-index: 3; }
 .stage-close[hidden] { display: none; }
 .stage.is-full { position: fixed; inset: 0; z-index: 2; border: 0; background: var(--bg); }
-.stage.is-full::before, .stage.is-full::after { display: none; }
 .stage.is-full iframe, .stage:fullscreen iframe { height: 100%; min-height: 0; }
 .stage:fullscreen { background: var(--bg); }
 html.stage-open { overflow: hidden; }

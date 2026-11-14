@@ -32,7 +32,6 @@ export function applyConfig(config) {
   applyColors(config.colors);
   const playful = config.playful || {};
   root.dataset.animations = playful.animations ? 'on' : 'off';
-  root.dataset.stickers = playful.stickers ? 'on' : 'off';
   root.dataset.easter = playful.easterEggs ? 'on' : 'off';
 }
 

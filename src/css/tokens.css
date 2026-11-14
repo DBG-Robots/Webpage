@@ -7,7 +7,7 @@
   --primary: #14C8E0;        /* Flächen, Akzente, Buttons */
   --primary-strong: #066675; /* Text und Links auf HELLEM Grund */
   --on-primary: #101316;     /* Text AUF der Primärfarbe */
-  --accent: #FF6B1A;         /* Zweitfarbe, nur für kleine Marken: Sticker, Stempel, Passmarken */
+  --accent: #FF6B1A;         /* Zweitfarbe, nur für kleine Marken: Stempel, Logbuch-Punkte */
   --on-accent: #101316;
 
   /* Heller Modus, Farbkraft „kräftig“ (Standard). Flächen sind aus der Primärfarbe gemischt,
@@ -18,7 +18,7 @@
   --line: color-mix(in srgb, var(--primary) 22%, #A9B3BB);
   --muted: #3A4A56;
   --primary-soft: color-mix(in srgb, var(--primary) 34%, #fff);
-  --band: var(--primary);            /* farbiges Band (Ausprobieren-Teaser) */
+  --band: var(--primary);            /* farbiges Band (Seitenkopf „Hell mit Raster“) */
   --link: var(--primary-strong);
   --focus: var(--primary-strong);
   --logo-plate: #FFFFFF;             /* helle Fläche hinter Sponsorenlogos, in beiden Themes */
@@ -43,7 +43,7 @@
   --band: var(--primary-soft);
   --surface-dark: #0F2B3A;
 }
-/* „dezent“ = die grauen Töne von vor November 2026, ohne Zweitfarbe und ohne Textmarker */
+/* „dezent“ = die grauen Töne von vor November 2026, ohne Zweitfarbe */
 :root[data-vivid="dezent"] {
   --ink: #101316;
   --bg: #DCDDE0;

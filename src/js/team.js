@@ -37,7 +37,7 @@ function groups(c, members, t, config) {
   ]));
 }
 
-// Leerzustand: drei freie Blätter (gestrichelt), damit man sieht, was hier hinkommt
+// Leerzustand: drei freie Blätter, damit man sieht, was hier hinkommt
 const freeSheets = (c, t) => el('ul', { class: 'members-free', 'aria-hidden': 'true' }, [1, 2, 3].map(() => el('li', { class: 'sheet free-sheet' }, [
   el('div', { class: 'sheet-fig' }, [media({ caption: c.free }, '1 / 1', t)]),
 ])));

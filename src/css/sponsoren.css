@@ -1,5 +1,5 @@
 /* Sponsoren-Seite: ernster als die Startseite, aber nicht nur Text.
-   Dunkles Band mit Kontakt-Typenschild, Roboter mit Baustand, Treppe, Gründe nebeneinander, Ablauf als Maßlinie, Logo-Wall. */
+   Dunkles Band mit Kontakt-Typenschild, Roboter mit Baustand, Treppe, Gründe nebeneinander, Ablauf in Schritten, Logo-Wall. */
 #page { min-height: 100vh; }
 #page h1, .intro { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }
@@ -45,9 +45,6 @@
 /* Logo-Wall mit freiem Platz */
 .wall { list-style: none; margin: var(--space-4) 0 var(--space-3); padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
 .wall li { position: relative; display: grid; place-items: center; min-height: 6rem; padding: var(--space-3); background: var(--logo-plate); border: 1px solid var(--line); }
-.wall li::before, .wall li::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--muted); }
-.wall li::before { top: 4px; left: 4px; border-right: 0; border-bottom: 0; }
-.wall li::after { right: 4px; bottom: 4px; border-left: 0; border-top: 0; }
 .wall li:not(.free) > a { display: block; width: 100%; text-decoration: none; }
 .wall img { display: block; width: 100%; max-width: 11rem; height: 4rem; margin-inline: auto; object-fit: contain; } /* feste Fläche: auch SVGs ohne eigene Größe erscheinen */
 .wall .name { display: block; font-family: var(--font-head); font-weight: 700; font-size: 1rem; line-height: 1.25; text-align: center; color: var(--on-logo-plate); }
