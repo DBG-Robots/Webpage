@@ -3,8 +3,68 @@
   "intro": null,
   "blocks": [
     {
+      "type": "heading",
+      "text": "Anbieter"
+    },
+    {
       "type": "text",
-      "text": "[TODO: Impressum von Schule und Schulleitung, wer ist verantwortlich?]"
+      "text": "Dietrich-Bonhoeffer-Gymnasium, Albrecht-Dürer-Straße 9-11, 90522 Oberasbach\n\nDiese Seite ist ein Angebot des Robotik-Wahlfachs am Dietrich-Bonhoeffer-Gymnasium (DBG-Robots) und läuft als Subdomain der Schulwebsite. Das Dietrich-Bonhoeffer-Gymnasium ist ein staatliches Gymnasium und wird durch den Schulleiter OStD Uwe Laux gesetzlich vertreten."
+    },
+    {
+      "type": "heading",
+      "text": "Kontakt zur Schule"
+    },
+    {
+      "type": "text",
+      "text": "Telefon: 0911 / 69 98 2-0, Telefax: 0911 / 69 98 2-49, E-Mail: [verwaltung@gym-oberasbach.de](mailto:verwaltung@gym-oberasbach.de)"
+    },
+    {
+      "type": "heading",
+      "text": "Verantwortlich für die Inhalte dieser Seiten"
+    },
+    {
+      "type": "text",
+      "text": "Herr S. Roth, Lehrkraft und Leitung des Robotik-Wahlfachs, Anschrift wie oben, E-Mail: [s.roth@gym-oberasbach.de](mailto:s.roth@gym-oberasbach.de)\n\nDie Seite wird von Schüler:innen des Robotik-Wahlfachs gebaut und gepflegt."
+    },
+    {
+      "type": "heading",
+      "text": "Technische Fragen zur Website"
+    },
+    {
+      "type": "text",
+      "text": "Für technische Fragen zur Website und zu den Demos unter „Ausprobieren“ ist der Ersteller der Seite erreichbar: Merlin Ortner, Schüler des Dietrich-Bonhoeffer-Gymnasiums, [ortnermerlin@gmail.com](mailto:ortnermerlin@gmail.com). Für alles Inhaltliche ist Herr Roth die Ansprechperson (siehe oben)."
+    },
+    {
+      "type": "heading",
+      "text": "Aufsichtsbehörde und Sachaufwandsträger"
+    },
+    {
+      "type": "text",
+      "text": "Die zuständige Aufsichtsbehörde ist das Bayerische Staatsministerium für Unterricht und Kultus, 80237 München. Sachaufwandsträger ist der Landkreis Fürth."
+    },
+    {
+      "type": "heading",
+      "text": "Haftung für Links"
+    },
+    {
+      "type": "text",
+      "text": "Diese Seite verweist an einigen Stellen auf Seiten anderer Anbieter. Für deren Inhalte sind allein die jeweiligen Betreiber verantwortlich. Wenn dir dort etwas Rechtswidriges auffällt, schreib uns bitte, dann entfernen wir den Link."
+    },
+    {
+      "type": "heading",
+      "text": "Urheberrecht"
+    },
+    {
+      "type": "text",
+      "text": "Texte, Fotos und Grafiken stammen, soweit nicht anders angegeben, vom Robotik-Team. Eine Weiterverwendung braucht unsere Zustimmung. Wenn du einen Fehler bei einer Bildangabe findest, melde dich bitte unter der Adresse oben."
+    },
+    {
+      "type": "heading",
+      "text": "Datenschutz"
+    },
+    {
+      "type": "text",
+      "text": "Wie wir mit Daten umgehen, steht in der [Datenschutzerklärung](/datenschutz/)."
     }
   ]
 }

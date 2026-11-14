@@ -34,10 +34,16 @@ test('Kontakt: ohne E-Mail Platzhalter, mit E-Mail mailto und Datenschutzhinweis
   await expect(page.locator('.social a')).toHaveAttribute('href', 'https://example.org/t');
 });
 
-test('Datenschutz: technische Angaben sind als Vorschlag markiert, Footer verlinkt Impressum und Datenschutz', async ({ page }) => {
+test('Datenschutz und Impressum sind ausgefüllt (kein TODO), Footer verlinkt beide', async ({ page }) => {
   await page.goto('/datenschutz/');
   await page.waitForSelector('.blocks');
-  await expect(page.locator('.blocks h2').first()).toContainText('[Vorschlag]');
+  await expect(page.locator('.blocks h2').first()).toHaveText('Verantwortlich');
+  await expect(page.locator('.blocks')).toContainText('Wir setzen und verwenden keine Cookies');
+  await expect(page.locator('.blocks')).not.toContainText('TODO');
+  await page.goto('/impressum/');
+  await page.waitForSelector('.blocks');
+  await expect(page.locator('.blocks')).toContainText('Albrecht-Dürer-Straße 9-11');
+  await expect(page.locator('.blocks')).not.toContainText('TODO');
   await expect(page.locator('site-footer a[href="/impressum/"]')).toBeVisible();
   await expect(page.locator('site-footer a[href="/datenschutz/"]')).toBeVisible();
 });

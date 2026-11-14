@@ -3,16 +3,80 @@
   "intro": null,
   "blocks": [
     {
+      "type": "heading",
+      "text": "Verantwortlich"
+    },
+    {
       "type": "text",
-      "text": "[TODO: Datenschutzerklärung von Schule und Datenschutzbeauftragter]"
+      "text": "Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Seite ist das Dietrich-Bonhoeffer-Gymnasium, Albrecht-Dürer-Straße 9-11, 90522 Oberasbach, Telefon 0911 / 69 98 2-0, E-Mail [verwaltung@gym-oberasbach.de](mailto:verwaltung@gym-oberasbach.de).\n\nAnsprechperson für die Inhalte dieser Seiten ist Herr S. Roth, [s.roth@gym-oberasbach.de](mailto:s.roth@gym-oberasbach.de).\n\nDen Datenschutzbeauftragten der Schule erreichst du unter [datenschutz@gym-oberasbach.de](mailto:datenschutz@gym-oberasbach.de) oder über die Anschrift der Schule."
     },
     {
       "type": "heading",
-      "text": "[Vorschlag] Technische Angaben zur Prüfung durch die Schule"
+      "text": "Das Wichtigste in Kürze"
     },
     {
       "type": "text",
-      "text": "Schriften liegen auf dem eigenen Server, es werden keine Schriften von Drittanbietern geladen.\n\nDie Auswahl Hell, Dunkel oder System wird nur lokal im Browser gespeichert (localStorage), es wird kein Cookie gesetzt und nichts an uns übertragen.\n\nDie Seite nutzt kein Tracking und keine externen Skripte.\n\nDer Server der Schule kann Zugriffe in Server-Logs speichern. Wie lange und zu welchem Zweck, steht in der Erklärung der Schule."
+      "text": "Wir setzen keine Cookies, kein Tracking und keine Reichweitenmessung ein. Schriften und Skripte laden wir von unserem eigenen Server, nicht von Drittanbietern."
+    },
+    {
+      "type": "heading",
+      "text": "Server-Logs"
+    },
+    {
+      "type": "text",
+      "text": "Wenn du diese Seite aufrufst, speichert der Webserver der Schule technisch notwendige Daten: Zeitpunkt, aufgerufene Datei, die Seite, von der du kommst, Zugriffsstatus, Browser und Betriebssystem, die IP-Adresse und die Datenmenge. Das dient der Sicherheit und dem stabilen Betrieb. Nach der Datenschutzerklärung der Schulwebsite wird die IP-Adresse nach spätestens sieben Tagen auf die Domain-Ebene verkürzt. Wir selbst sehen diese Logs nicht und werten sie nicht aus."
+    },
+    {
+      "type": "heading",
+      "text": "Cookies und lokaler Speicher"
+    },
+    {
+      "type": "text",
+      "text": "Wir setzen und verwenden keine Cookies.\n\nDie Auswahl Hell, Dunkel oder System speichert dein Browser lokal (localStorage). Dasselbe gilt für Einstellungen und Spielstände in den Demos unter „Ausprobieren“, zum Beispiel die automatisch gesicherte Karte in der LiDAR-Simulation. Diese Daten bleiben in deinem Browser und werden nicht an uns übertragen. Du kannst sie jederzeit in den Browser-Einstellungen löschen."
+    },
+    {
+      "type": "heading",
+      "text": "Kontakt per E-Mail"
+    },
+    {
+      "type": "text",
+      "text": "Wenn du uns schreibst, verarbeiten wir deine Nachricht und deine E-Mail-Adresse, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. e DSGVO in Verbindung mit Art. 4 BayDSG. Wir löschen die Nachricht, sobald die Anfrage erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht.\n\nBei technischen Fragen kannst du auch dem Ersteller der Seite schreiben (Adresse im [Impressum](/impressum/)). Diese Adresse liegt bei einem privaten E-Mail-Anbieter (Google), nicht auf den Systemen der Schule. Schreib dorthin bitte nur das, was für die Frage nötig ist."
+    },
+    {
+      "type": "heading",
+      "text": "Fotos und Namen"
+    },
+    {
+      "type": "text",
+      "text": "Fotos und Namen von Schülerinnen und Schülern veröffentlichen wir nur, wenn die Einwilligung der Erziehungsberechtigten vorliegt, die der Schule erteilt wurde (Art. 6 Abs. 1 Buchst. a DSGVO). Die Einwilligung kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Schreib dazu an Herrn Roth, dann nehmen wir das Foto oder den Namen von der Seite."
+    },
+    {
+      "type": "heading",
+      "text": "Redaktion der Seite"
+    },
+    {
+      "type": "text",
+      "text": "Die Redaktion pflegt die Inhalte über einen geschützten Bereich. Dafür melden sich nur Mitglieder des Teams an, über ein Konto bei GitHub und einen Anmeldedienst bei Cloudflare. Besucher:innen der Seite sind davon nicht betroffen und werden dort nicht erfasst."
+    },
+    {
+      "type": "heading",
+      "text": "Links zu anderen Seiten"
+    },
+    {
+      "type": "text",
+      "text": "Wenn du auf einen Link zu einer anderen Seite klickst, gelten dort die Datenschutzbestimmungen des jeweiligen Anbieters."
+    },
+    {
+      "type": "heading",
+      "text": "Deine Rechte"
+    },
+    {
+      "type": "text",
+      "text": "Du hast das Recht auf Auskunft über deine gespeicherten Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), auf Löschung oder Einschränkung der Verarbeitung (Art. 17 und 18) und auf Datenübertragbarkeit (Art. 20). Eine erteilte Einwilligung kannst du jederzeit widerrufen. Bei Verarbeitungen nach Art. 6 Abs. 1 Buchst. e DSGVO kannst du widersprechen (Art. 21).\n\nWende dich dafür an die Schule oder den Datenschutzbeauftragten (Adressen oben). Du kannst dich auch beim Bayerischen Landesbeauftragten für den Datenschutz in München beschweren: [poststelle@datenschutz-bayern.de](mailto:poststelle@datenschutz-bayern.de), Telefon 089 / 21 26 72-0."
+    },
+    {
+      "type": "text",
+      "text": "Stand: November 2026"
     }
   ]
 }
