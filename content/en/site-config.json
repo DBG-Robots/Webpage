@@ -1,0 +1,64 @@
+{
+  "navigation": [
+    {
+      "label": "Team",
+      "id": "team"
+    },
+    {
+      "label": "Projects",
+      "id": "projekte"
+    },
+    {
+      "label": "News",
+      "id": "neuigkeiten"
+    },
+    {
+      "label": "Try it out",
+      "id": "ausprobieren"
+    },
+    {
+      "label": "Exchange",
+      "id": "austausch"
+    },
+    {
+      "label": "Sponsors",
+      "id": "sponsoren"
+    },
+    {
+      "label": "Join in",
+      "id": "mitmachen"
+    },
+    {
+      "label": "Contact",
+      "id": "kontakt"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Legal notice",
+      "id": "impressum"
+    },
+    {
+      "label": "Privacy",
+      "id": "datenschutz"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Members",
+      "id": "mitglieder"
+    },
+    {
+      "label": "Competitions and bootcamps",
+      "id": "wettbewerbe"
+    },
+    {
+      "label": "Years of LEGO robotics",
+      "id": "jahre"
+    },
+    {
+      "label": "Years of robotics workshop",
+      "id": "jahre-werkstatt"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "heading": "Join in",
+  "intro": "Want to build and program robots? With us you start with LEGO and can work your way up to real robots with LiDAR and ROS2. You don't need any prior knowledge.",
+  "blocks": [
+    {
+      "text": "The steps in detail"
+    },
+    null,
+    {
+      "text": "What you take away"
+    },
+    {
+      "text": "In the LEGO groups you learn to break a problem down into small steps and write it down as a program. On top of that comes how a robot works mechanically and how a team shares out a task.\n\nFrom the transition onwards, real technology joins in: designing parts in CAD and 3D-printing them, soldering electronics, programming robots under Linux. In the workshop team you go deeper into one area, for example designing circuit boards, writing software with ROS2 or designing robots. Our big robots recognise their surroundings with LiDAR and find their way around using SLAM. You get to know that with us too.\n\nOn the side you learn things that aren't in any curriculum: tracking down faults when the robot won't drive, planning with little time, documenting your build so that other teams can rebuild it, and passing your knowledge on to younger students."
+    },
+    {
+      "text": "How to join"
+    },
+    {
+      "items": [
+        {
+          "title": "Sign up for the elective",
+          "text": "At the start of the school year you sign up for the elective."
+        },
+        {
+          "title": "Come to the registration meeting",
+          "text": "You need to come to the registration meeting. If you have questions beforehand, write to us or talk to Mr Roth at school."
+        },
+        {
+          "title": "Start at your step",
+          "text": "In grade 6 you begin at step 1. From grade 7 or 8, step 2 is for everyone who has already worked with LEGO. The course is on Fridays in periods 8 and 9 in room N102."
+        }
+      ]
+    },
+    {
+      "alt": "One team member explains a component with cables to another, a robot on the table in the background"
+    },
+    null,
+    {
+      "text": "Frequently asked questions"
+    },
+    {
+      "items": [
+        {
+          "q": "Do I need prior knowledge?",
+          "a": "No. Step 1 is meant as an introduction without any prior knowledge, and we work with LEGO SPIKE there."
+        },
+        {
+          "q": "When and where is the course?",
+          "a": "Every Friday in periods 8 and 9, from 1:55 pm, room N102."
+        },
+        {
+          "q": "How do I sign up?",
+          "a": "At the start of the school year you sign up for the elective and come to the registration meeting. If you have questions beforehand, write to us."
+        },
+        {
+          "q": "Does it cost anything?",
+          "a": "No, taking part is free."
+        },
+        {
+          "q": "What's the difference between LEGO robotics and the workshop?",
+          "a": "With LEGO you build with ready-made parts and program a hub you can't look inside. In the workshop you work with real electronics, for example a Raspberry Pi, you solder, design parts in CAD and print them yourself."
+        },
+        {
+          "q": "Do I have to switch from LEGO to real robotics later?",
+          "a": "No. The transition is there for everyone who wants to move on from the LEGO group."
+        },
+        {
+          "q": "Are there competitions?",
+          "a": "Yes. From step 2 we compete at the RoboCup: in step 2 in Line and Maze, in step 3 in the SML, in steps 4 and 5 in the RMRC. We used to take part in the FIRST LEGO League (FLL) every year. The 2027 RoboCup World Championship takes place in Nuremberg."
+        },
+        {
+          "q": "What are RMRC and SML?",
+          "a": "Two RoboCup leagues. In the RMRC (Rapidly Manufactured Robot Challenge), a robot has to get through a course with ramps and obstacles. In the SML (Smart Manufacturing League), a robot works like a small factory: it fetches boxes from a warehouse and brings them to the workbench and the customer counter."
+        },
+        {
+          "q": "What is ROS2?",
+          "a": "A software collection for robots (Robot Operating System). Sensors, motors and navigation use it to talk to each other. Our big robots run on it."
+        }
+      ]
+    },
+    {
+      "label": "Get in touch"
+    }
+  ]
+}

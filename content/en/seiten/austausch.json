@@ -1,0 +1,37 @@
+{
+  "heading": "Exchange",
+  "intro": "We don't build alone. At the bootcamps we work together with other school teams, TH Nürnberg and university teams.",
+  "blocks": [
+    {
+      "alt": "Support from TH Ohm",
+      "caption": "Schrödi helps LümmelBot"
+    },
+    {
+      "text": "In the photo, the TH Ohm rescue robot, which has been in service for over ten years, helps our robot over a steep section of a course element of the Major Rescue League"
+    },
+    {
+      "text": "Who we exchange ideas with"
+    },
+    {
+      "text": "Since the Ohm Robotik Bootcamp in 2024 we have worked together with TH Nürnberg Georg Simon Ohm and EduArt. At the Consumenta we build alongside other school teams and university teams, ask professors and doctoral students for advice and compare our solutions. We are also in contact with the league, for example about the rules of the SML.\n\n[TODO: Text vom Team] Name specific schools, universities and teams once they agree to it."
+    },
+    {
+      "text": "Write to us"
+    },
+    {
+      "text": "Whether you're a teacher, a student or another team: write to us if you have questions or want to swap ideas. How we built our robots is documented in the build documentation under Projects."
+    },
+    {
+      "items": [
+        {
+          "label": "Contact",
+          "text": "Write to us directly."
+        },
+        {
+          "label": "Projects and build documentation",
+          "text": "Build documentation of our robots."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "heading": "Projects",
+  "intro": "Our robots, from the SchrottBot to the LümmelBot.",
+  "empty": "No projects added yet.",
+  "detail": {
+    "breadcrumb": "Projects",
+    "notFound": "This project doesn't exist (any more).",
+    "backToList": "All projects",
+    "goal": "Goal",
+    "build": "Build",
+    "gallery": "Images",
+    "figure": "Fig.",
+    "docsHeading": "Build documentation",
+    "docsLead": "For other teams: how we built this robot.",
+    "parts": "Parts list",
+    "partName": "Part",
+    "partAmount": "Quantity",
+    "partNote": "Note",
+    "steps": "Build steps",
+    "files": "Files",
+    "code": "Code",
+    "codeLink": "View code"
+  },
+  "more": "To the project"
+}

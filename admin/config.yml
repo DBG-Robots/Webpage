@@ -38,16 +38,16 @@ collections:
             name: "brand"
             widget: object
             fields:
-              - { label: "Logo (für hellen Hintergrund)", name: "logoLight", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
-              - { label: "Logo (für dunklen Hintergrund, optional)", name: "logoDark", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
+              - { label: "Logo", name: "logoLight", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/. Die Kopfleiste ist immer dunkel: Ein SVG mit den Gruppen class=\"ink\" und class=\"acc\" (wie das Teamlogo) wird automatisch hell eingefärbt. Bei PNG oder fremdem SVG bitte unten eine helle Variante hochladen." }
+              - { label: "Logo für die dunkle Kopfleiste (optional, bei PNG)", name: "logoDark", widget: image, required: false, hint: "Helle Variante für die dunkle Kopfleiste. Ist sie gesetzt, wird sie statt des Logos oben benutzt. Leer = das Logo oben wird benutzt." }
               - { label: "Logo-Beschreibung (Alt-Text)", name: "logoAlt", widget: string, required: false }
               - { label: "Großes Logo im Footer", name: "footerLogo", widget: image, required: false, hint: "Am besten das SVG-Logo mit Schriftzug (assets/img/site/logo/dbg-robots-logo.svg), es übernimmt dann die Farben des dunklen Footers. Leer = kein Logo im Footer." }
               - { label: "Favicon (kleines Symbol im Browser-Tab)", name: "favicon", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
               - { label: "Vorschaubild für Social Media (vollständige Adresse nötig)", name: "ogImage", widget: image, required: false, hint: "SVG oder PNG. Ablage: assets/img/site/" }
           - { label: "Farbe (Voreinstellung)", name: preset, widget: select, options: [{ label: "Cyan (Standard)", value: "cyan" }, { label: "Orange", value: "orange" }, { label: "Signalgelb", value: "gelb" }, { label: "Freie Farbe (unten wählen)", value: "custom" }], default: "cyan", hint: "custom = freie Farbe unten. Bei freier Farbe auf Kontrast achten: Text und Links müssen lesbar bleiben." }
           - { label: "Freie Farbe", name: customColor, widget: color, required: false, hint: "Nur bei Voreinstellung custom. Warnung: Sehr helle Farben sind als Textfarbe nicht lesbar." }
-          - { label: "Farbkraft im hellen Modus", name: vivid, widget: select, options: [{ label: "Kräftig (Standard)", value: "kraeftig" }, { label: "Normal", value: "normal" }, { label: "Dezent (grau, wie früher)", value: "dezent" }], default: "kraeftig", hint: "Wie bunt die helle Ansicht ist. Kräftig: getönter Hintergrund, Zweitfarbe. Dezent: graue Flächen ohne Zweitfarbe. Der dunkle Modus bleibt gleich." }
-          - { label: "Zweitfarbe (Stempel, kleine Marken)", name: accentColor, widget: color, required: false, hint: "Leer = Standard (Orange, beim Orange-Preset Cyan). Die Schrift darauf ist dunkel, also eine helle, kräftige Farbe wählen." }
+          - { label: "Farbkraft im hellen Modus", name: vivid, widget: select, options: [{ label: "Kräftig (Standard)", value: "kraeftig" }, { label: "Normal", value: "normal" }, { label: "Dezent (grau, wie früher)", value: "dezent" }], default: "kraeftig", hint: "Wie bunt die helle Ansicht ist. Kräftig: weiße Seite, Farbe in vollen Flächen (Band, Treppe, Termin) und getönte ruhige Felder. Dezent: graue Flächen ohne Zweitfarbe. Der dunkle Modus bleibt gleich." }
+          - { label: "Zweitfarbe (Feld „Nächster Termin“, kleine Marken)", name: accentColor, widget: color, required: false, hint: "Leer = Standard (Orange, beim Orange-Preset Cyan). Die Schrift darauf ist dunkel, also eine helle, kräftige Farbe wählen." }
           - label: "Grundfarben"
             name: colors
             widget: object
@@ -63,11 +63,11 @@ collections:
                 hint: "Eigene Farben für diesen Modus. Leer lassen = Standardfarbe."
                 fields:
                   - { label: "Hintergrund (Seite)", name: bg, widget: color, required: false, hint: "Leer = Standard." }
-                  - { label: "Karten und Kopfzeile", name: card, widget: color, required: false }
+                  - { label: "Ruhige Felder (Karten)", name: card, widget: color, required: false }
                   - { label: "Linien und Rahmen", name: line, widget: color, required: false }
                   - { label: "Text", name: ink, widget: color, required: false, hint: "Muss auf Hintergrund und Karten gut lesbar bleiben." }
                   - { label: "Nebentext (grau)", name: muted, widget: color, required: false, hint: "Muss auf dem Hintergrund lesbar bleiben." }
-                  - { label: "Dunkle Bänder (Hero, Footer)", name: surface, widget: color, required: false }
+                  - { label: "Dunkle Flächen (Kopfleiste, Hero, Footer)", name: surface, widget: color, required: false }
               - label: "Dunkel"
                 name: dark
                 widget: object
@@ -76,11 +76,11 @@ collections:
                 hint: "Eigene Farben für diesen Modus. Leer lassen = Standardfarbe."
                 fields:
                   - { label: "Hintergrund (Seite)", name: bg, widget: color, required: false, hint: "Leer = Standard." }
-                  - { label: "Karten und Kopfzeile", name: card, widget: color, required: false }
+                  - { label: "Ruhige Felder (Karten)", name: card, widget: color, required: false }
                   - { label: "Linien und Rahmen", name: line, widget: color, required: false }
                   - { label: "Text", name: ink, widget: color, required: false, hint: "Muss auf Hintergrund und Karten gut lesbar bleiben." }
                   - { label: "Nebentext (grau)", name: muted, widget: color, required: false, hint: "Muss auf dem Hintergrund lesbar bleiben." }
-                  - { label: "Dunkle Bänder (Hero, Footer)", name: surface, widget: color, required: false }
+                  - { label: "Dunkle Flächen (Kopfleiste, Hero, Footer)", name: surface, widget: color, required: false }
           - { label: "presets", name: "presets", widget: hidden, required: false }
           - { label: "Kontakt-E-Mail", name: contactEmail, widget: string, required: false, pattern: ["^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "Bitte eine gültige E-Mail-Adresse eintragen."], hint: "Leer lassen = Seite zeigt einen Platzhalter. Am besten ein Team-Postfach." }
           - label: "Social-Links"
@@ -403,7 +403,7 @@ collections:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
           - { label: "Beschriftung „Nächster Termin“", name: "nextLabel", widget: string, required: false }
-          - { label: "Seitenkopf", name: "head", widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }, { label: "Hell mit Raster", value: "grid" }], default: "plain" }
+          - { label: "Seitenkopf", name: "head", widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }, { label: "Farbiges Band", value: "grid" }], default: "plain" }
           - { label: "Text bei leerer Liste", name: "empty", widget: text, required: false }
           - { label: "Überschrift Termine", name: "eventsHeading", widget: string, required: false }
           - { label: "Text ohne Termine", name: "eventsEmpty", widget: string, required: false }
@@ -482,6 +482,7 @@ collections:
               - { label: "Überschrift Zahlen", name: "statsHeading", widget: string, required: false }
               - { label: "Beschriftung Wettbewerbe (Treppe)", name: "competitions", widget: string, required: false }
               - { label: "Stufen-Bereich (Treppe)", name: "range", widget: string, required: false, hint: "{from} und {to} werden durch die Stufen ersetzt." }
+              - { label: "Eine einzelne Stufe (Treppe)", name: "rangeOne", widget: string, required: false, hint: "Für einen Wettbewerb über genau einer Stufe. {from} wird durch die Stufe ersetzt." }
               - label: "Treppe: Details zur Stufe"
                 name: "stepDetails"
                 widget: object
@@ -508,13 +509,11 @@ collections:
               - { label: "Zähler Roboter", name: "robotOf", widget: string, required: false }
               - { label: "Name des Bereichs Stufen (für Screenreader)", name: "stepsLabel", widget: string, required: false }
               - { label: "Name des Bereichs Roboter (für Screenreader)", name: "robotsLabel", widget: string, required: false }
-          - label: "Zeichnungsblätter (Roboter)"
+          - label: "Roboter: Angaben am Namen und Datenblatt"
             name: "sheet"
             widget: object
-            hint: "{n} und {m} werden automatisch durch Zahlen ersetzt."
+            hint: "{n} wird automatisch durch eine Zahl ersetzt."
             fields:
-              - { label: "Blatt-Nummer", name: "sheetOf", widget: string, required: false }
-              - { label: "Abbildung", name: "figure", widget: string, required: false }
               - { label: "Revision", name: "rev", widget: string, required: false }
               - { label: "Jahr", name: "year", widget: string, required: false }
               - { label: "Status", name: "status", widget: string, required: false }
@@ -564,6 +563,8 @@ collections:
               - { label: "Bildunterschrift Platzhalter", name: "imageCaption", widget: string, required: false }
               - { label: "Bild (404-Seite)", name: "image", widget: image, required: false }
               - { label: "Bildbeschreibung (Alt-Text)", name: "imageAlt", widget: string, required: false }
+          - { label: "Sprach-Schalter: Hinweis für Screenreader (zu Englisch)", name: "langToEn", widget: string, required: false }
+          - { label: "Sprach-Schalter: Hinweis für Screenreader (zu Deutsch)", name: "langToDe", widget: string, required: false }
           - { label: "Farbschema", name: "themeLabel", widget: string, required: false }
           - { label: "System", name: "themeSystem", widget: string, required: false }
           - { label: "Hell", name: "themeLight", widget: string, required: false }
@@ -590,7 +591,7 @@ collections:
           - { label: "Überschrift", name: heading, widget: string }
           - { label: "Einleitung", name: intro, widget: text, required: false }
           - { label: "Text, wenn niemand eingetragen ist", name: empty, widget: text }
-          - { label: "Beschriftung der freien Blätter", name: free, widget: string, required: false }
+          - { label: "Beschriftung der freien Plätze", name: free, widget: string, required: false }
           - label: Bereiche (Gruppen auf der Seite)
             name: areas
             widget: list
@@ -701,7 +702,7 @@ collections:
                     - { label: "Bild", name: "src", widget: image, required: false, hint: "Bild hochladen. Hinweise zu Ablage und Größe: assets/README.md" }
                     - { label: "Alt-Text (Bildbeschreibung)", name: "alt", widget: string, required: false }
                     - { label: "Bildunterschrift", name: "caption", widget: string, required: false }
-                - label: "Zeichnungsblatt (Schriftfeld)"
+                - label: "Angaben unter dem Namen (Revision, Jahr, Status)"
                   name: "sheet"
                   widget: object
                   fields:
@@ -918,7 +919,7 @@ collections:
     fields:
       - { label: "Überschrift", name: heading, widget: string }
       - { label: "Einleitung", name: intro, widget: text, required: false }
-      - { label: "Seitenkopf", name: head, widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }, { label: "Hell mit Raster", value: "grid" }], default: "plain" }
+      - { label: "Seitenkopf", name: head, widget: select, required: false, options: [{ label: "Schlicht", value: "plain" }, { label: "Dunkles Band", value: "band" }, { label: "Farbiges Band", value: "grid" }], default: "plain" }
       - label: Bausteine
         name: blocks
         widget: list

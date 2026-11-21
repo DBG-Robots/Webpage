@@ -80,7 +80,7 @@ test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Team auf einen Blick (kein
   await expect(page.locator('.sp-robots .sheet')).toHaveCount(projectData.items.filter((p) => p.visible).length);
   await expect(page.locator('.sp-robots .bars dl div').first()).toContainText('[TODO]');
   await expect(page.locator('#sp-path .step')).toHaveCount(0);
-  await expect(page.locator('#sp-path .summary')).toContainText('RoboCup (RMRC, SML)');
+  await expect(page.locator('#sp-path .summary')).toContainText('RoboCup (Line, Maze, SML, RMRC)');
   await expect(page.locator('#sp-path .summary')).toContainText('Konstruktion (CAD)');
   await expect(page.locator('.process-steps')).toHaveCount(0);
   await expect(page.locator('.wall .free a')).toHaveAttribute('href', /^(#contact|mailto:)/);

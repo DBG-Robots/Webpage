@@ -1,0 +1,41 @@
+# Übersetzt neue und geänderte deutsche Texte mit DeepL (API Free) ins Englische und legt das Ergebnis als Pull Request an.
+# Nichts geht ungeprüft live: Der PR muss von einer Person gegengelesen und zusammengeführt werden (docs/SPRACHEN.md).
+# Einrichtung: Secret DEEPL_API_KEY (Repo > Settings > Secrets and variables > Actions) und
+# Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" einschalten.
+# Ohne Secret läuft die Action durch, übersetzt aber nichts.
+name: Englisch übersetzen
+on:
+  push:
+    branches: [main]
+    paths: ['content/de/**', 'src/i18n/de.json', 'site-config.json', 'docs/glossar-de-en.json']
+  workflow_dispatch:
+concurrency:
+  group: uebersetzen
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  uebersetzen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Übersetzen
+        run: node scripts/uebersetzen.mjs --bericht bericht.md
+        env:
+          DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+      - name: Pull Request anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "uebersetzen"
+          git config user.email "noreply@github.com"
+          git add -A content/en src/i18n/en.json
+          if git diff --cached --quiet; then echo "Nichts Neues zu übersetzen."; exit 0; fi
+          BRANCH="uebersetzung/${{ github.run_id }}"
+          git checkout -b "$BRANCH"
+          git commit -m "Englische Übersetzung (DeepL, bitte gegenlesen)"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Englische Übersetzung (DeepL, Entwurf)" --body-file bericht.md

@@ -1,19 +1,20 @@
 // Blog: Übersicht (/blog/) und Beitrag (/blog/beitrag/?id=). Daten: content/de/blog.json { posts, events }, Beschriftungen: blog-seite.json.
 // Ein Beitrag ist { id, date, author, title, teaser, visible, image, blocks[] } (author = Kennung eines Steckbriefs), der Text besteht aus denselben Bausteinen wie Textseiten.
 import { loadConfig, loadTexts, loadJSON } from './data.js';
+import { locale } from './lang.js';
 import { el } from './dom.js';
 import { route, media, pageHead } from './ui.js';
 import { renderBlocks } from './blocks.js';
 
-const dateFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const time = (d) => el('time', { class: 'mono', datetime: d }, [dateFmt.format(new Date(d))]);
 const body = (children) => el('div', { class: 'wrap page-body' }, children);
 // Termin mit großem Datum: Tag groß, Monat und Jahr klein (Monatsname aus Intl, nicht aus dem Code)
-const dayFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric' });
-const monthFmt = new Intl.DateTimeFormat('de-DE', { month: 'short', year: 'numeric' });
-const weekdayFmt = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
-const monthHeadFmt = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
-const relFmt = new Intl.RelativeTimeFormat('de-DE', { numeric: 'auto' });
+const dayFmt = new Intl.DateTimeFormat(locale, { day: 'numeric' });
+const monthFmt = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' });
+const weekdayFmt = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+const monthHeadFmt = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' });
+const relFmt = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
 const bigDate = (d, small = monthFmt) => el('time', { class: 'big-date', datetime: d }, [el('span', { class: 'day' }, [dayFmt.format(new Date(d))]), el('span', { class: 'mono' }, [small.format(new Date(d))])]);
 
 // Termin-Leiter: zwei Holme, jedes Datum eine Sprosse, jeder Monat eine dicke Sprosse. Der nächste Termin ist hervorgehoben.

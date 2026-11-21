@@ -2,6 +2,7 @@
 import { loadConfig, loadTexts, loadJSON, text } from './data.js';
 import { fill } from './ui.js';
 import { applyConfig, createThemeSwitch } from './theme.js';
+import { createLangSwitch } from './lang.js';
 import { el } from './dom.js';
 
 const visibleLinks = (items) => items.filter((i) => i.visible);
@@ -15,7 +16,7 @@ function navLinks(items) {
 }
 
 // SVG-Logos werden direkt in die Seite gesetzt (nicht als <img>), damit sie Primärfarbe und Theme der Seite übernehmen:
-// Gruppen mit class="ink" folgen --ink, class="acc" folgt --primary (siehe base.css). Andere Formate bleiben <img>.
+// Gruppen mit class="ink" bekommen die helle Schriftfarbe der Kopfleiste, class="acc" folgt --primary (siehe base.css). Andere Formate bleiben <img>.
 const isSvg = (src) => /\.svg(\?.*)?$/i.test(src);
 
 async function inlineSvg(src, alt) {
@@ -48,10 +49,11 @@ function brand(config) {
   if (isSvg(light) && light === dark) {
     // ein SVG für beide Themes: Farben kommen aus CSS-Variablen. Bis es geladen ist, steht der Teamname als Text (nur für Screenreader sichtbar).
     link.append(el('span', { class: 'sr-only' }, [alt]));
-    inlineSvg(light, '').then((node) => link.append(node)).catch(() => { link.replaceChildren(asImg(light, 'logo-light', alt)); });
+    inlineSvg(light, '').then((node) => link.append(node)).catch(() => { link.replaceChildren(asImg(dark, 'logo-dark', alt)); });
     return link;
   }
-  link.append(asImg(light, 'logo-light', alt), asImg(dark, 'logo-dark', ''));
+  // Die Kopfleiste ist in beiden Themes dunkel: immer die dunkle Variante
+  link.append(asImg(dark, 'logo-dark', alt));
   return link;
 }
 
@@ -59,7 +61,7 @@ class SiteHeader extends HTMLElement {
   async connectedCallback() {
     const [config, t] = await Promise.all([loadConfig(), loadTexts()]);
     // Alle Seiten immer sichtbar (kein Menü-Knopf): unter 80rem als eigene, waagerecht wischbare Leiste (base.css)
-    const list = el('ul', { class: 'nav-list', id: 'nav-list' }, [...navLinks(config.navigation), el('li', {}, [createThemeSwitch(t)])]);
+    const list = el('ul', { class: 'nav-list', id: 'nav-list' }, [...navLinks(config.navigation), el('li', {}, [createLangSwitch(t)]), el('li', {}, [createThemeSwitch(t)])]);
     this.replaceChildren(el('div', { class: 'header-inner' }, [
       brand(config),
       el('nav', { 'aria-label': t.navLabel }, [list]),

@@ -1,0 +1,242 @@
+{
+  "items": [
+    {
+      "title": "LümmelBot",
+      "teaser": "Our RMRC robot: six wheels with a double-wishbone suspension that sits beside the frame instead of beneath it. Built at the Consumenta 2026, it drives but isn't competition-ready yet.",
+      "image": {
+        "alt": "LümmelBot from the side: six wheels with orange rims, black aluminium-profile frame, spring struts"
+      },
+      "specs": [
+        {
+          "label": "Running gear",
+          "value": "6 wheels, double-wishbone suspension beside the frame, no steering"
+        },
+        {
+          "label": "Dimensions",
+          "value": "30 × 40 × 20 cm (RMRC limit: 30 cm width)"
+        },
+        {
+          "label": "Drive",
+          "value": "Faulhaber motors"
+        },
+        {
+          "label": "Sensors",
+          "value": "LiDAR (not installed yet)"
+        },
+        {
+          "label": "Software",
+          "value": "ROS2, Python and C++, plus a simulation of the robot"
+        },
+        {
+          "label": "Predecessor",
+          "value": "RockBot"
+        }
+      ],
+      "progress": {
+        "items": [
+          {
+            "label": "Mechanics"
+          },
+          {
+            "label": "Electronics"
+          },
+          {
+            "label": "Software"
+          }
+        ]
+      },
+      "gallery": [
+        {
+          "alt": "Two team members lean over the LümmelBot and wire it up, with tools and a spare wheel on the table",
+          "caption": "Assembly at the Consumenta 2026"
+        },
+        {
+          "alt": "Close-up of the LümmelBot from the front: wishbones and red spring struts sit outside next to the black frame, the wheels have orange rims",
+          "caption": "Double-wishbone suspension beside the frame"
+        }
+      ],
+      "id": "luemmelbot",
+      "goal": "A robot for the RMRC course with ramps, rails and a maze. The suspension sits beside the frame instead of beneath it. That lowers the centre of gravity and should make driving more stable, but it costs width inside the frame, and width is already tight because of the league's 300 mm limit.",
+      "build": "The LümmelBot is the successor of the RockBot. It was built at the Consumenta 2026 in nine days from our designs and pre-printed chassis parts, and it drives. It isn't competition-ready yet: the top part of the Raspberry Pi HAT is too wide for the frame and is loosely held in it with cable ties for now, as are the emergency stop, charging socket and switches. A board that rotates it by 90° has been designed but isn't installed yet. The aluminium base plate and the LiDAR are also still missing. On the last day of the competition we drove three runs."
+    },
+    {
+      "title": "SML robot",
+      "teaser": "Our robot for the Smart Manufacturing League. It drives on mecanum wheels. We have already tested SLAM, but the results are still limited.",
+      "specs": [
+        {
+          "label": "Chassis",
+          "value": "MakerBeam profiles 10 × 10 mm, 3D printing"
+        },
+        {
+          "label": "Drive",
+          "value": "Mecanum wheels"
+        },
+        {
+          "label": "Sensors",
+          "value": "LiDAR (an older model so far, new ones have arrived), IMU"
+        },
+        {
+          "label": "Software",
+          "value": "ROS2, SLAM being tested"
+        }
+      ],
+      "progress": {
+        "items": [
+          {
+            "label": "Mechanics"
+          },
+          {
+            "label": "Electronics"
+          },
+          {
+            "label": "Software"
+          }
+        ]
+      },
+      "id": "sml-roboter",
+      "goal": "Work through SML orders on its own: fetch boxes from a warehouse and bring them to the workbench and the customer counter. The orders arrive via ROS2. In the first year the league (provisionally) doesn't plan for a gripper arm.",
+      "build": "The robot drives. The base plate is 3D-printed for now; the final one will be cut and bent from sheet aluminium. The mecanum wheels still slip a lot when driving sideways. For SLAM the odometry is inaccurate, because there is no data sheet for the cheap motors and therefore no exact encoder gear ratio. Because of a firmware problem, the IMU delivers only about 1.7 values per second. The new LiDARs have arrived but aren't installed yet."
+    },
+    {
+      "title": "RockBot",
+      "teaser": "Mars-like robot with a rocker-bogie suspension, built from late 2025 to early 2026. Successor of the SchrottBot and predecessor of the LümmelBot. No longer operational.",
+      "image": {
+        "alt": "The RockBot from the front at an angle: black aluminium frame with exposed electronics, white printed rocker arm and six wheels with orange rims"
+      },
+      "specs": [
+        {
+          "label": "Drive"
+        },
+        {
+          "label": "Sensors"
+        },
+        {
+          "label": "Software",
+          "value": "ROS, Python and C++"
+        },
+        {
+          "label": "Predecessor",
+          "value": "SchrottBot"
+        },
+        {
+          "label": "Successor",
+          "value": "LümmelBot"
+        }
+      ],
+      "id": "rockbot"
+    },
+    {
+      "title": "Studica robot",
+      "teaser": "Our robot from a Studica kit for the Smart Farming Challenge at the German Open 2025. It wasn't finished in time for the competition; in the weeks afterwards we got it running. The manufacturer's ROS2 software was very buggy at the time.",
+      "image": {
+        "alt": "Studica robot from the front at an angle: blue aluminium chassis with off-road tyres, with a vertical lift mechanism with a rack and servo cables on top"
+      },
+      "specs": [
+        {
+          "label": "Controller",
+          "value": "Raspberry Pi 4B with VMX-Pi"
+        },
+        {
+          "label": "Drive",
+          "value": "up to 4 Maverick motors with encoders, Titan Quad motor controller (CAN bus)"
+        },
+        {
+          "label": "Servos",
+          "value": "6 (3 × Torque, 3 × Fast)"
+        },
+        {
+          "label": "Battery",
+          "value": "2 × 12 V NiMH, 3000 mAh"
+        },
+        {
+          "label": "Software",
+          "value": "Ubuntu 22.04, ROS2 Humble, ROS2 package from Studica"
+        }
+      ],
+      "gallery": [
+        {
+          "alt": "Chassis of the Studica robot on the floor: blue aluminium profiles, four off-road tyres, with Studica's VMX controller and a blue battery on top",
+          "caption": "Chassis with VMX and battery"
+        },
+        {
+          "alt": "View from above into the chassis, with the Titan Quad motor controller in the middle and a hand tightening the frame",
+          "caption": "Titan Quad in the chassis, July 2025"
+        },
+        {
+          "alt": "Two hands screw blue aluminium profiles onto the chassis, with a colourful competition mat underneath",
+          "caption": "Assembly"
+        }
+      ],
+      "docs": {
+        "files": [
+          {
+            "label": "Our guide to the Studica robot on GitHub (hardware, wiring, installing ROS2, troubleshooting)"
+          },
+          {
+            "label": "Studica: ROS2 driver for the VMX (guide, in English)"
+          },
+          {
+            "label": "Studica: ROS2 package on GitHub"
+          },
+          {
+            "label": "Studica: VMX-Pi documentation (in English)"
+          },
+          {
+            "label": "Studica: Titan Quad documentation (in English)"
+          }
+        ]
+      },
+      "id": "studica-roboter",
+      "goal": "Built for the Studica Smart Farming Challenge at the German Open 2025 (12 to 16 March 2025, Messe Nürnberg).",
+      "build": "A kit from Studica: Raspberry Pi 4B with the VMX-Pi add-on, plus the Titan Quad motor controller, Maverick motors and servos. It wasn't finished by the competition; we got it working in the weeks afterwards. The manufacturer's ROS2 software was very buggy at the time: one update crashed the whole system, so we had to go back to an older, half-working version. That one only ran with root rights and had to be built twice before it was recognised. We wrote down our experiences in a guide of our own."
+    },
+    {
+      "title": "SchrottBot",
+      "teaser": "Our first robot: started at the Ohm Robotik Arena workshop at the Consumenta in 2024, built further at the German Open 2025. No longer operational.",
+      "image": {
+        "alt": "SchrottBot on a table: four wheels with blue rims, wooden base plate, with a dark acrylic roof carrying a battery and a board above it"
+      },
+      "specs": [
+        {
+          "label": "Running gear",
+          "value": "4 wheels, wooden base plate, acrylic roof"
+        },
+        {
+          "label": "Controller",
+          "value": "Raspberry Pi 5 with the EduArt Kinematics Kit"
+        },
+        {
+          "label": "Drive"
+        },
+        {
+          "label": "Sensors",
+          "value": "two webcams"
+        },
+        {
+          "label": "Software",
+          "value": "ROS, Python and C++"
+        },
+        {
+          "label": "Successor",
+          "value": "RockBot"
+        }
+      ],
+      "gallery": [
+        {
+          "alt": "SchrottBot with a webcam on the battery, which is held on with tape, with cables on a workbench blurred in the background",
+          "caption": "With a webcam and lots of tape at the German Open 2025"
+        },
+        {
+          "alt": "SchrottBot from the front at an angle with two webcams, an exposed board and lots of cables",
+          "caption": "Two webcams, German Open 2025"
+        },
+        {
+          "alt": "Several robots on a course made of wooden boards, with the SchrottBot on the right",
+          "caption": "The SchrottBot on the right among other robots, German Open 2025"
+        }
+      ],
+      "id": "schrottbot",
+      "build": "Four wheels on a wooden board with an acrylic roof above. It was controlled by a Raspberry Pi 5 with the EduArt Kinematics Kit. We started it in 2024 at the Ohm Robotik Arena workshop at the Consumenta, after building a LEGO Technic vehicle there as a warm-up. At the German Open 2025 in Nuremberg we kept building on it and mounted two webcams. Its successor is the RockBot."
+    }
+  ]
+}

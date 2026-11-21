@@ -1,0 +1,139 @@
+{
+  "hero": {
+    "text": "Robotics elective at the Dietrich-Bonhoeffer-Gymnasium",
+    "image": {
+      "alt": "Two students building a robot with six orange wheels together"
+    },
+    "primary": {
+      "label": "Support us"
+    },
+    "secondary": {
+      "label": "Join in"
+    }
+  },
+  "workbench": {
+    "heading": "What we're working on right now",
+    "items": [
+      {
+        "project": "SML robot",
+        "task": "Reprint the motor mount"
+      },
+      {
+        "project": "SML robot",
+        "task": "Redesign the base plate"
+      },
+      {
+        "project": "SML robot",
+        "task": "Attach the LiDAR sensors to the base plate"
+      }
+    ]
+  },
+  "path": {
+    "heading": "Your path with us",
+    "intro": "You can start with us without any prior knowledge and grow with every step.",
+    "steps": [
+      {
+        "label": "Step 1",
+        "title": "LEGO robotics",
+        "text": "Fun comes first here: you build your first robot with LEGO and get it driving, no prior knowledge needed.",
+        "details": {
+          "who": "For students from grade 6, no previous experience needed.",
+          "doing": "You build and program LEGO robots (LEGO SPIKE or MINDSTORMS) and tinker with others on tasks, for example following a line, carrying balls or recognising colours. Trying things out and getting it wrong are part of it. A teacher (KRC) accompanies you throughout the school year.",
+          "learn": "Along the way: logical thinking and how a robot works mechanically."
+        }
+      },
+      {
+        "label": "Step 2",
+        "title": "Advanced robotics",
+        "text": "Trickier tasks, bigger robots and your first competition with the team, still with LEGO.",
+        "details": {
+          "who": "From grade 7 or 8, for everyone who has already worked with LEGO. The group runs all school year.",
+          "doing": "You build and program more demanding LEGO robots and compete at the RoboCup in Line and Maze. We used to take part in the FIRST LEGO League here every year. Mr Roth accompanies you.",
+          "learn": "Solving tasks as a team and meeting the requirements of a competition."
+        }
+      },
+      {
+        "label": "Step 3",
+        "title": "Transition",
+        "text": "Real components at last: you solder, program, design on the computer and 3D-print parts until your first self-built robot drives.",
+        "details": {
+          "who": "For everyone who wants to move on from the LEGO group. Mr Roth accompanies you here too.",
+          "doing": "In a short, guided phase you switch from LEGO to real robots. For the first time you work with real electronics instead of LEGO hubs you can't look inside. From here on you are part of the big team.",
+          "learn": "3D modelling, 3D printing, soldering, programming and working with Linux."
+        }
+      },
+      {
+        "label": "Step 4",
+        "title": "Workshop team",
+        "text": "Your own tasks in one area.",
+        "branches": [
+          "Hardware & electronics",
+          "Software",
+          "Design (CAD)"
+        ],
+        "details": {
+          "who": "Organised by Mr Roth, guided by the project leads from the upper school.",
+          "doing": "You work independently in one area, for example hardware and electronics, software, design (CAD) or marketing and networking.",
+          "learn": "Working independently, solving problems on your own and taking responsibility."
+        }
+      },
+      {
+        "label": "Step 5",
+        "title": "Upper school",
+        "text": "Responsibility for the whole project, for example with a research paper in the W-Seminar (a research seminar in the final school years).",
+        "branches": [
+          "Project lead",
+          "Mentoring the younger ones",
+          "Own research"
+        ],
+        "details": {
+          "who": "You work independently, in consultation with Mr Roth.",
+          "doing": "You lead the project, pass your knowledge on to the younger students and research a topic of your choice on your own.",
+          "learn": "Working scientifically and explaining what you know in an understandable way."
+        }
+      }
+    ]
+  },
+  "about": {
+    "heading": "About us",
+    "short": "Robotics has been part of life at the DBG for about 20 years, for a long time with LEGO. Since 2024 we have also been building our own robots, and in 2027 we will compete at the RoboCup World Championship in Nuremberg.",
+    "text": "Robotics has existed at the DBG for about 20 years, for a long time with LEGO robots such as LEGO MINDSTORMS (NXT, EV3, Robot Inventor) and LEGO SPIKE. With them we take part in the FIRST LEGO League Challenge. For two years we have also been building real robots. At the Ohm Robotik Bootcamp in October 2024 we built a Raspberry Pi-based robot for the first time. That was made possible by a donation from EduArt Robotik GmbH. Since 2025 we have taken part every year in the RoboCup German Open in the RMRC league (Rapidly Manufactured Robot Challenge), most recently in Cologne. Next year we will compete at the RoboCup World Championship in Nuremberg, in the RMRC and also in the new SML league. We thank the DBG support association and the Technische Hochschule Nürnberg Georg Simon Ohm."
+  },
+  "projects": {
+    "heading": "Projects",
+    "more": "To the project",
+    "all": {
+      "label": "All robots"
+    }
+  },
+  "try": {
+    "heading": "Try it out",
+    "text": "Here you can try out how we think: program a Pac-Man or drive a robot with LiDAR through a maze.",
+    "button": {
+      "label": "Try it out"
+    }
+  },
+  "news": {
+    "heading": "News",
+    "eventsHeading": "Next date",
+    "all": {
+      "label": "All posts"
+    }
+  },
+  "sponsors": {
+    "heading": "Sponsors",
+    "text": "Want to support or sponsor us? Then get in touch.",
+    "button": {
+      "label": "Get in touch"
+    }
+  },
+  "join": {
+    "heading": "Join in",
+    "text": "Sign up for the elective at the start of the school year and come to the registration meeting. You don't need any prior knowledge.",
+    "contactPerson": "Mr Roth",
+    "course": "Fridays, periods 8 and 9 (from 1:55 pm), room N102",
+    "button": {
+      "label": "How to join"
+    }
+  }
+}

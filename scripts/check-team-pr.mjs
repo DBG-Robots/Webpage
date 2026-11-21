@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 export const PROTECTED = ['area', 'consent', 'visible'];
 // Was die Redaktion ändern darf. Alles andere (Code, Skripte, .github, Admin-Setup, Tests, Doku) nicht.
-export const EDITOR_ERLAUBT = [/^content\//, /^assets\/img\//, /^site-config\.json$/, /^src\/i18n\/de\.json$/, /^demos\/demos\.json$/];
+export const EDITOR_ERLAUBT = [/^content\//, /^assets\/img\//, /^site-config\.json$/, /^src\/i18n\/(de|en)\.json$/, /^demos\/demos\.json$/];
 // Zusätzlich für projectEditors: die Projekte und ihre Bilder
 export const PROJEKT_ERLAUBT = [/^content\/de\/projekte\.json$/, /^assets\/img\/projekte\/[^/]+\.(webp|jpg|jpeg|png)$/];
 const PROFILE = /^content\/de\/team\/([a-z0-9-]+)\.json$/;

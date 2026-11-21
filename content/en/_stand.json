@@ -1,0 +1,1894 @@
+{
+  "content/de/ausprobieren-seite.json|detail.backToList": {
+    "h": "4dd9d07df303",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.breadcrumb": {
+    "h": "ce092a84db95",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.closeFullscreen": {
+    "h": "955936e266c9",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.controls": {
+    "h": "df45351331c1",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.directLink": {
+    "h": "b3fcbbbf2022",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.fullscreen": {
+    "h": "d6d9901af33a",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.iframeTitle": {
+    "h": "e52c854d5631",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|detail.notFound": {
+    "h": "11474792e4d8",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|difficulty.easy": {
+    "h": "3c371aa8bde1",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|difficulty.hard": {
+    "h": "98a0407ec2da",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|difficulty.label": {
+    "h": "9a0c898234dc",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|difficulty.medium": {
+    "h": "d34fe8d50dff",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|empty": {
+    "h": "88afe348ea50",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|filterAll": {
+    "h": "4c7a986ffe2b",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|filterLabel": {
+    "h": "d7decf1aa22b",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|heading": {
+    "h": "ce092a84db95",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|intro": {
+    "h": "10d0a2907f39",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|more": {
+    "h": "ce092a84db95",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|types.game": {
+    "h": "f672a0beefab",
+    "m": false
+  },
+  "content/de/ausprobieren-seite.json|types.simulation": {
+    "h": "8e34943c353e",
+    "m": false
+  },
+  "content/de/blog-seite.json|detail.backToList": {
+    "h": "f5599bca11f4",
+    "m": false
+  },
+  "content/de/blog-seite.json|detail.breadcrumb": {
+    "h": "bc7772144d47",
+    "m": false
+  },
+  "content/de/blog-seite.json|detail.byLabel": {
+    "h": "a4b078f9eb7b",
+    "m": false
+  },
+  "content/de/blog-seite.json|detail.notFound": {
+    "h": "a2a60615c0fa",
+    "m": false
+  },
+  "content/de/blog-seite.json|empty": {
+    "h": "bac7fbcc6268",
+    "m": false
+  },
+  "content/de/blog-seite.json|eventsEmpty": {
+    "h": "7a6d21bb2644",
+    "m": false
+  },
+  "content/de/blog-seite.json|eventsHeading": {
+    "h": "06a21d2dffbc",
+    "m": false
+  },
+  "content/de/blog-seite.json|heading": {
+    "h": "bc7772144d47",
+    "m": false
+  },
+  "content/de/blog-seite.json|nextLabel": {
+    "h": "e4f16516581b",
+    "m": false
+  },
+  "content/de/blog.json|events.0.time": {
+    "h": "7cf9d59971eb",
+    "m": false
+  },
+  "content/de/blog.json|events.0.title": {
+    "h": "faa841f1f859",
+    "m": false
+  },
+  "content/de/blog.json|events.1.place": {
+    "h": "825ae3d74cb9",
+    "m": false
+  },
+  "content/de/blog.json|events.1.time": {
+    "h": "5d924430a2aa",
+    "m": false
+  },
+  "content/de/blog.json|events.1.title": {
+    "h": "80a2ab536cf6",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.0.label": {
+    "h": "e6fdb4cc8ce5",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.0.value": {
+    "h": "adb5813c7946",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.1.label": {
+    "h": "d95f9e67114d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.1.value": {
+    "h": "825ae3d74cb9",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.2.label": {
+    "h": "956a6e5ab6c7",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.3.label": {
+    "h": "942efd43579d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.3.value": {
+    "h": "1fcb0cee98c2",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.4.label": {
+    "h": "b70ddad8ce00",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.0.items.4.value": {
+    "h": "347f2a3e2793",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.1.text": {
+    "h": "66d22b3f5b22",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.2.text": {
+    "h": "d019b0fe4a93",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.3.text": {
+    "h": "6f71b77c9a71",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.4.text": {
+    "h": "596a59f31ae8",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.5.text": {
+    "h": "90f42c0facb5",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.6.alt": {
+    "h": "e58746e659b9",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.6.caption": {
+    "h": "c1ec7fdc33d8",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.blocks.7.items.0.label": {
+    "h": "94dca1db64fe",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.image.alt": {
+    "h": "5695c6fdb6c2",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.teaser": {
+    "h": "78250faf8967",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2024.title": {
+    "h": "2f74d3df328c",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.0.label": {
+    "h": "e6fdb4cc8ce5",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.0.value": {
+    "h": "e8f7feb8e810",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.1.label": {
+    "h": "d95f9e67114d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.1.value": {
+    "h": "825ae3d74cb9",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.2.label": {
+    "h": "fe359159c8ad",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.2.value": {
+    "h": "03e454d65ef3",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.3.label": {
+    "h": "dd43e7321400",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.3.value": {
+    "h": "881202786917",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.4.label": {
+    "h": "b70ddad8ce00",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.0.items.4.value": {
+    "h": "9d2c579895e2",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.1.text": {
+    "h": "74f332f6a561",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.10.items.0.text": {
+    "h": "0605f408b716",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.10.items.0.title": {
+    "h": "e61587533395",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.10.items.1.text": {
+    "h": "2a94c1617344",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.10.items.1.title": {
+    "h": "f3ee79990a2a",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.10.items.2.text": {
+    "h": "a9023c9a5af8",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.10.items.2.title": {
+    "h": "ef390626a19f",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.11.items.0.label": {
+    "h": "85cd73192a22",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.11.items.1.label": {
+    "h": "7565cbf4070d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.11.items.2.label": {
+    "h": "b0377e3c218f",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.11.items.2.text": {
+    "h": "92859498ea5d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.2.text": {
+    "h": "7b34d7f7e5bb",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.3.text": {
+    "h": "11fdd8de1a5f",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.4.alt": {
+    "h": "abb13779a674",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.4.caption": {
+    "h": "999da9b7a4d0",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.5.items.0.alt": {
+    "h": "4bfa91148106",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.5.items.0.caption": {
+    "h": "c18073ee51c6",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.5.items.1.alt": {
+    "h": "19300e95a58d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.5.items.1.caption": {
+    "h": "4bb77b5e7833",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.6.text": {
+    "h": "8b4bb7242207",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.7.text": {
+    "h": "bb692d15aecc",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.8.items.0.alt": {
+    "h": "2bc6138c279d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.8.items.0.caption": {
+    "h": "d6f393752db1",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.8.items.1.alt": {
+    "h": "31960aa5e643",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.8.items.1.caption": {
+    "h": "d4bf46804853",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.blocks.9.text": {
+    "h": "29c3f457c718",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.image.alt": {
+    "h": "bb13b1d30129",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.teaser": {
+    "h": "ad430243c815",
+    "m": false
+  },
+  "content/de/blog.json|posts.#consumenta-2026.title": {
+    "h": "4aaa4af42a0e",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.0.label": {
+    "h": "e6fdb4cc8ce5",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.0.value": {
+    "h": "601cbe5342aa",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.1.label": {
+    "h": "d95f9e67114d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.1.value": {
+    "h": "825ae3d74cb9",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.2.label": {
+    "h": "956a6e5ab6c7",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.3.label": {
+    "h": "942efd43579d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.3.value": {
+    "h": "1fcb0cee98c2",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.4.label": {
+    "h": "b70ddad8ce00",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2025.blocks.0.items.5.label": {
+    "h": "5fe090cded22",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.0.label": {
+    "h": "e6fdb4cc8ce5",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.0.value": {
+    "h": "4bcf6c0c14a9",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.1.label": {
+    "h": "d95f9e67114d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.1.value": {
+    "h": "a199ffe52c35",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.2.label": {
+    "h": "956a6e5ab6c7",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.3.label": {
+    "h": "942efd43579d",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.3.value": {
+    "h": "1fcb0cee98c2",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.4.label": {
+    "h": "b70ddad8ce00",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.5.label": {
+    "h": "5fe090cded22",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.backToList": {
+    "h": "b857d350e38e",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.breadcrumb": {
+    "h": "3930f79f07e5",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.build": {
+    "h": "3ffabf40af74",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.code": {
+    "h": "adac69379a62",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.codeLink": {
+    "h": "01abe0215cd1",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.docsHeading": {
+    "h": "4d4ea22d6de2",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.docsLead": {
+    "h": "ed592fd37e90",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.figure": {
+    "h": "fc32691eed40",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.files": {
+    "h": "a41c619eeffb",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.gallery": {
+    "h": "512227d4a83a",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.goal": {
+    "h": "44d126210d5e",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.notFound": {
+    "h": "15d1a75f46a1",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.partAmount": {
+    "h": "a0015435c276",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.partName": {
+    "h": "d237b7fba245",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.partNote": {
+    "h": "ad6c499c1eaa",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.parts": {
+    "h": "7ddedbb50004",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.steps": {
+    "h": "f2f2c9026555",
+    "m": false
+  },
+  "content/de/projekte-seite.json|empty": {
+    "h": "6bd3785d69f6",
+    "m": false
+  },
+  "content/de/projekte-seite.json|heading": {
+    "h": "3930f79f07e5",
+    "m": false
+  },
+  "content/de/projekte-seite.json|intro": {
+    "h": "37f937815770",
+    "m": false
+  },
+  "content/de/projekte-seite.json|more": {
+    "h": "71c0ef29e38d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.build": {
+    "h": "cdb2f241b01f",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.0.alt": {
+    "h": "dec8558316fa",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.0.caption": {
+    "h": "f4c99231a7ae",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.1.alt": {
+    "h": "226cdce3e4d1",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.1.caption": {
+    "h": "cc6d10f06149",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.goal": {
+    "h": "470c467084b8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.image.alt": {
+    "h": "1590f759253e",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.items.0.label": {
+    "h": "dee34d2a11bb",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.items.1.label": {
+    "h": "644179ab1383",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.items.2.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.0.label": {
+    "h": "55c51e51d191",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.0.value": {
+    "h": "f41a90ff2098",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.1.label": {
+    "h": "32ccdf0ffca4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.1.value": {
+    "h": "bcb4b15f4239",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.2.label": {
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.2.value": {
+    "h": "8b5ed18d18bc",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.3.label": {
+    "h": "7d5114bee3f0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.3.value": {
+    "h": "efae251e9aff",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.4.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.4.value": {
+    "h": "e324471737c7",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.5.label": {
+    "h": "97f22e95892d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.specs.5.value": {
+    "h": "92e83c0b85c4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.teaser": {
+    "h": "d35cc3c51c76",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.title": {
+    "h": "3ecf46552e3a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.image.alt": {
+    "h": "da24f18df388",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.0.label": {
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.1.label": {
+    "h": "7d5114bee3f0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.2.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.2.value": {
+    "h": "ad28f118b8fa",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.3.label": {
+    "h": "97f22e95892d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.3.value": {
+    "h": "347f2a3e2793",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.4.label": {
+    "h": "82042aa1e096",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.4.value": {
+    "h": "3ecf46552e3a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.teaser": {
+    "h": "d330d67e0468",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.title": {
+    "h": "92e83c0b85c4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.build": {
+    "h": "309bde26d4c4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.gallery.0.alt": {
+    "h": "0e5040b97eca",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.gallery.0.caption": {
+    "h": "534a28f44f37",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.gallery.1.alt": {
+    "h": "35cff48ada0a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.gallery.1.caption": {
+    "h": "0f58a0f612f6",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.gallery.2.alt": {
+    "h": "a27d992e2d18",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.gallery.2.caption": {
+    "h": "4cd2a2c8b561",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.image.alt": {
+    "h": "e58746e659b9",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.0.label": {
+    "h": "55c51e51d191",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.0.value": {
+    "h": "baa821bde232",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.1.label": {
+    "h": "df45351331c1",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.1.value": {
+    "h": "91ed098dbf40",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.2.label": {
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.3.label": {
+    "h": "7d5114bee3f0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.3.value": {
+    "h": "a063588cf743",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.4.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.4.value": {
+    "h": "ad28f118b8fa",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.5.label": {
+    "h": "82042aa1e096",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.5.value": {
+    "h": "92e83c0b85c4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.teaser": {
+    "h": "889881913558",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.title": {
+    "h": "347f2a3e2793",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.build": {
+    "h": "0c683024775b",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.goal": {
+    "h": "68d66b590044",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.items.0.label": {
+    "h": "dee34d2a11bb",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.items.1.label": {
+    "h": "644179ab1383",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.items.2.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.0.label": {
+    "h": "d1f347e5f9e8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.0.value": {
+    "h": "0966fa4443b8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.1.label": {
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.1.value": {
+    "h": "bb9f68508004",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.2.label": {
+    "h": "7d5114bee3f0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.2.value": {
+    "h": "9250cb508142",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.3.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.specs.3.value": {
+    "h": "ec743495f621",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.teaser": {
+    "h": "80b8f366a466",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.title": {
+    "h": "a20f5fdb9b64",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.build": {
+    "h": "7d5fe4984b93",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.docs.files.0.label": {
+    "h": "7dd493131aa4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.docs.files.1.label": {
+    "h": "ad0bcb8a6705",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.docs.files.2.label": {
+    "h": "f4f497f40ea4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.docs.files.3.label": {
+    "h": "e7c97011e446",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.docs.files.4.label": {
+    "h": "7d2b526ac8ed",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.gallery.0.alt": {
+    "h": "b2a125f81c6c",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.gallery.0.caption": {
+    "h": "b16f4a173ed1",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.gallery.1.alt": {
+    "h": "5c886fbe0dc2",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.gallery.1.caption": {
+    "h": "8e6c3c2bc29b",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.gallery.2.alt": {
+    "h": "0c8f1b8eea9d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.gallery.2.caption": {
+    "h": "5df2e0a5da9c",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.goal": {
+    "h": "f6b639069de2",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.image.alt": {
+    "h": "41ed3194d548",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.0.label": {
+    "h": "df45351331c1",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.0.value": {
+    "h": "962786a14513",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.1.label": {
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.1.value": {
+    "h": "07a9e6dcf592",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.2.label": {
+    "h": "bad624862e51",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.2.value": {
+    "h": "407f957243de",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.3.label": {
+    "h": "c5d92f55ea43",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.3.value": {
+    "h": "32499331d46a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.4.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.4.value": {
+    "h": "b77539d3f509",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.teaser": {
+    "h": "1333f3d8e164",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.title": {
+    "h": "99ba488c4db2",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.0.alt": {
+    "h": "fd1b6290a420",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.0.caption": {
+    "h": "ac86219fc105",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.1.text": {
+    "h": "cd0b90d7e582",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.2.text": {
+    "h": "80b552f81122",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.4.text": {
+    "h": "07b542448579",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.text": {
+    "h": "fdac90306e30",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.6.items.0.label": {
+    "h": "a92b9bcb1665",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.6.items.0.text": {
+    "h": "7ff92a569412",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.6.items.1.label": {
+    "h": "33344172b4c1",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.6.items.1.text": {
+    "h": "b56652b87170",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|heading": {
+    "h": "68c18765ba5f",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|intro": {
+    "h": "3a3c945dbc73",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.1.text": {
+    "h": "9053217f550c",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.2.items.0.label": {
+    "h": "a46339f14069",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.2.items.0.text": {
+    "h": "7f0ede08239d",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.2.items.1.label": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.2.items.1.text": {
+    "h": "0484d6dd8301",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.2.items.2.label": {
+    "h": "4d4ea22d6de2",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.2.items.2.text": {
+    "h": "ed268076155c",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|heading": {
+    "h": "a92b9bcb1665",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.0.text": {
+    "h": "13252b71d3f1",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.10.label": {
+    "h": "bba39ffd0bc4",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.2.text": {
+    "h": "acc3315c1cf7",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.3.text": {
+    "h": "8f22dd89b66b",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.4.text": {
+    "h": "a52d76ea5675",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.5.items.0.text": {
+    "h": "7c2a0b9b5a2c",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.5.items.0.title": {
+    "h": "d20ffcb35c10",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.5.items.1.text": {
+    "h": "1164b1048d29",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.5.items.1.title": {
+    "h": "9eb844c2cfda",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.5.items.2.text": {
+    "h": "0fd01251ce60",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.5.items.2.title": {
+    "h": "59663783fe9f",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.6.alt": {
+    "h": "e273034efdc4",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.8.text": {
+    "h": "1d146c29ba83",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.0.a": {
+    "h": "474e27a3af35",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.0.q": {
+    "h": "a7315d399d40",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.1.a": {
+    "h": "20ea6150e1a0",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.1.q": {
+    "h": "bf9e6d84cd04",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.2.a": {
+    "h": "623d55d3f016",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.2.q": {
+    "h": "39693ebecd3d",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.3.a": {
+    "h": "34e59cfbbaf9",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.3.q": {
+    "h": "eada8baeb4e9",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.4.a": {
+    "h": "6f1c315fdbf6",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.4.q": {
+    "h": "6e082d8fac77",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.5.a": {
+    "h": "0d2c104e2156",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.5.q": {
+    "h": "172bf18cbbf1",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.6.a": {
+    "h": "427b7cefbac6",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.6.q": {
+    "h": "e27c4c0c5e95",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.7.a": {
+    "h": "aa20397c618f",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.7.q": {
+    "h": "6b92786ec580",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.8.a": {
+    "h": "526d4a903583",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|blocks.9.items.8.q": {
+    "h": "d3decb30d992",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|heading": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "content/de/seiten/mitmachen.json|intro": {
+    "h": "1b6ec54fa0a0",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|contact.button": {
+    "h": "79160c063664",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|contact.heading": {
+    "h": "a92b9bcb1665",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|heading": {
+    "h": "aa20a3e79f34",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|intro": {
+    "h": "3f3b60595221",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|offer.heading": {
+    "h": "510753ed6cfa",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|offer.text": {
+    "h": "856db8591899",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|path.heading": {
+    "h": "61b574e0da74",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|path.labels.areas": {
+    "h": "aa5ab5a96452",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|path.labels.competitions": {
+    "h": "e7cf9c1724b8",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|path.labels.steps": {
+    "h": "792958e4549e",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|path.more.label": {
+    "h": "327c8a4f9c1a",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|path.text": {
+    "h": "597dfb7c98cf",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.heading": {
+    "h": "2a2906e73350",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.text": {
+    "h": "0b19c60feed7",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|projects.heading": {
+    "h": "1404a4c14398",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|projects.text": {
+    "h": "c799d3cad411",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|supporters.heading": {
+    "h": "2acdb2a9dfd8",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|supporters.text": {
+    "h": "c92a95a254a4",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|wall.free": {
+    "h": "89f1ee91e9ec",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|wall.heading": {
+    "h": "fc1e479edf7a",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|why.heading": {
+    "h": "7123b34044ef",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|why.text": {
+    "h": "fc51f38cd830",
+    "m": false
+  },
+  "content/de/startseite.json|about.heading": {
+    "h": "3c8c7b740f1f",
+    "m": false
+  },
+  "content/de/startseite.json|about.short": {
+    "h": "3b3cafefe64f",
+    "m": false
+  },
+  "content/de/startseite.json|about.text": {
+    "h": "9351ea089b4a",
+    "m": false
+  },
+  "content/de/startseite.json|hero.image.alt": {
+    "h": "96ffc31e374e",
+    "m": false
+  },
+  "content/de/startseite.json|hero.primary.label": {
+    "h": "85ada4b0ad66",
+    "m": false
+  },
+  "content/de/startseite.json|hero.secondary.label": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "content/de/startseite.json|hero.text": {
+    "h": "c27f0387acc7",
+    "m": false
+  },
+  "content/de/startseite.json|join.button.label": {
+    "h": "a52d76ea5675",
+    "m": false
+  },
+  "content/de/startseite.json|join.contactPerson": {
+    "h": "2d0c3e8ef2ab",
+    "m": false
+  },
+  "content/de/startseite.json|join.course": {
+    "h": "81fd48e1e413",
+    "m": false
+  },
+  "content/de/startseite.json|join.heading": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "content/de/startseite.json|join.text": {
+    "h": "eca41602e5c2",
+    "m": false
+  },
+  "content/de/startseite.json|news.all.label": {
+    "h": "f5599bca11f4",
+    "m": false
+  },
+  "content/de/startseite.json|news.eventsHeading": {
+    "h": "e4f16516581b",
+    "m": false
+  },
+  "content/de/startseite.json|news.heading": {
+    "h": "bc7772144d47",
+    "m": false
+  },
+  "content/de/startseite.json|path.heading": {
+    "h": "3fec7feebc48",
+    "m": false
+  },
+  "content/de/startseite.json|path.intro": {
+    "h": "3a6ac01958ba",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.0.details.doing": {
+    "h": "1994f3e7efc5",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.0.details.learn": {
+    "h": "a872a6a81055",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.0.details.who": {
+    "h": "ebea307d858a",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.0.label": {
+    "h": "c805b08c6e83",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.0.text": {
+    "h": "9a4be9af7f30",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.0.title": {
+    "h": "b2fa176843d9",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.1.details.doing": {
+    "h": "6bd38bac30ef",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.1.details.learn": {
+    "h": "d111f1d419e4",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.1.details.who": {
+    "h": "dd623e597835",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.1.label": {
+    "h": "104553c9c454",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.1.text": {
+    "h": "d93716e174a0",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.1.title": {
+    "h": "005298ef37f3",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.2.details.doing": {
+    "h": "7fd9620d002f",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.2.details.learn": {
+    "h": "c5ee713f55fc",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.2.details.who": {
+    "h": "400671900217",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.2.label": {
+    "h": "86ab8ab82995",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.2.text": {
+    "h": "a01ab565083e",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.2.title": {
+    "h": "8c28a44bb871",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.branches.0": {
+    "h": "61696d043b59",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.branches.1": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.branches.2": {
+    "h": "d7fca3a1a2e9",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.details.doing": {
+    "h": "001485ae82ca",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.details.learn": {
+    "h": "47b5165b2105",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.details.who": {
+    "h": "a51f8f1e1b5d",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.label": {
+    "h": "6ad6e1f6eb00",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.text": {
+    "h": "fe11e1d2c758",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.3.title": {
+    "h": "28370c819fca",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.branches.0": {
+    "h": "eacb29186986",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.branches.1": {
+    "h": "ab3e300407f6",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.branches.2": {
+    "h": "b6b1ba170336",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.details.doing": {
+    "h": "3685f3ff1fb4",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.details.learn": {
+    "h": "32accad39a28",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.details.who": {
+    "h": "5fd3887674b5",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.label": {
+    "h": "3316859d058a",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.text": {
+    "h": "f50b8b47f7c9",
+    "m": false
+  },
+  "content/de/startseite.json|path.steps.4.title": {
+    "h": "cb2a3b396af0",
+    "m": false
+  },
+  "content/de/startseite.json|projects.all.label": {
+    "h": "e87dd8d17a76",
+    "m": false
+  },
+  "content/de/startseite.json|projects.heading": {
+    "h": "3930f79f07e5",
+    "m": false
+  },
+  "content/de/startseite.json|projects.more": {
+    "h": "71c0ef29e38d",
+    "m": false
+  },
+  "content/de/startseite.json|sponsors.button.label": {
+    "h": "bba39ffd0bc4",
+    "m": false
+  },
+  "content/de/startseite.json|sponsors.heading": {
+    "h": "aa20a3e79f34",
+    "m": false
+  },
+  "content/de/startseite.json|sponsors.text": {
+    "h": "6fd92df2ecf8",
+    "m": false
+  },
+  "content/de/startseite.json|try.button.label": {
+    "h": "ce092a84db95",
+    "m": false
+  },
+  "content/de/startseite.json|try.heading": {
+    "h": "ce092a84db95",
+    "m": false
+  },
+  "content/de/startseite.json|try.text": {
+    "h": "af15e6c65178",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.heading": {
+    "h": "fab5182c5be3",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.0.project": {
+    "h": "a20f5fdb9b64",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.0.task": {
+    "h": "2e67fe33a459",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.1.project": {
+    "h": "a20f5fdb9b64",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.1.task": {
+    "h": "5e352089dd1a",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.2.project": {
+    "h": "a20f5fdb9b64",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.2.task": {
+    "h": "c496fafaa4ff",
+    "m": false
+  },
+  "content/de/team.json|areas.#cad.title": {
+    "h": "d7fca3a1a2e9",
+    "m": false
+  },
+  "content/de/team.json|areas.#ehemalige.title": {
+    "h": "8befefbf77f4",
+    "m": false
+  },
+  "content/de/team.json|areas.#hardware.title": {
+    "h": "61696d043b59",
+    "m": false
+  },
+  "content/de/team.json|areas.#lego.title": {
+    "h": "b2fa176843d9",
+    "m": false
+  },
+  "content/de/team.json|areas.#leitung.title": {
+    "h": "eacb29186986",
+    "m": false
+  },
+  "content/de/team.json|areas.#software.title": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/team.json|empty": {
+    "h": "65f372c9accd",
+    "m": false
+  },
+  "content/de/team.json|heading": {
+    "h": "218887269ad5",
+    "m": false
+  },
+  "content/de/team.json|intro": {
+    "h": "b1366876af5f",
+    "m": false
+  },
+  "content/de/team.json|join.label": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "content/de/team.json|join.text": {
+    "h": "5e4a0ff9202b",
+    "m": false
+  },
+  "content/de/team.json|otherHeading": {
+    "h": "196a0a71d50a",
+    "m": false
+  },
+  "content/de/team/boris.json|image.alt": {
+    "h": "ed533391e518",
+    "m": false
+  },
+  "content/de/team/boris.json|role": {
+    "h": "6f7e584d5ae0",
+    "m": false
+  },
+  "content/de/team/clemens.json|role": {
+    "h": "e0c534a05742",
+    "m": false
+  },
+  "content/de/team/merlin.json|bio": {
+    "h": "d15b49db0be3",
+    "m": false
+  },
+  "content/de/team/merlin.json|built": {
+    "h": "84c8f23856a9",
+    "m": false
+  },
+  "content/de/team/merlin.json|image.alt": {
+    "h": "4be4f1357687",
+    "m": false
+  },
+  "content/de/team/merlin.json|role": {
+    "h": "40560583e263",
+    "m": false
+  },
+  "content/de/team/merlin.json|sections.0.heading": {
+    "h": "db9c7f576c75",
+    "m": false
+  },
+  "content/de/team/merlin.json|sections.0.text": {
+    "h": "52d335bf569d",
+    "m": false
+  },
+  "content/de/team/merlin.json|sections.1.heading": {
+    "h": "a7961b7b806c",
+    "m": false
+  },
+  "content/de/team/merlin.json|sections.1.text": {
+    "h": "d0f118131cdb",
+    "m": false
+  },
+  "content/de/team/merlin.json|sections.2.heading": {
+    "h": "35a658de7997",
+    "m": false
+  },
+  "content/de/team/merlin.json|sections.2.text": {
+    "h": "4c1b33fb8309",
+    "m": false
+  },
+  "site-config.json|footerLinks.#datenschutz.label": {
+    "h": "606838b24795",
+    "m": false
+  },
+  "site-config.json|footerLinks.#impressum.label": {
+    "h": "5c3175413bb7",
+    "m": false
+  },
+  "site-config.json|navigation.#ausprobieren.label": {
+    "h": "ce092a84db95",
+    "m": false
+  },
+  "site-config.json|navigation.#austausch.label": {
+    "h": "68c18765ba5f",
+    "m": false
+  },
+  "site-config.json|navigation.#kontakt.label": {
+    "h": "a92b9bcb1665",
+    "m": false
+  },
+  "site-config.json|navigation.#mitmachen.label": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "site-config.json|navigation.#neuigkeiten.label": {
+    "h": "bc7772144d47",
+    "m": false
+  },
+  "site-config.json|navigation.#projekte.label": {
+    "h": "3930f79f07e5",
+    "m": false
+  },
+  "site-config.json|navigation.#sponsoren.label": {
+    "h": "aa20a3e79f34",
+    "m": false
+  },
+  "site-config.json|navigation.#team.label": {
+    "h": "218887269ad5",
+    "m": false
+  },
+  "site-config.json|stats.#jahre-werkstatt.label": {
+    "h": "e1419d84b5d7",
+    "m": false
+  },
+  "site-config.json|stats.#jahre.label": {
+    "h": "80eb5b0eef8a",
+    "m": false
+  },
+  "site-config.json|stats.#mitglieder.label": {
+    "h": "69e762b2bd61",
+    "m": false
+  },
+  "site-config.json|stats.#wettbewerbe.label": {
+    "h": "84b6690bef41",
+    "m": false
+  },
+  "src/i18n/de.json|footerRevision": {
+    "h": "c3abf6374de6",
+    "m": false
+  },
+  "src/i18n/de.json|footerSchool": {
+    "h": "495f63891527",
+    "m": false
+  },
+  "src/i18n/de.json|home.aboutMore": {
+    "h": "7b7f70f1e996",
+    "m": false
+  },
+  "src/i18n/de.json|home.competitions": {
+    "h": "e7cf9c1724b8",
+    "m": false
+  },
+  "src/i18n/de.json|home.contactPerson": {
+    "h": "dcf711554418",
+    "m": false
+  },
+  "src/i18n/de.json|home.course": {
+    "h": "a847f9d70b39",
+    "m": false
+  },
+  "src/i18n/de.json|home.emptyNews": {
+    "h": "cf7a1bbdec28",
+    "m": false
+  },
+  "src/i18n/de.json|home.eventDate": {
+    "h": "df5c3008c765",
+    "m": false
+  },
+  "src/i18n/de.json|home.hero": {
+    "h": "c27f0387acc7",
+    "m": false
+  },
+  "src/i18n/de.json|home.range": {
+    "h": "00fb7fa99328",
+    "m": false
+  },
+  "src/i18n/de.json|home.rangeOne": {
+    "h": "594d4f9343b1",
+    "m": false
+  },
+  "src/i18n/de.json|home.statsHeading": {
+    "h": "9217faf3016f",
+    "m": false
+  },
+  "src/i18n/de.json|home.stepDetails.close": {
+    "h": "44424b18700e",
+    "m": false
+  },
+  "src/i18n/de.json|home.stepDetails.competition": {
+    "h": "be2b5007b39f",
+    "m": false
+  },
+  "src/i18n/de.json|home.stepDetails.doing": {
+    "h": "2d797b6ce21c",
+    "m": false
+  },
+  "src/i18n/de.json|home.stepDetails.learn": {
+    "h": "09fdb05508cb",
+    "m": false
+  },
+  "src/i18n/de.json|home.stepDetails.toggle": {
+    "h": "dc3decbb9384",
+    "m": false
+  },
+  "src/i18n/de.json|home.stepDetails.who": {
+    "h": "f96116d5b814",
+    "m": false
+  },
+  "src/i18n/de.json|home.workbenchDate": {
+    "h": "c214370585c3",
+    "m": false
+  },
+  "src/i18n/de.json|home.workbenchDone": {
+    "h": "adb4a74b5db4",
+    "m": false
+  },
+  "src/i18n/de.json|home.workbenchOpen": {
+    "h": "603dcf243a18",
+    "m": false
+  },
+  "src/i18n/de.json|langToDe": {
+    "h": "19990d737a41",
+    "m": false
+  },
+  "src/i18n/de.json|langToEn": {
+    "h": "5bb1416f84a5",
+    "m": false
+  },
+  "src/i18n/de.json|loadError": {
+    "h": "b2fbbb3bcfae",
+    "m": false
+  },
+  "src/i18n/de.json|navLabel": {
+    "h": "1970d9e843f3",
+    "m": false
+  },
+  "src/i18n/de.json|notFound.back": {
+    "h": "9a6ecb31ccf3",
+    "m": false
+  },
+  "src/i18n/de.json|notFound.imageAlt": {
+    "h": "859df0cce44e",
+    "m": false
+  },
+  "src/i18n/de.json|notFound.imageCaption": {
+    "h": "ec1147ad14c9",
+    "m": false
+  },
+  "src/i18n/de.json|notFound.text": {
+    "h": "82e076bc4a82",
+    "m": false
+  },
+  "src/i18n/de.json|notFound.title": {
+    "h": "4db8f9fc5585",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.datasheet": {
+    "h": "b1287a244a3b",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.operationalWords.no": {
+    "h": "3e3a2bd4c146",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.operationalWords.partial": {
+    "h": "e79901a2bf42",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.operationalWords.yes": {
+    "h": "84572ef2253e",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.progress": {
+    "h": "73f3b17e08b7",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.rev": {
+    "h": "84ef7cbfc0ec",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.statusWords.active": {
+    "h": "061a95edc6b0",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.statusWords.build": {
+    "h": "e97243673249",
+    "m": false
+  },
+  "src/i18n/de.json|sheet.statusWords.retired": {
+    "h": "bef575b279eb",
+    "m": false
+  },
+  "src/i18n/de.json|skipLink": {
+    "h": "631c7f98cc78",
+    "m": false
+  },
+  "src/i18n/de.json|sponsorButton": {
+    "h": "85ada4b0ad66",
+    "m": false
+  },
+  "src/i18n/de.json|sponsorPage.contactLabel": {
+    "h": "9eeffe4b7b6e",
+    "m": false
+  },
+  "src/i18n/de.json|sponsorPage.privacyHint": {
+    "h": "6508c34ef5aa",
+    "m": false
+  },
+  "src/i18n/de.json|sponsorPage.privacyLink": {
+    "h": "874f2e9388a8",
+    "m": false
+  },
+  "src/i18n/de.json|sponsorPage.wallEmpty": {
+    "h": "df6d491bf8f0",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.hint": {
+    "h": "cdf42fd6fcd5",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.next": {
+    "h": "dd42fa4d0c57",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.prev": {
+    "h": "045733db2fe1",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.robotOf": {
+    "h": "59db48f52a7f",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.robotsLabel": {
+    "h": "689735f2d047",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.stepOf": {
+    "h": "a0865286dc39",
+    "m": false
+  },
+  "src/i18n/de.json|swipe.stepsLabel": {
+    "h": "d70a55ef1668",
+    "m": false
+  },
+  "src/i18n/de.json|team.profile.about": {
+    "h": "e42cc8929007",
+    "m": false
+  },
+  "src/i18n/de.json|team.profile.back": {
+    "h": "08ec5fe2a1f2",
+    "m": false
+  },
+  "src/i18n/de.json|team.profile.breadcrumb": {
+    "h": "218887269ad5",
+    "m": false
+  },
+  "src/i18n/de.json|team.profile.built": {
+    "h": "711d890b2dc9",
+    "m": false
+  },
+  "src/i18n/de.json|team.profile.notFound": {
+    "h": "6c456a28fbe6",
+    "m": false
+  },
+  "src/i18n/de.json|themeDark": {
+    "h": "ec4616f89869",
+    "m": false
+  },
+  "src/i18n/de.json|themeLabel": {
+    "h": "2baab81d74c4",
+    "m": false
+  },
+  "src/i18n/de.json|themeLight": {
+    "h": "ed10fe113de1",
+    "m": false
+  },
+  "src/i18n/de.json|themeSystem": {
+    "h": "bc0792d8dc81",
+    "m": false
+  }
+}

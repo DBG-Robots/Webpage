@@ -99,9 +99,9 @@ test('Treppe: fünf Stufen, Stufe 4 verzweigt, Wettbewerbe mit Ligen', async ({ 
   await page.waitForSelector('#path');
   await expect(page.locator('#path .step')).toHaveCount(5);
   await expect(page.locator('#path .step').nth(3).locator('.branch')).toHaveCount(3);
-  await expect(page.locator('#path .competition')).toHaveCount(2);
-  await expect(page.locator('#path .competition').nth(1)).toContainText('RMRC');
-  await expect(page.locator('#path .competition').first()).toContainText('Stufe 1–2');
+  await expect(page.locator('#path .competition')).toHaveCount(3);
+  await expect(page.locator('#path .competition').nth(2)).toContainText('RMRC');
+  await expect(page.locator('#path .competition').first()).toContainText('Stufe 2');
   await expect(page.locator('#path a.more')).toHaveCount(0); // Mitmachen hat Hero-Button und Abschnitt unten, kein dritter Link
 });
 
@@ -114,10 +114,10 @@ test('Treppe ohne Wettbewerbe und mit langen Titeln läuft nicht über', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 
-test('Projekte als Zeichnungsblätter, Hero führt zu Mitmachen', async ({ page }) => {
+test('Projekte mit Jahr und Status, Hero führt zu Mitmachen', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('#projects');
-  await expect(page.locator('#projects .sheet-no').first()).toHaveText(/^Blatt 1 \/ \d+$/);
+  await expect(page.locator('#projects .sheet-no')).toHaveCount(0);
   await expect(page.locator('#projects .titleblock').first()).toContainText('Jahr'); // Rev. erscheint nur, wenn eingetragen (projekte.spec.js)
   await expect(page.locator('#projects .terminal')).toHaveCount(0);
   await expect(page.locator('#hero a.btn-ghost')).toHaveAttribute('href', '/mitmachen/');
@@ -135,7 +135,7 @@ test('Treppe: Klick auf eine Stufe öffnet Details, zweiter Klick und Escape sch
   const panel = page.locator('#path-panel');
   await expect(panel).toBeVisible();
   await expect(panel).toContainText('Teil des großen Teams');
-  await expect(panel).toContainText('RoboCup (RMRC, SML)');
+  await expect(panel).toContainText('RoboCup (SML)');
   await panel.locator('dd').first().click();
   await expect(panel).toBeVisible();
   await btn.click();

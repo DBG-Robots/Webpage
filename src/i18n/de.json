@@ -17,6 +17,7 @@
     "statsHeading": "Zahlen",
     "competitions": "Wettbewerbe",
     "range": "Stufe {from}–{to}",
+    "rangeOne": "Stufe {from}",
     "stepDetails": {
       "toggle": "Details",
       "close": "Schließen",
@@ -40,8 +41,6 @@
     "robotsLabel": "Roboter, zum Wischen"
   },
   "sheet": {
-    "sheetOf": "Blatt {n} / {m}",
-    "figure": "Abb. {n}",
     "rev": "Rev.",
     "year": "Jahr",
     "status": "Status",
@@ -81,6 +80,8 @@
     "image": "/assets/img/site/404-rockbot-verdreht.webp",
     "imageAlt": "Unser Rocker-Bogie-Roboter steckt verdreht im Parkour \"K-Rails\""
   },
+  "langToEn": "Switch to English",
+  "langToDe": "Auf Deutsch wechseln",
   "themeLabel": "Farbschema",
   "themeSystem": "System",
   "themeLight": "Hell",
@@ -117,13 +118,13 @@
     "fontsHeading": "Schriften",
     "fontHead": "Archivo: Übergrößen, Maß & Gewicht",
     "fontBody": "Instrument Sans für Fließtext. Äpfel, Öl, Übung, Straße: Umlaute und ß sind in allen Schnitten vorhanden.",
-    "fontMono": "JetBrains Mono für Kennzahlen und Beschriftungen: Abb. 1, Rev. 3",
+    "fontMono": "JetBrains Mono nur für Platzhalter und das Terminal-Datenblatt",
     "blocksHeading": "Bausteine",
     "button": "Button",
     "button2": "Zweiter Button",
     "phCaption": "[Platzhalter: Foto]",
     "card1Title": "Karte als Link",
-    "card1Text": "Kippt beim Hover leicht.",
+    "card1Text": "Wird beim Hover etwas kräftiger.",
     "card2Title": "Karte",
     "card2Text": "Karten dürfen verschieden groß sein.",
     "presetLabel": "Preset"

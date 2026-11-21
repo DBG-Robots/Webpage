@@ -151,9 +151,9 @@
       "title": "RockBot",
       "teaser": "Mars-ähnlicher Roboter mit Rocker-Bogie-Fahrwerk, gebaut von Ende 2025 bis Anfang 2026. Nachfolger des SchrottBots und Vorgänger des LümmelBots. Nicht mehr einsatzfähig.",
       "image": {
-        "src": null,
-        "alt": "",
-        "caption": "[Foto: Roboter]"
+        "src": "/assets/img/projekte/rockbot/titel.webp",
+        "alt": "Der RockBot von schräg vorn: schwarzer Alu-Rahmen mit offener Elektronik, weiße gedruckte Schwinge und sechs Räder mit orangen Felgen",
+        "caption": ""
       },
       "sheet": {
         "rev": "",

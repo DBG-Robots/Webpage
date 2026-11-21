@@ -1,0 +1,246 @@
+{
+  "posts": [
+    {
+      "title": "Nine days of bootcamp at the Consumenta",
+      "teaser": "From 31 October to 8 November we built at the Messe Nürnberg: first the LümmelBot for the RMRC, then the SML robot.",
+      "image": {
+        "alt": "Two team members work on the LümmelBot's running gear at the same time, with a 3D printer and tools next to them"
+      },
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "Event",
+              "value": "Bootcamp at the Consumenta"
+            },
+            {
+              "label": "Place",
+              "value": "Messe Nürnberg"
+            },
+            {
+              "label": "Period",
+              "value": "31 Oct–8 Nov 2026, 9 days"
+            },
+            {
+              "label": "Leagues",
+              "value": "RoboCup RMRC and SML"
+            },
+            {
+              "label": "Robots",
+              "value": "LümmelBot, SML robot"
+            }
+          ]
+        },
+        {
+          "text": "We spent nine days at the Consumenta working on our robots. At the bootcamp we sat together with other school teams, joined by professors and doctoral students from TH Nürnberg Georg Simon Ohm and the university team autonohm."
+        },
+        {
+          "text": "The LümmelBot drives"
+        },
+        {
+          "text": "We brought along our designs and pre-printed chassis parts. From them the LümmelBot was built at the fair, our robot for the RMRC. It drives, but it isn't competition-ready yet: the top part of the Raspberry Pi HAT is too wide for the frame and is held in place with cable ties for now, as are the emergency stop, charging socket and switches. A [board that rotates the top part by 90°](https://github.com/DBG-Robots/PI5-HAT-relocator) has been fully designed but isn't installed yet. The base plate made of bent sheet aluminium is also still missing.\n\nBecause preparation was tight, we were still building when the other teams were already driving their competition runs. In the end we managed three runs on the last day of the competition, while the other teams drove double-digit numbers per day."
+        },
+        {
+          "alt": "3D rendering of the electronics stack: a Raspberry Pi 5 at the bottom, the adapter board on top of it, a smooth green intermediate board, the motor controllers above that and the power management at the very top",
+          "caption": "3D render: the smooth board in the middle rotates everything above it by 90°"
+        },
+        {
+          "items": [
+            {
+              "alt": "A team member tightens screws on the LümmelBot, a chassis with six orange wheels and exposed electronics",
+              "caption": "Assembly on the LümmelBot"
+            },
+            {
+              "alt": "A team member holds up a board with many colourful jumper wires and checks the connections",
+              "caption": "Checking the wiring"
+            }
+          ]
+        },
+        {
+          "text": "Next: the SML robot"
+        },
+        {
+          "text": "In the days after that we got the SML robot ready to drive. It runs on mecanum wheels, which slip quite a lot when driving sideways. Its base plate is 3D-printed for now. The final one will be cut and bent from sheet aluminium, like on the LümmelBot.\n\nFor the first time we also tested SLAM, that is, building a map and locating yourself in it at the same time. That only partly worked. The odometry is inaccurate because there is no data sheet for the cheap motors and we still have to measure the encoder gear ratio. Because of a firmware problem, the IMU delivers only about 1.7 values per second, and we only had our old LiDAR. The new LiDARs have arrived in the meantime."
+        },
+        {
+          "items": [
+            {
+              "alt": "A team member sits at a laptop programming, with crates and a 3D printer in the background",
+              "caption": "Software at the trade-fair table"
+            },
+            {
+              "alt": "Electronics on the table: boards, cables, a power supply and a battery pack, with a team member standing behind",
+              "caption": "Electronics in the test setup"
+            }
+          ]
+        },
+        {
+          "text": "What comes next"
+        },
+        {
+          "items": [
+            {
+              "title": "Finish the LümmelBot",
+              "text": "Order and install the board for the Pi HAT, make the aluminium base plate, mount the emergency stop and switches permanently."
+            },
+            {
+              "title": "Improve the SML robot",
+              "text": "Make the aluminium base plate, install new LiDARs, repair the IMU firmware, measure the encoder gear ratio."
+            },
+            {
+              "title": "Test SLAM again",
+              "text": "With the new sensors and more accurate odometry."
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "label": "To the LümmelBot"
+            },
+            {
+              "label": "To the SML robot"
+            },
+            {
+              "label": "Board on GitHub",
+              "text": "Rotates the top of the Pi HAT by 90° so it fits in the LümmelBot"
+            }
+          ]
+        }
+      ],
+      "id": "consumenta-2026"
+    },
+    {
+      "title": "Consumenta 2024: our first RMRC workshop",
+      "teaser": "At the Ohm Robotik Arena workshop at the Consumenta 2024 we started building our first robot for the RMRC.",
+      "image": {
+        "alt": "LEGO Technic vehicle with eight wheels and yellow rims on a table, with a LEGO remote control next to it"
+      },
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "Event",
+              "value": "Workshop of the Ohm Robotik Arena at the Consumenta"
+            },
+            {
+              "label": "Place",
+              "value": "Messe Nürnberg"
+            },
+            {
+              "label": "Year"
+            },
+            {
+              "label": "League",
+              "value": "RoboCup RMRC"
+            },
+            {
+              "label": "Robot",
+              "value": "SchrottBot"
+            }
+          ]
+        },
+        {
+          "text": "In 2024 we decided to take part in the Ohm Robotik Arena workshop at the Consumenta. Together with EduArt and TH Nürnberg Georg Simon Ohm, we started building our first robot for the RMRC there."
+        },
+        {
+          "text": "LEGO first"
+        },
+        {
+          "text": "It started with a LEGO Technic vehicle: eight wheels, LEGO motors and a remote control."
+        },
+        {
+          "text": "Then the SchrottBot"
+        },
+        {
+          "text": "Then we took the LEGO vehicle apart again and started on the SchrottBot: four wheels on a wooden board with an acrylic roof above. It was controlled by a Raspberry Pi 5 with the EduArt Kinematics Kit."
+        },
+        {
+          "alt": "SchrottBot on a table: four wheels with blue rims, wooden base plate, with a dark acrylic roof carrying a battery and a board above it",
+          "caption": "The SchrottBot"
+        },
+        {
+          "items": [
+            {
+              "label": "To the SchrottBot"
+            }
+          ]
+        }
+      ],
+      "id": "consumenta-2024"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "Event",
+              "value": "RoboCup German Open (12 to 16 March 2025)"
+            },
+            {
+              "label": "Place",
+              "value": "Messe Nürnberg"
+            },
+            {
+              "label": "Year"
+            },
+            {
+              "label": "League",
+              "value": "RoboCup RMRC"
+            },
+            {
+              "label": "Robot"
+            },
+            {
+              "label": "Result"
+            }
+          ]
+        },
+        null
+      ],
+      "id": "robocup-german-open-2025"
+    },
+    {
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "Event",
+              "value": "RoboCup German Open (10 to 14 March 2026)"
+            },
+            {
+              "label": "Place",
+              "value": "Koelnmesse, Cologne"
+            },
+            {
+              "label": "Year"
+            },
+            {
+              "label": "League",
+              "value": "RoboCup RMRC"
+            },
+            {
+              "label": "Robot"
+            },
+            {
+              "label": "Result"
+            }
+          ]
+        },
+        null
+      ],
+      "id": "robocup-german-open-2026"
+    }
+  ],
+  "events": [
+    {
+      "title": "RoboCupJunior qualifier tournament Rescue Line and Rescue Maze",
+      "time": "18 and 19 February, 9 am to 6 pm each day"
+    },
+    {
+      "title": "RoboCup World Championship 2027",
+      "time": "15 to 21 June",
+      "place": "Messe Nürnberg"
+    }
+  ]
+}

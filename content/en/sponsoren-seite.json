@@ -1,0 +1,44 @@
+{
+  "heading": "Sponsors",
+  "intro": "We are students at the Dietrich-Bonhoeffer-Gymnasium and build our robots ourselves: designed in CAD, printed, soldered and programmed. In 2027 we will compete with them at the RoboCup World Championship in Nuremberg.",
+  "projects": {
+    "heading": "What we're building right now",
+    "text": "These are the robots we have built or are building at the moment. The bars show how far along mechanics, electronics and software are."
+  },
+  "path": {
+    "heading": "The team at a glance",
+    "text": "From the LEGO start in grade 6 to the upper school: this is how our team is structured.",
+    "labels": {
+      "steps": "Steps",
+      "areas": "Focus areas",
+      "competitions": "Competitions"
+    },
+    "more": {
+      "label": "All steps in detail"
+    }
+  },
+  "why": {
+    "heading": "Why sponsor us",
+    "text": "Real robots cost money: LiDAR sensors, motors, circuit boards, filament for the 3D printer and the trips to competitions. So far it is mainly the support association that helps us, and we also advance some costs ourselves. Your support goes straight into parts and competitions, and students learn technology they will need later at university and at work."
+  },
+  "offer": {
+    "heading": "What we offer",
+    "text": "We name you on this page with your logo and in our posts about the competitions you have supported us at. Whether it's money, parts or manufacturing, for example circuit boards or 3D printing: we will work out together what suits you."
+  },
+  "process": {
+    "heading": "How it works",
+    "text": "Write to us, we'll agree everything personally."
+  },
+  "wall": {
+    "heading": "Our sponsors",
+    "free": "Space for your logo"
+  },
+  "supporters": {
+    "heading": "Supporters and partners",
+    "text": "They have helped us with money, parts and know-how. Without them our robots wouldn't exist in this form."
+  },
+  "contact": {
+    "heading": "Contact",
+    "button": "Write an email"
+  }
+}

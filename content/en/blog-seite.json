@@ -1,0 +1,13 @@
+{
+  "heading": "News",
+  "empty": "No posts yet. As soon as we have something to report, it will be here.",
+  "eventsHeading": "Dates",
+  "eventsEmpty": "No dates coming up at the moment.",
+  "nextLabel": "Next date",
+  "detail": {
+    "breadcrumb": "News",
+    "notFound": "This post doesn't exist (any more).",
+    "backToList": "All posts",
+    "byLabel": "By"
+  }
+}

@@ -63,7 +63,7 @@
         "branches": [],
         "details": {
           "who": "Ab Klasse 7 oder 8, für alle, die schon mit LEGO gearbeitet haben. Die Gruppe läuft das ganze Schuljahr.",
-          "doing": "Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst bei Wettbewerben wie der FIRST LEGO League an. Herr Roth begleitet dich.",
+          "doing": "Du baust und programmierst anspruchsvollere LEGO-Roboter und trittst beim RoboCup in Line und Maze an. Früher sind wir hier jedes Jahr bei der FIRST LEGO League angetreten. Herr Roth begleitet dich.",
           "learn": "Aufgaben im Team lösen und die Anforderungen eines Wettbewerbs erfüllen."
         }
       },
@@ -111,18 +111,28 @@
     ],
     "competitions": [
       {
-        "name": "FLL",
-        "from": 1,
+        "name": "RoboCup",
+        "from": 2,
         "to": 2,
-        "leagues": []
+        "leagues": [
+          "Line",
+          "Maze"
+        ]
       },
       {
         "name": "RoboCup",
         "from": 3,
+        "to": 3,
+        "leagues": [
+          "SML"
+        ]
+      },
+      {
+        "name": "RoboCup",
+        "from": 4,
         "to": 5,
         "leagues": [
-          "RMRC",
-          "SML"
+          "RMRC"
         ]
       }
     ],

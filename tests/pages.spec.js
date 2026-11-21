@@ -133,13 +133,13 @@ test('Blog: lange Wörter in Titel, Teaser, Termin und Baustein laufen nicht üb
   expect(await noOverflow(page)).toBe(true);
 });
 
-test('Mitmachen: Band, Treppe, Schritte, Fakten als Typenschild, Elternfragen aufklappbar', async ({ page }) => {
+test('Mitmachen: Band, Treppe, Schritte, Fakten als Feld, Elternfragen aufklappbar', async ({ page }) => {
   await page.goto('/mitmachen/');
   await page.waitForSelector('.blocks');
   await expect(page.locator('.blocks .plan-stage')).toHaveCount(5);
   await expect(page.locator('.blocks .step')).toHaveCount(0);
   await expect(page.locator('.page-grid h1')).toHaveText('Mitmachen');
-  await expect(page.locator('.blocks .plan-stage').nth(2)).toContainText('RoboCup (RMRC, SML)');
+  await expect(page.locator('.blocks .plan-stage').nth(2)).toContainText('RoboCup (SML)');
   await expect(page.locator('.blocks .process-steps li')).toHaveCount(3);
   await expect(page.locator('.blocks .facts.plate')).toBeVisible();
   const first = page.locator('.faq details').first();
@@ -150,7 +150,7 @@ test('Mitmachen: Band, Treppe, Schritte, Fakten als Typenschild, Elternfragen au
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 
-test('Kontakt: Typenschild und Wegweiser mit drei Zielen', async ({ page }) => {
+test('Kontakt: Kontaktfeld und Wegweiser mit drei Zielen', async ({ page }) => {
   await page.goto('/kontakt/');
   await page.waitForSelector('.blocks');
   await expect(page.locator('.contact-plate')).toBeVisible();
@@ -222,7 +222,7 @@ test('Blog: ohne Einverständnis erscheint keine Autorenzeile', async ({ page })
   await expect(page.locator('.byline')).toHaveCount(0);
 });
 
-test('Blog: Termin-Leiter gruppiert nach Monat, nächster Termin hervorgehoben, Navigation zeigt Neuigkeiten', async ({ page }) => {
+test('Blog: Terminliste gruppiert nach Monat, nächster Termin hervorgehoben, Navigation zeigt Neuigkeiten', async ({ page }) => {
   const iso = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
   await route(page, '**/content/de/blog.json', { posts: [], events: [
     { date: iso(400), title: 'Spät' }, { date: iso(-2), title: 'Vorbei' }, { date: iso(3), title: 'Bald', time: '14 Uhr', place: 'Raum 1' }, { date: iso(4), title: 'Danach' }] });

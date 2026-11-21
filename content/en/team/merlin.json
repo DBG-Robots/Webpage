@@ -1,0 +1,22 @@
+{
+  "role": "Project lead, electronics, software",
+  "image": {
+    "alt": "Merlin with round glasses, looking down"
+  },
+  "sections": [
+    {
+      "heading": "LümmelBot, SML robot and our own circuit boards",
+      "text": "The LümmelBot is our robot for the RMRC. Boris and Clemens named it after my gamertag: “LmmL” stands for Lümmel (German for rascal). Chassis, electronics and software come from me, and Boris helps me with assembly. Its special feature: the wheel suspension sits beside the frame instead of beneath it. That lowers the centre of gravity but costs width inside the frame. It was built at the bootcamp at the Consumenta 2026, together with other school teams and the Ohm bootcamp. It drives; for the competition a few parts are still missing, for example the aluminium base plate.\n\nI also designed the chassis of the SML robot and write its software too. It runs on mecanum wheels, and first SLAM tests have already been done. On top of that I design my own circuit boards, for the big robots and for smaller projects, for example a mini robot with ESP32 and micro-ROS."
+    },
+    {
+      "heading": "W-Seminar: navigation of a Mars rover",
+      "text": "My seminar paper in physics asks how a Mars rover estimates its position and how sure it is about it. Radio signals take roughly 7 to 20 minutes per direction between Earth and Mars, depending on the constellation. So remote control in real time is impossible, and the rover has to drive the fine course itself.\n\nMy research question: does a rover that adapts its driving behaviour to its own uncertainty reduce the error of its position estimate compared with a drive with fixed behaviour?"
+    },
+    {
+      "heading": "Setup and measurement",
+      "text": "The rover combines the data from LiDAR, accelerometer and wheel encoders in a Kalman filter. From the filter and its map I calculate uncertainty measures, so-called entropies.\n\nThe same hardware is compared with and without uncertainty-controlled driving. Where and how exactly the tests will take place has not been decided yet."
+    }
+  ],
+  "bio": "I've been in the robotics elective since 2019 and now lead the project. With the robots I mainly look after electronics and software.",
+  "built": "I design the chassis of the LümmelBot and the SML robot, design the circuit boards, write the software for them and rebuilt the LümmelBot as a simulation. Boris helps me with assembly."
+}

@@ -1,0 +1,25 @@
+{
+  "heading": "Contact",
+  "blocks": [
+    null,
+    {
+      "text": "Straight to your topic"
+    },
+    {
+      "items": [
+        {
+          "label": "Sponsoring",
+          "text": "For companies and supporters: how sponsorship works."
+        },
+        {
+          "label": "Join in",
+          "text": "For students and parents: steps, course and frequently asked questions."
+        },
+        {
+          "label": "Build documentation",
+          "text": "For other teams: the build documentation is on the individual projects."
+        }
+      ]
+    }
+  ]
+}

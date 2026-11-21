@@ -8,7 +8,7 @@ const engines = { chromium: devices['Desktop Chrome'], webkit: devices['Desktop 
 
 export default defineConfig({
   testDir: 'tests',
-  use: { baseURL: 'http://localhost:8080' },
+  use: { baseURL: 'http://localhost:8080', locale: 'de-DE' }, // Tests laufen auf Deutsch, die Seite folgt der Browsersprache
   webServer: { command: 'node scripts/serve.mjs', url: 'http://localhost:8080/', reuseExistingServer: true },
   projects: Object.entries(engines).flatMap(([engine, device]) =>
     Object.entries(viewports).map(([name, width]) => ({

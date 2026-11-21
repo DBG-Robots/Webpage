@@ -1,0 +1,29 @@
+{
+  "heading": "Try it out",
+  "intro": "Here you'll find a few games and simulations to try.",
+  "empty": "There's nothing to try here at the moment. The next demos are still under construction.",
+  "slot": "[Placeholder] slot free",
+  "filterLabel": "Filter",
+  "filterAll": "All",
+  "types": {
+    "game": "Game",
+    "simulation": "Simulation"
+  },
+  "difficulty": {
+    "label": "Difficulty",
+    "easy": "easy",
+    "medium": "medium",
+    "hard": "hard"
+  },
+  "more": "Try it out",
+  "detail": {
+    "breadcrumb": "Try it out",
+    "notFound": "This demo doesn't exist (any more).",
+    "backToList": "All demos",
+    "controls": "Controls",
+    "iframeTitle": "Demo",
+    "fullscreen": "Fullscreen",
+    "closeFullscreen": "Close fullscreen",
+    "directLink": "Open demo on its own"
+  }
+}

@@ -1,24 +1,17 @@
-/* Wiederverwendbare Bausteine. Einziges Werkstatt-Motiv: das Zeichnungsblatt für Roboter und Menschen. */
+/* Wiederverwendbare Bausteine. Grundsatz: keine Rahmen und Kästen. Farbe steht als volle Fläche, Inhalte stehen direkt auf der Seite. */
 
 /* Bewegung: ein Schalter für alles (Admin: „Animationen“) plus Systemeinstellung */
 :root[data-animations="off"] *, :root[data-animations="off"] *::before, :root[data-animations="off"] *::after { transition: none !important; animation: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
-/* Auch das Kippen beim Hover entfällt, nicht nur die Animation */
-@media (prefers-reduced-motion: reduce) { .btn:hover, a.card:hover, a.sheet:hover { transform: none !important; } }
-:root[data-animations="off"] .btn:hover, :root[data-animations="off"] a.card:hover, :root[data-animations="off"] a.sheet:hover { transform: none !important; }
-
-/* Buttons: runde Form, kleines „Einrasten“ beim Hover */
+/* Buttons: volle Farbfläche, beim Hover etwas dunkler */
 .btn {
-  display: inline-block; padding: var(--space-2) var(--space-4); border-radius: 8px; border: 2px solid var(--primary);
+  display: inline-block; padding: var(--space-2) var(--space-4); border-radius: 6px; border: 2px solid transparent;
   background: var(--primary); color: var(--on-primary); font: 600 1rem/1.4 var(--font-body); text-decoration: none; cursor: pointer;
-  transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1);
+  transition: background-color var(--t-fast);
 }
-/* Taste: harter Schatten wie bei den Zeichnungsblättern, beim Drücken sinkt sie ein */
-.btn:not(.btn-ghost) { border-color: var(--ink); }
-.btn:hover { transform: translateY(-2px) rotate(-1deg); }
-.btn:active { transform: translateY(1px); transition-duration: var(--t-fast); }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); box-shadow: none; }
-.btn-ghost:hover { transform: translateY(-2px) rotate(1deg); }
+.btn:hover { background: color-mix(in srgb, var(--primary) 82%, #000); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: currentColor; }
+.btn-ghost:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
 
 /* Platzhalterbild: Raster und Fadenkreuz, Beschriftung in Mono. Tauscht der Admin ein Foto ein, ersetzt es dieses Element. */
 .ph {
@@ -31,15 +24,16 @@
   background: var(--ph-cap-bg, var(--bg)); color: var(--ph-cap-ink, var(--muted)); font: .8125rem/1.4 var(--font-mono);
 }
 
-/* Karte: darf unterschiedlich groß sein, Inhalt bestimmt */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: var(--space-4); }
-a.card { display: block; color: inherit; text-decoration: none; transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1); }
-a.card:hover { transform: translateY(-3px) rotate(-.4deg); }
+/* Karte: ruhige Fläche ohne Rahmen */
+.card { background: var(--card); border-radius: 6px; padding: var(--space-4); }
+a.card { display: block; color: inherit; text-decoration: none; transition: background-color var(--t-fast); }
+a.card:hover { background: var(--primary-soft); }
 
 /* Bildunterschrift unter dem Hero-Foto */
 .dim { margin: var(--space-2) 0 0; color: var(--muted); font-size: .8125rem; }
 /* .mono ist nur noch ein Name für „kleine Beschriftung“: normale Schrift, Ziffern gleich breit. Echte Mono-Schrift nur für Platzhalter und das Terminal-Datenblatt. */
 .mono { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.mono-sample { font-family: var(--font-mono); } /* Styleguide: zeigt die echte Mono-Schrift */
 
 /* Theme-Schalter im Header: ein Schieber (Sonne links, Mond rechts) */
 .theme-switch {
@@ -57,59 +51,46 @@ a.card:hover { transform: translateY(-3px) rotate(-.4deg); }
 .theme-switch[aria-checked="true"] .sun { display: none; }
 .theme-switch[aria-checked="true"] .moon { display: block; }
 
+/* Sprach-Schalter: gleicher Schieber wie das Farbschema, Beschriftung statt Symbol */
+.lang-switch .thumb { font-family: inherit; font-size: 0.625rem; font-weight: 700; line-height: 1; }
+.lang-switch .other { position: absolute; top: 0; bottom: 0; right: 9px; display: grid; place-items: center; font-family: inherit; font-size: 0.625rem; font-weight: 600; line-height: 1; opacity: .65; }
+.lang-switch[aria-checked="true"] .other { right: auto; left: 9px; }
+
 /* Fokusring auf Primärflächen: --focus hätte dort zu wenig Kontrast */
 .btn:focus-visible { outline-color: var(--ink); }
+site-header .btn:focus-visible { outline-color: var(--primary); }
 
 /* Nur für Screenreader sichtbar */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Zeichnungsblatt (Roboter, Team): kräftiger Rahmen, Blatt-Nummer auf der Linie, Schriftfeld unten.
-   Nur zum Zeigen von Robotern und Menschen benutzen (CLAUDE.md 4.9). */
-.sheet {
-  --sheet-pad: var(--space-3);
-  position: relative; display: flex; flex-direction: column; gap: var(--space-2); container-type: inline-size;
-  margin-top: var(--space-2); padding: var(--space-4) var(--sheet-pad) 0; background: var(--card); color: inherit; text-decoration: none;
-  border: 2px solid var(--ink);
-}
-a.sheet { transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1), box-shadow var(--t-mid) ease; }
-/* „Einrasten“: das Blatt hebt sich und wirft einen harten Schatten in der Primärfarbe */
-a.sheet:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--primary); }
-.sheet-no { position: absolute; top: -.8em; left: calc(var(--sheet-pad) - 6px); padding: 0 6px; background: var(--card); font-size: .8125rem; line-height: 1.6; color: var(--muted); }
-.sheet-fig { display: grid; gap: var(--space-1); }
-.sheet-fig .ph, .sheet-fig .media { margin: 0; outline: 1px solid var(--line); }
-.fig-no { font-size: .8125rem; color: var(--muted); }
+/* Roboter und Menschen: Foto, darunter Name mit Angaben, dann Kurztext. Ohne Rahmen. */
+.sheet { position: relative; display: flex; flex-direction: column; gap: var(--space-2); color: inherit; text-decoration: none; }
+.sheet-fig .ph, .sheet-fig .media { margin: 0; }
 .sheet-teaser { margin: 0; color: var(--muted); }
 .sheet .more { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-a.sheet:hover .more { text-decoration-thickness: 2px; }
+a.sheet:hover .tb-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-/* Schriftfeld: Name groß, darunter Zellen wie auf einer Zeichnung. Breite Blätter: alles in einer Zeile. */
-.titleblock { display: grid; margin: auto calc(var(--sheet-pad) * -1) 0; border-top: 2px solid var(--ink); }
-.tb-name { margin: 0; padding: var(--space-2) var(--sheet-pad); font-size: 1.375rem; overflow-wrap: anywhere; }
-.tb-meta { display: flex; margin: 0; border-top: 1px solid var(--ink); }
-.tb-meta div { flex: 1 1 0; min-width: 0; padding: var(--space-1) var(--space-2); }
-.tb-meta div + div { border-left: 1px solid var(--ink); }
-.tb-meta dt { font-size: .6875rem; color: var(--muted); }
-.tb-meta dd { margin: 0; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
-/* Status als Stempel in der Zweitfarbe */
-.tb-meta .stamp { display: inline-block; padding: 0 6px; text-transform: uppercase; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); transform: rotate(-1.5deg); }
-@container (min-width: 36rem) {
-  .titleblock { grid-template-columns: minmax(0, 1fr) auto; }
-  .tb-meta { border-top: 0; border-left: 1px solid var(--ink); }
-  .tb-meta div { flex: 0 0 auto; min-width: 6.5rem; }
-}
+/* Name groß, darunter Rev., Jahr und Status in einer Zeile */
+.titleblock { display: grid; gap: 2px; }
+.tb-name { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+.tb-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-3); margin: 0; font-size: .9375rem; }
+.tb-meta div { display: flex; gap: .4em; align-items: baseline; }
+.tb-meta dt { color: var(--muted); }
+.tb-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+/* Status mit einer kleinen Marke in der Zweitfarbe */
+.tb-meta .stamp::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .4em; background: var(--accent); }
 
-/* Logbuch: schmale Liste an einer Linie, Datum vorn */
-.logbook { list-style: none; margin: 0 0 var(--space-3); padding: 0 0 0 var(--space-4); border-left: 2px solid var(--primary); }
-.logbook li { position: relative; display: grid; gap: var(--space-1); padding: var(--space-2) 0; border: 0; }
-.logbook li::before { content: ""; position: absolute; left: calc(var(--space-4) * -1 - 7px); top: calc(var(--space-2) + .5em); width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--ink); }
-.logbook time { color: var(--muted); font-size: .875rem; }
-.logbook a { font-family: var(--font-head); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
+/* Beiträge: schlichte Liste, Datum vorn */
+.logbook { list-style: none; margin: 0 0 var(--space-3); padding: 0; border-top: 1px solid var(--line); }
+.logbook li { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.logbook time { color: var(--muted); font-size: .9375rem; }
+.logbook a { font-family: var(--font-head); font-stretch: 88%; font-weight: 700; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
 @media (min-width: 40rem) { .logbook li { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; } }
 
 /* Terminal-Datenblatt (nur Roboter-Detailseite, CLAUDE.md 4.9): bleibt in beiden Themes dunkel */
 .terminal {
   margin: 0; padding: var(--space-3); background: var(--surface-dark); color: var(--on-surface-dark);
-  border: 1px solid var(--line); font: .875rem/1.7 var(--font-mono); min-width: 0;
+  font: .875rem/1.7 var(--font-mono); min-width: 0;
 }
 .tl { display: grid; grid-template-columns: var(--k) minmax(0, 1fr); column-gap: var(--space-2); }
 .tl .k { color: var(--muted-on-surface-dark); }
@@ -131,8 +112,9 @@ main.full { max-width: none; padding: 0; }
 .section { padding-block: var(--space-6); }
 .on-dark { background: var(--surface-dark); color: var(--on-surface-dark); --ph-bg: color-mix(in srgb, var(--on-surface-dark) 10%, var(--surface-dark)); --ph-line: var(--muted-on-surface-dark); --ph-cap-bg: var(--surface-dark); --ph-cap-ink: var(--muted-on-surface-dark); }
 .on-dark :focus-visible { outline-color: var(--primary); }
-.on-dark .btn-ghost { color: var(--on-surface-dark); border-color: var(--on-surface-dark); }
-.on-dark .btn:not(.btn-ghost) { border-color: var(--primary); }
+.on-dark .btn-ghost { color: var(--on-surface-dark); }
+.on-dark .btn:not(.btn-ghost):hover { background: color-mix(in srgb, var(--primary) 80%, #fff); }
+.on-dark .contact-card .btn:not(.btn-ghost):hover { background: color-mix(in srgb, var(--surface-dark) 85%, #fff); }
 
 /* Die Treppe: Stufen nebeneinander und ansteigend, Wettbewerbe als Klammern darunter. Beide Listen teilen ein Raster (subgrid).
    Unter 56rem dieselbe Treppe mit Spalten fester Breite in einem Wischbereich (swipe.js), die nächste Stufe schaut rechts hervor. */
@@ -149,17 +131,17 @@ main.full { max-width: none; padding: 0; }
 .stairs { grid-column: 1 / -1; grid-row: 1; grid-template-columns: subgrid; grid-template-rows: repeat(var(--steps), 1rem) minmax(8rem, auto); }
 .step {
   grid-row: calc(var(--steps) - var(--i) + 1) / -1; grid-column: var(--i); min-width: 0; scroll-snap-align: start;
-  /* Die Fläche wird mit jeder Stufe kräftiger: unten Kartenfarbe, oben volle Primärfarbe (--step-max begrenzt das im Dunkeln) */
+  /* Die Fläche wird mit jeder Stufe kräftiger: unten die ruhige Fläche, oben volle Primärfarbe (--step-max begrenzt das im Dunkeln) */
   --fill: calc((var(--i) - 1) / max(var(--steps) - 1, 1) * var(--step-max, 100%));
-  padding: var(--space-3); background: color-mix(in srgb, var(--primary) var(--fill), var(--card)); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
+  padding: var(--space-3); background: color-mix(in srgb, var(--primary) var(--fill), var(--card));
 }
-.step:last-child { background: var(--primary); color: var(--on-primary); border-top-color: var(--ink); }
+.step:last-child { background: var(--primary); color: var(--on-primary); }
 .step-no { display: block; font-size: .8125rem; color: color-mix(in srgb, currentColor 80%, transparent); }
 .step:last-child .step-no { color: inherit; }
 .step h3 { margin: var(--space-1) 0; font-size: 1.1875rem; overflow-wrap: anywhere; hyphens: auto; }
 .step p { margin: 0; font-size: .9375rem; }
 .branches { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); }
-.branch { padding: var(--space-1) var(--space-2); border: 1px solid var(--ink); background: var(--card); color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
+.branch { padding: var(--space-1) var(--space-2); background: color-mix(in srgb, var(--bg) 70%, transparent); color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
 .competitions { grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; }
 .competition {
   position: relative; grid-column: var(--from) / var(--end); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3);
@@ -179,11 +161,11 @@ main.full { max-width: none; padding: 0; }
 .step.is-open .step-toggle::before { content: "− "; }
 .step:last-child .step-toggle { color: var(--on-primary); }
 .step:last-child .step-toggle:focus-visible { outline-color: var(--on-primary); }
-.step.has-details:hover { box-shadow: 4px 4px 0 var(--ink); }
-.step:last-child.has-details:hover, .step.is-open, .step.is-open:hover { box-shadow: 6px 6px 0 var(--ink); }
+/* Geöffnete Stufe: kräftige Unterkante, das Infofeld darunter zeigt auf sie */
+.step.is-open { box-shadow: inset 0 -6px 0 var(--ink); }
 
 /* Infofeld zur Stufe: Blatt unter der Treppe, am Computer mit Zeiger auf die geöffnete Stufe */
-.step-panel { position: relative; margin-top: var(--space-3); padding: var(--space-3); background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.step-panel { position: relative; margin-top: var(--space-3); padding: var(--space-4); background: var(--card); color: var(--ink); }
 .step-panel-title { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; margin: 0 0 var(--space-2); font: 700 1.125rem/1.3 var(--font-head); }
 .step-panel-title .mono { font: 400 .8125rem/1.4 var(--font-body); color: var(--muted); }
 .step-panel dl { margin: 0; display: grid; gap: var(--space-2); }
@@ -191,14 +173,14 @@ main.full { max-width: none; padding: 0; }
 .path-block + p { margin-top: var(--space-4); }
 .step-panel dt { color: var(--muted); font-size: .875rem; }
 .step-panel dd { margin: 0; overflow-wrap: anywhere; }
-.step-close { margin-top: var(--space-3); padding: var(--space-1) var(--space-3); border: 1px solid var(--ink); border-radius: 999px; background: none; color: var(--ink); font: 500 .875rem/1.4 var(--font-body); cursor: pointer; }
+.step-close { margin-top: var(--space-3); padding: var(--space-1) var(--space-3); border: 1px solid var(--ink); border-radius: 6px; background: none; color: var(--ink); font: 500 .875rem/1.4 var(--font-body); cursor: pointer; }
 
 @media (min-width: 56rem) {
   .path-block { margin-top: var(--space-5); }
   .path-grid { grid-template-columns: repeat(var(--steps), minmax(0, 1fr)); }
   .stairs { grid-template-rows: repeat(var(--steps), 2.75rem) minmax(8rem, auto); }
   .step-panel { margin-top: var(--space-5); }
-  .step-panel::before { content: ""; position: absolute; top: -13px; left: calc((var(--i) - .5) / var(--steps) * 100% - 12px); width: 22px; height: 22px; background: var(--card); border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg); }
+  .step-panel::before { content: ""; position: absolute; top: -13px; left: calc((var(--i) - .5) / var(--steps) * 100% - 12px); width: 22px; height: 22px; background: var(--card); transform: rotate(45deg); }
   .step-panel dl { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
 }
 
@@ -212,7 +194,7 @@ main.full { max-width: none; padding: 0; }
 .swipe-btns { display: flex; gap: var(--space-1); }
 .swipe-btn {
   width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0; cursor: pointer;
-  border: 2px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); font: 600 1.125rem/1 var(--font-body);
+  border: 0; border-radius: 6px; background: var(--card); color: var(--ink); font: 600 1.125rem/1 var(--font-body);
 }
 .swipe-btn:disabled { opacity: .35; cursor: default; }
 .swipe-view { position: relative; }
@@ -243,23 +225,23 @@ main.full { max-width: none; padding: 0; }
 .process-steps li { position: relative; padding-left: 3.5rem; }
 .process-no {
   position: absolute; left: 0; top: -.15em; display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-  border: 2px solid var(--ink); background: var(--primary); color: var(--on-primary); font-weight: 700;
+  background: var(--primary); color: var(--on-primary); font-weight: 700;
 }
 .process-steps strong { display: block; font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
 .process-steps p { margin: var(--space-1) 0 0; color: var(--muted); }
 
 @media (min-width: 52rem) {
   /* Ablauf waagrecht: Nummern sitzen auf einer durchgehenden Linie */
-  .process-steps { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-5); padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .process-steps { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-5); padding-top: 1.25rem; border-top: 2px solid var(--line); }
   .process-steps li { padding: var(--space-4) 0 0; }
   .process-no { top: -2.6rem; }
 }
 
-/* Typenschild: Kontaktdaten und Fakten als eingerahmtes Feld mit Akzentkante */
-.plate { padding: var(--space-4); background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-top: 6px solid var(--primary); }
+/* Feld für Kontaktdaten und Fakten: ruhige Fläche ohne Rahmen */
+.plate { padding: var(--space-4); background: var(--card); color: var(--ink); }
 
 /* Fragen und Antworten (details/summary) */
-.faq { display: grid; border-top: 2px solid var(--ink); }
+.faq { display: grid; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { display: flex; gap: var(--space-3); justify-content: space-between; align-items: baseline; padding: var(--space-3) 0; cursor: pointer; list-style: none; font: 700 1.125rem/1.35 var(--font-head); overflow-wrap: anywhere; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -268,49 +250,39 @@ main.full { max-width: none; padding: 0; }
 .faq details > div { padding: 0 0 var(--space-3); }
 .faq details > div p { margin: 0 0 var(--space-2); }
 
-/* Wegweiser: große Link-Kacheln mit hartem Schatten beim Hover (wie die Zeichnungsblätter) */
+/* Wegweiser: große Link-Felder */
 .signposts { list-style: none; margin: var(--space-4) 0; padding: 0; display: grid; gap: var(--space-3); }
-.signposts a {
-  display: grid; gap: var(--space-1); height: 100%; padding: var(--space-4); background: var(--card); color: var(--ink); text-decoration: none;
-  border: 2px solid var(--ink); transition: transform var(--t-mid) cubic-bezier(.34, 1.56, .64, 1), box-shadow var(--t-mid) ease;
-}
-.signposts a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--primary); }
-.signposts strong { font: 700 1.375rem/1.2 var(--font-head); color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
+.signposts a { display: grid; gap: var(--space-1); height: 100%; padding: var(--space-4); background: var(--card); color: var(--ink); text-decoration: none; transition: background-color var(--t-fast); }
+.signposts a:hover { background: var(--primary-soft); }
+.signposts strong { font: 700 1.375rem/1.2 var(--font-head); font-stretch: 88%; color: var(--link); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
 .signposts span { color: var(--muted); }
 @media (min-width: 52rem) { .signposts { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .signposts a:hover { transform: none; } }
-:root[data-animations="off"] .signposts a:hover { transform: none; }
 
 /* Seitenkopf der Unterseiten */
 .page-head { padding-top: var(--space-5); }
-.page-band { padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+.page-band { padding-block: var(--space-6); }
 .page-band h1 { color: var(--on-surface-dark); }
 .page-band .intro { color: var(--on-surface-dark); }
 .page-band .crumbs, .page-band .crumbs a { color: var(--muted-on-surface-dark); }
 .page-body { padding-block: var(--space-5) var(--space-6); }
 
-/* Seitenkopf „Hell mit Raster“ (Mitmachen): warm und offen, farbiges Band */
-.page-grid {
-  padding-block: var(--space-6); border-bottom: 2px solid var(--ink);
-  background-color: var(--band);
-}
+/* Seitenkopf „Farbiges Band“ (Mitmachen): volle Fläche in der Bandfarbe */
+.page-grid { padding-block: var(--space-6); background-color: var(--band); }
+.page-grid :focus-visible { outline-color: var(--ink); }
+.page-grid a { color: inherit; }
 
-/* Stufenplan: senkrechte Linie, quadratische Marken, die mit jeder Stufe größer werden; die oberste gefüllt */
+/* Stufenplan: senkrechte Linie mit einer Marke pro Stufe */
 .stage-plan { list-style: none; margin: 0; padding: 0; position: relative; }
-.stage-plan::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+.stage-plan::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; border-left: 2px solid var(--line); }
 .plan-stage { position: relative; display: grid; gap: var(--space-2); padding: 0 0 var(--space-5) var(--space-6); }
 .plan-stage:last-child { padding-bottom: 0; }
-.plan-stage::before {
-  content: ""; position: absolute; left: calc(12px - (8px + var(--i) * 2px)); top: .35rem;
-  width: calc(16px + var(--i) * 4px); height: calc(16px + var(--i) * 4px); background: var(--card); border: 2px solid var(--ink);
-}
-.plan-stage:last-child::before { background: var(--primary); }
+.plan-stage::before { content: ""; position: absolute; left: 4px; top: .4rem; width: 16px; height: 16px; background: var(--primary); }
 .stage-head .mono { display: block; font-size: .8125rem; color: var(--muted); }
 .stage-head h3 { margin: var(--space-1) 0 0; font-size: 1.5rem; overflow-wrap: anywhere; }
 .stage-body { display: grid; gap: var(--space-3); }
 .stage-body .stage-text { margin: 0; font-size: 1.0625rem; }
 .stage-body .branches { margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.stage-body dl { margin: 0; display: grid; gap: var(--space-2); padding: var(--space-3); background: var(--card); border: 1px solid var(--line); }
+.stage-body dl { margin: 0; display: grid; gap: var(--space-2); padding: var(--space-3); background: var(--card); }
 .stage-body dl div { display: grid; gap: 0 var(--space-3); }
 .stage-body dt { color: var(--muted); font-size: .875rem; }
 .stage-body dd { margin: 0; overflow-wrap: anywhere; }

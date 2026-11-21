@@ -1,0 +1,89 @@
+{
+  "skipLink": "Skip to content",
+  "sponsorButton": "Support us",
+  "navLabel": "Main navigation",
+  "footerSchool": "Part of the Dietrich-Bonhoeffer-Gymnasium",
+  "footerRevision": "Rev. {n} · as of {date}",
+  "loadError": "Data could not be loaded.",
+  "home": {
+    "hero": "Robotics elective at the Dietrich-Bonhoeffer-Gymnasium",
+    "placeholderCaption": "[Placeholder: image]",
+    "emptyNews": "Nothing new yet. New posts will appear here.",
+    "eventDate": "Date",
+    "contactPerson": "Contact person",
+    "course": "Robot course",
+    "statsHeading": "Numbers",
+    "competitions": "Competitions",
+    "range": "Step {from}–{to}",
+    "rangeOne": "Step {from}",
+    "stepDetails": {
+      "toggle": "Details",
+      "close": "Close",
+      "who": "Who it's for",
+      "doing": "What you do",
+      "learn": "What you learn",
+      "competition": "Competition"
+    },
+    "aboutMore": "Read the whole story",
+    "workbenchDate": "As of {date}",
+    "workbenchDone": "done",
+    "workbenchOpen": "in progress"
+  },
+  "swipe": {
+    "hint": "Swipe →",
+    "prev": "Previous",
+    "next": "Next",
+    "stepOf": "Step {n} of {m}",
+    "robotOf": "Robot {n} of {m}",
+    "stepsLabel": "Steps, swipeable",
+    "robotsLabel": "Robots, swipeable"
+  },
+  "sheet": {
+    "rev": "Rev.",
+    "year": "Year",
+    "statusWords": {
+      "build": "under construction",
+      "active": "in service",
+      "retired": "retired"
+    },
+    "datasheet": "Data sheet",
+    "progress": "Build progress",
+    "updated": "last updated",
+    "operational": "Operational",
+    "operationalWords": {
+      "yes": "yes",
+      "partial": "limited",
+      "no": "no"
+    },
+    "percent": "{n} percent"
+  },
+  "team": {
+    "since": "since {year}",
+    "profile": {
+      "breadcrumb": "Team",
+      "about": "About me",
+      "built": "What I built",
+      "back": "Back to the team",
+      "notFound": "This profile doesn't exist"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There's nothing here. Our robot went looking for the page and twisted itself into quite a knot. Check the address or go back to the home page before it ties itself up for good.",
+    "back": "To the home page",
+    "imageCaption": "RockerBot, twisted",
+    "imageAlt": "Our rocker-bogie robot stuck in a twisted position on the \"K-Rails\" course"
+  },
+  "themeLabel": "Colour scheme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "sponsorPage": {
+    "wallEmpty": "No logos yet. They will appear here once the sponsors have agreed.",
+    "privacyHint": "Your message goes straight to us. More in the privacy policy.",
+    "privacyLink": "Privacy policy",
+    "contactLabel": "Email"
+  },
+  "langToEn": "Switch to English",
+  "langToDe": "Auf Deutsch wechseln"
+}

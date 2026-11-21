@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-const flip = async (page) => { await page.locator('.theme-switch').click(); };
+const flip = async (page) => { await page.locator('.theme-switch:not(.lang-switch)').click(); };
 
 test('Dunkel folgt der Systemeinstellung', async ({ browser }) => {
   const ctx = await browser.newContext({ colorScheme: 'dark' });
@@ -17,7 +17,7 @@ test('Schieber: Hell/Dunkel, Wahl bleibt nach dem Neuladen', async ({ page }) =>
   const light = await bodyBg(page);
   await flip(page);
   expect(await bodyBg(page)).toBe('rgb(16, 18, 20)');
-  await expect(page.locator('.theme-switch')).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('.theme-switch:not(.lang-switch)')).toHaveAttribute('aria-checked', 'true');
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
   expect(await bodyBg(page)).toBe('rgb(16, 18, 20)');

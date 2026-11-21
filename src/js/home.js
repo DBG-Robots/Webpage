@@ -1,12 +1,13 @@
 // Startseite: baut alle Abschnitte aus Daten. Reihenfolge und Sichtbarkeit: site-config.json (homeSections).
 // Texte: content/de/startseite.json und src/i18n/de.json. Projekte, Beiträge, Termine, Sponsoren: eigene JSON-Dateien.
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
+import { locale } from './lang.js';
 import { el } from './dom.js';
 import { route, media, sheet, fill } from './ui.js';
 import { stairs } from './path.js';
 import { swipe } from './swipe.js';
 
-const dateFmt = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const dateFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const optional = (path, fallback) => loadJSON(path).catch(() => fallback);
 
 const link = (cls, item) => el('a', { class: cls, href: item.href }, [item.label]);
@@ -87,7 +88,7 @@ function projects({ c, config, projects: list, t }) {
   const items = list.filter((p) => p.visible);
   if (!items.length) return null;
   const cards = items.map((p, i) => sheet({
-    href: route(config, 'project', p.id), n: i + 1, m: items.length, image: p.image, ratio: i === 0 ? '16 / 9' : '4 / 3',
+    href: route(config, 'project', p.id), image: p.image, ratio: i === 0 ? '16 / 9' : '4 / 3',
     title: p.title, teaser: p.teaser, more: c.projects.more, data: p.sheet, t, cls: `project${i === 0 ? ' featured' : ''}`,
   }));
   // Auf dem Handy zum Wischen (Kurztext dort ausgeblendet, home.css), am Computer als Raster

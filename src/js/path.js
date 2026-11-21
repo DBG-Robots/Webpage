@@ -95,7 +95,7 @@ export function stairs(d, t, prefix = 'path') {
     grid.append(el('ul', { class: 'competitions', 'aria-label': t.home.competitions }, comps.map((x) => el('li', { class: 'competition', style: `--from: ${x.from}; --end: ${x.to + 1}` }, [
       el('strong', {}, [x.name]),
       x.leagues?.length ? el('span', { class: 'leagues' }, [x.leagues.join(', ')]) : null,
-      el('span', { class: 'range mono' }, [fill(t.home.range, { from: x.from, to: x.to })]),
+      el('span', { class: 'range mono' }, [fill(x.from === x.to ? t.home.rangeOne : t.home.range, { from: x.from, to: x.to })]),
     ].filter(Boolean)))));
   }
   // Ist ein Infofeld offen und wird zu einer anderen Stufe gewischt (oder per Pfeil gewechselt), zeigt es die neue Stufe
@@ -129,6 +129,13 @@ export function stagePlan(d, t) {
   }));
 }
 
+// Gleichnamige Wettbewerbe zusammenfassen: "RoboCup (Line, Maze, SML, RMRC)"
+function groupComps(comps) {
+  const g = new Map();
+  comps.forEach((x) => g.set(x.name, [...(g.get(x.name) || []), ...(x.leagues || [])]));
+  return [...g].map(([n, l]) => (l.length ? `${n} (${l.join(', ')})` : n)).join(', ');
+}
+
 // Team auf einen Blick (Sponsoren): Zahl der Stufen, Arbeitsbereiche, Wettbewerbe, alles aus den Treppen-Daten abgeleitet
 export function pathSummary(d, labels) {
   const comps = clamp(d.competitions, d.steps.length);
@@ -136,7 +143,7 @@ export function pathSummary(d, labels) {
   const rows = [
     [labels.steps, `${d.steps.length}: ${d.steps.map((s) => s.title).join(', ')}`],
     areas.length ? [labels.areas, areas.join(', ')] : null,
-    comps.length ? [labels.competitions, comps.map((x) => (x.leagues?.length ? `${x.name} (${x.leagues.join(', ')})` : x.name)).join(', ')] : null,
+    comps.length ? [labels.competitions, groupComps(comps)] : null,
   ].filter(Boolean);
   return el('dl', { class: 'summary plate' }, rows.map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
 }

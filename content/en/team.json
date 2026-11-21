@@ -1,0 +1,37 @@
+{
+  "heading": "Team",
+  "intro": "We are a small team, divided into different areas.",
+  "empty": "The faces behind the robots will appear here soon.",
+  "free": "[Placeholder: photo and first name, only with consent]",
+  "areas": [
+    {
+      "title": "Project lead",
+      "id": "leitung"
+    },
+    {
+      "title": "Hardware & electronics",
+      "id": "hardware"
+    },
+    {
+      "title": "Software",
+      "id": "software"
+    },
+    {
+      "title": "Design (CAD)",
+      "id": "cad"
+    },
+    {
+      "title": "LEGO robotics",
+      "id": "lego"
+    },
+    {
+      "title": "Former members",
+      "id": "ehemalige"
+    }
+  ],
+  "otherHeading": "Others",
+  "join": {
+    "text": "You could be standing here too!",
+    "label": "Join in"
+  }
+}
