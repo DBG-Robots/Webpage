@@ -49,7 +49,7 @@ function fixture() {
   return root;
 }
 const read = (root, p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
-const go = (root, extra = [], env = {}) => run('node', [SCRIPT, '--root', root, ...extra], { env: { ...process.env, ...env } });
+const go = (root, extra = [], env = {}) => run('node', [SCRIPT, '--root', root, ...extra], { env: { ...process.env, GEMINI_API_KEY: '', DEEPL_API_KEY: '', UEBERSETZEN_WARTEN_MS: '1', GEMINI_PAUSE_MS: '0', ...env } });
 
 test('--dry: zeigt Felder und Zeichen, schreibt nichts, braucht keinen Schlüssel', async () => {
   const root = fixture();
@@ -135,7 +135,7 @@ test('Verlorene Platzhalter: Feld wird nicht übernommen und gemeldet', async ()
 test('Ohne Schlüssel passiert nichts (Action bleibt grün)', async () => {
   const root = fixture();
   const { stdout } = await go(root, [], { DEEPL_API_KEY: '' });
-  expect(stdout).toContain('Kein DEEPL_API_KEY');
+  expect(stdout).toContain('Kein Schlüssel gesetzt');
   expect(existsSync(join(root, 'src/i18n/en.json'))).toBe(false);
 });
 
@@ -144,4 +144,128 @@ test('Das echte Repo: Trockenlauf läuft durch und findet nur lange Texte', asyn
   expect(stdout).toContain('Zu übersetzen:');
   expect(stdout).not.toContain('impressum');
   expect(stdout).not.toContain('datenschutz');
+});
+
+// ---------- Gemini ----------
+function geminiMock({ unknown = [], status = 0, drop = false, fence = false } = {}) {
+  const seen = { calls: [] };
+  const server = createServer((req, res) => {
+    let raw = '';
+    req.on('data', (c) => (raw += c));
+    req.on('end', () => {
+      const send = (obj, code = 200) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(obj)); };
+      const m = req.url.match(/^\/v1beta\/models\/([^:]+):generateContent$/);
+      if (!m || req.method !== 'POST') return send({}, 404);
+      if (req.headers['x-goog-api-key'] !== 'g-key') return send({}, 403);
+      seen.calls.push({ model: m[1], body: raw ? JSON.parse(raw) : {} });
+      if (unknown.includes(m[1])) return send({ error: 'unknown model' }, 404);
+      if (status) return send({ error: 'limit' }, status);
+      const input = JSON.parse(seen.calls.at(-1).body.contents[0].parts[0].text);
+      const out = input.texte.map((t) => ({ id: t.id, en: drop ? t.de.replace(/\{\w+\}/g, '') : 'EN: ' + t.de }));
+      const text = JSON.stringify(out);
+      send({ candidates: [{ content: { parts: [{ text: fence ? '```json\n' + text + '\n```' : text }] } }] });
+    });
+  });
+  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok({ server, seen, url: 'http://127.0.0.1:' + server.address().port })));
+}
+const genv = (m, extra = {}) => ({ GEMINI_API_KEY: 'g-key', GEMINI_API_URL: m.url, ...extra });
+
+test('Gemini: Übersetzung mit Kontext, Glossar und Wo-Angabe, Ergebnis wie bei DeepL', async () => {
+  const root = fixture();
+  const m = await geminiMock();
+  let stdout;
+  try { ({ stdout } = await go(root, [], genv(m))); } finally { m.server.close(); }
+  expect(stdout).toContain('Anbieter: gemini');
+  const en = read(root, 'content/en/blog.json');
+  expect(en.posts.find((p) => p.id === 'a').title).toBe('EN: Erster Beitrag');
+  expect(en.posts.find((p) => p.id === 'a').blocks[0].text).toBe('EN: Wir bauen & testen <viel>.');
+  expect(read(root, 'src/i18n/en.json')).toEqual({ stepOf: 'EN: Stufe {n} von {m}' });
+  expect(existsSync(join(root, 'content/en/seiten/impressum.json'))).toBe(false);
+  const call = m.seen.calls[0];
+  expect(call.model).toBe('gemini-3.5-flash-lite');
+  expect(call.body.generationConfig.responseMimeType).toBe('application/json');
+  const sys = call.body.systemInstruction.parts[0].text;
+  expect(sys).toContain('LümmelBot');      // bleibt
+  expect(sys).toContain('"Stufe" = "Step"'); // feste Übersetzung
+  expect(sys).toContain('{n}');
+  const input = JSON.parse(call.body.contents[0].parts[0].text);
+  expect(input.datei).toBeTruthy();
+  expect(input.texte[0].wo).toBeTruthy();
+});
+
+test('Gemini: unbekannte Modell-ID fällt auf das nächste Modell zurück, JSON in Codeblock wird gelesen', async () => {
+  const root = fixture();
+  const m = await geminiMock({ unknown: ['gemini-3.5-flash-lite'], fence: true });
+  try { await go(root, [], genv(m)); } finally { m.server.close(); }
+  const models = m.seen.calls.map((c) => c.model);
+  expect(models.slice(0, 2)).toEqual(['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']);
+  expect(models.slice(2).every((x) => x === 'gemini-2.5-flash-lite')).toBe(true); // das funktionierende Modell wird beibehalten
+  expect(read(root, 'content/en/blog.json').posts.find((p) => p.id === 'a').title).toBe('EN: Erster Beitrag');
+});
+
+test('Gemini: GEMINI_MODEL hat Vorrang', async () => {
+  const root = fixture();
+  const m = await geminiMock();
+  try { await go(root, [], genv(m, { GEMINI_MODEL: 'mein-modell' })); } finally { m.server.close(); }
+  expect(m.seen.calls[0].model).toBe('mein-modell');
+});
+
+test('Gemini: Antwort mit verlorenem Platzhalter oder fehlendem Namen wird nicht übernommen', async () => {
+  const root = fixture();
+  const m = await geminiMock({ drop: true });
+  let stdout;
+  try { ({ stdout } = await go(root, [], genv(m))); } finally { m.server.close(); }
+  expect(stdout).toContain('Fehlgeschlagen');
+  expect(stdout).toContain('Platzhalter');
+  expect(existsSync(join(root, 'src/i18n/en.json'))).toBe(false);
+});
+
+test('Gemini: Limit (429) bricht sauber ab, Lauf bleibt grün, Rest kommt später dran', async () => {
+  const root = fixture();
+  const m = await geminiMock({ status: 429 });
+  let stdout;
+  try { ({ stdout } = await go(root, [], genv(m))); } finally { m.server.close(); }
+  expect(stdout).toContain('Abgebrochen');
+  expect(stdout).toContain('Nicht übersetzt');
+  expect(existsSync(join(root, 'src/i18n/en.json'))).toBe(false);
+});
+
+test('Gemini hat Vorrang vor DeepL, --anbieter erzwingt DeepL', async () => {
+  const root = fixture();
+  const g = await geminiMock(); const d = await mock();
+  let out1, out2;
+  try {
+    ({ stdout: out1 } = await go(root, ['--dry'], { ...genv(g), DEEPL_API_KEY: 'test-key', DEEPL_API_URL: d.url }));
+    ({ stdout: out2 } = await go(root, [], { ...genv(g), DEEPL_API_KEY: 'test-key', DEEPL_API_URL: d.url, UEBERSETZER: 'deepl' }));
+  } finally { g.server.close(); d.server.close(); }
+  expect(out1).toContain('Zu übersetzen');
+  expect(out2).toContain('Anbieter: deepl');
+  expect(g.seen.calls.length).toBe(0);
+});
+
+test('--pruefen: fehlende Übersetzung gibt Ausgang 1 und die ausführliche Anleitung', async () => {
+  const root = fixture();
+  let err;
+  try { await go(root, ['--pruefen']); } catch (e) { err = e; }
+  expect(err?.code).toBe(1);
+  const out = err.stdout;
+  expect(out).toContain('ÜBERSETZUNG FEHLT');
+  expect(out).toContain('posts.#a.title');
+  for (const step of ['Run workflow', 'npm run uebersetzen', 'content/en/', 'uebersetzen:pruefen', 'uebersetzen:bestaetigt', '--no-verify', 'Upload']) expect(out).toContain(step);
+});
+
+test('--pruefen: nach dem Übersetzen Ausgang 0; geändertes Deutsch bei Handübersetzung meldet, --bestaetigt übernimmt den Stand', async () => {
+  const root = fixture();
+  const m = await mock();
+  try { await go(root, [], { DEEPL_API_KEY: 'test-key', DEEPL_API_URL: m.url }); } finally { m.server.close(); }
+  expect((await go(root, ['--pruefen'])).stdout).toContain('Alles übersetzt');
+  const de = read(root, 'content/de/blog.json');
+  de.posts[1].title = 'Zweiter Beitrag, ganz neu';     // Englisch "Second post" ist von Hand geschrieben
+  writeFileSync(join(root, 'content/de/blog.json'), JSON.stringify(de));
+  let err;
+  try { await go(root, ['--pruefen']); } catch (e) { err = e; }
+  expect(err?.code).toBe(1);
+  expect(err.stdout).toContain('Deutsch wurde geändert');
+  await go(root, ['--bestaetigt']);
+  expect((await go(root, ['--pruefen'])).stdout).toContain('Alles übersetzt');
 });

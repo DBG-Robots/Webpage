@@ -1,0 +1,9 @@
+#!/bin/sh
+# Vor jedem Push prüfen, ob zu allen deutschen Texten eine englische Fassung existiert.
+# Fehlt eine, wird der Push abgebrochen und die Anleitung gezeigt (dieselbe wie im Test tests/uebersetzung-vollstaendig.spec.js).
+# Aktiviert sich bei "npm install" (prepare-Skript). Von Hand: git config core.hooksPath .githooks
+node scripts/uebersetzen.mjs --pruefen || {
+  echo "Push abgebrochen: Es fehlt eine englische Übersetzung (Anleitung oben)."
+  echo "Hinweis: Mit --no-verify lässt sich das umgehen, der Test auf GitHub und die Upload-Sperre bleiben aber rot."
+  exit 1
+}

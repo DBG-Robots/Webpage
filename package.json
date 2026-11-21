@@ -10,7 +10,10 @@
     "backup": "node scripts/backup.mjs",
     "demos": "node scripts/sync-demos.mjs",
     "uebersetzen": "node scripts/uebersetzen.mjs",
-    "uebersetzen:dry": "node scripts/uebersetzen.mjs --dry"
+    "uebersetzen:dry": "node scripts/uebersetzen.mjs --dry",
+    "uebersetzen:pruefen": "node scripts/uebersetzen.mjs --pruefen",
+    "uebersetzen:bestaetigt": "node scripts/uebersetzen.mjs --bestaetigt",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

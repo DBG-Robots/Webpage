@@ -1,6 +1,6 @@
-# Übersetzt neue und geänderte deutsche Texte mit DeepL (API Free) ins Englische und legt das Ergebnis als Pull Request an.
+# Übersetzt neue und geänderte deutsche Texte mit Gemini (Google AI Studio, kostenloser Tarif) oder DeepL ins Englische und legt das Ergebnis als Pull Request an.
 # Nichts geht ungeprüft live: Der PR muss von einer Person gegengelesen und zusammengeführt werden (docs/SPRACHEN.md).
-# Einrichtung: Secret DEEPL_API_KEY (Repo > Settings > Secrets and variables > Actions) und
+# Einrichtung: Secret GEMINI_API_KEY (oder DEEPL_API_KEY; Gemini hat Vorrang) (Repo > Settings > Secrets and variables > Actions) und
 # Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" einschalten.
 # Ohne Secret läuft die Action durch, übersetzt aber nichts.
 name: Englisch übersetzen
@@ -25,6 +25,7 @@ jobs:
       - name: Übersetzen
         run: node scripts/uebersetzen.mjs --bericht bericht.md
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
       - name: Pull Request anlegen
         env:

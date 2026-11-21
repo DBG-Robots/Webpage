@@ -3,7 +3,7 @@
 // Schlägt dieser Test nach einer deutschen Änderung fehl, fehlt die englische Fassung: Übersetzungs-PR der Action zusammenführen
 // (docs/SPRACHEN.md) oder das Feld in content/en/ von Hand ergänzen. Impressum und Datenschutz sind ausgenommen.
 import { test, expect } from '@playwright/test';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -35,10 +35,9 @@ function orphans(de, en, path = '') {
   return typeof de === typeof en ? [] : [path];
 }
 
-test('Jedes deutsche Feld hat eine englische Fassung (Trockenlauf der Übersetzung findet nichts)', () => {
-  const out = execFileSync('node', ['scripts/uebersetzen.mjs', '--dry'], { env: { ...process.env, DEEPL_API_KEY: '' } }).toString();
-  expect(out, out.slice(0, 1500)).toContain('Zu übersetzen: 0 Felder');
-  expect(out).not.toContain('Deutsch geändert');
+test('Jedes deutsche Feld hat eine englische Fassung (bei Fehler steht die Anleitung in der Meldung)', () => {
+  const r = spawnSync('node', ['scripts/uebersetzen.mjs', '--pruefen'], { env: { ...process.env, DEEPL_API_KEY: '', GEMINI_API_KEY: '' }, encoding: 'utf8' });
+  expect(r.status, r.stdout + r.stderr).toBe(0);
 });
 
 test('Jede englische Datei hat ihr deutsches Gegenstück und keine verwaisten Felder', () => {

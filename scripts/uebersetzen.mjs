@@ -1,14 +1,18 @@
 #!/usr/bin/env node
-// Übersetzt fehlende oder veraltete englische Felder mit DeepL (API Free reicht, 500.000 Zeichen im Monat).
+// Übersetzt fehlende oder veraltete englische Felder mit Gemini (Google AI Studio, kostenloser Tarif) oder DeepL.
 // Deutsche Quelle: content/de/, src/i18n/de.json, site-config.json (nur Menü und Beschriftungen).
 // Ergebnis: content/en/ und src/i18n/en.json, gleicher Aufbau, nur übersetzte Felder (siehe docs/SPRACHEN.md).
 //
-//   node scripts/uebersetzen.mjs            übersetzen (braucht DEEPL_API_KEY)
+//   node scripts/uebersetzen.mjs            übersetzen (braucht GEMINI_API_KEY oder DEEPL_API_KEY)
 //   node scripts/uebersetzen.mjs --dry      nur zeigen, was übersetzt würde (kein Schlüssel, kein Netz)
-//   Optionen: --root <Ordner>  --bericht <Datei.md>  --max <Zeichen>
-//   Umgebung: DEEPL_API_KEY, DEEPL_MAX_CHARS (Standard 50000 pro Lauf), DEEPL_API_URL (nur für Tests)
+//   node scripts/uebersetzen.mjs --pruefen  prüft, ob alles übersetzt ist; sonst Ausgang 1 mit ausführlicher Anleitung (Test, Git-Hook)
+//   node scripts/uebersetzen.mjs --bestaetigt  Englisch von Hand an geändertes Deutsch angepasst: Stand übernehmen
+//   Optionen: --root <Ordner>  --bericht <Datei.md>  --max <Zeichen>  --anbieter gemini|deepl
+//   Umgebung: GEMINI_API_KEY, GEMINI_MODEL, DEEPL_API_KEY, DEEPL_MAX_CHARS (Zeichen pro Lauf, Standard 50000)
+//             Nur für Tests: GEMINI_API_URL, DEEPL_API_URL, GEMINI_PAUSE_MS, UEBERSETZEN_WARTEN_MS
 //
-// Kontext: DeepL bekommt pro Datei einen Kontexttext (nicht berechnet) und ein Glossar aus docs/glossar-de-en.json.
+// Kontext: Jede Anfrage trägt Ort der Stelle auf der Seite, Dateiname, Tonfall und das Glossar aus docs/glossar-de-en.json.
+// Jede Übersetzung wird geprüft (Platzhalter, Links, Absätze, Namen); was nicht passt, wird nicht übernommen.
 // Von Hand übersetzte Felder werden nie überschrieben. Das Merkmal dafür steht in content/en/_stand.json.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
@@ -19,6 +23,8 @@ const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const ROOT = resolve(opt('--root', join(dirname(fileURLToPath(import.meta.url)), '..')));
 const DRY = args.includes('--dry');
+const CHECK = args.includes('--pruefen');        // nur prüfen: Ausgang 1, wenn eine englische Fassung fehlt (Test, Git-Hook)
+const CONFIRM = args.includes('--bestaetigt');   // Englisch von Hand angepasst: Stand der Prüfsummen übernehmen
 const REPORT = opt('--bericht', '');
 const KEY = process.env.DEEPL_API_KEY || '';
 const API = (process.env.DEEPL_API_URL || (KEY.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com')).replace(/\/$/, '');
@@ -110,7 +116,24 @@ function setIn(en, de, segs, value) {
   });
 }
 
-// ---------- DeepL ----------
+// ---------- Anbieter ----------
+// Gemini (kostenlos nutzbar, versteht Kontext und Glossar als Anweisung) oder DeepL. Gewählt wird nach vorhandenem Schlüssel
+// (Gemini zuerst), oder mit --anbieter gemini|deepl bzw. UEBERSETZER=gemini|deepl.
+const GKEY = process.env.GEMINI_API_KEY || '';
+const PROVIDER = opt('--anbieter', process.env.UEBERSETZER || (GKEY ? 'gemini' : KEY ? 'deepl' : ''));
+const HAS_KEY = PROVIDER === 'gemini' ? !!GKEY : PROVIDER === 'deepl' ? !!KEY : false;
+const GAPI = (process.env.GEMINI_API_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+// Modell-IDs ändern sich bei Google. Das erste Modell, das die API kennt, wird benutzt; GEMINI_MODEL kommt zuerst.
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'].filter(Boolean);
+const WAIT = Number(process.env.UEBERSETZEN_WARTEN_MS ?? 1500);          // Wartezeit zwischen Wiederholungen (ms)
+const PAUSE = Number(process.env.GEMINI_PAUSE_MS ?? 4000);                // Pause zwischen zwei Anfragen (Free-Tier-Takt)
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+class LimitError extends Error {}                                          // Kontingent oder Takt erschöpft: Rest beim nächsten Lauf
+
+const placeholders = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join();
+const urls = (s) => (String(s).match(/https?:\/\/[^\s)\]]+/g) || []);
+
+// ----- DeepL -----
 const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const xmlUnesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 // {n} und {date} sind Platzhalter der Seite und dürfen nicht übersetzt werden
@@ -124,8 +147,8 @@ async function deepl(path, { method = 'POST', body } = {}) {
       headers: { Authorization: 'DeepL-Auth-Key ' + KEY, 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (res.status === 456) throw new Error('DeepL: Kontingent für diesen Monat aufgebraucht (456).');
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) { await new Promise((r) => setTimeout(r, 1500 * attempt)); continue; }
+    if (res.status === 456) throw new LimitError('DeepL: Kontingent für diesen Monat aufgebraucht (456).');
+    if ((res.status === 429 || res.status >= 500) && attempt < 4) { await sleep(WAIT * attempt); continue; }
     if (!res.ok) throw new Error(`DeepL ${method} ${path}: ${res.status} ${(await res.text()).slice(0, 200)}`);
     return res.status === 204 ? null : res.json();
   }
@@ -145,27 +168,102 @@ async function ensureGlossary(glossar) {
 
 const CONTEXT = 'Website eines Schüler-Robotik-Teams (DBG-Robots, Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium). Lockerer Ton, du-Ansprache, kurze Sätze, britisches Englisch. Namen von Robotern (LümmelBot, SchrottBot, RockBot), Ligen (RMRC, SML) und Messen bleiben unübersetzt.';
 
-async function translateAll(tasks, glossaryId) {
+async function deeplChunk(chunk, file, ctx) {
+  const body = { text: chunk.map((t) => wrap(t.text)), source_lang: 'DE', target_lang: 'EN-GB', context: CONTEXT + ' Datei: ' + file + '.', tag_handling: 'xml', ignore_tags: ['x'], preserve_formatting: true };
+  if (ctx.glossaryId) body.glossary_id = ctx.glossaryId;
+  const res = await deepl('/v2/translate', { body });
+  return chunk.map((_, k) => (typeof res.translations?.[k]?.text === 'string' ? unwrap(res.translations[k].text) : undefined));
+}
+
+// ----- Gemini -----
+let modelIdx = 0;
+async function gemini(system, user) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(`${GAPI}/v1beta/models/${MODELS[modelIdx]}:generateContent`, {
+      method: 'POST',
+      headers: { 'x-goog-api-key': GKEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { temperature: 0.2, responseMimeType: 'application/json' },
+      }),
+    });
+    if (res.status === 404 && modelIdx < MODELS.length - 1) { console.warn(`Modell ${MODELS[modelIdx]} unbekannt, versuche ${MODELS[modelIdx + 1]}`); modelIdx++; attempt--; continue; }
+    if (res.status === 429) { if (attempt < 3) { await sleep(WAIT * attempt * 4); continue; } throw new LimitError('Gemini: Limit erreicht (429), der Rest kommt beim nächsten Lauf.'); }
+    if (res.status >= 500 && attempt < 4) { await sleep(WAIT * attempt); continue; }
+    if (!res.ok) throw new Error(`Gemini ${MODELS[modelIdx]}: ${res.status} ${(await res.text()).slice(0, 300)}`);
+    const j = await res.json();
+    const text = (j.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+    if (!text) throw new Error('Gemini: leere Antwort (' + (j.promptFeedback?.blockReason || j.candidates?.[0]?.finishReason || 'unbekannt') + ')');
+    return text;
+  }
+}
+
+const systemPrompt = (glossar) => [
+  'You translate texts of the website of a school robotics team (DBG-Robots, robotics elective at the Dietrich-Bonhoeffer-Gymnasium) from German to British English.',
+  'Use British spelling (behaviour, colour, organise, tyre, centre). Tone: relaxed, direct, honest, a little nerdy; short sentences; the German informal "du" becomes "you"; no marketing speak. Write the way a student team would.',
+  'Each text comes with "wo" (where it appears on the site, e.g. a button, a heading, an image description) and the file it belongs to. Use that for context. The texts are parts of one site, so keep terms consistent.',
+  'Rules:',
+  '- Keep placeholders such as {n}, {from}, {date} exactly as they are.',
+  '- Keep URLs, Markdown links ([text](url)), line breaks and characters like & < > unchanged. Translate the link text but not the URL.',
+  '- Do not translate names of robots, leagues, events or companies. Never invent facts and do not add or drop sentences.',
+  '- Keep a leading "[TODO" marker if there is one.',
+  '- Image descriptions (alt) stay plain descriptions, captions stay short.',
+  (glossar.bleibt || []).length ? 'Terms that stay unchanged: ' + glossar.bleibt.join(', ') + '.' : '',
+  Object.keys(glossar.uebersetzen || {}).length ? 'Fixed translations: ' + Object.entries(glossar.uebersetzen).map(([a, b]) => `"${a}" = "${b}"`).join('; ') + '.' : '',
+  'Answer only with JSON: an array of objects {"id": <number from the input>, "en": "<translation>"}, one per input text, same ids.',
+].filter(Boolean).join('\n');
+
+async function geminiChunk(chunk, file, ctx) {
+  const input = { datei: file, texte: chunk.map((t, i) => ({ id: i, wo: t.key.split('|')[1], de: t.text })) };
+  const raw = (await gemini(ctx.system, JSON.stringify(input))).trim().replace(/^```(?:json)?\s*|\s*```$/g, '');
+  let arr;
+  try { arr = JSON.parse(raw); } catch { throw new Error('Gemini: Antwort ist kein JSON: ' + raw.slice(0, 120)); }
+  if (!Array.isArray(arr)) throw new Error('Gemini: Antwort ist keine Liste');
+  return chunk.map((_, i) => { const hit = arr.find((x) => x && x.id === i); return typeof hit?.en === 'string' ? hit.en : undefined; });
+}
+
+// Prüfung jeder Übersetzung: Platzhalter, Links, Absätze, Namen aus dem Glossar. Was nicht stimmt, wird nicht übernommen.
+function validate(t, out, glossar) {
+  if (typeof out !== 'string' || !out.trim()) return 'leere Antwort';
+  if (placeholders(t.text) !== placeholders(out)) return 'Platzhalter fehlen oder sind neu';
+  if (PROVIDER === 'gemini') {
+    for (const u of urls(t.text)) if (!out.includes(u.replace(/[.,;:!?]+$/, ''))) return 'Link fehlt: ' + u;
+    if ((t.text.match(/\n\n/g) || []).length !== (out.match(/\n\n/g) || []).length) return 'Absätze stimmen nicht';
+    for (const name of glossar.bleibt || []) if (t.text.includes(name) && !out.includes(name)) return 'Name nicht erhalten: ' + name;
+    if (t.text.split(/\s+/).length > 3 && out.trim() === t.text.trim()) return 'nicht übersetzt';
+    if (out.length > t.text.length * 3 + 40) return 'Antwort viel zu lang';
+  }
+  return '';
+}
+
+async function translateAll(tasks, ctx) {
   const byFile = new Map();
   for (const t of tasks) byFile.set(t.src.de, [...(byFile.get(t.src.de) || []), t]);
-  const done = [];
+  const done = [], notDone = [];
+  let stopped = null;
   for (const [file, list] of byFile) {
     for (let i = 0; i < list.length;) {
-      let n = 0, bytes = 0;
-      while (i + n < list.length && n < 40 && bytes + list[i + n].text.length * 3 < 100000) { bytes += list[i + n].text.length * 3; n++; }
+      let n = 0, size = 0;
+      const maxN = PROVIDER === 'gemini' ? 20 : 40, maxSize = PROVIDER === 'gemini' ? 12000 : 30000;
+      while (i + n < list.length && n < maxN && size + list[i + n].text.length < maxSize) { size += list[i + n].text.length; n++; }
+      n = Math.max(n, 1);
       const chunk = list.slice(i, i + n);
-      const body = { text: chunk.map((t) => wrap(t.text)), source_lang: 'DE', target_lang: 'EN-GB', context: CONTEXT + ' Datei: ' + file + '.', tag_handling: 'xml', ignore_tags: ['x'], preserve_formatting: true };
-      if (glossaryId) body.glossary_id = glossaryId;
-      const res = await deepl('/v2/translate', { body });
-      chunk.forEach((t, k) => {
-        const out = res.translations?.[k]?.text;
-        if (typeof out === 'string' && out.trim()) done.push({ ...t, result: unwrap(out) });
-        else done.push({ ...t, error: 'leere Antwort' });
-      });
       i += n;
+      if (stopped) { notDone.push(...chunk); continue; }
+      try {
+        if (PROVIDER === 'gemini' && done.length + notDone.length > 0) await sleep(PAUSE);
+        const outs = await (PROVIDER === 'gemini' ? geminiChunk : deeplChunk)(chunk, file, ctx);
+        chunk.forEach((t, k) => {
+          const problem = validate(t, outs[k], ctx.glossar);
+          if (problem) done.push({ ...t, error: problem }); else done.push({ ...t, result: outs[k] });
+        });
+      } catch (e) {
+        if (e instanceof LimitError) { stopped = e.message; notDone.push(...chunk); } else throw e;
+      }
     }
   }
-  return done;
+  return { done, notDone, stopped };
 }
 
 // ---------- Ablauf ----------
@@ -198,34 +296,48 @@ async function main() {
   lines.push(`Zu übersetzen: ${todo.length} Felder, ${chars} Zeichen (Grenze pro Lauf: ${MAX}).`);
   if (stale.length) lines.push('', '## Deutsch geändert, Englisch von Hand geschrieben (bitte prüfen)', ...stale.map((t) => `- \`${t.key}\``));
 
-  if (DRY || !todo.length || !KEY) {
+  if (CONFIRM) {
+    for (const t of stale) standNew[t.key] = { h: sha(t.text), m: false };
+    saveStand(standNew);
+    lines.push('', `Stand übernommen für ${stale.length} Felder (Englisch gilt als aktuell).`);
+    finish(lines);
+    return;
+  }
+  if (CHECK) {
+    if (baseline) saveStand(standNew);
+    if (todo.length || stale.length) { console.log(hilfe(todo, stale)); process.exitCode = 1; } else console.log('Alles übersetzt.');
+    return;
+  }
+  if (DRY || !todo.length || !HAS_KEY) {
     if (!todo.length) lines.push('', 'Nichts zu übersetzen.');
     else if (DRY) lines.push('', '## Würde übersetzt', ...todo.slice(0, 200).map((t) => `- \`${t.key}\` (${t.reason}): ${t.text.slice(0, 90)}`));
-    else lines.push('', 'Kein DEEPL_API_KEY gesetzt, es wird nichts übersetzt.');
+    else lines.push('', 'Kein Schlüssel gesetzt (GEMINI_API_KEY oder DEEPL_API_KEY), es wird nichts übersetzt.');
     if (baseline && !DRY) saveStand(standNew);
     finish(lines);
     return;
   }
+  lines.push(`Anbieter: ${PROVIDER}`);
 
-  // Kontingent prüfen (kostenlos, zählt nicht mit)
+  // Budget: Zeichen pro Lauf. Bei DeepL zusätzlich das Restkontingent (die Abfrage kostet nichts).
   let budget = MAX;
-  try {
-    const u = await deepl('/v2/usage', { method: 'GET' });
-    if (u?.character_limit) budget = Math.min(budget, u.character_limit - u.character_count);
-    lines.push(`DeepL-Kontingent: ${u.character_count} von ${u.character_limit} Zeichen benutzt.`);
-  } catch (e) { lines.push('Kontingent nicht abfragbar: ' + e.message); }
+  if (PROVIDER === 'deepl') {
+    try {
+      const u = await deepl('/v2/usage', { method: 'GET' });
+      if (u?.character_limit) budget = Math.min(budget, u.character_limit - u.character_count);
+      lines.push(`DeepL-Kontingent: ${u.character_count} von ${u.character_limit} Zeichen benutzt.`);
+    } catch (e) { lines.push('Kontingent nicht abfragbar: ' + e.message); }
+  }
   const take = [], skipped = [];
   let used = 0;
   for (const t of todo) { if (used + t.text.length <= budget) { take.push(t); used += t.text.length; } else skipped.push(t); }
 
-  const glossaryId = await ensureGlossary(readOpt('docs/glossar-de-en.json') || {});
-  const results = await translateAll(take, glossaryId);
+  const glossar = readOpt('docs/glossar-de-en.json') || {};
+  const ctx = PROVIDER === 'gemini' ? { glossar, system: systemPrompt(glossar) } : { glossar, glossaryId: await ensureGlossary(glossar) };
+  const { done: results, notDone, stopped } = await translateAll(take, ctx);
 
-  const failed = [];
+  const failed = results.filter((r) => r.error);
   const changed = new Set();
-  for (const r of results) {
-    const keep = (r.text.match(/\{\w+\}/g) || []).sort().join();
-    if (r.error || (r.result.match(/\{\w+\}/g) || []).sort().join() !== keep) { failed.push(r); continue; }
+  for (const r of results.filter((x) => !x.error)) {
     const tree = trees.get(r.src.en);
     setIn(tree.en, tree.de, r.segs, r.result);
     standNew[r.key] = { h: r.h, m: true };
@@ -238,13 +350,50 @@ async function main() {
   }
   saveStand(standNew);
 
-  lines.push('', `Übersetzt: ${results.length - failed.length} Felder in ${changed.size} Dateien, ${used} Zeichen.`);
-  if (skipped.length) lines.push('', `## Nicht übersetzt (Zeichen-Grenze erreicht): ${skipped.length} Felder, sie kommen im nächsten Lauf dran`);
-  if (failed.length) lines.push('', '## Fehlgeschlagen (Platzhalter fehlen oder leere Antwort)', ...failed.map((t) => `- \`${t.key}\``));
+  lines.push('', `Übersetzt: ${results.length - failed.length} Felder in ${changed.size} Dateien.`);
+  if (stopped) lines.push('', `## Abgebrochen: ${stopped}`);
+  const rest = [...skipped, ...notDone];
+  if (rest.length) lines.push('', `## Nicht übersetzt (Zeichen-Grenze oder Limit erreicht): ${rest.length} Felder, sie kommen im nächsten Lauf dran`);
+  if (failed.length) lines.push('', '## Fehlgeschlagen (Prüfung nicht bestanden, kommt beim nächsten Lauf wieder dran)', ...failed.map((t) => `- \`${t.key}\`: ${t.error}`));
   lines.push('', '## Neue Übersetzungen (bitte gegenlesen)');
-  for (const r of results.filter((x) => !x.error && !failed.includes(x))) lines.push(`- \`${r.key}\`\n  - DE: ${r.text.slice(0, 160).replace(/\n/g, ' ')}\n  - EN: ${r.result.slice(0, 160).replace(/\n/g, ' ')}`);
+  for (const r of results.filter((x) => !x.error)) lines.push(`- \`${r.key}\`\n  - DE: ${r.text.slice(0, 160).replace(/\n/g, ' ')}\n  - EN: ${r.result.slice(0, 160).replace(/\n/g, ' ')}`);
   finish(lines);
-  if (failed.length) process.exitCode = 0;
+}
+
+// Ausführliche Anleitung, wenn eine Übersetzung fehlt (Test, Git-Hook, docs/SPRACHEN.md)
+function hilfe(todo, stale) {
+  const list = (a) => a.slice(0, 40).map((t) => `  - ${t.key.replace('|', '  →  ')}`).concat(a.length > 40 ? [`  … und ${a.length - 40} weitere`] : []);
+  const out = ['', '================================================================================', 'ÜBERSETZUNG FEHLT, DER TEST BLEIBT ROT', '================================================================================', ''];
+  out.push('Die Seite ist zweisprachig. Zu jedem deutschen Text braucht es eine englische Fassung in content/en/ (bzw. src/i18n/en.json).', 'Fehlt sie, schlägt der Test "tests/uebersetzung-vollstaendig.spec.js" fehl. Weil der Upload auf den Schulserver nur bei grünen Tests läuft', '(CLAUDE.md 8.3, Nr. 8), geht deine Änderung erst live, wenn die Übersetzung da ist. Das ist Absicht, kein Fehler.', '');
+  if (todo.length) out.push(`Englische Fassung fehlt (${todo.length} Felder), Datei  →  Feld:`, ...list(todo), '');
+  if (stale.length) out.push(`Deutsch wurde geändert, die von Hand geschriebene englische Fassung ist vielleicht veraltet (${stale.length} Felder):`, ...list(stale), '');
+  out.push(
+    'SO BEHEBST DU ES (such dir einen Weg aus):', '',
+    'Weg 1, automatisch (am einfachsten, nichts lokal nötig):',
+    '  1. Auf GitHub: Actions > "Englisch übersetzen" > Run workflow (läuft sonst auch von selbst nach dem Push auf main).',
+    '  2. Nach etwa zwei Minuten gibt es einen Pull Request "Englische Übersetzung (Entwurf)" mit einer Liste Deutsch/Englisch.',
+    '  3. Durchlesen. Wo etwas nicht passt, die englische Datei im PR direkt ändern. Dann zusammenführen (Merge).',
+    '  4. Lokal: git pull. Der Test ist jetzt grün, der Upload läuft.',
+    '', 'Weg 2, lokal (du hast einen Gemini- oder DeepL-Schlüssel):',
+    '  1. GEMINI_API_KEY=dein-schluessel npm run uebersetzen   (Windows: erst  set GEMINI_API_KEY=dein-schluessel )',
+    '  2. Mit git diff content/en src/i18n/en.json ansehen, was geschrieben wurde, und gegenlesen.',
+    '  3. Committen und pushen. Den Schlüssel NIE committen und nicht in Dateien schreiben.',
+    '', 'Weg 3, von Hand (du kannst gut Englisch):',
+    '  1. Die englische Datei mit demselben Pfad wie die deutsche öffnen: content/de/blog.json  →  content/en/blog.json,',
+    '     src/i18n/de.json  →  src/i18n/en.json, site-config.json  →  content/en/site-config.json. Gibt es sie nicht, neu anlegen.',
+    '  2. Dieselben Schlüssel wie im Deutschen verwenden und nur den Text ersetzen. Listen mit "id" (Projekte, Beiträge, Menü) brauchen',
+    '     in der englischen Datei dieselbe "id". Listen ohne "id" werden über die Position verbunden, nicht übersetzte Plätze bleiben null.',
+    '  3. Bleibt ein Text in beiden Sprachen gleich (Namen, "Software"), trotzdem eintragen. Sonst gilt er als nicht übersetzt.',
+    '  4. Markdown-Links, {n}-Platzhalter und Absätze unverändert übernehmen.',
+    '', 'DANACH: Prüfen  →  npm run uebersetzen:pruefen   (oder: npx playwright test tests/uebersetzung-vollstaendig.spec.js)',
+    '', 'Wenn nur "Deutsch geändert" gemeldet wird: Englisch an den neuen deutschen Text anpassen (oder prüfen, dass es noch stimmt)',
+    'und dann  npm run uebersetzen:bestaetigt  ausführen. Das übernimmt den neuen Stand, sonst bleibt der Hinweis stehen.',
+    '', 'BITTE NICHT:',
+    '  - den Test löschen, überspringen (test.skip) oder abschwächen. Das ist laut Teambeschluss ohne Rücksprache verboten.',
+    '  - das Deutsche leeren, um den Test zu umgehen, oder deutschen Text als "Englisch" eintragen.',
+    '  - mit  git push --no-verify  oder an den Tests vorbei veröffentlichen.',
+    '', 'Hilfe: docs/SPRACHEN.md. Im Zweifel einen Maintainer fragen (Merlin2LmmL).', '================================================================================', '');
+  return out.join('\n');
 }
 
 function saveStand(s) {
