@@ -24,3 +24,6 @@ docs/superpowers/
 
 # Revision für den Footer, entsteht beim Upload (scripts/version.mjs)
 version.json
+
+# Demo-Dateien zum Verschicken (scripts/demo-exe.mjs)
+dist-demo/

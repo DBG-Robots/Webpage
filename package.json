@@ -10,6 +10,7 @@
     "backup": "node scripts/backup.mjs",
     "demos": "node scripts/sync-demos.mjs",
     "uebersetzen": "node scripts/uebersetzen.mjs",
+    "demo:exe": "node scripts/demo-exe.mjs --out ../DBG-Webpage-Demo",
     "uebersetzen:dry": "node scripts/uebersetzen.mjs --dry",
     "uebersetzen:pruefen": "node scripts/uebersetzen.mjs --pruefen",
     "uebersetzen:bestaetigt": "node scripts/uebersetzen.mjs --bestaetigt",
