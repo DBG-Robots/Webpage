@@ -10,8 +10,10 @@ const visibleLinks = (items) => items.filter((i) => i.visible);
 function navLinks(items) {
   return visibleLinks(items).map((item) => {
     const a = el('a', { href: item.href }, [item.label]);
-    if (location.pathname.startsWith(item.href)) a.setAttribute('aria-current', 'page');
-    return el('li', {}, [a]);
+    const here = item.href === '/' ? location.pathname === '/' : location.pathname.startsWith(item.href);
+    if (here) a.setAttribute('aria-current', 'page');
+    // Startseite steht nur im aufgeklappten Menü, am Computer genügt das Logo
+    return el('li', item.href === '/' ? { class: 'nav-home' } : {}, [a]);
   });
 }
 
@@ -101,7 +103,7 @@ class SiteHeader extends HTMLElement {
     // Die Direktlinks auf dem Handy stehen nach "priority" (1 zuerst), Seiten ohne Angabe danach in Navigationsreihenfolge.
     const byPriority = [...config.navigation].sort((a, b) => (a.priority || Infinity) - (b.priority || Infinity));
     const list = el('ul', { class: 'nav-list', id: 'nav-menu' }, navLinks(config.navigation));
-    const quick = el('ul', { class: 'nav-quick' }, navLinks(byPriority));
+    const quick = el('ul', { class: 'nav-quick' }, navLinks(byPriority.filter((n) => n.href !== '/')));
     const nav = el('nav', { 'aria-label': t.navLabel }, [el('div', { class: 'nav-bar' }, [quick, el('span', { class: 'nav-all-label' }, [t.menuAll]), menuToggle(t)]), list]);
     nav.querySelector('.nav-toggle').addEventListener('click', () => { toggleMenu(nav); fitQuick(nav); });
     // So viele wichtige Seiten direkt zeigen, wie neben dem Menü-Knopf Platz haben (Reihenfolge wie in der Navigation, der Rest steht im Menü)

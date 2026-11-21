@@ -2,8 +2,9 @@ import { test, expect } from '@playwright/test';
 import config from '../site-config.json' with { type: 'json' };
 
 const visibleNav = config.navigation.filter((n) => n.visible);
+const deskNav = visibleNav.filter((n) => n.href !== '/'); // Startseite steht nur im Handy-Menü, am Computer genügt das Logo
 // Handy: nach Wichtigkeit (priority, 1 zuerst), Seiten ohne Angabe danach in Navigationsreihenfolge
-const byPriority = [...visibleNav].sort((a, b) => (a.priority || Infinity) - (b.priority || Infinity));
+const byPriority = [...deskNav].sort((a, b) => (a.priority || Infinity) - (b.priority || Infinity));
 
 for (const path of ['/', '/gibt-es-nicht/', '/styleguide/', '/sponsoren/', '/projekte/', '/projekte/projekt/?id=projekt-1', '/mitmachen/', '/austausch/', '/kontakt/', '/impressum/', '/datenschutz/', '/team/', '/blog/', '/blog/beitrag/?id=x', '/seite/?id=x', '/ausprobieren/', '/ausprobieren/demo/?id=x']) {
   test(`${path}: lädt ohne Konsolenfehler, ohne horizontales Scrollen`, async ({ page }) => {
@@ -36,7 +37,7 @@ test('Navigation: Handy zeigt die wichtigen Seiten und den Menü-Knopf, Desktop 
   if (vw >= 1280) {
     await expect(page.locator('.nav-toggle')).toBeHidden();
     await expect(page.locator('.nav-list a')).toHaveCount(visibleNav.length);
-    await inView(page.locator('.nav-list a'));
+    await inView(page.locator('.nav-list li:not(.nav-home) a'));
     return;
   }
   const toggle = page.locator('.nav-toggle');
@@ -73,8 +74,8 @@ test('Navigation: Handy zeigt die wichtigen Seiten und den Menü-Knopf, Desktop 
   await expect(page.locator('.nav-list')).toBeHidden();
   // Ein Link in der Liste führt zur Seite
   await toggle.click();
-  await page.locator('.nav-list a', { hasText: visibleNav[0].label }).click();
-  await expect(page).toHaveURL(new RegExp(visibleNav[0].href.replace(/\//g, '\\/')));
+  await page.locator('.nav-list a', { hasText: deskNav[0].label }).click();
+  await expect(page).toHaveURL(new RegExp(deskNav[0].href.replace(/\//g, '\\/')));
 });
 
 test('Tastaturfokus ist sichtbar', async ({ page }) => {

@@ -1,7 +1,7 @@
 // Sprachschalter: Browsersprache als Standard, Wahl bleibt lokal gespeichert, fehlende englische Felder bleiben Deutsch.
 import { test, expect } from '@playwright/test';
 
-const nav = (page) => page.locator('site-header .nav-list a'); // Liste in der Navigationsreihenfolge (Computer)
+const nav = (page) => page.locator('site-header .nav-list li:not(.nav-home) a'); // Liste in der Navigationsreihenfolge (Computer)
 
 test('Deutscher Browser: Seite auf Deutsch, DE im Schalter aktiv', async ({ page }) => {
   await page.goto('/');

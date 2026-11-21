@@ -1631,6 +1631,10 @@
     "h": "aa20a3e79f34",
     "m": false
   },
+  "site-config.json|navigation.#start.label": {
+    "h": "b660f83df4d6",
+    "m": false
+  },
   "site-config.json|navigation.#team.label": {
     "h": "218887269ad5",
     "m": false

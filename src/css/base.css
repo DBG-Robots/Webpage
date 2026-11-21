@@ -80,6 +80,7 @@ nav[data-open] .nav-list { display: flex; }
   .nav-bar { display: none; }
   .nav-list, nav[data-open] .nav-list { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 0; }
   .nav-list li { border-top: 0; display: flex; align-items: center; }
+  .nav-list li.nav-home { display: none; }
   .nav-list a { font-weight: 400; font-size: 1rem; padding: var(--space-2) 0; }
   .wordmark { margin-right: 0; }
   .header-inner { flex-wrap: nowrap; gap: var(--space-3); }

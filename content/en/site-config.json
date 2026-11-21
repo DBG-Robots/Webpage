@@ -1,6 +1,10 @@
 {
   "navigation": [
     {
+      "label": "Home",
+      "id": "start"
+    },
+    {
       "label": "Team",
       "id": "team"
     },

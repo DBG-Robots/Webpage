@@ -21,6 +21,12 @@
   ],
   "navigation": [
     {
+      "id": "start",
+      "label": "Startseite",
+      "href": "/",
+      "visible": true
+    },
+    {
       "id": "team",
       "label": "Team",
       "href": "/team/",
