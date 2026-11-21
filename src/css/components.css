@@ -37,15 +37,16 @@ a.card:hover { background: var(--primary-soft); }
 
 /* Theme-Schalter im Header: ein Schieber (Sonne links, Mond rechts) */
 .theme-switch {
-  position: relative; flex: none; width: 56px; height: 30px; padding: 0; cursor: pointer;
+  --sw-w: 56px; --sw-h: 30px;
+  position: relative; flex: none; width: var(--sw-w); height: var(--sw-h); padding: 0; cursor: pointer;
   border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 999px; background: var(--bg); color: var(--ink);
 }
 .theme-switch .thumb {
-  position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  position: absolute; top: 3px; left: 3px; width: calc(var(--sw-h) - 8px); height: calc(var(--sw-h) - 8px); border-radius: 50%;
   display: grid; place-items: center; background: var(--ink); color: var(--bg);
   transition: transform var(--t-mid) ease;
 }
-.theme-switch[aria-checked="true"] .thumb { transform: translateX(26px); }
+.theme-switch[aria-checked="true"] .thumb { transform: translateX(calc(var(--sw-w) - var(--sw-h))); }
 .theme-switch svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; grid-area: 1 / 1; }
 .theme-switch .moon { display: none; }
 .theme-switch[aria-checked="true"] .sun { display: none; }
@@ -53,8 +54,8 @@ a.card:hover { background: var(--primary-soft); }
 
 /* Sprach-Schalter: gleicher Schieber wie das Farbschema, Beschriftung statt Symbol */
 .lang-switch .thumb { font-family: inherit; font-size: 0.625rem; font-weight: 700; line-height: 1; }
-.lang-switch .other { position: absolute; top: 0; bottom: 0; right: 9px; display: grid; place-items: center; font-family: inherit; font-size: 0.625rem; font-weight: 600; line-height: 1; opacity: .65; }
-.lang-switch[aria-checked="true"] .other { right: auto; left: 9px; }
+.lang-switch .other { position: absolute; top: 0; bottom: 0; right: 1px; width: calc(var(--sw-w) - var(--sw-h)); display: grid; place-items: center; font-family: inherit; font-size: 0.625rem; font-weight: 600; line-height: 1; opacity: .65; }
+.lang-switch[aria-checked="true"] .other { right: auto; left: 1px; }
 
 /* Fokusring auf Primärflächen: --focus hätte dort zu wenig Kontrast */
 .btn:focus-visible { outline-color: var(--ink); }

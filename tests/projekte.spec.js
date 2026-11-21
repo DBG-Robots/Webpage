@@ -67,7 +67,7 @@ test('Detail: unbekannte oder versteckte ID zeigt Hinweis mit Rückweg', async (
 test('Projekte-Navigation markiert den aktuellen Punkt', async ({ page }) => {
   await page.goto('/projekte/projekt/?id=' + visible[0].id);
   await page.waitForSelector('#docs-h');
-  await expect(page.locator('site-header [aria-current="page"]')).toHaveText('Projekte');
+  await expect(page.locator('site-header .nav-list [aria-current="page"]')).toHaveText('Projekte');
 });
 
 test('Lange Titel, Dateinamen und Stückliste laufen nicht über', async ({ page }) => {

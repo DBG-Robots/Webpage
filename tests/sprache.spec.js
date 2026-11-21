@@ -1,7 +1,7 @@
 // Sprachschalter: Browsersprache als Standard, Wahl bleibt lokal gespeichert, fehlende englische Felder bleiben Deutsch.
 import { test, expect } from '@playwright/test';
 
-const nav = (page) => page.locator('site-header nav a');
+const nav = (page) => page.locator('site-header .nav-list a'); // Liste in der Navigationsreihenfolge (Computer)
 
 test('Deutscher Browser: Seite auf Deutsch, DE im Schalter aktiv', async ({ page }) => {
   await page.goto('/');
@@ -81,4 +81,24 @@ test('Sprach- und Farbschema-Schalter sitzen gleich hoch und sind gleich groß',
   expect(Math.abs(a.y - b.y)).toBeLessThan(1);
   expect(Math.abs(a.height - b.height)).toBeLessThan(1);
   expect(Math.abs(a.width - b.width)).toBeLessThan(1);
+});
+
+test('Sprachwechsel blendet aus und in der neuen Sprache wieder ein, ohne leere Seite', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForSelector('#path .step');
+  await page.locator('.lang-switch').click();
+  await expect(page.locator('html')).toHaveClass(/lang-leaving/);
+  await expect(page.locator('#path h2')).toHaveText('Your path with us');
+  await expect(page.locator('html')).not.toHaveClass(/lang-fade|lang-leaving/);
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).opacity)).toBe('1'); // Einblenden dauert 0,2 s
+  expect(await page.evaluate(() => sessionStorage.getItem('langfade'))).toBeNull();
+});
+
+test('Sprachwechsel ohne Animationen lädt sofort neu', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.waitForSelector('#path .step');
+  await page.locator('.lang-switch').click();
+  await expect(page.locator('#path h2')).toHaveText('Your path with us');
+  await expect(page.locator('html')).not.toHaveClass(/lang-fade|lang-leaving/);
 });

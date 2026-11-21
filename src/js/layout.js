@@ -57,18 +57,63 @@ function brand(config) {
   return link;
 }
 
+// Knopf mit drei Strichen und Beschriftung (die Beschriftung verhindert, dass man ihn übersieht)
+function menuToggle(t) {
+  const btn = el('button', { type: 'button', class: 'nav-toggle', 'aria-expanded': 'false', 'aria-controls': 'nav-menu', 'aria-label': t.menuOpen }, [
+    el('span', { class: 'burger', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]),
+    el('span', { class: 'label', 'aria-hidden': 'true' }, [t.menuOpen]),
+  ]);
+  btn.dataset.open = t.menuOpen;
+  btn.dataset.close = t.menuClose;
+  return btn;
+}
+
+function fitQuick(nav) {
+  const bar = nav.querySelector('.nav-bar'), quick = nav.querySelector('.nav-quick'), toggle = nav.querySelector('.nav-toggle');
+  if (!bar.offsetWidth || nav.dataset.open) return;           // Desktop (Leiste ausgeblendet) oder Menü offen
+  const items = [...quick.children];
+  items.forEach((li) => { li.hidden = false; });               // erst alles zeigen, damit sich messen lässt
+  const gap = parseFloat(getComputedStyle(quick).columnGap) || 0;
+  const room = bar.clientWidth - toggle.offsetWidth - (parseFloat(getComputedStyle(bar).columnGap) || 0);
+  let used = 0, full = false;
+  for (const li of items) {
+    const need = used + (used ? gap : 0) + li.offsetWidth;
+    if (!full && need <= room) used = need; else { full = true; li.hidden = true; }
+  }
+}
+
+function toggleMenu(nav) {
+  const btn = nav.querySelector('.nav-toggle');
+  const open = !nav.dataset.open;
+  if (open) nav.dataset.open = '1'; else delete nav.dataset.open;
+  btn.setAttribute('aria-expanded', String(open));
+  const text = open ? btn.dataset.close : btn.dataset.open;
+  btn.setAttribute('aria-label', text);
+  btn.querySelector('.label').textContent = text;
+}
+
 class SiteHeader extends HTMLElement {
   async connectedCallback() {
     const [config, t] = await Promise.all([loadConfig(), loadTexts()]);
-    // Alle Seiten immer sichtbar (kein Menü-Knopf): unter 80rem als eigene, waagerecht wischbare Leiste (base.css)
-    const list = el('ul', { class: 'nav-list', id: 'nav-list' }, [...navLinks(config.navigation), el('li', {}, [createLangSwitch(t)]), el('li', {}, [createThemeSwitch(t)])]);
+    // Ab 80rem stehen alle Seiten in der Leiste. Auf dem Handy so viele der wichtigsten, wie Platz haben, plus Knopf "Menü",
+    // der die vollständige Liste senkrecht aufklappt.
+    // Die Liste (Computer: eine Zeile, Handy: aufgeklappt) steht immer in der Reihenfolge der Navigation.
+    // Die Direktlinks auf dem Handy stehen nach "priority" (1 zuerst), Seiten ohne Angabe danach in Navigationsreihenfolge.
+    const byPriority = [...config.navigation].sort((a, b) => (a.priority || Infinity) - (b.priority || Infinity));
+    const list = el('ul', { class: 'nav-list', id: 'nav-menu' }, navLinks(config.navigation));
+    const quick = el('ul', { class: 'nav-quick' }, navLinks(byPriority));
+    const nav = el('nav', { 'aria-label': t.navLabel }, [el('div', { class: 'nav-bar' }, [quick, el('span', { class: 'nav-all-label' }, [t.menuAll]), menuToggle(t)]), list]);
+    nav.querySelector('.nav-toggle').addEventListener('click', () => { toggleMenu(nav); fitQuick(nav); });
+    // So viele wichtige Seiten direkt zeigen, wie neben dem Menü-Knopf Platz haben (Reihenfolge wie in der Navigation, der Rest steht im Menü)
+    new ResizeObserver(() => fitQuick(nav)).observe(nav.querySelector('.nav-bar'));
+    document.fonts?.ready.then(() => fitQuick(nav));
+    nav.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.dataset.open) { toggleMenu(nav); nav.querySelector('.nav-toggle').focus(); } });
     this.replaceChildren(el('div', { class: 'header-inner' }, [
       brand(config),
-      el('nav', { 'aria-label': t.navLabel }, [list]),
+      nav,
+      el('div', { class: 'header-controls' }, [createLangSwitch(t), createThemeSwitch(t)]),
       ...(config.sponsorButton.visible ? [el('a', { class: 'btn', href: config.sponsorButton.href }, [t.sponsorButton])] : []),
     ]));
-    // Leiste beginnt immer links (Anfang der Liste sichtbar). Ist sie weggewischt, blendet links ein Verlauf ein (base.css).
-    list.addEventListener('scroll', () => { list.dataset.scrolled = String(list.scrollLeft > 2); }, { passive: true });
   }
 }
 

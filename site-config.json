@@ -30,13 +30,15 @@
       "id": "projekte",
       "label": "Projekte",
       "href": "/projekte/",
-      "visible": true
+      "visible": true,
+      "priority": 1
     },
     {
       "id": "neuigkeiten",
       "label": "Neuigkeiten",
       "href": "/blog/",
-      "visible": true
+      "visible": true,
+      "priority": 4
     },
     {
       "id": "ausprobieren",
@@ -48,25 +50,29 @@
       "id": "austausch",
       "label": "Austausch",
       "href": "/austausch/",
-      "visible": true
+      "visible": true,
+      "priority": 5
     },
     {
       "id": "sponsoren",
       "label": "Sponsoren",
       "href": "/sponsoren/",
-      "visible": true
+      "visible": true,
+      "priority": 2
     },
     {
       "id": "mitmachen",
       "label": "Mitmachen",
       "href": "/mitmachen/",
-      "visible": true
+      "visible": true,
+      "priority": 3
     },
     {
       "id": "kontakt",
       "label": "Kontakt",
       "href": "/kontakt/",
-      "visible": true
+      "visible": true,
+      "priority": 6
     }
   ],
   "footerLinks": [

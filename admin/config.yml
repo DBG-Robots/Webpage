@@ -98,6 +98,7 @@ collections:
               - { label: "Beschriftung", name: "label", widget: string, required: false }
               - { label: "Link", name: "href", widget: string, required: false }
               - { label: "Sichtbar", name: "visible", widget: boolean, default: true }
+              - { label: "Wichtigkeit auf dem Handy (1 = am wichtigsten)", name: "priority", widget: number, value_type: int, min: 1, required: false, hint: "Auf dem Handy stehen so viele Seiten direkt in der Leiste, wie Platz haben, in dieser Reihenfolge (1 zuerst). Alle Seiten stehen im aufklappbaren Menü, ebenfalls in dieser Reihenfolge. Leer = kommt danach, in der Reihenfolge der Navigation. Am Computer gilt die Reihenfolge der Navigation." }
           - { label: "Button im Header (Unterstützen)", name: "sponsorButton", widget: hidden, required: false }
           - label: "Footer-Links"
             name: "footerLinks"
@@ -464,6 +465,9 @@ collections:
           - { label: "Skip-Link (Zum Inhalt springen)", name: "skipLink", widget: string, required: false }
           - { label: "Button im Header (Unterstützen)", name: "sponsorButton", widget: string, required: false }
           - { label: "Navigations-Beschriftung", name: "navLabel", widget: string, required: false }
+          - { label: "Menü-Knopf (Handy): Beschriftung", name: "menuOpen", widget: string, required: false }
+          - { label: "Menü-Knopf (Handy): Beschriftung zum Schließen", name: "menuClose", widget: string, required: false }
+          - { label: "Menü aufgeklappt (Handy): Titel", name: "menuAll", widget: string, required: false }
           - { label: "Footer-Zeile Schule", name: "footerSchool", widget: string, required: false }
           - { label: "Footer-Zeile Revision", name: "footerRevision", widget: string, required: false, hint: "{n} = Revisionsnummer, {date} = Datum der letzten Änderung. Beides kommt automatisch aus Git. Leer = keine Zeile." }
           - { label: "Platzhalter-Text", name: "todoText", widget: string, required: false }

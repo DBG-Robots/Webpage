@@ -85,5 +85,8 @@
     "contactLabel": "Email"
   },
   "langToEn": "Switch to English",
-  "langToDe": "Auf Deutsch wechseln"
+  "langToDe": "Auf Deutsch wechseln",
+  "menuOpen": "Menu",
+  "menuClose": "Close",
+  "menuAll": "All pages"
 }
