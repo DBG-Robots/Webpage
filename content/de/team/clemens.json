@@ -2,15 +2,15 @@
   "name": "Clemens",
   "role": "Marketing",
   "since": "2022",
-  "area": "",
-  "consent": true,
-  "visible": true,
+  "bio": "",
+  "built": "",
+  "sections": [],
   "image": {
     "src": null,
     "alt": "",
     "caption": ""
   },
-  "bio": "",
-  "built": "",
-  "sections": []
+  "area": "networking",
+  "consent": true,
+  "visible": true
 }
