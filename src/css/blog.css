@@ -1,4 +1,4 @@
-/* Blog: Beiträge als Logbuch an einer Linie, Termine als Typenschild mit großem Datum. Bausteine kommen aus seiten.css. */
+/* Blog: Beiträge als Liste mit Datum, Termine als Liste nach Monaten mit großem Tag. Bausteine kommen aus seiten.css. */
 .blog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 .blog-grid > * { min-width: 0; }
 .posts.logbook li { padding: var(--space-3) 0; }
@@ -8,31 +8,20 @@
 .events-plate { align-self: start; min-width: 0; }
 .events-plate h2 { font-size: 1.5rem; }
 
-/* Termin-Leiter: zwei durchgehende Holme links, zwischen ihnen die Daten als Sprossen.
-   Jeder Monat beginnt mit einer dicken Sprosse in der Primärfarbe, der nächste Termin ist hervorgehoben. */
+/* Termine nach Monaten: Tag groß links, Angaben rechts, eine Linie zwischen den Terminen */
 .ladder, .ladder ol { list-style: none; margin: 0; padding: 0; }
-.ladder {
-  --rail: 4.75rem; position: relative; padding-bottom: 2px;
-  background:
-    linear-gradient(var(--ink), var(--ink)) 0 0 / 2px 100% no-repeat,
-    linear-gradient(var(--ink), var(--ink)) var(--rail) 0 / 2px 100% no-repeat;
-}
-.ladder::after { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--rail) + 2px); height: 2px; background: var(--ink); }
-.ladder h3 { position: relative; margin: 0; padding: var(--space-3) 0 var(--space-2) calc(var(--rail) + var(--space-3)); font-size: .8125rem; font-weight: 600; color: var(--muted); }
-.ladder h3::before { content: ""; position: absolute; left: 0; top: calc(var(--space-3) + .35em); width: calc(var(--rail) + 2px); height: 6px; background: var(--primary); }
+.ladder { --rail: 4.75rem; }
+.ladder h3 { margin: 0; padding: var(--space-4) 0 var(--space-2); font: 600 .9375rem/1.4 var(--font-body); color: var(--muted); border-bottom: 2px solid var(--primary); }
 .ladder-month:first-child h3 { padding-top: 0; }
-.ladder-month:first-child h3::before { top: .35em; }
-.rung { position: relative; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding: var(--space-2) 0; }
-.rung::before { content: ""; position: absolute; left: 0; top: 0; width: calc(var(--rail) + 2px); height: 2px; background: var(--ink); }
-.rung .big-date { justify-items: center; padding-left: 2px; }
-.rung-body { display: grid; gap: 2px; min-width: 0; padding: var(--space-2) var(--space-3); border-left: 4px solid transparent; }
+.rung { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.rung-body { display: grid; gap: 2px; min-width: 0; padding: var(--space-2) var(--space-3); }
 .rung-body strong { font-family: var(--font-head); font-size: 1.0625rem; line-height: 1.3; overflow-wrap: anywhere; }
 .rung-meta { overflow-wrap: anywhere; }
 .rung-soon { font-size: .75rem; color: var(--muted); }
 .rung-next { font-size: .75rem; color: var(--link); font-weight: 600; }
-.is-next .rung-body { background: var(--primary-soft); border-left-color: var(--primary); }
+.is-next .rung-body { background: var(--primary-soft); }
 .big-date { display: grid; justify-items: start; line-height: 1; }
-.big-date .day { font: 800 2.25rem/1 var(--font-head); color: var(--link); }
+.big-date .day { font: 800 2.25rem/1 var(--font-head); font-stretch: 88%; }
 .big-date .mono { font-size: .75rem; color: var(--muted); margin-top: var(--space-1); }
 time.mono { font-size: .875rem; color: var(--muted); }
 .page-head time.mono { display: block; margin-bottom: var(--space-2); }

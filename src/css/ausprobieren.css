@@ -2,9 +2,8 @@
    freie Steckplätze ohne Demos. Rahmenseite mit Vollbild. Grundstile der Karten aus projekte.css. */
 #page { min-height: 100vh; }
 
-/* Steckmodul */
-.module { position: relative; display: grid; gap: var(--space-2); align-content: start; border: 1px solid var(--line); border-radius: 8px; }
-a.card.module:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--primary); }
+/* Demo-Karte */
+.module { position: relative; display: grid; gap: var(--space-2); align-content: start; }
 
 .module-type { justify-self: start; padding: 0 var(--space-2); font-size: .8125rem; color: var(--on-primary); background: var(--primary); }
 .demo h2 { overflow-wrap: anywhere; font-size: 1.5rem; margin: var(--space-1) 0 0; }
@@ -19,20 +18,20 @@ a.card.module:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--pri
 /* Freie Steckplätze */
 .slots { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
 .slot {
-  display: grid; place-items: center; min-height: 12rem; padding: var(--space-4); cursor: crosshair;
-  border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--card) 60%, transparent);
+  display: grid; place-items: center; min-height: 12rem; padding: var(--space-4); 
+  border-radius: 6px; background: var(--card);
 }
 .slot .mono { font-size: .875rem; color: var(--muted); text-align: center; }
 
 .filter { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
-.chip { font: 500 .9375rem/1.4 var(--font-body); min-height: 44px; padding: var(--space-1) var(--space-4); border: 1px solid var(--ink); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.chip { font: 500 .9375rem/1.4 var(--font-body); min-height: 44px; padding: var(--space-1) var(--space-4); border: 1px solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .chip[aria-pressed="true"]:focus-visible { outline-color: var(--bg); outline-offset: -3px; }
 .cards { margin-top: 0; }
 
 /* Rahmenseite: Bühne */
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: 0 0 var(--space-4); }
-.stage { position: relative; background: var(--card); border: 2px solid var(--ink); }
+.stage { position: relative; background: var(--card); border: 1px solid var(--line); }
 .stage iframe { display: block; width: 100%; height: min(70vh, 40rem); min-height: 20rem; border: 0; }
 .stage-close { position: fixed; top: var(--space-3); right: var(--space-3); z-index: 3; }
 .stage-close[hidden] { display: none; }
@@ -40,10 +39,9 @@ a.card.module:hover { transform: translateY(-4px); box-shadow: 0 4px 0 var(--pri
 .stage.is-full iframe, .stage:fullscreen iframe { height: 100%; min-height: 0; }
 .stage:fullscreen { background: var(--bg); }
 html.stage-open { overflow: hidden; }
-.block { margin-top: var(--space-5); padding: var(--space-4); background: var(--card); border: 1px solid var(--line); }
+.block { margin-top: var(--space-5); padding: var(--space-4); background: var(--card); }
 .block p, .block h2 { overflow-wrap: anywhere; }
 .block p { margin: 0; }
 .stage iframe:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 @media (min-width: 52rem) { .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { a.card.module:hover { transform: none; } }
-:root[data-animations="off"] a.card.module:hover { transform: none; }
+

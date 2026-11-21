@@ -42,7 +42,7 @@ test('Detail: Stückliste, Bauschritte, Dateien, Galerie und Code-Link aus Testd
   await expect(page.locator('.parts tbody tr')).toHaveCount(1);
   await expect(page.locator('.steps li')).toHaveCount(1);
   await expect(page.locator('.files a')).toHaveAttribute('href', '/assets/x.pdf');
-  await expect(page.locator('.gallery figcaption')).toHaveText('Abb. 2: Seitenansicht');
+  await expect(page.locator('.gallery figcaption')).toHaveText('Abb. 1: Seitenansicht');
   await expect(page.locator('#code-h')).toBeVisible();
   await expect(page.locator('a.btn[href="https://example.org/code"]')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
@@ -93,7 +93,7 @@ test('Detail: Terminal-Datenblatt mit Textbalken und Liste für Screenreader', a
   await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('███████░░░');
   await expect(page.locator('.terminal .sr-only dt', { hasText: 'Mechanik' }).locator('+ dd')).toHaveText('70 Prozent');
   await expect(page.locator('.detail-sheet .titleblock')).toContainText('im Bau');
-  await expect(page.locator('.detail-sheet .sheet-no')).toHaveText('Blatt 1 / 1');
+  await expect(page.locator('.detail-sheet .sheet-no')).toHaveCount(0);
 });
 
 test('Detail: Schalter „Datenblatt als Terminal“ aus zeigt normale Liste', async ({ page }) => {

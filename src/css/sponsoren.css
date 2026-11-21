@@ -1,30 +1,32 @@
 /* Sponsoren-Seite: ernster als die Startseite, aber nicht nur Text.
-   Dunkles Band mit Kontakt-Typenschild, Roboter mit Baustand, Treppe, Gründe nebeneinander, Ablauf in Schritten, Logo-Wall. */
+   Dunkles Band mit Kontaktfeld in der Primärfarbe, Roboter mit Baustand, Gründe nebeneinander, Ablauf in Schritten, Logo-Wall. */
 #page { min-height: 100vh; }
 #page h1, .intro { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }
 .lead { color: var(--muted); max-width: 44rem; }
 .empty { color: var(--muted); }
 
-/* Band: Text links, Kontakt rechts, das Typenschild ragt unten aus dem Band */
+/* Band: Text links, Kontakt rechts, das Kontaktfeld ragt unten aus dem Band */
 .sp-band { padding-bottom: 0; }
 .sp-band h1 { color: var(--on-surface-dark); }
 .sponsor-grid { display: grid; gap: var(--space-5); }
 .sp-band-text { padding-top: var(--space-2); }
 .contact-card {
   position: relative; z-index: 1; align-self: end; margin-bottom: calc(var(--space-5) * -1); padding: var(--space-4);
-  background: var(--card); color: var(--ink); border: 2px solid var(--ink); border-top: 6px solid var(--primary);
+  background: var(--primary); color: var(--on-primary);
 }
-.contact-card :focus-visible { outline-color: var(--focus); }
+.contact-card :focus-visible { outline-color: var(--on-primary); }
+.contact-card a { color: inherit; }
+.contact-card .btn { background: var(--surface-dark); color: var(--on-surface-dark); }
+.contact-card .btn:hover { background: color-mix(in srgb, var(--surface-dark) 85%, #fff); }
 .contact-card h2 { font-size: 1.5rem; }
 .contact-card .mail { font-weight: 600; overflow-wrap: anywhere; }
-.contact-card .hint { margin: var(--space-3) 0 0; color: var(--muted); font-size: .9375rem; }
+.contact-card .hint { margin: var(--space-3) 0 0; color: inherit; font-size: .9375rem; }
 .sp-band + .section { padding-top: calc(var(--space-6) + var(--space-5)); }
 
 /* Roboter mit Baustand */
-.sp-robots, .sp-reasons, .wall-section, .supporters-section { background: var(--card); }
+.sp-reasons { background: var(--card); }
 .supporters-section { padding-top: 0; }
-.sp-robots, .sp-reasons { border-bottom: 1px solid var(--line); }
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 .bars { display: grid; gap: var(--space-1); }
@@ -33,12 +35,12 @@
 .bars dl div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-2); align-items: center; }
 .bars dt { font-size: .875rem; overflow-wrap: anywhere; }
 .bars dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: var(--space-2); align-items: center; font-size: .8125rem; }
-.bar { display: block; height: 8px; border: 1px solid var(--ink); background: var(--bg); }
+.bar { display: block; height: 8px; background: var(--line); }
 .bar i { display: block; height: 100%; background: var(--primary); }
 
-/* Warum und Angebot nebeneinander, mit kräftiger Linie oben */
+/* Warum und Angebot nebeneinander */
 .sp-pair { display: grid; gap: var(--space-4); }
-.block { padding: var(--space-3) 0 0; border-top: 3px solid var(--ink); }
+.block { padding: 0; }
 .block h2 { font-size: 1.75rem; }
 .block > p { margin: 0; }
 
@@ -64,7 +66,7 @@
   .sp-pair { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
 }
 
-/* Team auf einen Blick: Text links, Typenschild rechts */
+/* Team auf einen Blick: Text links, Feld mit den Angaben rechts */
 .sp-path .wrap { display: grid; gap: var(--space-4); }
 .summary { margin: 0; display: grid; gap: var(--space-3); }
 .summary div { display: grid; gap: var(--space-1); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }

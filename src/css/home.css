@@ -1,4 +1,4 @@
-/* Startseite. Jeder Abschnitt hat bewusst ein eigenes Layout, nichts ist zentriert. */
+/* Startseite. Weiße Seite, Farbe in vollen Flächen: dunkler Kopf mit Hero, Treppe in der Primärfarbe, „Über uns“ als farbiges Band. */
 /* Platz bis zum Laden reservieren: der Footer liegt unter dem Sichtfenster, nichts springt sichtbar */
 #home { min-height: 100vh; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
@@ -10,10 +10,10 @@
 body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
 
 /* Hero: dunkles Band, das Bild ragt unten ins Raster */
-.hero { padding-bottom: 0; border-bottom: 2px solid var(--ink); }
+.hero { padding-bottom: 0; }
 .hero-grid { display: grid; gap: var(--space-5); }
 .hero-text { padding-top: var(--space-4); }
-.hero h1 { color: var(--on-surface-dark); font-size: clamp(1.75rem, 4.8vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; overflow-wrap: break-word; hyphens: manual; }
+.hero h1 { color: var(--on-surface-dark); font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.05; overflow-wrap: break-word; hyphens: manual; }
 /* Handy: weniger Luft über dem Satz, damit das Foto schon im ersten Bildschirm erscheint */
 .hero.section { padding-top: var(--space-4); }
 .hero .actions { margin-top: var(--space-3); }
@@ -40,17 +40,19 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
 .hero + .workbench { padding-top: calc(var(--space-5) + var(--space-5)); }
 .workbench { padding-bottom: var(--space-5); }
 
-/* Über uns: Text links, Typenschild rechts */
+/* Über uns: farbiges Band über die ganze Breite, Text links, Zahlen rechts */
+.about { background: var(--band); color: var(--ink); }
+.about :focus-visible { outline-color: var(--ink); }
 .about-grid { display: grid; gap: var(--space-5); }
-.datasheet { margin: 0; align-self: start; padding: var(--space-4); background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--primary); }
+.datasheet { margin: 0; align-self: start; }
 .datasheet div { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0; }
-.datasheet dt { color: var(--muted); font-size: .9375rem; }
-.datasheet .leader { flex: 1; border-bottom: 1px solid var(--line); transform: translateY(-4px); min-width: 1rem; }
-.datasheet dd { margin: 0; font-weight: 700; font-size: 1.375rem; color: var(--link); }
+.datasheet dt { font-size: 1rem; }
+.datasheet .leader { flex: 1; border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent); transform: translateY(-4px); min-width: 1rem; }
+.datasheet dd { margin: 0; font: 800 2rem/1 var(--font-head); font-stretch: 88%; }
 
 /* Über uns: Kurzfassung, der ganze Text klappt auf */
 .about-short { font-size: 1.125rem; }
-.about-more summary { cursor: pointer; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+.about-more summary { cursor: pointer; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
 .about-more summary::marker { content: ""; }
 .about-more summary::before { content: "+ "; }
 .about-more[open] summary::before { content: "− "; }
@@ -58,45 +60,38 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
 .about-text:has(.about-more[open]) .about-short { display: none; } /* aufgeklappt: Kurzfassung nicht doppelt */
 /* Kennzahlen auf dem Handy als 2 × 2 */
 @media (max-width: 47.99rem) {
-  .datasheet { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+  .datasheet { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-3); }
   .datasheet div { flex-direction: column-reverse; align-items: flex-start; gap: 0; padding: 0; }
   .datasheet .leader { display: none; }
-  .datasheet dt { font-size: .8125rem; line-height: 1.3; }
-  .datasheet dd { font-size: 1.75rem; line-height: 1.1; }
+  .datasheet dt { font-size: .875rem; line-height: 1.3; }
+  .datasheet dd { font-size: 2.25rem; }
 }
 
-/* Projekte: am Computer Zeichnungsblätter im Raster, das erste breit. Auf dem Handy nebeneinander zum Wischen, ohne Kurztext. */
+/* Projekte: am Computer im Raster, das erste breit. Auf dem Handy nebeneinander zum Wischen, ohne Kurztext. */
 .projects .swipe { margin-top: var(--space-4); }
 .cards { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 18rem); gap: var(--space-3); align-items: stretch; }
 .cards .sheet { scroll-snap-align: start; }
 @media (max-width: 47.99rem) {
   .cards .sheet-teaser, .cards .sheet > .more { display: none; }
-  .cards .media, .cards .ph { --ph-ratio: 4 / 3 !important; } /* alle Blätter gleich hoch, auch das breite erste */
+  .cards .media, .cards .ph { --ph-ratio: 4 / 3 !important; } /* alle gleich hoch, auch das breite erste */
 }
 .projects-all { margin: var(--space-3) 0 0; }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 
-/* Flächen im Wechsel, damit nicht jeder Abschnitt gleich aussieht */
-.path, .news, .join { background: var(--card); }
-.path, .news { border-bottom: 1px solid var(--line); }
-
-/* Hintergrund für den Verlauf am Rand der Wischbereiche */
-.path { --swipe-bg: var(--card); }
-
 /* Ausprobieren */
-.try { border-block: 1px solid var(--line); }
 .try-card { max-width: 34rem; }
 
 /* Neuigkeiten und Termine */
 .news-grid { display: grid; gap: var(--space-5); }
-.event time { display: block; color: var(--muted); font-size: .875rem; }
+.event time { display: block; font-size: .9375rem; font-weight: 600; }
 .empty { color: var(--muted); }
-.event { align-self: start; padding: var(--space-4); border: 2px solid var(--ink); border-left: 8px solid var(--accent); background: var(--bg); }
+/* Nächster Termin: volle Fläche in der Zweitfarbe */
+.event { align-self: start; padding: var(--space-4); background: var(--accent); color: var(--on-accent); }
 .event h3 { margin: 0 0 var(--space-2); }
-.event p { margin: var(--space-1) 0 0; }
+.event p { margin: var(--space-1) 0 0; color: inherit; }
 
 /* Sponsoren */
-.sponsors { border-block: 1px solid var(--line); }
+.sponsors { background: var(--card); }
 .sponsors .wrap > * { max-width: 44rem; }
 .logos { list-style: none; margin: var(--space-4) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-5); align-items: center; max-width: none; }
 .logos img { display: block; height: 3.5rem; width: 10rem; object-fit: contain; object-position: left center; } /* feste Fläche: auch SVGs ohne eigene Größe erscheinen */
@@ -122,10 +117,10 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
   .cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-5) var(--space-4); }
   .cards.swipe-track { margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
   .project.featured { grid-column: span 2; }
-  .project.featured .tb-name { font-size: 1.75rem; }
+  .project.featured .tb-name { font-size: 2rem; }
   .news-grid { grid-template-columns: 9fr 4fr; gap: var(--space-6); }
   .news .logbook li { grid-template-columns: 9rem minmax(0, 1fr); }
-  /* Logbuch und Mitmachen: Überschrift in eigener Spalte links, anders als die übrigen Abschnitte */
+  /* Neuigkeiten und Mitmachen: Überschrift in eigener Spalte links, anders als die übrigen Abschnitte */
   .news-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
   .news-list > h2 { grid-row: span 3; }
   .news-list > :not(h2) { grid-column: 2; }

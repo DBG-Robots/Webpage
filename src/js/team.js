@@ -15,7 +15,7 @@ const shown = (members) => members.filter((m) => m.visible !== false && m.consen
 const sectionsOf = (m) => (m.sections || []).filter((x) => x.heading && (x.text || x.image?.src));
 const hasProfile = (m) => Boolean(m.id && (m.bio || m.built || sectionsOf(m).length));
 
-// Kleines Zeichnungsblatt: Foto, darunter Schriftfeld mit Name, Rolle und „seit [Jahr]“
+// Mitglied: Foto, darunter Name, Rolle und „seit [Jahr]“
 const memberSheet = (m, t, config) => el('li', { class: 'sheet member' }, [
   el('div', { class: 'sheet-fig' }, [media(m.image, '1 / 1', t)]),
   el('div', { class: 'titleblock' }, [
@@ -37,7 +37,7 @@ function groups(c, members, t, config) {
   ]));
 }
 
-// Leerzustand: drei freie Blätter, damit man sieht, was hier hinkommt
+// Leerzustand: drei freie Plätze, damit man sieht, was hier hinkommt
 const freeSheets = (c, t) => el('ul', { class: 'members-free', 'aria-hidden': 'true' }, [1, 2, 3].map(() => el('li', { class: 'sheet free-sheet' }, [
   el('div', { class: 'sheet-fig' }, [media({ caption: c.free }, '1 / 1', t)]),
 ])));

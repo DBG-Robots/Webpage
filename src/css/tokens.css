@@ -7,23 +7,24 @@
   --primary: #14C8E0;        /* Flächen, Akzente, Buttons */
   --primary-strong: #066675; /* Text und Links auf HELLEM Grund */
   --on-primary: #101316;     /* Text AUF der Primärfarbe */
-  --accent: #FF6B1A;         /* Zweitfarbe, nur für kleine Marken: Stempel, Logbuch-Punkte */
+  --accent: #FF6B1A;         /* Zweitfarbe: Feld „Nächster Termin“ und kleine Marken */
   --on-accent: #101316;
 
-  /* Heller Modus, Farbkraft „kräftig“ (Standard). Flächen sind aus der Primärfarbe gemischt,
-     damit jedes Preset mitzieht. Admin: „Farbkraft im hellen Modus“ (data-vivid, siehe unten). */
+  /* Heller Modus, Farbkraft „kräftig“ (Standard): weiße Seite, Farbe steht in vollen Flächen (Kopf, Band, Treppe).
+     Ruhige Flächen (--card) sind aus der Primärfarbe gemischt, damit jedes Preset mitzieht.
+     Admin: „Farbkraft im hellen Modus“ (data-vivid, siehe unten). */
   --ink: #0B2230;
-  --bg: color-mix(in srgb, var(--primary) 14%, #EEF1F3);
-  --card: color-mix(in srgb, var(--primary) 3%, #FFFFFF);
-  --line: color-mix(in srgb, var(--primary) 22%, #A9B3BB);
+  --bg: #FFFFFF;
+  --card: color-mix(in srgb, var(--primary) 13%, #F4F6F7);
+  --line: color-mix(in srgb, var(--primary) 14%, #C5CDD3);
   --muted: #3A4A56;
   --primary-soft: color-mix(in srgb, var(--primary) 34%, #fff);
-  --band: var(--primary);            /* farbiges Band (Seitenkopf „Hell mit Raster“) */
+  --band: var(--primary);            /* farbiges Band (Über uns, Seitenkopf „Farbiges Band“) */
   --link: var(--primary-strong);
   --focus: var(--primary-strong);
   --logo-plate: #FFFFFF;             /* helle Fläche hinter Sponsorenlogos, in beiden Themes */
   --on-logo-plate: #12171B;          /* Name statt Logo auf dieser Fläche, in beiden Themes */
-  --surface-dark: #0A3145;           /* Hero, Footer */
+  --surface-dark: #0A3145;           /* Kopfleiste, Hero, Footer */
   --on-surface-dark: #E8ECEF;        /* Text auf --surface-dark */
   --muted-on-surface-dark: #A6B3BC;  /* Nebentext auf --surface-dark */
 }

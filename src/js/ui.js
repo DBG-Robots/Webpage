@@ -12,10 +12,10 @@ export function media(img, ratio, t) {
   return el('figure', { class: 'ph', style: `--ph-ratio: ${ratio}` }, [el('figcaption', {}, [img?.caption || t.home.placeholderCaption])]);
 }
 
-// Platzhalter in Beschriftungen ersetzen: fill('Blatt {n} / {m}', { n: 1, m: 3 })
+// Platzhalter in Beschriftungen ersetzen: fill('Stufe {n} von {m}', { n: 1, m: 5 })
 export const fill = (tpl, vars) => String(tpl ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
-// Schriftfeld eines Zeichnungsblatts: Name, dann Rev., Jahr, Status (leere Felder fehlen)
+// Name eines Roboters, darunter Rev., Jahr, Status in einer Zeile (leere Felder fehlen)
 export function titleblock({ title, titleTag = 'h3', data, t }) {
   const s = t.sheet;
   const meta = [
@@ -30,16 +30,14 @@ export function titleblock({ title, titleTag = 'h3', data, t }) {
   return el('div', { class: 'titleblock' }, children);
 }
 
-// Roboter als Zeichnungsblatt: Blatt-Nummer, Foto als „Abb.“, Kurztext, Schriftfeld. href macht das ganze Blatt zum Link.
-export function sheet({ href, n, m, image, ratio = '4 / 3', title, titleTag, teaser, more, extra, data, t, cls = '' }) {
-  const s = t.sheet;
+// Roboter: Foto, Name mit Jahr und Status, Kurztext. href macht den ganzen Block zum Link.
+export function sheet({ href, image, ratio = '4 / 3', title, titleTag, teaser, more, extra, data, t, cls = '' }) {
   return el(href ? 'a' : 'article', { class: `sheet ${cls}`.trim(), href }, [
-    el('span', { class: 'sheet-no mono' }, [fill(s.sheetOf, { n, m })]),
-    el('div', { class: 'sheet-fig' }, [media(image, ratio, t), el('span', { class: 'fig-no mono' }, [fill(s.figure, { n: 1 })])]),
+    el('div', { class: 'sheet-fig' }, [media(image, ratio, t)]),
+    titleblock({ title, titleTag, data, t }),
     teaser ? el('p', { class: 'sheet-teaser' }, [teaser]) : null,
     extra || null,
     more ? el('span', { class: 'more' }, [more]) : null,
-    titleblock({ title, titleTag, data, t }),
   ].filter(Boolean));
 }
 

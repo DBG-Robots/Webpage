@@ -42,8 +42,8 @@ function band(c, config, t) {
 function robots(c, config, list, t) {
   const visible = list.filter((p) => p.visible);
   if (!visible.length || !c.projects) return null;
-  const cards = visible.map((p, i) => sheet({
-    href: route(config, 'project', p.id), n: i + 1, m: visible.length, image: p.image,
+  const cards = visible.map((p) => sheet({
+    href: route(config, 'project', p.id), image: p.image,
     title: p.title, extra: progressBars(p, t), data: p.sheet, t, cls: 'project',
   }));
   return section('sp-robots', 'sp-robots', [heading('sp-robots', c.projects.heading), textOrNull(c.projects.text), el('div', { class: 'cards' }, cards)].filter(Boolean));

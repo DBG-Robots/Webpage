@@ -3,10 +3,11 @@
 #page h1, .intro, .crumbs { overflow-wrap: anywhere; }
 .intro { font-size: 1.25rem; max-width: 40rem; }
 .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-5); }
-/* Detailkopf: großes Zeichnungsblatt, Foto und Datenblatt nebeneinander (ab 52rem) */
+/* Detailkopf: Foto und Datenblatt nebeneinander (ab 52rem), darunter Name mit Jahr und Status */
 .detail-sheet { margin-top: var(--space-5); }
-.detail-body { display: grid; gap: var(--space-3); padding-bottom: var(--space-3); }
-.detail-sheet .tb-name { font-family: var(--font-head); font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+.detail-body { display: grid; gap: var(--space-3); }
+/* Der Name steht schon als Überschrift der Seite, hier nur Jahr und Status */
+.detail-sheet .tb-name { display: none; }
 .specs-list dl { margin: 0; }
 .specs-list dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 2fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .specs-list dt { color: var(--muted); }
