@@ -8,7 +8,7 @@
 //
 // Die Entscheidung steckt in checkPr() (ohne Netzwerk, getestet in tests/team-pr.spec.js).
 // Aufruf in der GitHub Action (pull_request_target, liest den PR nur über die API, führt nie PR-Code aus):
-//   node scripts/check-team-pr.mjs   mit GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, PR_AUTHOR, BASE_SHA, HEAD_SHA, HEAD_REPO
+//   node scripts/check-team-pr.mjs   mit GITHUB_TOKEN, GITHUB_REPOSITORY, PR_NUMBER, PR_AUTHOR, BASE_SHA, HEAD_SHA
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -49,7 +49,8 @@ export async function checkPr({ author, files, read, owners }) {
       if (!mine.includes(profile[1])) { problems.push(`${name}: Das ist nicht dein Steckbrief (erlaubt: ${mine.join(', ') || 'keiner'}).`); continue; }
       if (f.status !== 'modified') { problems.push(`${name}: Steckbriefe legt nur die Redaktion an oder löscht sie.`); continue; }
       let before, after;
-      try { before = JSON.parse(await read(name, 'base')); after = JSON.parse(await read(name, 'head')); } catch { problems.push(`${name}: Die Datei ist kein gültiges JSON.`); continue; }
+      try { before = await read(name, 'base'); after = await read(name, 'head'); } catch (e) { problems.push(`${name}: Die Datei konnte nicht gelesen werden (${e.message}). Das liegt an der Prüfung, bitte einem Maintainer Bescheid geben.`); continue; }
+      try { before = JSON.parse(before); after = JSON.parse(after); } catch { problems.push(`${name}: Die Datei ist kein gültiges JSON.`); continue; }
       for (const key of PROTECTED) {
         if (JSON.stringify(before[key]) !== JSON.stringify(after[key])) problems.push(`${name}: „${key}“ darf nur die Redaktion ändern.`);
       }
@@ -73,8 +74,18 @@ async function api(path, token, raw = false) {
   return raw ? res.text() : res.json();
 }
 
+// Beide Stände kommen aus dem Haupt-Repo: Dort ist auch der Commit eines Fork-PRs abrufbar.
+// Den Fork selbst darf das Token der Action nicht lesen, wenn die Repos privat sind.
+export function makeReader({ repo, base, head, get }) {
+  return async (path, side) => {
+    const text = await get(`/repos/${repo}/contents/${encodeURI(path)}?ref=${side === 'base' ? base : head}`);
+    if (text == null) throw new Error('nicht gefunden');
+    return text;
+  };
+}
+
 async function main() {
-  const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo, PR_NUMBER: pr, PR_AUTHOR: author, BASE_SHA: base, HEAD_SHA: head, HEAD_REPO: headRepo } = process.env;
+  const { GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo, PR_NUMBER: pr, PR_AUTHOR: author, BASE_SHA: base, HEAD_SHA: head } = process.env;
   if (![token, repo, pr, author, base, head].every(Boolean)) throw new Error('Umgebungsvariablen fehlen.');
   // Die Regeln kommen aus dem Hauptzweig (base), nie aus dem PR
   const owners = JSON.parse(await api(`/repos/${repo}/contents/.github/team-owners.json?ref=${base}`, token, true));
@@ -84,11 +95,7 @@ async function main() {
     files.push(...chunk);
     if (chunk.length < 100) break;
   }
-  const read = async (path, side) => {
-    const text = await api(`/repos/${side === 'base' ? repo : headRepo || repo}/contents/${encodeURI(path)}?ref=${side === 'base' ? base : head}`, token, true);
-    if (text == null) throw new Error('nicht gefunden');
-    return text;
-  };
+  const read = makeReader({ repo, base, head, get: (path) => api(path, token, true) });
   const problems = await checkPr({ author, files, read, owners });
   if (problems.length) {
     console.log(`::error::Dieser PR ändert mehr, als ${author} ändern darf.`);

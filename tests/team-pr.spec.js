@@ -61,6 +61,21 @@ test('Kaputtes JSON wird abgelehnt', async () => {
   expect(bad[0]).toContain('kein gültiges JSON');
 });
 
+// Bei privaten Repos darf das Token der Action den Fork nicht lesen. Der PR-Stand ist aber über das Haupt-Repo abrufbar.
+test('Dateien aus Fork-PRs werden über das Haupt-Repo gelesen', async () => {
+  const { makeReader } = await load(pathToFileURL(`${process.cwd()}/scripts/check-team-pr.mjs`).href);
+  const calls = [];
+  const read = makeReader({ repo: 'org/seite', base: 'aaa', head: 'bbb', get: async (p) => { calls.push(p); return '{}'; } });
+  await read('content/de/team/anna.json', 'base');
+  await read('content/de/team/anna.json', 'head');
+  expect(calls).toEqual(['/repos/org/seite/contents/content/de/team/anna.json?ref=aaa', '/repos/org/seite/contents/content/de/team/anna.json?ref=bbb']);
+});
+test('Lesefehler wird nicht als kaputtes JSON gemeldet', async () => {
+  const bad = await checkPr({ author: 'anna', owners, files: [mod('content/de/team/anna.json')], read: async () => { throw new Error('nicht gefunden'); } });
+  expect(bad[0]).toContain('nicht gelesen');
+  expect(bad[0]).not.toContain('JSON');
+});
+
 test('Team-Daten: jede gelistete Kennung hat eine Datei, Dateinamen passen zur Kennung', () => {
   const team = JSON.parse(readFileSync('content/de/team.json', 'utf8'));
   const files = readdirSync('content/de/team').map((f) => f.replace(/\.json$/, ''));
