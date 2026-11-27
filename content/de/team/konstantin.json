@@ -11,6 +11,6 @@
     "caption": ""
   },
   "area": "sml",
-  "consent": false,
+  "consent": true,
   "visible": true
 }
