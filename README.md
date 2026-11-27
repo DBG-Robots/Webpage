@@ -25,7 +25,8 @@ Der Befehl `npm run demos` ist nur nötig, wenn du die Demos sehen willst. Er br
 ### Tests und Sicherung
 ```
 npx playwright install chromium webkit   # einmalig, Browser für die Tests
-npm test                                 # Tests in Chromium und WebKit, 375 / 768 / 1280 px
+npm test                                 # schnell (ca. 1–2 Min.): nur Chromium, 1280 px
+npm run test:alle                        # voll: Chromium und WebKit, 375 / 768 / 1280 px (bei Layout-Änderungen und vor dem Upload)
 npm run backup                           # alle Inhalte als ZIP sichern
 ```
 Unter Linux braucht WebKit Systempakete: `sudo npx playwright install-deps webkit`.

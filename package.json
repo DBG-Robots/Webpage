@@ -5,6 +5,7 @@
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "test": "playwright test",
+    "test:alle": "ALLE=1 playwright test",
     "meta": "node scripts/meta-sync.mjs",
     "meta:check": "node scripts/meta-sync.mjs --check",
     "backup": "node scripts/backup.mjs",
