@@ -27,6 +27,10 @@
     {
       "id": "ehemalige",
       "title": "Ehemalige Mitglieder"
+    },
+    {
+      "id": "sml",
+      "title": "SML-Team"
     }
   ],
   "otherHeading": "Weitere",
@@ -39,10 +43,12 @@
     "merlin",
     "boris",
     "clemens",
-    "lenny",
+    "lennard",
     "felix",
     "sebastian",
     "stefan",
-    "anton"
+    "anton",
+    "sara",
+    "konstantin"
   ]
 }

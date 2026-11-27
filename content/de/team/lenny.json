@@ -1,16 +1,12 @@
 {
-  "name": "Lenny",
-  "role": "",
-  "since": "",
-  "area": "",
-  "consent": false,
-  "visible": true,
-  "image": {
-    "src": null,
-    "alt": "",
-    "caption": ""
-  },
-  "bio": "",
-  "built": "",
-  "sections": []
+  "name": "Lennard",
+  "role": "Team-Mitglied_SML",
+  "since": "2023",
+  "bio": "Ich habe schon an verschiedenen Projekten unseres Robotik-Teams teilgenommen, seit ich im fortgeschrittenen Kurs bin, war ich durch diesen schon oft auf Messen und Wettkämpfen, durch diese Ereignisse habe ich einige tolle Erlebnisse und einige Erfahrungen gesammelt. Nun ist auch meine private Interesse gestiegen und es ist toll im Team zu sein.",
+  "built": "Ich habe schon bei verschiedenen Wettkampf typen und demnach auch schon bei  verschiedenen Roboter-Bauaktivitäten teilgenommen. Beispiele hierfür sind: SML, Rescue-Line und Studica-smart-Farming-Challenge",
+  "sections": [],
+  "image": null,
+  "area": "sml",
+  "consent": true,
+  "visible": true
 }
