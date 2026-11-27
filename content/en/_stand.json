@@ -1515,6 +1515,10 @@
     "h": "6b21d045b81a",
     "m": false
   },
+  "content/de/team.json|areas.#sml.title": {
+    "h": "f01121d0b805",
+    "m": false
+  },
   "content/de/team.json|areas.#software.title": {
     "h": "9ad052271e01",
     "m": false
@@ -1555,6 +1559,26 @@
     "h": "e0c534a05742",
     "m": false
   },
+  "content/de/team/konstantin.json|bio": {
+    "h": "f46b6e8245ff",
+    "m": false
+  },
+  "content/de/team/konstantin.json|built": {
+    "h": "2553071f501b",
+    "m": false
+  },
+  "content/de/team/konstantin.json|role": {
+    "h": "61696d043b59",
+    "m": false
+  },
+  "content/de/team/lenny.json|bio": {
+    "h": "11b61e290416",
+    "m": false
+  },
+  "content/de/team/lenny.json|built": {
+    "h": "268b56eeeef4",
+    "m": false
+  },
   "content/de/team/merlin.json|bio": {
     "h": "d15b49db0be3",
     "m": false
@@ -1593,6 +1617,18 @@
   },
   "content/de/team/merlin.json|sections.2.text": {
     "h": "4c1b33fb8309",
+    "m": false
+  },
+  "content/de/team/sara.json|bio": {
+    "h": "854f3fb4e3ef",
+    "m": false
+  },
+  "content/de/team/sara.json|built": {
+    "h": "20564123fdbe",
+    "m": false
+  },
+  "content/de/team/sara.json|role": {
+    "h": "9ad052271e01",
     "m": false
   },
   "site-config.json|footerLinks.#datenschutz.label": {

@@ -1,0 +1,16 @@
+{
+  "name": "Sara",
+  "role": "Software",
+  "since": "2023",
+  "bio": "Ich war bereits bei den LEGO-Robotern, dann kurze Zeit bei RMRC und bin jetzt, seit es das gibt, im SML-Team. Ich helfe manchmal den Junior-Teams (mit LEGO), bin ansonsten aber bei SML.",
+  "built": "Ich habe beim Bauen verschiedener Roboter geholfen.",
+  "sections": [],
+  "image": {
+    "src": null,
+    "alt": "",
+    "caption": ""
+  },
+  "area": "sml",
+  "consent": true,
+  "visible": true
+}

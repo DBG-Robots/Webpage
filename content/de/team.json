@@ -29,6 +29,10 @@
       "title": "LEGO-Robotik"
     },
     {
+      "id": "sml",
+      "title": "SML-Team"
+    },
+    {
       "id": "ehemalige",
       "title": "Ehemalige Mitglieder"
     }
@@ -47,6 +51,8 @@
     "felix",
     "sebastian",
     "stefan",
-    "anton"
+    "anton",
+    "sara",
+    "konstantin"
   ]
 }

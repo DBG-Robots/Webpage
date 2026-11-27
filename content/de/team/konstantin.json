@@ -1,0 +1,16 @@
+{
+  "name": "Konstantin",
+  "role": "Hardware & Elektronik",
+  "since": "2024",
+  "bio": "Ich arbeite aktuell an einem Design für einen Roboterarm für den SML-Roboter.",
+  "built": "Noch nichts, es kommt noch was.",
+  "sections": [],
+  "image": {
+    "src": null,
+    "alt": "",
+    "caption": ""
+  },
+  "area": "sml",
+  "consent": false,
+  "visible": true
+}
