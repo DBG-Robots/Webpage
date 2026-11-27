@@ -1,16 +1,16 @@
 {
   "name": "Felix",
-  "role": "",
-  "since": "",
-  "area": "",
-  "consent": false,
-  "visible": true,
+  "role": "Aura_Farmer",
+  "since": "3 Jahren",
+  "bio": "",
+  "built": "",
+  "sections": [],
   "image": {
     "src": null,
     "alt": "",
     "caption": ""
   },
-  "bio": "",
-  "built": "",
-  "sections": []
+  "area": "",
+  "consent": false,
+  "visible": true
 }
