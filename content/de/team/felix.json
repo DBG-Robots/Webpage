@@ -1,16 +1,16 @@
 {
   "name": "Felix",
-  "role": "",
+  "role": "Software",
   "since": "",
-  "area": "",
-  "consent": false,
+  "area": "software",
+  "consent": true,
   "visible": true,
   "image": {
     "src": null,
     "alt": "",
     "caption": ""
   },
-  "bio": "",
-  "built": "",
+  "bio": "Ich programmiere sehr oft. Das Programm für den LEGO-Roboter habe ich schon geschrieben.",
+  "built": "Ich habe den LEGO-Roboter mitgebaut.",
   "sections": []
 }

@@ -1587,6 +1587,18 @@
     "h": "e0c534a05742",
     "m": false
   },
+  "content/de/team/felix.json|bio": {
+    "h": "e4014a82cadd",
+    "m": false
+  },
+  "content/de/team/felix.json|built": {
+    "h": "59679aef3d22",
+    "m": false
+  },
+  "content/de/team/felix.json|role": {
+    "h": "9ad052271e01",
+    "m": false
+  },
   "content/de/team/konstantin.json|bio": {
     "h": "f46b6e8245ff",
     "m": false
