@@ -412,7 +412,7 @@
     "m": false
   },
   "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.0.value": {
-    "h": "4bcf6c0c14a9",
+    "h": "bc8d53be01bf",
     "m": false
   },
   "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.1.label": {
@@ -424,7 +424,11 @@
     "m": false
   },
   "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.2.label": {
-    "h": "956a6e5ab6c7",
+    "h": "fe359159c8ad",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.2.value": {
+    "h": "fff134f73f25",
     "m": false
   },
   "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.3.label": {
@@ -439,8 +443,32 @@
     "h": "b70ddad8ce00",
     "m": false
   },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.4.value": {
+    "h": "92e83c0b85c4",
+    "m": false
+  },
   "content/de/blog.json|posts.#robocup-german-open-2026.blocks.0.items.5.label": {
     "h": "5fe090cded22",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.1.text": {
+    "h": "50370297ff5b",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.2.text": {
+    "h": "fd0574642814",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.blocks.3.text": {
+    "h": "ee8fa88b4434",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.teaser": {
+    "h": "ed7aeec41245",
+    "m": false
+  },
+  "content/de/blog.json|posts.#robocup-german-open-2026.title": {
+    "h": "f41c890cea45",
     "m": false
   },
   "content/de/projekte-seite.json|detail.backToList": {

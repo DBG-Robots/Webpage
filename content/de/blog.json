@@ -3,8 +3,8 @@
     {
       "id": "consumenta-2026",
       "date": "2026-11-11",
-      "author": "merlin",
       "title": "Neun Tage Bootcamp auf der Consumenta",
+      "author": "merlin",
       "teaser": "Vom 31. Oktober bis 8. November haben wir in der Messe Nürnberg gebaut: erst den LümmelBot für den RMRC, danach den SML-Roboter.",
       "visible": true,
       "image": {
@@ -121,16 +121,18 @@
           "items": [
             {
               "label": "Zum LümmelBot",
+              "text": "",
               "href": "/projekte/projekt/?id=luemmelbot"
             },
             {
               "label": "Zum SML-Roboter",
+              "text": "",
               "href": "/projekte/projekt/?id=sml-roboter"
             },
             {
               "label": "Platine auf GitHub",
-              "href": "https://github.com/DBG-Robots/PI5-HAT-relocator",
-              "text": "Dreht das Oberteil des Pi-HATs um 90°, damit es in den LümmelBot passt"
+              "text": "Dreht das Oberteil des Pi-HATs um 90°, damit es in den LümmelBot passt",
+              "href": "https://github.com/DBG-Robots/PI5-HAT-relocator"
             }
           ]
         }
@@ -139,8 +141,8 @@
     {
       "id": "consumenta-2024",
       "date": "2024-11-03",
-      "author": "clemens",
       "title": "Consumenta 2024: unser erster RMRC-Workshop",
+      "author": "clemens",
       "teaser": "Beim Workshop der Ohm Robotik Arena auf der Consumenta 2024 haben wir angefangen, unseren ersten Roboter für den RMRC zu bauen.",
       "visible": true,
       "image": {
@@ -206,6 +208,7 @@
           "items": [
             {
               "label": "Zum SchrottBot",
+              "text": "",
               "href": "/projekte/projekt/?id=schrottbot"
             }
           ]
@@ -264,10 +267,10 @@
     {
       "id": "robocup-german-open-2026",
       "date": "2026-03-14",
-      "author": null,
-      "title": "RoboCup German Open 2026 [TODO: Titel vom Team]",
-      "teaser": "[TODO: Kurzbeschreibung vom Team]",
-      "visible": false,
+      "title": "RoboCup German Open 2026 Köln",
+      "author": "boris",
+      "teaser": "Vom 10. bis 14. März 2026 haben wir in der Koelnmesse an unserem RockBot für den RMRC weitergebaut und sind mit ihm direkt im Wettbewerb angetreten.",
+      "visible": true,
       "image": {
         "src": null,
         "alt": "",
@@ -280,15 +283,15 @@
           "items": [
             {
               "label": "Veranstaltung",
-              "value": "RoboCup German Open (10. bis 14. März 2026)"
+              "value": "RoboCup German Open 2026"
             },
             {
               "label": "Ort",
               "value": "Koelnmesse, Köln"
             },
             {
-              "label": "Jahr",
-              "value": "2026"
+              "label": "Zeitraum",
+              "value": "10.–14.03.2026, 5 Tage"
             },
             {
               "label": "Liga",
@@ -296,17 +299,21 @@
             },
             {
               "label": "Roboter",
-              "value": "[TODO: vom Team]"
-            },
-            {
-              "label": "Ergebnis",
-              "value": "[TODO: vom Team]"
+              "value": "RockBot"
             }
           ]
         },
         {
           "type": "text",
-          "text": "[TODO: Bericht vom Team]"
+          "text": "Die ersten beiden Tage haben wir ausschließlich an unserem RMRC-RockBot gearbeitet, bis er am dritten Tag fahrfähig war und wir am Wettbewerb teilnehmen konnten. Dort saßen wir mit anderen Schulteams zusammen; außerdem kamen Professor:innen und Doktorand:innen der TH Nürnberg Georg Simon Ohm sowie das Uni-Team autonohm vorbei."
+        },
+        {
+          "type": "heading",
+          "text": "Der RockBot fährt"
+        },
+        {
+          "type": "text",
+          "text": "Sobald der Roboter fahrbereit war, verlief unsere erste Testfahrt erfolgreich. Danach fuhren wir auf den Parcours und merkten schnell, dass der Roboter viel zu breit war und mehrere Bauteile – vor allem die Differential- und Radhalterungen – häufig brachen. Gegen Ende des Wettbewerbs lief er immer noch nicht rund, und nachdem wir von anderen Teams hörten, dass sie das Rocker-Bogie-Fahrwerk wegen der hohen Komplexität aufgegeben hatten, entschieden wir uns schließlich ebenfalls dagegen."
         }
       ]
     }
@@ -315,7 +322,8 @@
     {
       "date": "2027-02-18",
       "title": "RoboCupJunior-Qualifikationsturnier Rescue Line und Rescue Maze",
-      "time": "18. und 19. Februar, jeweils 9 bis 18 Uhr"
+      "time": "18. und 19. Februar, jeweils 9 bis 18 Uhr",
+      "place": ""
     },
     {
       "date": "2027-06-15",
