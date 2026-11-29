@@ -74,3 +74,11 @@ test('sync-demos: ungültige Kennung bricht ab', () => {
   writeFileSync(join(site, 'demos/quellen.json'), JSON.stringify({ repo: site, branch: 'x', items: [{ id: '../böse', from: 'a' }] }));
   expect(() => execFileSync('node', [resolve('scripts/sync-demos.mjs'), site], { stdio: 'pipe', env: { ...process.env, MINIGAMES_REPO: '' } })).toThrow(/Ungültige Kennung/);
 });
+
+test('sync-demos: Block ausschneiden, fehlende Marke bricht ab', () => {
+  const ok = cpuQuelle({ ausschneiden: [{ datei: 'index.html', von: '<a href', bis: '</a>' }], ersetzen: [] });
+  ok.sync();
+  expect(readFileSync(join(ok.site, 'demos/cpu/index.html'), 'utf8')).toBe('<p>Siehe .</p>');
+  const kaputt = cpuQuelle({ ausschneiden: [{ datei: 'index.html', von: '<gibt-es-nicht>', bis: '</a>' }], ersetzen: [] });
+  expect(() => kaputt.sync()).toThrow(/Block nicht gefunden/);
+});

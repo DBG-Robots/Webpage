@@ -94,6 +94,15 @@ try {
     // Symlinks werden nicht übernommen (sie könnten aus dem Demo-Ordner herauszeigen)
     cpSync(from, target, { recursive: true, filter: (src) => !lstatSync(src).isSymbolicLink() && !skip.some((x) => src === x || src.startsWith(x + sep)) });
     if (item.ohneBeispiele) ohneBeispiele(target, item.ohneBeispiele);
+    // Ganze Blöcke entfernen: von der Marke "von" bis einschließlich der nächsten Marke "bis"
+    for (const { datei, von, bis } of item.ausschneiden || []) {
+      const path = join(target, datei);
+      const text = readFileSync(path, 'utf8');
+      const start = text.indexOf(von);
+      const end = start < 0 ? -1 : text.indexOf(bis, start + von.length);
+      if (end < 0) throw new Error(`Block nicht gefunden in ${item.id}/${datei}: ${von}`);
+      writeFileSync(path, text.slice(0, start) + text.slice(end + bis.length));
+    }
     for (const { datei, von, zu } of item.ersetzen || []) {
       const path = join(target, datei);
       const text = readFileSync(path, 'utf8');

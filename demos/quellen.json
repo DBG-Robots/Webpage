@@ -1,9 +1,9 @@
 {
-  "hinweis": "Technik: Woher die Demos kommen. npm run demos holt den committeten Stand des Branches. Ordner unter demos/<id>/ werden dabei ersetzt. Pfad oder URL lässt sich mit der Umgebungsvariable MINIGAMES_REPO überschreiben. Ein Eintrag mit eigenem repo und branch kommt aus dieser Quelle (CPU Playground). ohneBeispiele lässt dort Beispiele mit fremdem Material weg, ersetzen entfernt Links auf fremde Server.",
+  "hinweis": "Technik: Woher die Demos kommen. npm run demos holt den committeten Stand des Branches. Ordner unter demos/<id>/ werden dabei ersetzt. Pfad oder URL lässt sich mit der Umgebungsvariable MINIGAMES_REPO überschreiben. Ein Eintrag mit eigenem repo und branch kommt aus dieser Quelle (CPU Playground). ausschneiden entfernt ganze Blöcke (bei Pacman die Bestenliste, sie schickt Daten an einen fremden Server). ohneBeispiele lässt dort Beispiele mit fremdem Material weg, ersetzen entfernt Links auf fremde Server.",
   "repo": "git@github.com:Merlin2LmmL/Robotics-Minigames.git",
   "branch": "main",
   "items": [
-    { "id": "pacman", "from": "pacman", "exclude": [] },
+    { "id": "pacman", "from": "pacman", "exclude": [], "ausschneiden": [{"datei":"index.html","von":"<section class=\"card\" id=\"highscore-card\">","bis":"</section>"},{"datei":"index.html","von":"<script>\n// ---------- Highscores ----------","bis":"</script>"}] },
     { "id": "lidar-sim", "from": "lidar-sim", "exclude": ["tools"] },
     {"id":"cpu-playground","repo":"https://github.com/Merlin2LmmL/Verilog.git","branch":"main","from":"CPU/ui","exclude":["video-data.js"],"ohneBeispiele":["Video","Platformer"],"ersetzen":[{"datei":"index.html","von":"<a href=\"https://github.com/Merlin2LmmL/Verilog/blob/main/CPU/ISA.md\">ISA.md</a>","zu":"ISA.md"}]}
   ]
