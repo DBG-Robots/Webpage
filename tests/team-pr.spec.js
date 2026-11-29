@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 const load = new Function('p', 'return import(p)');
 const checkPr = async (args) => (await load(pathToFileURL(`${process.cwd()}/scripts/check-team-pr.mjs`).href)).checkPr(args);
 
-const owners = { maintainers: ['Boss'], editors: ['Redakteur'], projectEditors: ['Ben', 'Projekt'], members: { Anna: 'anna', Ben: ['ben', 'ben2'] } };
+const owners = { maintainers: ['Boss'], editors: ['Redakteur'], projectEditors: ['Ben', 'Projekt'], blogEditors: ['Ben', 'Autor'], members: { Anna: 'anna', Ben: ['ben', 'ben2'] } };
 const base = { name: 'Anna', area: 'software', consent: true, visible: true, bio: '' };
 const run = (author, files, head = base) => checkPr({ author, files, owners, read: async (p, side) => JSON.stringify(side === 'base' ? base : head) });
 const mod = (filename) => ({ filename, status: 'modified' });
@@ -28,6 +28,17 @@ test('Projekt-Zugriff: Projekte und Bilder zusätzlich zum eigenen Steckbrief, s
   expect(await run('ben', [mod('content/de/projekte-seite.json'), mod('content/de/sponsoren.json'), mod('assets/img/projekte/x/y.webp'), mod('assets/img/projekte/a.svg')])).toHaveLength(4);
   expect(await run('projekt', [mod('content/de/team/anna.json')])).toHaveLength(1);
   expect(await run('anna', [mod('content/de/projekte.json')])).toHaveLength(1);
+});
+test('Blog-Zugriff: Beiträge, Termine und Blog-Bilder zusätzlich, sonst nichts', async () => {
+  const ok = [mod('content/de/blog.json'), mod('content/en/blog.json'), { filename: 'assets/img/blog/a.webp', status: 'added' }, { filename: 'assets/img/blog/erster-beitrag/b.jpg', status: 'added' }];
+  expect(await run('autor', ok)).toEqual([]);
+  expect(await run('ben', [...ok, mod('content/de/projekte.json'), mod('content/de/team/ben.json')])).toEqual([]);
+  const bad = ['content/de/blog-seite.json', 'content/de/projekte.json', 'content/en/_stand.json', 'content/de/team/anna.json', 'assets/img/blog/a.svg', 'assets/img/blog/../site/a.webp', 'assets/img/site/a.webp'];
+  expect(await run('autor', bad.map(mod))).toHaveLength(bad.length);
+  expect(await run('projekt', [mod('content/de/blog.json')])).toHaveLength(1);
+  expect(await run('anna', [mod('content/de/blog.json')])).toHaveLength(1);
+  const real = JSON.parse(readFileSync('.github/team-owners.json', 'utf8'));
+  expect(await checkPr({ author: 'ez-cyver', owners: real, files: [mod('content/de/blog.json')], read: async () => '{}' })).toEqual([]);
 });
 test('Mitglied darf eigenen Steckbrief und eigene Fotos ändern', async () => {
   expect(await run('anna', [mod('content/de/team/anna.json'), { filename: 'assets/img/team/anna-1.webp', status: 'added' }, { filename: 'assets/img/team/anna.png', status: 'added' }], { ...base, bio: 'Hallo' })).toEqual([]);

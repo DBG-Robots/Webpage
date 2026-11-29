@@ -24,9 +24,12 @@ Wenn du nur eine kleine Textänderung willst und dir das alles zu viel ist: Schr
 | Maintainer | Merlin | alles |
 | Redaktion | Clemens | Inhalte (`content/`), Bilder (`assets/img/`), `site-config.json`, `src/i18n/de.json`, `demos/demos.json` |
 | Projekte | Boris | zusätzlich Projekte und Roboter |
+| Blog | Boris | zusätzlich Blogbeiträge und Termine (`content/de/blog.json`, `content/en/blog.json`) und Blog-Bilder (`assets/img/blog/`) |
 | Mitglieder | alle anderen aus dem Kurs | den **eigenen Steckbrief** (`content/de/team/<deinname>.json`) und eigene Fotos |
 
 Dazu gibt es eine automatische Prüfung am PR („Steckbrief-Prüfung“). Sie wird rot, wenn dein PR etwas ändert, das du nicht ändern darfst. Das ist kein Fehler von dir, sondern der Hinweis, dass die Änderung über jemand anderen laufen muss. Die genauen Regeln stehen in `docs/TEAM-PRS.md`.
+
+**Blogbeitrag schreiben (mit Blog-Rechten):** Der Ablauf ist derselbe wie unten (Fork, Branch, Pull Request). Im Admin: **Blog und Termine** → Beiträge → Hinzufügen (die Felder erklärt `docs/ANLEITUNG-REDAKTION.md`). Bilder gehören nach `assets/img/blog/<beitrag-id>/`, die englische Fassung nach `content/en/blog.json` (Schritt 5). `content/en/_stand.json` gehört nicht zu den Blog-Rechten: Ändert `npm run uebersetzen` oder `npm run uebersetzen:bestaetigt` diese Datei, lass sie aus dem Commit und sag Merlin oder Clemens Bescheid.
 
 Nicht erlaubt für Mitglieder: Bereich, Einverständnis und Sichtbarkeit im eigenen Steckbrief, fremde Steckbriefe, Dateien anlegen, löschen oder umbenennen.
 

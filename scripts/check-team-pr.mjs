@@ -2,6 +2,7 @@
 //   maintainers  alles
 //   editors      Inhalte, Bilder, Einstellungen, UI-Texte (EDITOR_ERLAUBT), keinen Code
 //   projectEditors  zusätzlich zu members: Projekte und Roboter (PROJEKT_ERLAUBT)
+//   blogEditors  zusätzlich zu members: Blogbeiträge und Termine (BLOG_ERLAUBT)
 //   members      nur den eigenen Steckbrief (content/de/team/<kennung>.json) und eigene Fotos
 //                (assets/img/team/<kennung>-….webp); Bereich, Einverständnis, Sichtbarkeit bleiben tabu
 // Regeln und Einrichtung: docs/TEAM-PRS.md.
@@ -17,6 +18,8 @@ export const PROTECTED = ['area', 'consent', 'visible'];
 export const EDITOR_ERLAUBT = [/^content\//, /^assets\/img\//, /^site-config\.json$/, /^src\/i18n\/(de|en)\.json$/, /^demos\/demos\.json$/];
 // Zusätzlich für projectEditors: die Projekte und ihre Bilder
 export const PROJEKT_ERLAUBT = [/^content\/de\/projekte\.json$/, /^assets\/img\/projekte\/[^/]+\.(webp|jpg|jpeg|png)$/];
+// Zusätzlich für blogEditors: Beiträge und Termine (beide in blog.json), die englische Fassung und die Blog-Bilder
+export const BLOG_ERLAUBT = [/^content\/(de|en)\/blog\.json$/, /^assets\/img\/blog\/(?:[a-z0-9_-]+\/)*[^/]+\.(webp|jpg|jpeg|png)$/];
 const PROFILE = /^content\/de\/team\/([a-z0-9-]+)\.json$/;
 const IMAGE = /^assets\/img\/team\/([a-z0-9-]+?)(?:[-.][^/]*)?\.(webp|jpg|jpeg|png)$/;
 
@@ -37,12 +40,15 @@ export async function checkPr({ author, files, read, owners }) {
       .map((name) => `${name}: Diese Datei darf nur ein Maintainer ändern (Redaktion darf Inhalte, Bilder, Einstellungen und UI-Texte).`);
   }
   const mine = idsOf(owners, author);
-  const projekt = listed(owners.projectEditors, author);
-  if (!mine.length && !projekt) return [`„${author}“ steht nicht in .github/team-owners.json. Ein Maintainer muss den GitHub-Namen zuerst eintragen.`];
+  const extra = [
+    ...(listed(owners.projectEditors, author) ? PROJEKT_ERLAUBT : []),
+    ...(listed(owners.blogEditors, author) ? BLOG_ERLAUBT : []),
+  ];
+  if (!mine.length && !extra.length) return [`„${author}“ steht nicht in .github/team-owners.json. Ein Maintainer muss den GitHub-Namen zuerst eintragen.`];
   const problems = [];
   for (const f of files) {
     const name = f.filename;
-    if (projekt && [f.filename, f.previous_filename].filter(Boolean).every((n) => PROJEKT_ERLAUBT.some((re) => re.test(n)))) continue;
+    if ([f.filename, f.previous_filename].filter(Boolean).every((n) => extra.some((re) => re.test(n)))) continue;
     if (f.previous_filename) { problems.push(`${name}: Umbenennen oder Verschieben ist nicht erlaubt.`); continue; }
     const profile = name.match(PROFILE);
     if (profile) {

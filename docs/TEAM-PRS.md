@@ -2,12 +2,13 @@
 
 Jede Person im Team hat eine eigene Datei: `content/de/team/<kennung>.json` (z. B. `merlin.json`). Die Person ändert **nur diese Datei** und eigene Fotos. Neben den festen Feldern gibt es beliebig viele eigene Abschnitte („Weitere Abschnitte“, z. B. „W-Seminar“ oder einzelne Roboter, je mit Überschrift, Text und Bild). Alles läuft über Pull Requests (PR), die Redaktion prüft und merged.
 
-## Rechte in drei Stufen (`.github/team-owners.json`)
+## Rechte in Stufen (`.github/team-owners.json`)
 | Stufe | Wer (GitHub-Name) | Darf ändern |
 |---|---|---|
 | `maintainers` | Merlin2LmmL | alles |
 | `editors` (Redaktion) | ClemensKalle | `content/`, `assets/img/`, `site-config.json`, `src/i18n/de.json`, `demos/demos.json`. Kein Code, keine Skripte, kein `.github`, kein Admin-Setup, keine HTML-Dateien |
 | `projectEditors` | ez-cyver (Boris) | zusätzlich `content/de/projekte.json` und `assets/img/projekte/` (Projekte und Roboter). Steht auch unter `members`, darf also weiter seinen Steckbrief ändern |
+| `blogEditors` | ez-cyver (Boris) | zusätzlich `content/de/blog.json`, `content/en/blog.json` und `assets/img/blog/` (Blogbeiträge **und Termine**, beide stehen in derselben Datei) |
 | `members` | leskelennard-ctrl (Lenny), Riverdust621 (Felix), DieBastion (Sebastian), ez-cyver (Boris) | nur den eigenen Steckbrief und eigene Fotos |
 
 Die Liste der erlaubten Pfade für `editors` steht in `scripts/check-team-pr.mjs` (`EDITOR_ERLAUBT`). Wer mehr braucht, wird dort oder in der Liste eine Stufe höher eingetragen. Das ändert nur ein Maintainer.
@@ -39,5 +40,5 @@ Die Prüfung allein verhindert nichts, solange man trotzdem mergen darf. Deshalb
 ## Wie die Prüfung funktioniert (für Technik)
 - `.github/workflows/team-pr-check.yml` läuft mit `pull_request_target`, also mit der Fassung aus `main`. Ein PR kann sie nicht ändern, um sie zu umgehen.
 - Es wird nie Code aus dem PR ausgeführt. `scripts/check-team-pr.mjs` liest die geänderten Dateien nur über die GitHub-API.
-- Die drei Stufen stehen oben. Der Account-Abgleich ignoriert Groß- und Kleinschreibung. Tests: `tests/team-pr.spec.js`.
+- Die Stufen stehen oben. `projectEditors` und `blogEditors` sind Zusatzrechte, eine Person kann in beiden Listen stehen. Der Account-Abgleich ignoriert Groß- und Kleinschreibung. Tests: `tests/team-pr.spec.js`.
 - Grenzen: Die Prüfung sieht nur Dateinamen und die drei geschützten Felder. Was in „Über mich“ steht, prüft weiterhin die Redaktion beim Review.
