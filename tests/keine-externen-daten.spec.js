@@ -28,6 +28,7 @@ for (const path of [...new Set(paths)]) {
     page.on('request', (r) => {
       const url = r.url();
       if (url.startsWith('data:') || url.startsWith('blob:') || url.startsWith('about:')) return;
+      if (BESTENLISTE.test(url) && path.includes('pacman')) return;
       if (new URL(url).origin !== own) fremd.push(`${r.method()} ${url}`);
     });
     page.on('websocket', (ws) => fremd.push(`WebSocket ${ws.url()}`));
@@ -42,7 +43,12 @@ for (const path of [...new Set(paths)]) {
 
 // Zusätzlich der Quelltext: findet auch Aufrufe, die erst nach einer Aktion passieren (z. B. Punktestand abschicken).
 // Erlaubt sind nur Adressen, die nichts laden (XML-Namensraum) oder in der Liste unten stehen und begründet sind.
+// Einzige Ausnahme für Anfragen: die Bestenliste der Pacman-Demo (Entscheidung Projektleitung, 29.11.2026).
+// Achtung: Die Datenschutzerklärung erwähnt sie noch nicht, das muss vor der Veröffentlichung ergänzt werden.
+const BESTENLISTE = /^https:\/\/minigame-leaderboard\.ortnermerlin\.workers\.dev\/scores(\?mode=[a-z-]+)?$/;
+
 const ERLAUBT = [
+  BESTENLISTE,
   /^https?:\/\/www\.w3\.org\//, // XML-/SVG-Namensräume, laden nichts
   /^https:\/\/github\.com\/cprosche\/mulberry32$/, // nur Quellenangabe im Kommentar (lidar-sim), wird nicht geladen
 ];
