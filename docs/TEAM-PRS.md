@@ -9,7 +9,7 @@ Jede Person im Team hat eine eigene Datei: `content/de/team/<kennung>.json` (z. 
 | `editors` (Redaktion) | ClemensKalle | `content/`, `assets/img/`, `site-config.json`, `src/i18n/de.json`, `demos/demos.json`. Kein Code, keine Skripte, kein `.github`, kein Admin-Setup, keine HTML-Dateien |
 | `projectEditors` | ez-cyver (Boris) | zusätzlich `content/de/projekte.json`, `content/en/projekte.json` und `assets/img/projekte/` (Projekte und Roboter). Steht auch unter `members`, darf also weiter seinen Steckbrief ändern |
 | `blogEditors` | ez-cyver (Boris) | zusätzlich `content/de/blog.json`, `content/en/blog.json` und `assets/img/blog/` (Blogbeiträge **und Termine**, beide stehen in derselben Datei) |
-| `members` | leskelennard-ctrl (Lenny), Riverdust621 (Felix), DieBastion (Sebastian), ez-cyver (Boris) | nur den eigenen Steckbrief (deutsch und englisch) und eigene Fotos |
+| `members` | leskelennard-ctrl (Lenny), Riverdust621 (Felix), ez-cyver (Boris) | nur den eigenen Steckbrief (deutsch und englisch) und eigene Fotos |
 
 Die Liste der erlaubten Pfade für `editors` steht in `scripts/check-team-pr.mjs` (`EDITOR_ERLAUBT`). Wer mehr braucht, wird dort oder in der Liste eine Stufe höher eingetragen. Das ändert nur ein Maintainer.
 
