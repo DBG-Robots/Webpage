@@ -201,6 +201,9 @@
       "id": "robocup-german-open-2025"
     },
     {
+      "id": "robocup-german-open-2026",
+      "title": "RoboCup German Open 2026 Cologne",
+      "teaser": "From 10 to 14 March 2026 we built the RockBot for the RMRC at the Cologne exhibition center and competed with it right away.",
       "blocks": [
         {
           "items": [
@@ -213,23 +216,29 @@
               "value": "Koelnmesse, Cologne"
             },
             {
-              "label": "Year"
+              "label": "Period",
+              "value": "10–14 Mar 2026, 5 days"
             },
             {
               "label": "League",
               "value": "RoboCup RMRC"
             },
             {
-              "label": "Robot"
-            },
-            {
-              "label": "Result"
+              "label": "Robot",
+              "value": "Rockbot"
             }
           ]
         },
-        null
-      ],
-      "id": "robocup-german-open-2026"
+        {
+          "text": "For the first two days we worked exclusively on our RMRC RockBot until it was able to drive on the third day and we could take part in the competition. We sat there together with other school teams; in addition, professors and doctoral students from TH Nürnberg Georg Simon Ohm as well as the university team autonohm came by."
+        },
+        {
+          "text": "Rockbot drives"
+        },
+        {
+          "text": "Once the robot was ready to drive, our first test run went well. After that we went to the course and noticed that the robot was way too wide and that several parts—especially the differential mounts and wheel mounts—broke frequently. Toward the end of the competition it still wasn't running smoothly, and after hearing that other teams had given up on the rocker-bogie suspension system because of its complexity, we decided against it at the end as well."
+        }
+      ]
     }
   ],
   "events": [
