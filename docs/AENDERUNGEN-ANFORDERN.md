@@ -21,7 +21,7 @@ Wenn du nur eine kleine Textänderung willst und dir das alles zu viel ist: Schr
 
 | Stufe | Wer | Darf ändern |
 |---|---|---|
-| Maintainer | Merlin | alles |
+| Maintainer | Merlin, Herr Roth | alles |
 | Redaktion | Clemens | Inhalte (`content/`), Bilder (`assets/img/`), `site-config.json`, `src/i18n/de.json`, `demos/demos.json` |
 | Projekte | Boris | zusätzlich Projekte und Roboter |
 | Blog | Boris | zusätzlich Blogbeiträge und Termine (`content/de/blog.json`, `content/en/blog.json`) und Blog-Bilder (`assets/img/blog/`) |

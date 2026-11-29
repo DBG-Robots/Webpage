@@ -5,7 +5,7 @@ Jede Person im Team hat eine eigene Datei: `content/de/team/<kennung>.json` (z. 
 ## Rechte in Stufen (`.github/team-owners.json`)
 | Stufe | Wer (GitHub-Name) | Darf ändern |
 |---|---|---|
-| `maintainers` | Merlin2LmmL | alles |
+| `maintainers` | Merlin2LmmL, DBG-ROS (Herr Roth) | alles |
 | `editors` (Redaktion) | ClemensKalle | `content/`, `assets/img/`, `site-config.json`, `src/i18n/de.json`, `demos/demos.json`. Kein Code, keine Skripte, kein `.github`, kein Admin-Setup, keine HTML-Dateien |
 | `projectEditors` | ez-cyver (Boris) | zusätzlich `content/de/projekte.json` und `assets/img/projekte/` (Projekte und Roboter). Steht auch unter `members`, darf also weiter seinen Steckbrief ändern |
 | `blogEditors` | ez-cyver (Boris) | zusätzlich `content/de/blog.json`, `content/en/blog.json` und `assets/img/blog/` (Blogbeiträge **und Termine**, beide stehen in derselben Datei) |
