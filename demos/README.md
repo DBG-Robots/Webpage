@@ -7,6 +7,7 @@
 - `demos/beispiel/` ist nur zum Testen des Rahmens und steht nicht in `demos.json`.
 
 ## Demos aus dem Minigames-Repo (automatisch)
+- Der CPU Playground kommt aus dem öffentlichen Repo `Merlin2LmmL/Verilog` (Ordner `CPU/ui`, eigene Angabe `repo` in `quellen.json`). Die Beispiele „Video“ (Bad Apple) und „Platformer“ (Grafiken aus fremden Sprite-Sheets) werden wegen der Bildrechte nicht übernommen (`ohneBeispiele`). Benennt das Quell-Repo ein Beispiel um, bricht `npm run demos` ab.
 - Pac-Man und die LiDAR Sim kommen aus dem Repo `Robotics-Minigames`. Woher genau, steht in `demos/quellen.json` (Repo, Branch, Ordner, Ausschlüsse).
 - `npm run demos` holt den **committeten** Stand des Branches nach `demos/<id>/`. Halbfertige lokale Änderungen kommen nie mit. Für ein lokales Repo: `MINIGAMES_REPO=/pfad/zum/repo npm run demos`.
 - Die Ordner `demos/pacman/` und `demos/lidar-sim/` stehen in `.gitignore`: Der Code liegt nur im Minigames-Repo, der Upload auf den Schulserver holt ihn jedes Mal frisch. So kommen neue Commits automatisch mit.

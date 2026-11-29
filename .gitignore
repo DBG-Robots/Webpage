@@ -12,6 +12,7 @@ docs/FRAGEN-AN-DIE-SCHULE.md
 # Demos werden aus dem Minigames-Repo geholt (npm run demos), nicht doppelt eingecheckt
 demos/pacman/
 demos/lidar-sim/
+demos/cpu-playground/
 
 # Interne Dokumente: enthalten Namen und Planung, nur lokal (Entscheidung des Projektleiters, 24.10.2026)
 CLAUDE.md

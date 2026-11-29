@@ -29,6 +29,21 @@
         "alt": "Vorschau der LiDAR-Simulation",
         "caption": ""
       }
+    },
+    {
+      "id": "cpu-playground",
+      "visible": true,
+      "title": "CPU Playground",
+      "description": "Eine selbst entworfene 32-Bit-CPU zum Zuschauen: Führ Maschinencode Schritt für Schritt aus und sieh, welchen Weg die Daten nehmen. Oder lass Spiele wie Snake und Pong auf ihr laufen. Die Oberfläche ist auf Englisch.",
+      "type": "simulation",
+      "difficulty": null,
+      "path": "/demos/cpu-playground/",
+      "controls": "Beispiel auswählen, dann „Step“ (Taste S) für einen Befehl oder „Run“ (Taste R) für das ganze Programm. Für Spiele unter „Screen“ ins Bild klicken, dann gehen die Tasten an das Programm. Esc gibt sie wieder frei.",
+      "image": {
+        "src": "/assets/img/demos/cpu-playground.webp",
+        "alt": "CPU Playground: laufendes Mandelbrot-Programm neben dem Datenpfad der CPU",
+        "caption": ""
+      }
     }
   ]
 }
