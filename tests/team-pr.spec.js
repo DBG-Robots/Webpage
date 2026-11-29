@@ -40,6 +40,25 @@ test('Blog-Zugriff: Beiträge, Termine und Blog-Bilder zusätzlich, sonst nichts
   const real = JSON.parse(readFileSync('.github/team-owners.json', 'utf8'));
   expect(await checkPr({ author: 'ez-cyver', owners: real, files: [mod('content/de/blog.json')], read: async () => '{}' })).toEqual([]);
 });
+test('Englische Fassung: eigener Steckbrief und Projekte, geschützte Felder bleiben tabu', async () => {
+  const en = (author, filename, head, status = 'modified') => checkPr({ author, owners, files: [{ filename, status }], read: async (p, side) => {
+    if (side === 'base' && status === 'added') throw new Error('nicht gefunden');
+    return JSON.stringify(side === 'base' ? { bio: 'a' } : head);
+  } });
+  expect(await en('anna', 'content/en/team/anna.json', { bio: 'b' })).toEqual([]);
+  expect(await en('anna', 'content/en/team/anna.json', { bio: 'b' }, 'added')).toEqual([]);
+  for (const key of ['area', 'consent', 'visible']) {
+    for (const status of ['modified', 'added']) {
+      const problems = await en('anna', 'content/en/team/anna.json', { bio: 'b', [key]: true }, status);
+      expect(problems).toHaveLength(1);
+      expect(problems[0]).toContain(`„${key}“`);
+    }
+  }
+  expect((await en('anna', 'content/en/team/ben.json', {}))[0]).toContain('nicht dein Steckbrief');
+  expect((await en('anna', 'content/en/team/anna.json', {}, 'removed'))[0]).toContain('nur die Redaktion');
+  expect(await run('projekt', [mod('content/en/projekte.json')])).toEqual([]);
+  expect(await run('anna', [mod('content/en/projekte.json')])).toHaveLength(1);
+});
 test('Mitglied darf eigenen Steckbrief und eigene Fotos ändern', async () => {
   expect(await run('anna', [mod('content/de/team/anna.json'), { filename: 'assets/img/team/anna-1.webp', status: 'added' }, { filename: 'assets/img/team/anna.png', status: 'added' }], { ...base, bio: 'Hallo' })).toEqual([]);
   expect(await run('BEN', [mod('content/de/team/ben2.json')])).toEqual([]);

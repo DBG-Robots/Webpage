@@ -3,7 +3,7 @@
 //   editors      Inhalte, Bilder, Einstellungen, UI-Texte (EDITOR_ERLAUBT), keinen Code
 //   projectEditors  zusätzlich zu members: Projekte und Roboter (PROJEKT_ERLAUBT)
 //   blogEditors  zusätzlich zu members: Blogbeiträge und Termine (BLOG_ERLAUBT)
-//   members      nur den eigenen Steckbrief (content/de/team/<kennung>.json) und eigene Fotos
+//   members      nur den eigenen Steckbrief (content/de/team/<kennung>.json, englisch content/en/team/) und eigene Fotos
 //                (assets/img/team/<kennung>-….webp); Bereich, Einverständnis, Sichtbarkeit bleiben tabu
 // Regeln und Einrichtung: docs/TEAM-PRS.md.
 //
@@ -17,10 +17,11 @@ export const PROTECTED = ['area', 'consent', 'visible'];
 // Was die Redaktion ändern darf. Alles andere (Code, Skripte, .github, Admin-Setup, Tests, Doku) nicht.
 export const EDITOR_ERLAUBT = [/^content\//, /^assets\/img\//, /^site-config\.json$/, /^src\/i18n\/(de|en)\.json$/, /^demos\/demos\.json$/];
 // Zusätzlich für projectEditors: die Projekte und ihre Bilder
-export const PROJEKT_ERLAUBT = [/^content\/de\/projekte\.json$/, /^assets\/img\/projekte\/[^/]+\.(webp|jpg|jpeg|png)$/];
+export const PROJEKT_ERLAUBT = [/^content\/(de|en)\/projekte\.json$/, /^assets\/img\/projekte\/[^/]+\.(webp|jpg|jpeg|png)$/];
 // Zusätzlich für blogEditors: Beiträge und Termine (beide in blog.json), die englische Fassung und die Blog-Bilder
 export const BLOG_ERLAUBT = [/^content\/(de|en)\/blog\.json$/, /^assets\/img\/blog\/(?:[a-z0-9_-]+\/)*[^/]+\.(webp|jpg|jpeg|png)$/];
-const PROFILE = /^content\/de\/team\/([a-z0-9-]+)\.json$/;
+// Deutscher Steckbrief und seine englische Fassung (nur die übersetzten Felder)
+const PROFILE = /^content\/(de|en)\/team\/([a-z0-9-]+)\.json$/;
 const IMAGE = /^assets\/img\/team\/([a-z0-9-]+?)(?:[-.][^/]*)?\.(webp|jpg|jpeg|png)$/;
 
 const idsOf = (owners, login) => {
@@ -52,13 +53,17 @@ export async function checkPr({ author, files, read, owners }) {
     if (f.previous_filename) { problems.push(`${name}: Umbenennen oder Verschieben ist nicht erlaubt.`); continue; }
     const profile = name.match(PROFILE);
     if (profile) {
-      if (!mine.includes(profile[1])) { problems.push(`${name}: Das ist nicht dein Steckbrief (erlaubt: ${mine.join(', ') || 'keiner'}).`); continue; }
-      if (f.status !== 'modified') { problems.push(`${name}: Steckbriefe legt nur die Redaktion an oder löscht sie.`); continue; }
+      const [, sprache, kennung] = profile;
+      if (!mine.includes(kennung)) { problems.push(`${name}: Das ist nicht dein Steckbrief (erlaubt: ${mine.join(', ') || 'keiner'}).`); continue; }
+      // Die englische Datei darf man auch selbst anlegen, sie gibt es erst mit der ersten Übersetzung
+      const neu = sprache === 'en' && f.status === 'added';
+      if (f.status !== 'modified' && !neu) { problems.push(`${name}: Steckbriefe legt nur die Redaktion an oder löscht sie.`); continue; }
       let before, after;
-      try { before = await read(name, 'base'); after = await read(name, 'head'); } catch (e) { problems.push(`${name}: Die Datei konnte nicht gelesen werden (${e.message}). Das liegt an der Prüfung, bitte einem Maintainer Bescheid geben.`); continue; }
+      try { before = neu ? '{}' : await read(name, 'base'); after = await read(name, 'head'); } catch (e) { problems.push(`${name}: Die Datei konnte nicht gelesen werden (${e.message}). Das liegt an der Prüfung, bitte einem Maintainer Bescheid geben.`); continue; }
       try { before = JSON.parse(before); after = JSON.parse(after); } catch { problems.push(`${name}: Die Datei ist kein gültiges JSON.`); continue; }
+      // Auch in der englischen Fassung geschützt: Sie wird über die deutsche gelegt (src/js/data.js, merge)
       for (const key of PROTECTED) {
-        if (JSON.stringify(before[key]) !== JSON.stringify(after[key])) problems.push(`${name}: „${key}“ darf nur die Redaktion ändern.`);
+        if (JSON.stringify(before?.[key]) !== JSON.stringify(after?.[key])) problems.push(`${name}: „${key}“ darf nur die Redaktion ändern.`);
       }
       continue;
     }

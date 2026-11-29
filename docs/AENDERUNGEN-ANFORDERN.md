@@ -23,15 +23,17 @@ Wenn du nur eine kleine Textänderung willst und dir das alles zu viel ist: Schr
 |---|---|---|
 | Maintainer | Merlin, Herr Roth | alles |
 | Redaktion | Clemens | Inhalte (`content/`), Bilder (`assets/img/`), `site-config.json`, `src/i18n/de.json`, `demos/demos.json` |
-| Projekte | Boris | zusätzlich Projekte und Roboter |
+| Projekte | Boris | zusätzlich Projekte und Roboter (`content/de/projekte.json`, `content/en/projekte.json`, `assets/img/projekte/`) |
 | Blog | Boris | zusätzlich Blogbeiträge und Termine (`content/de/blog.json`, `content/en/blog.json`) und Blog-Bilder (`assets/img/blog/`) |
-| Mitglieder | alle anderen aus dem Kurs | den **eigenen Steckbrief** (`content/de/team/<deinname>.json`) und eigene Fotos |
+| Mitglieder | alle anderen aus dem Kurs | den **eigenen Steckbrief** (`content/de/team/<deinname>.json`, englisch `content/en/team/<deinname>.json`) und eigene Fotos |
 
 Dazu gibt es eine automatische Prüfung am PR („Steckbrief-Prüfung“). Sie wird rot, wenn dein PR etwas ändert, das du nicht ändern darfst. Das ist kein Fehler von dir, sondern der Hinweis, dass die Änderung über jemand anderen laufen muss. Die genauen Regeln stehen in `docs/TEAM-PRS.md`.
 
-**Blogbeitrag schreiben (mit Blog-Rechten):** Der Ablauf ist derselbe wie unten (Fork, Branch, Pull Request). Im Admin: **Blog und Termine** → Beiträge → Hinzufügen (die Felder erklärt `docs/ANLEITUNG-REDAKTION.md`). Bilder gehören nach `assets/img/blog/<beitrag-id>/`, die englische Fassung nach `content/en/blog.json` (Schritt 5). `content/en/_stand.json` gehört nicht zu den Blog-Rechten: Ändert `npm run uebersetzen` oder `npm run uebersetzen:bestaetigt` diese Datei, lass sie aus dem Commit und sag Merlin oder Clemens Bescheid.
+**Blogbeitrag schreiben (mit Blog-Rechten):** Der Ablauf ist derselbe wie unten (Fork, Branch, Pull Request). Im Admin: **Blog und Termine** → Beiträge → Hinzufügen (die Felder erklärt `docs/ANLEITUNG-REDAKTION.md`). Bilder gehören nach `assets/img/blog/<beitrag-id>/`, die englische Fassung nach `content/en/blog.json` (Schritt 5).
 
-Nicht erlaubt für Mitglieder: Bereich, Einverständnis und Sichtbarkeit im eigenen Steckbrief, fremde Steckbriefe, Dateien anlegen, löschen oder umbenennen.
+Nicht erlaubt für Mitglieder: Bereich, Einverständnis und Sichtbarkeit im eigenen Steckbrief, fremde Steckbriefe, Dateien anlegen, löschen oder umbenennen (Ausnahmen: eigene Fotos und die eigene englische Datei). Bereich, Einverständnis und Sichtbarkeit gehören auch nicht in die englische Datei.
+
+`content/en/_stand.json` darfst du nur als Maintainer oder Redaktion mitschicken. Ändert `npm run uebersetzen` oder `npm run uebersetzen:bestaetigt` diese Datei, lass sie aus dem Commit und sag Merlin oder Clemens Bescheid.
 
 ## Einmal vorbereiten
 
