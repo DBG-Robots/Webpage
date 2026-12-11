@@ -1,6 +1,16 @@
 {
-  "role": "Mechanics and assembly",
+  "name": "Boris",
+  "role": "Mechanics and Assembly",
+  "since": "2022",
+  "bio": "I have been part of the robotics elective since 2022. With the robots, I mainly focus on the hardware. I have already taken part in many competitions (including Consumenta Bootcamp 2024 and 2026 as well as RoboCup German Open 2025 and 2026), where I was able to gain a lot of experience with both the software and the hardware of the robots.",
+  "built": "I assembled the SchrottBot, RockBot, and LümmelBot and work on hardware improvements for the robots. Sometimes I also act as Merlin's right-hand man.",
+  "sections": [],
   "image": {
-    "alt": "Boris sits at a table assembling a running-gear module"
-  }
+    "src": "/assets/img/team/boris.webp",
+    "alt": "Boris sitting at a table assembling a chassis module",
+    "caption": ""
+  },
+  "area": "hardware",
+  "consent": true,
+  "visible": true
 }
