@@ -54,15 +54,15 @@
     },
     "datasheet": "Datenblatt",
     "progress": "Baustand",
-    "updated": "zuletzt",
+    "works": "Geht",
+    "open": "Fehlt noch",
+    "updated": "Stand",
     "operational": "Einsatzfähig",
     "operationalWords": {
       "yes": "ja",
       "partial": "eingeschränkt",
       "no": "nein"
     },
-    "percent": "{n} Prozent",
-    "percentShort": "{n} %",
     "unknown": "[TODO]"
   },
   "team": {
@@ -90,12 +90,14 @@
   "themeLight": "Hell",
   "themeDark": "Dunkel",
   "sponsorPage": {
-    "wallEmpty": "Noch keine Logos. Sie erscheinen hier, sobald die Sponsoren zugestimmt haben.",
+    "wallEmpty": "Hier ist noch Platz für das erste Logo.",
     "emailMissing": "[TODO: Kontakt-E-Mail]",
-    "privacyHint": "Deine Nachricht geht direkt an uns. Mehr dazu in der Datenschutzerklärung.",
+    "privacyHint": "Deine Nachricht geht direkt an uns. Mehr dazu steht hier:",
     "privacyLink": "Datenschutzerklärung",
     "privacyHref": "/datenschutz/",
-    "contactLabel": "E-Mail"
+    "contactLabel": "E-Mail",
+    "videoPlay": "Video abspielen",
+    "videoPause": "Video anhalten"
   },
   "styleguide": {
     "pairs": {

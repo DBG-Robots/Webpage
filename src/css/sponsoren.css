@@ -1,48 +1,40 @@
-/* Sponsoren-Seite: ernster als die Startseite, aber nicht nur Text.
-   Dunkles Band mit Kontaktfeld in der Primärfarbe, Roboter mit Baustand, Gründe nebeneinander, Ablauf in Schritten, Logo-Wall. */
+/* Sponsoren-Seite: ernster als die Startseite, aber einladend.
+   Video mit Kontaktfeld, Gründe nebeneinander, Roboter mit Baustand, Logos, zum Schluss der Ablauf als farbiges Band. */
 #page { min-height: 100vh; }
 #page h1, .intro { overflow-wrap: anywhere; }
-.intro { font-size: 1.25rem; max-width: 40rem; }
+.intro { font-size: 1.25rem; max-width: 34rem; }
 .lead { color: var(--muted); max-width: 44rem; }
 .empty { color: var(--muted); }
 
-/* Band: Text links, Kontakt rechts, das Kontaktfeld ragt unten aus dem Band */
-.sp-band { padding-bottom: 0; }
-.sp-band h1 { color: var(--on-surface-dark); }
-.sponsor-grid { display: grid; gap: var(--space-5); }
-.sp-band-text { padding-top: var(--space-2); }
-.contact-card {
-  position: relative; z-index: 1; align-self: end; margin-bottom: calc(var(--space-5) * -1); padding: var(--space-4);
-  background: var(--primary); color: var(--on-primary);
+/* Einstieg: Video oder Foto über die ganze Breite, Überschrift und Kontakt als Farbfeld darunter */
+.sp-band { background: var(--primary); color: var(--on-primary); padding-block: 0 var(--space-6); }
+.sp-media { position: relative; background: var(--surface-dark); }
+.sp-photo { display: block; width: 100%; height: clamp(13rem, 46vh, 32rem); object-fit: cover; }
+.sp-play {
+  position: absolute; right: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-3); border: 0; border-radius: 999px;
+  background: var(--surface-dark); color: var(--on-surface-dark); font: 600 .875rem/1.8 var(--font-body); cursor: pointer;
 }
-.contact-card :focus-visible { outline-color: var(--on-primary); }
-.contact-card a { color: inherit; }
+.sponsor-grid { display: grid; gap: var(--space-4); padding-top: var(--space-4); }
+.sp-band h1 { color: inherit; font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.02; text-wrap: balance; }
+.sp-band :focus-visible { outline-color: var(--on-primary); }
+.contact-card h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.contact-line { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0; }
 .contact-card .btn { background: var(--surface-dark); color: var(--on-surface-dark); }
 .contact-card .btn:hover { background: color-mix(in srgb, var(--surface-dark) 85%, #fff); }
-.contact-card h2 { font-size: 1.5rem; }
 .contact-card .mail { font-weight: 600; overflow-wrap: anywhere; }
-.contact-card .hint { margin: var(--space-3) 0 0; color: inherit; font-size: .9375rem; }
-.sp-band + .section { padding-top: calc(var(--space-6) + var(--space-5)); }
-
-/* Roboter mit Baustand */
-.sp-reasons { background: var(--card); }
-.supporters-section { padding-top: 0; }
-.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
-.media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
-.bars { display: grid; gap: var(--space-1); }
-.bars-head { margin: 0; font-size: .8125rem; color: var(--muted); }
-.bars dl { margin: 0; display: grid; gap: var(--space-1); }
-.bars dl div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-2); align-items: center; }
-.bars dt { font-size: .875rem; overflow-wrap: anywhere; }
-.bars dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: var(--space-2); align-items: center; font-size: .8125rem; }
-.bar { display: block; height: 8px; background: var(--line); }
-.bar i { display: block; height: 100%; background: var(--primary); }
+.contact-card .hint { margin: var(--space-3) 0 0; color: inherit; font-size: .875rem; }
+.contact-card a { color: inherit; }
 
 /* Warum und Angebot nebeneinander */
-.sp-pair { display: grid; gap: var(--space-4); }
+.sp-reasons { background: var(--card); }
+.sp-pair { display: grid; gap: var(--space-5); }
 .block { padding: 0; }
 .block h2 { font-size: 1.75rem; }
-.block > p { margin: 0; }
+.block > p { margin: 0; max-width: 34rem; }
+
+/* Roboter mit Baustand */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
+.media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 
 /* Logo-Wall mit freiem Platz */
 .wall { list-style: none; margin: var(--space-4) 0 var(--space-3); padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
@@ -54,23 +46,27 @@
 .wall .free a { font-family: var(--font-body); font-size: .875rem; text-align: center; color: var(--link); }
 .wall .free a::after { content: ""; position: absolute; inset: 0; }
 
+.wall-section + .supporters-section, .supporters-section + .wall-section { padding-top: 0; }
+
+/* Ablauf zum Schluss */
+.sp-process { background: var(--band); color: var(--ink); }
+.sp-process :focus-visible { outline-color: var(--ink); }
+.sp-process .process-steps { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.sp-process .process-steps p { color: inherit; }
+.sp-process .process-no { background: var(--surface-dark); color: var(--on-surface-dark); }
+.sp-process .btn { background: var(--surface-dark); color: var(--on-surface-dark); }
+.sp-process .btn:hover { background: color-mix(in srgb, var(--surface-dark) 85%, #fff); }
+.block > .process-cta { margin-top: var(--space-5); }
+
+@media (min-width: 40rem) {
+  .sp-robots .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
 @media (min-width: 52rem) {
-  .sponsor-grid { grid-template-columns: 7fr 5fr; gap: var(--space-6); align-items: end; }
-  .sp-band-text { padding-bottom: var(--space-6); }
-  .contact-card { margin-bottom: calc(var(--space-6) * -1); }
-  .sp-band + .section { padding-top: calc(var(--space-6) * 2); }
-  /* Roboter: Überschrift und Text links, Blätter rechts (füllt die Breite auch bei zwei Robotern) */
-  .sp-robots .wrap { display: grid; grid-template-columns: 4fr 8fr; column-gap: var(--space-6); align-items: start; }
-  .sp-robots .wrap > :not(.cards) { grid-column: 1; }
-  .sp-robots .cards { grid-column: 2; grid-row: 1 / span 3; margin-top: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .sponsor-grid { grid-template-columns: 8fr 4fr; column-gap: var(--space-6); align-items: center; }
   .sp-pair { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
 }
 
-/* Team auf einen Blick: Text links, Feld mit den Angaben rechts */
-.sp-path .wrap { display: grid; gap: var(--space-4); }
-.summary { margin: 0; display: grid; gap: var(--space-3); }
-.summary div { display: grid; gap: var(--space-1); padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
-.summary div:last-child { padding-bottom: 0; border-bottom: 0; }
-.summary dt { font: .875rem/1.4 var(--font-body); color: var(--muted); }
-.summary dd { margin: 0; font: 700 1.125rem/1.4 var(--font-head); overflow-wrap: anywhere; }
-@media (min-width: 52rem) { .sp-path .wrap { grid-template-columns: 5fr 7fr; column-gap: var(--space-6); align-items: start; } }
+@media (min-width: 64rem) {
+  .sp-robots .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

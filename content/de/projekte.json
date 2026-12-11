@@ -3,6 +3,7 @@
     {
       "id": "luemmelbot",
       "visible": true,
+      "featured": true,
       "title": "LümmelBot",
       "teaser": "Unser RMRC-Roboter: sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter. Auf der Consumenta 2026 gebaut, fährt, ist aber noch nicht wettbewerbssicher.",
       "image": {
@@ -42,21 +43,16 @@
         }
       ],
       "progress": {
-        "items": [
-          {
-            "label": "Mechanik",
-            "percent": null
-          },
-          {
-            "label": "Elektronik",
-            "percent": null
-          },
-          {
-            "label": "Software",
-            "percent": null
-          }
+        "works": [
+          "Er fährt, auch drei Runs im Wettbewerb",
+          "Die Aufhängung neben dem Frame"
         ],
-        "updated": null,
+        "open": [
+          "LiDAR einbauen",
+          "Grundplatte aus Aluminium",
+          "Elektronik hängt noch an Kabelbindern"
+        ],
+        "updated": "2026-11-14",
         "operational": "partial"
       },
       "terminal": true,
@@ -75,22 +71,32 @@
         }
       ],
       "docs": {
-        "intro": "[TODO: Text vom Team]",
+        "intro": "",
         "parts": [],
         "steps": [],
-        "files": []
+        "files": [
+          {
+            "label": "Unsere Platine, die den Pi-HAT um 90° dreht (KiCad)",
+            "href": "https://github.com/DBG-Robots/PI5-HAT-relocator"
+          },
+          {
+            "label": "EduArt Robotik, unser Sponsor für die Elektronik",
+            "href": "https://www.eduart-robotik.com"
+          }
+        ]
       },
       "code": "https://github.com/DBG-Robots/PI5-HAT-relocator"
     },
     {
       "id": "sml-roboter",
       "visible": true,
+      "featured": true,
       "title": "SML-Roboter",
       "teaser": "Unser Roboter für die Smart Manufacturing League. Er fährt auf Mecanum-Rädern. SLAM haben wir schon getestet, die Ergebnisse sind noch begrenzt.",
       "image": {
         "src": null,
         "alt": "",
-        "caption": "[Foto: Roboter]"
+        "caption": "Foto folgt"
       },
       "sheet": {
         "rev": "",
@@ -116,21 +122,16 @@
         }
       ],
       "progress": {
-        "items": [
-          {
-            "label": "Mechanik",
-            "percent": null
-          },
-          {
-            "label": "Elektronik",
-            "percent": null
-          },
-          {
-            "label": "Software",
-            "percent": null
-          }
+        "works": [
+          "Er fährt"
         ],
-        "updated": null,
+        "open": [
+          "Die Räder fühlen sich billig an",
+          "Die Verbindung zur Grundplatte ist schlecht",
+          "Die Grundplatte ist noch aus Plastik, die neue ist designt, aber noch nicht bestellt",
+          "Die neuen LiDARs sind da, aber noch nicht eingebaut"
+        ],
+        "updated": "2026-12-11",
         "operational": "partial"
       },
       "terminal": true,
@@ -138,8 +139,39 @@
       "build": "Der Roboter fährt. Die Grundplatte ist vorerst 3D-gedruckt, die endgültige wird aus Aluminiumblech zugeschnitten und gebogen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
       "gallery": [],
       "docs": {
-        "intro": "[TODO: Text vom Team]",
-        "parts": [],
+        "intro": "",
+        "parts": [
+          {
+            "name": "MakerBeam-Profile 10 × 10 mm",
+            "amount": null,
+            "note": "Rahmen"
+          },
+          {
+            "name": "Mecanum-Räder",
+            "amount": 4,
+            "note": ""
+          },
+          {
+            "name": "Motoren mit Encodern",
+            "amount": 4,
+            "note": ""
+          },
+          {
+            "name": "Grundplatte, 3D-gedruckt",
+            "amount": 1,
+            "note": "wird später aus Alublech"
+          },
+          {
+            "name": "LiDAR",
+            "amount": null,
+            "note": "neue Sensoren noch nicht eingebaut"
+          },
+          {
+            "name": "IMU",
+            "amount": 1,
+            "note": ""
+          }
+        ],
         "steps": [],
         "files": []
       },
@@ -148,6 +180,7 @@
     {
       "id": "rockbot",
       "visible": true,
+      "featured": true,
       "title": "RockBot",
       "teaser": "Mars-ähnlicher Roboter mit Rocker-Bogie-Fahrwerk, gebaut von Ende 2025 bis Anfang 2026. Nachfolger des SchrottBots und Vorgänger des LümmelBots. Nicht mehr einsatzfähig.",
       "image": {
@@ -162,12 +195,16 @@
       },
       "specs": [
         {
+          "label": "Fahrwerk",
+          "value": "Rocker-Bogie"
+        },
+        {
           "label": "Antrieb",
-          "value": "[TODO]"
+          "value": "6 Räder, Faulhaber-Motoren (2232U SR) mit Planetengetriebe"
         },
         {
           "label": "Sensoren",
-          "value": "[TODO]"
+          "value": "keine, ein LiDAR war noch nicht dabei"
         },
         {
           "label": "Software",
@@ -183,25 +220,41 @@
         }
       ],
       "progress": {
-        "items": [],
+        "works": [],
+        "open": [],
         "updated": null,
         "operational": "no"
       },
       "terminal": true,
-      "goal": "[TODO: Text vom Team]",
-      "build": "[TODO: Text vom Team]",
+      "goal": "Stefan und Anton haben den RockBot für ihr W-Seminar gebaut. Sie wollten ein Rocker-Bogie-Fahrwerk, wie man es von Marsrovern kennt: Alle sechs Räder bleiben auch auf unebenem Boden unten. Genau das braucht man im RMRC-Parcours.",
+      "build": "Das Fahrwerk ist in Solid Edge konstruiert. Zur German Open 2026 in Köln hatten wir im Grunde nur die CAD-Dateien, Stefan konnte wegen seines Abiturs nicht mitkommen. Zwei Tage haben wir gebaut, am dritten ist der RockBot gefahren. Auf dem Parcours war er dann viel zu breit, und die Halterungen von Differential und Rädern sind oft gebrochen. Deshalb hat der LümmelBot kein Rocker-Bogie-Fahrwerk mehr.",
       "gallery": [],
       "docs": {
-        "intro": "[TODO: Text vom Team]",
+        "template": false,
+        "intro": "CAD-Dateien und Stückliste liegen auf GitHub. Die Elektronik hat uns EduArt Robotik gesponsert, die Motoren hat uns Herr May von EduArt kostenlos über eine Sammelbestellung bei Faulhaber besorgt.",
         "parts": [],
         "steps": [],
-        "files": []
+        "files": [
+          {
+            "label": "RockBot auf GitHub (CAD und Beschreibung)",
+            "href": "https://github.com/DBG-Robots/RockBot"
+          },
+          {
+            "label": "Stückliste (BOM)",
+            "href": "https://github.com/DBG-Robots/RockBot/blob/main/BOM.md"
+          },
+          {
+            "label": "EduArt Robotik, unser Sponsor für die Elektronik",
+            "href": "https://www.eduart-robotik.com"
+          }
+        ]
       },
-      "code": null
+      "code": "https://github.com/SeecretStefan/dbg-robot"
     },
     {
       "id": "studica-roboter",
       "visible": true,
+      "featured": false,
       "title": "Studica-Roboter",
       "teaser": "Unser Roboter aus einem Studica-Bausatz für die Smart Farming Challenge bei den German Open 2025. Zum Wettbewerb ist er nicht rechtzeitig fertig geworden, in den Wochen danach haben wir ihn zum Laufen gebracht. Die ROS2-Software des Herstellers war damals sehr fehlerhaft.",
       "image": {
@@ -224,6 +277,10 @@
           "value": "bis zu 4 Maverick-Motoren mit Encodern, Motorcontroller Titan Quad (CAN-Bus)"
         },
         {
+          "label": "Sensoren",
+          "value": "Encoder an den Motoren, Kamera"
+        },
+        {
           "label": "Servos",
           "value": "6 (3 × Torque, 3 × Fast)"
         },
@@ -237,7 +294,8 @@
         }
       ],
       "progress": {
-        "items": [],
+        "works": [],
+        "open": [],
         "updated": null,
         "operational": "partial"
       },
@@ -294,6 +352,7 @@
     {
       "id": "schrottbot",
       "visible": true,
+      "featured": true,
       "title": "SchrottBot",
       "teaser": "Unser erster Roboter: 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta angefangen, auf den German Open 2025 weitergebaut. Nicht mehr einsatzfähig.",
       "image": {
@@ -317,7 +376,7 @@
         },
         {
           "label": "Antrieb",
-          "value": "[TODO]"
+          "value": "4 Räder, Motoren am EduArt Kinematics Kit"
         },
         {
           "label": "Sensoren",
@@ -333,12 +392,13 @@
         }
       ],
       "progress": {
-        "items": [],
+        "works": [],
+        "open": [],
         "updated": null,
         "operational": "no"
       },
       "terminal": true,
-      "goal": "[TODO: Text vom Team]",
+      "goal": "Unseren ersten eigenen Roboter zum Fahren bringen und dabei lernen, wie ROS und echte Hardware zusammenspielen.",
       "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Angefangen haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten. Auf den German Open 2025 in Nürnberg haben wir an ihm weitergebaut und zwei Webcams montiert. Sein Nachfolger ist der RockBot.",
       "gallery": [
         {
@@ -358,8 +418,39 @@
         }
       ],
       "docs": {
-        "intro": "[TODO: Text vom Team]",
-        "parts": [],
+        "intro": "",
+        "parts": [
+          {
+            "name": "Räder",
+            "amount": 4,
+            "note": ""
+          },
+          {
+            "name": "Grundplatte aus Holz",
+            "amount": 1,
+            "note": ""
+          },
+          {
+            "name": "Dach aus Acryl",
+            "amount": 1,
+            "note": ""
+          },
+          {
+            "name": "Raspberry Pi 5",
+            "amount": 1,
+            "note": ""
+          },
+          {
+            "name": "EduArt Kinematics Kit",
+            "amount": 1,
+            "note": ""
+          },
+          {
+            "name": "Webcams",
+            "amount": 2,
+            "note": ""
+          }
+        ],
         "steps": [],
         "files": []
       },

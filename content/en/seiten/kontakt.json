@@ -3,6 +3,18 @@
   "blocks": [
     null,
     {
+      "items": [
+        {
+          "label": "Course",
+          "value": "Fridays, 8th and 9th period, room N102"
+        },
+        {
+          "label": "Address",
+          "value": "Dietrich-Bonhoeffer-Gymnasium, Albrecht-Dürer-Straße 9-11, 90522 Oberasbach"
+        }
+      ]
+    },
+    {
       "text": "Straight to your topic"
     },
     {
@@ -21,5 +33,6 @@
         }
       ]
     }
-  ]
+  ],
+  "intro": "Whether it's sponsorship, a question about the course or about one of our robots: just send us an email. It goes to Mr Roth, who runs the robotics elective."
 }

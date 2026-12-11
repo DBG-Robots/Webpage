@@ -115,8 +115,12 @@
     "h": "e4f16516581b",
     "m": false
   },
+  "content/de/blog.json|events.0.place": {
+    "h": "c9322012dbf8",
+    "m": false
+  },
   "content/de/blog.json|events.0.time": {
-    "h": "7cf9d59971eb",
+    "h": "2e1ce8bcc6d9",
     "m": false
   },
   "content/de/blog.json|events.0.title": {
@@ -559,6 +563,26 @@
     "h": "cdb2f241b01f",
     "m": false
   },
+  "content/de/projekte.json|items.#luemmelbot.docs.files.0.label": {
+    "h": "5fcdfc529451",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.files.1.label": {
+    "h": "a3a5086ed1e8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.parts.1.note": {
+    "h": "c768cf919044",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.parts.2.note": {
+    "h": "93c40b365252",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.parts.4.note": {
+    "h": "ef629a1e6c8c",
+    "m": false
+  },
   "content/de/projekte.json|items.#luemmelbot.gallery.0.alt": {
     "h": "dec8558316fa",
     "m": false
@@ -593,6 +617,26 @@
   },
   "content/de/projekte.json|items.#luemmelbot.progress.items.2.label": {
     "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.open.0": {
+    "h": "74a5aadaa932",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.open.1": {
+    "h": "1d9c6c4ff19f",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.open.2": {
+    "h": "8bbf8b9574a5",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.works.0": {
+    "h": "ef4c64fec5b4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.works.1": {
+    "h": "cb954e87b6ac",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.0.label": {
@@ -651,39 +695,79 @@
     "h": "3ecf46552e3a",
     "m": false
   },
+  "content/de/projekte.json|items.#rockbot.build": {
+    "h": "37caf035ea04",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.docs.files.0.label": {
+    "h": "67147fffd656",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.docs.files.1.label": {
+    "h": "a04469239394",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.docs.files.2.label": {
+    "h": "a3a5086ed1e8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.docs.intro": {
+    "h": "0675e7b23f72",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.goal": {
+    "h": "9d62d51ff637",
+    "m": false
+  },
   "content/de/projekte.json|items.#rockbot.image.alt": {
     "h": "da24f18df388",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.0.label": {
-    "h": "b39ca0d2550d",
+    "h": "55c51e51d191",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.0.value": {
+    "h": "ab14f82af005",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.1.label": {
-    "h": "7d5114bee3f0",
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.1.value": {
+    "h": "7a10478c77aa",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.2.label": {
-    "h": "9ad052271e01",
+    "h": "7d5114bee3f0",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.2.value": {
-    "h": "ad28f118b8fa",
+    "h": "f682953927ec",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.3.label": {
-    "h": "97f22e95892d",
+    "h": "9ad052271e01",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.3.value": {
-    "h": "347f2a3e2793",
+    "h": "ad28f118b8fa",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.4.label": {
-    "h": "82042aa1e096",
+    "h": "97f22e95892d",
     "m": false
   },
   "content/de/projekte.json|items.#rockbot.specs.4.value": {
+    "h": "347f2a3e2793",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.5.label": {
+    "h": "82042aa1e096",
+    "m": false
+  },
+  "content/de/projekte.json|items.#rockbot.specs.5.value": {
     "h": "3ecf46552e3a",
     "m": false
   },
@@ -723,6 +807,10 @@
     "h": "4cd2a2c8b561",
     "m": false
   },
+  "content/de/projekte.json|items.#schrottbot.goal": {
+    "h": "953f9eaab200",
+    "m": false
+  },
   "content/de/projekte.json|items.#schrottbot.image.alt": {
     "h": "e58746e659b9",
     "m": false
@@ -745,6 +833,10 @@
   },
   "content/de/projekte.json|items.#schrottbot.specs.2.label": {
     "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#schrottbot.specs.2.value": {
+    "h": "a3b8ef95e672",
     "m": false
   },
   "content/de/projekte.json|items.#schrottbot.specs.3.label": {
@@ -783,8 +875,24 @@
     "h": "0c683024775b",
     "m": false
   },
+  "content/de/projekte.json|items.#sml-roboter.docs.parts.0.note": {
+    "h": "62ee97cca796",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.docs.parts.3.note": {
+    "h": "7113561acc36",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.docs.parts.4.note": {
+    "h": "5d9d2c991865",
+    "m": false
+  },
   "content/de/projekte.json|items.#sml-roboter.goal": {
     "h": "68d66b590044",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.image.caption": {
+    "h": "538f49a0f1ca",
     "m": false
   },
   "content/de/projekte.json|items.#sml-roboter.progress.items.0.label": {
@@ -797,6 +905,26 @@
   },
   "content/de/projekte.json|items.#sml-roboter.progress.items.2.label": {
     "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.open.0": {
+    "h": "305acc1ad5f8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.open.1": {
+    "h": "f481056c4bf8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.open.2": {
+    "h": "a75049d9d3d4",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.open.3": {
+    "h": "c0edbfa56276",
+    "m": false
+  },
+  "content/de/projekte.json|items.#sml-roboter.progress.works.0": {
+    "h": "70ea72a07c8c",
     "m": false
   },
   "content/de/projekte.json|items.#sml-roboter.specs.0.label": {
@@ -912,26 +1040,34 @@
     "m": false
   },
   "content/de/projekte.json|items.#studica-roboter.specs.2.label": {
-    "h": "bad624862e51",
+    "h": "7d5114bee3f0",
     "m": false
   },
   "content/de/projekte.json|items.#studica-roboter.specs.2.value": {
-    "h": "407f957243de",
+    "h": "890599bdfada",
     "m": false
   },
   "content/de/projekte.json|items.#studica-roboter.specs.3.label": {
-    "h": "c5d92f55ea43",
+    "h": "bad624862e51",
     "m": false
   },
   "content/de/projekte.json|items.#studica-roboter.specs.3.value": {
-    "h": "32499331d46a",
+    "h": "407f957243de",
     "m": false
   },
   "content/de/projekte.json|items.#studica-roboter.specs.4.label": {
-    "h": "9ad052271e01",
+    "h": "c5d92f55ea43",
     "m": false
   },
   "content/de/projekte.json|items.#studica-roboter.specs.4.value": {
+    "h": "32499331d46a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.5.label": {
+    "h": "9ad052271e01",
+    "m": false
+  },
+  "content/de/projekte.json|items.#studica-roboter.specs.5.value": {
     "h": "b77539d3f509",
     "m": false
   },
@@ -959,8 +1095,28 @@
     "h": "80b552f81122",
     "m": false
   },
+  "content/de/seiten/austausch.json|blocks.3.text": {
+    "h": "61d4df0e71e3",
+    "m": false
+  },
   "content/de/seiten/austausch.json|blocks.4.text": {
     "h": "07b542448579",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.0.label": {
+    "h": "32b04019c5f2",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.0.value": {
+    "h": "d3c6be720f7f",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.1.label": {
+    "h": "31ac6cbe2ba4",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.1.value": {
+    "h": "3315bbe25436",
     "m": false
   },
   "content/de/seiten/austausch.json|blocks.5.text": {
@@ -983,12 +1139,52 @@
     "h": "b56652b87170",
     "m": false
   },
+  "content/de/seiten/austausch.json|blocks.6.text": {
+    "h": "07b542448579",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.7.text": {
+    "h": "fdac90306e30",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.0.label": {
+    "h": "a92b9bcb1665",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.0.text": {
+    "h": "7ff92a569412",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.1.label": {
+    "h": "33344172b4c1",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.1.text": {
+    "h": "b56652b87170",
+    "m": false
+  },
   "content/de/seiten/austausch.json|heading": {
     "h": "68c18765ba5f",
     "m": false
   },
   "content/de/seiten/austausch.json|intro": {
     "h": "3a3c945dbc73",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.1.items.0.label": {
+    "h": "9b707b0a00dc",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.1.items.0.value": {
+    "h": "74060d74fdc6",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.1.items.1.label": {
+    "h": "522e14667960",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.1.items.1.value": {
+    "h": "eb657e6775b1",
     "m": false
   },
   "content/de/seiten/kontakt.json|blocks.1.text": {
@@ -1019,8 +1215,40 @@
     "h": "ed268076155c",
     "m": false
   },
+  "content/de/seiten/kontakt.json|blocks.2.text": {
+    "h": "9053217f550c",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.3.items.0.label": {
+    "h": "a46339f14069",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.3.items.0.text": {
+    "h": "7f0ede08239d",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.3.items.1.label": {
+    "h": "3ba7dc7fd1a6",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.3.items.1.text": {
+    "h": "0484d6dd8301",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.3.items.2.label": {
+    "h": "4d4ea22d6de2",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|blocks.3.items.2.text": {
+    "h": "ed268076155c",
+    "m": false
+  },
   "content/de/seiten/kontakt.json|heading": {
     "h": "a92b9bcb1665",
+    "m": false
+  },
+  "content/de/seiten/kontakt.json|intro": {
+    "h": "92ecde992543",
     "m": false
   },
   "content/de/seiten/mitmachen.json|blocks.0.text": {
@@ -1164,7 +1392,11 @@
     "m": false
   },
   "content/de/sponsoren-seite.json|heading": {
-    "h": "aa20a3e79f34",
+    "h": "806c2da44704",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|image.alt": {
+    "h": "7ea857d1bae9",
     "m": false
   },
   "content/de/sponsoren-seite.json|intro": {
@@ -1207,6 +1439,30 @@
     "h": "2a2906e73350",
     "m": false
   },
+  "content/de/sponsoren-seite.json|process.steps.0.text": {
+    "h": "9a4767c98566",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.steps.0.title": {
+    "h": "0e2dfc10ba68",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.steps.1.text": {
+    "h": "7a714899ad2d",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.steps.1.title": {
+    "h": "f1f710c8046a",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.steps.2.text": {
+    "h": "bf4ee64fce34",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|process.steps.2.title": {
+    "h": "44fce391e3b8",
+    "m": false
+  },
   "content/de/sponsoren-seite.json|process.text": {
     "h": "0b19c60feed7",
     "m": false
@@ -1216,7 +1472,7 @@
     "m": false
   },
   "content/de/sponsoren-seite.json|projects.text": {
-    "h": "c799d3cad411",
+    "h": "a31beb0fb196",
     "m": false
   },
   "content/de/sponsoren-seite.json|supporters.heading": {
@@ -1225,6 +1481,10 @@
   },
   "content/de/sponsoren-seite.json|supporters.text": {
     "h": "c92a95a254a4",
+    "m": false
+  },
+  "content/de/sponsoren-seite.json|video.label": {
+    "h": "9e25fb936f97",
     "m": false
   },
   "content/de/sponsoren-seite.json|wall.free": {
@@ -1516,6 +1776,14 @@
     "m": false
   },
   "content/de/startseite.json|workbench.items.2.task": {
+    "h": "2d6f999b213d",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.3.project": {
+    "h": "a20f5fdb9b64",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.3.task": {
     "h": "c496fafaa4ff",
     "m": false
   },
@@ -1867,6 +2135,10 @@
     "h": "b1287a244a3b",
     "m": false
   },
+  "src/i18n/de.json|sheet.open": {
+    "h": "e8bfb955df98",
+    "m": false
+  },
   "src/i18n/de.json|sheet.operationalWords.no": {
     "h": "3e3a2bd4c146",
     "m": false
@@ -1899,6 +2171,10 @@
     "h": "bef575b279eb",
     "m": false
   },
+  "src/i18n/de.json|sheet.works": {
+    "h": "4038edd7a6f6",
+    "m": false
+  },
   "src/i18n/de.json|skipLink": {
     "h": "631c7f98cc78",
     "m": false
@@ -1912,15 +2188,23 @@
     "m": false
   },
   "src/i18n/de.json|sponsorPage.privacyHint": {
-    "h": "6508c34ef5aa",
+    "h": "379388663a96",
     "m": false
   },
   "src/i18n/de.json|sponsorPage.privacyLink": {
     "h": "874f2e9388a8",
     "m": false
   },
+  "src/i18n/de.json|sponsorPage.videoPause": {
+    "h": "19788d0f22ad",
+    "m": false
+  },
+  "src/i18n/de.json|sponsorPage.videoPlay": {
+    "h": "16888b6fdd16",
+    "m": false
+  },
   "src/i18n/de.json|sponsorPage.wallEmpty": {
-    "h": "df6d491bf8f0",
+    "h": "8280fdcd8473",
     "m": false
   },
   "src/i18n/de.json|swipe.hint": {

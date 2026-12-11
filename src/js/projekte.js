@@ -39,7 +39,6 @@ function gallery(d, p) {
 }
 
 function parts(d, docs) {
-  if (!docs.parts?.length) return el('p', { class: 'empty' }, [d.partsEmpty]);
   const rows = docs.parts.map((x) => el('tr', {}, [el('td', {}, [x.name]), el('td', { class: 'mono' }, [String(x.amount ?? '')]), el('td', {}, [x.note || ''])]));
   return el('table', { class: 'parts' }, [
     el('thead', {}, [el('tr', {}, [el('th', { scope: 'col' }, [d.partName]), el('th', { scope: 'col' }, [d.partAmount]), el('th', { scope: 'col' }, [d.partNote])])]),
@@ -47,28 +46,20 @@ function parts(d, docs) {
   ]);
 }
 
+// Nur was ausgefüllt ist, erscheint. Ohne Inhalt fällt der ganze Abschnitt weg.
 function docsSection(d, docs) {
   // Schalter im Admin: ohne Vorlage nur Einleitung und Links (z. B. eine fertige Anleitung auf GitHub)
-  if (docs.template === false) {
-    const links = (docs.files || []).filter((f) => f.href);
-    return sectionOf('docs', d.docsHeading, [
-      textOrNull(docs.intro),
-      links.length ? el('ul', { class: 'files' }, links.map((f) => el('li', {}, [el('a', { href: f.href }, [f.label || f.href])]))) : el('p', { class: 'empty' }, [d.filesEmpty]),
-    ].filter(Boolean));
+  const template = docs.template !== false;
+  const links = (docs.files || []).filter((f) => f.href);
+  const files = links.length ? el('ul', { class: 'files' }, links.map((f) => el('li', {}, [el('a', { href: f.href }, [f.label || f.href])]))) : null;
+  const content = [textOrNull(docs.intro)];
+  if (template && docs.parts?.length) content.push(el('h3', {}, [d.parts]), parts(d, docs));
+  if (template && docs.steps?.length) {
+    content.push(el('h3', {}, [d.steps]), el('ol', { class: 'steps' }, docs.steps.map((s) => el('li', {}, [el('strong', {}, [s.title]), s.text ? el('p', {}, [s.text]) : null].filter(Boolean)))));
   }
-  const steps = docs.steps?.length
-    ? el('ol', { class: 'steps' }, docs.steps.map((s) => el('li', {}, [el('strong', {}, [s.title]), s.text ? el('p', {}, [s.text]) : null].filter(Boolean))))
-    : el('p', { class: 'empty' }, [d.stepsEmpty]);
-  const files = docs.files?.length
-    ? el('ul', { class: 'files' }, docs.files.map((f) => el('li', {}, [el('a', { href: f.href }, [f.label])])))
-    : el('p', { class: 'empty' }, [d.filesEmpty]);
-  return sectionOf('docs', d.docsHeading, [
-    el('p', { class: 'lead' }, [d.docsLead]),
-    textOrNull(docs.intro),
-    el('h3', {}, [d.parts]), parts(d, docs),
-    el('h3', {}, [d.steps]), steps,
-    el('h3', {}, [d.files]), files,
-  ].filter(Boolean));
+  if (files) content.push(template ? el('h3', {}, [d.files]) : null, files);
+  if (!content.some(Boolean)) return null;
+  return sectionOf('docs', d.docsHeading, [template ? el('p', { class: 'lead' }, [d.docsLead]) : null, ...content].filter(Boolean));
 }
 
 // Kopf der Detailseite: Foto links, Datenblatt rechts, darunter Name mit Jahr und Status

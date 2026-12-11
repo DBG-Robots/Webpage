@@ -20,15 +20,14 @@ test('Übersicht: ausgeblendete Projekte fehlen, ohne Projekte ein Leerzustand',
   await expect(page.locator('.sheet.project')).toHaveCount(0);
 });
 
-test('Detail: Ziel, Aufbau und Baudokumentation-Vorlage mit Platzhaltern', async ({ page }) => {
-  // ein Roboter ohne Galerie und Code-Link (echte Daten ändern sich, daher nicht fest der erste)
-  const bare = visible.find((p) => !p.gallery?.length && !p.code);
-  test.skip(!bare, 'kein sichtbarer Roboter ohne Galerie und Code-Link in den Daten');
+test('Detail: Ziel und Aufbau, leere Baudokumentation, Galerie und Code-Link fallen weg', async ({ page }) => {
+  const bare = { ...visible[0], gallery: [], code: null, docs: { intro: '', parts: [], steps: [], files: [] } };
+  await withProjects(page, [bare]);
   await page.goto(`/projekte/projekt/?id=${bare.id}`);
-  await page.waitForSelector('#docs-h');
+  await page.waitForSelector('#goal-h');
   await expect(page.locator('h1')).toHaveText(bare.title);
-  for (const id of ['goal-h', 'build-h', 'docs-h']) await expect(page.locator(`#${id}`)).toBeVisible();
-  await expect(page.locator('.block .empty')).toHaveCount(3);
+  for (const id of ['goal-h', 'build-h']) await expect(page.locator(`#${id}`)).toBeVisible();
+  await expect(page.locator('#docs-h')).toHaveCount(0);
   await expect(page.locator('#gallery-h')).toHaveCount(0);
   await expect(page.locator('#code-h')).toHaveCount(0);
 });
@@ -83,15 +82,15 @@ test('Lange Titel, Dateinamen und Stückliste laufen nicht über', async ({ page
 
 const full = { ...visible[0], sheet: { rev: '3', year: '2026', status: 'build' },
   specs: [{ label: 'Antrieb', value: 'Vier Räder' }, { label: 'Sensoren', value: 'Kamera' }],
-  progress: { items: [{ label: 'Mechanik', percent: 70 }, { label: 'Software', percent: 20 }], updated: '2026-10-01' } };
+  progress: { works: ['Er fährt'], open: ['LiDAR einbauen'], updated: '2026-10-01' } };
 
-test('Detail: Terminal-Datenblatt mit Textbalken und Liste für Screenreader', async ({ page }) => {
+test('Detail: Terminal-Datenblatt mit Baustand und Liste für Screenreader', async ({ page }) => {
   await withProjects(page, [full]);
   await page.goto(`/projekte/projekt/?id=${full.id}`);
   await page.waitForSelector('.terminal');
   await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('Antrieb');
-  await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('███████░░░');
-  await expect(page.locator('.terminal .sr-only dt', { hasText: 'Mechanik' }).locator('+ dd')).toHaveText('70 Prozent');
+  await expect(page.locator('.terminal [aria-hidden="true"]')).toContainText('✗ LiDAR einbauen');
+  await expect(page.locator('.terminal .sr-only dt', { hasText: 'Geht' }).locator('+ dd')).toHaveText('Er fährt');
   await expect(page.locator('.detail-sheet .titleblock')).toContainText('im Bau');
   await expect(page.locator('.detail-sheet .sheet-no')).toHaveCount(0);
 });
@@ -102,7 +101,7 @@ test('Detail: Schalter „Datenblatt als Terminal“ aus zeigt normale Liste', a
   await page.waitForSelector('.specs-list');
   await expect(page.locator('.terminal')).toHaveCount(0);
   await expect(page.locator('.specs-list')).toContainText('Vier Räder');
-  await expect(page.locator('.specs-list')).toContainText('70 Prozent');
+  await expect(page.locator('.specs-list')).toContainText('LiDAR einbauen');
 });
 
 test('Detail: ohne Animationen steht der Terminal-Text sofort komplett da', async ({ page }) => {

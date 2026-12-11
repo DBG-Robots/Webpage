@@ -22,6 +22,20 @@
 .contact-plate { margin: var(--space-4) 0; }
 .contact-plate > :last-child { margin-bottom: 0; }
 .facts dt { color: var(--muted); font-size: .875rem; }
+/* Kontakt: E-Mail groß in der Primärfarbe, Kurszeit und Adresse daneben */
+[data-page="kontakt"] .contact-plate { background: var(--primary); color: var(--on-primary); }
+[data-page="kontakt"] .contact-plate .btn { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: 800 clamp(1.25rem, 5.5vw, 2rem)/1.2 var(--font-head); font-stretch: 88%; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+[data-page="kontakt"] .contact-plate .hint, [data-page="kontakt"] .contact-plate a { color: inherit; }
+[data-page="kontakt"] .contact-plate :focus-visible { outline-color: var(--on-primary); }
+[data-page="kontakt"] .social { list-style: none; padding: 0; }
+[data-page="kontakt"] .facts { padding: 0; background: none; }
+[data-page="kontakt"] .facts div { grid-template-columns: minmax(0, 1fr); }
+[data-page="kontakt"] .facts dd { font-family: var(--font-body); font-size: 1.0625rem; }
+@media (min-width: 52rem) {
+  [data-page="kontakt"] .blocks { display: grid; grid-template-columns: 7fr 5fr; column-gap: var(--space-6); align-items: start; }
+  [data-page="kontakt"] .blocks > * { max-width: none; }
+  [data-page="kontakt"] .blocks > :nth-child(n + 3) { grid-column: 1 / -1; }
+}
 .facts dd { margin: 0; overflow-wrap: anywhere; }
 .hint { color: var(--muted); font-size: .9375rem; }
 .hint a, .social a { color: var(--link); }

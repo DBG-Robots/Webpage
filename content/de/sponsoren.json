@@ -20,6 +20,13 @@
       "href": "https://eduart-robotik.com/",
       "group": "supporter",
       "visible": true
+    },
+    {
+      "name": "FAULHABER",
+      "logo": "/assets/img/sponsoren/faulhaber.svg",
+      "href": "https://www.faulhaber.com",
+      "group": "supporter",
+      "visible": true
     }
   ]
 }

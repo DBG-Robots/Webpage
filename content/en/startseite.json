@@ -24,6 +24,10 @@
       },
       {
         "project": "SML robot",
+        "task": "Order the new base plate"
+      },
+      {
+        "project": "SML robot",
         "task": "Attach the LiDAR sensors to the base plate"
       }
     ]
