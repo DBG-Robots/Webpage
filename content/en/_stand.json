@@ -1095,8 +1095,28 @@
     "h": "80b552f81122",
     "m": false
   },
+  "content/de/seiten/austausch.json|blocks.3.text": {
+    "h": "61d4df0e71e3",
+    "m": false
+  },
   "content/de/seiten/austausch.json|blocks.4.text": {
     "h": "07b542448579",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.0.label": {
+    "h": "32b04019c5f2",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.0.value": {
+    "h": "d3c6be720f7f",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.1.label": {
+    "h": "31ac6cbe2ba4",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.5.items.1.value": {
+    "h": "3315bbe25436",
     "m": false
   },
   "content/de/seiten/austausch.json|blocks.5.text": {
@@ -1116,6 +1136,30 @@
     "m": false
   },
   "content/de/seiten/austausch.json|blocks.6.items.1.text": {
+    "h": "b56652b87170",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.6.text": {
+    "h": "07b542448579",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.7.text": {
+    "h": "fdac90306e30",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.0.label": {
+    "h": "a92b9bcb1665",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.0.text": {
+    "h": "7ff92a569412",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.1.label": {
+    "h": "33344172b4c1",
+    "m": false
+  },
+  "content/de/seiten/austausch.json|blocks.8.items.1.text": {
     "h": "b56652b87170",
     "m": false
   },
