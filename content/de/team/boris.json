@@ -2,15 +2,15 @@
   "name": "Boris",
   "role": "Mechanik und Aufbau",
   "since": "2022",
-  "area": "hardware",
-  "consent": true,
-  "visible": true,
+  "bio": "Ich bin seit 2022 im Robotik-Wahlfach. Bei den Robotern kümmere ich mich vor allem um die Hardware. Ich habe schon an vielen Wettbewerben teilgenommen (u. a. Consumenta Bootcamp 2024 und 2026 sowie RoboCup German Open 2025 und 2026), bei denen ich sowohl über die Software als auch über die Hardware der Roboter viel Erfahrung sammeln konnte.",
+  "built": "Ich habe den SchrottBot, RockBot und LümmelBot zusammengebaut und arbeite an Hardwareverbesserungen an den Robotern. Manchmal bin ich auch eine rechte Hand für Merlin.",
+  "sections": [],
   "image": {
     "src": "/assets/img/team/boris.webp",
     "alt": "Boris sitzt an einem Tisch und baut ein Fahrwerksmodul zusammen",
     "caption": ""
   },
-  "bio": "",
-  "built": "",
-  "sections": []
+  "area": "hardware",
+  "consent": true,
+  "visible": true
 }
