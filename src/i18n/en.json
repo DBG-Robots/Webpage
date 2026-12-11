@@ -48,14 +48,15 @@
     },
     "datasheet": "Data sheet",
     "progress": "Build progress",
-    "updated": "last updated",
+    "updated": "as of",
     "operational": "Operational",
     "operationalWords": {
       "yes": "yes",
       "partial": "limited",
       "no": "no"
     },
-    "percent": "{n} percent"
+    "works": "Works",
+    "open": "Not yet"
   },
   "team": {
     "since": "since {year}",
@@ -79,10 +80,12 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "sponsorPage": {
-    "wallEmpty": "No logos yet. They will appear here once the sponsors have agreed.",
-    "privacyHint": "Your message goes straight to us. More in the privacy policy.",
+    "wallEmpty": "There is still room for the first logo.",
+    "privacyHint": "Your message goes straight to us. Read more here:",
     "privacyLink": "Privacy policy",
-    "contactLabel": "Email"
+    "contactLabel": "Email",
+    "videoPlay": "Play video",
+    "videoPause": "Pause video"
   },
   "langToEn": "Switch to English",
   "langToDe": "Auf Deutsch wechseln",

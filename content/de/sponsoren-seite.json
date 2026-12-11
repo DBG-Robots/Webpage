@@ -1,22 +1,9 @@
 {
-  "heading": "Sponsoren",
+  "heading": "Helft uns, Roboter zu bauen",
   "intro": "Wir sind Schüler:innen am Dietrich-Bonhoeffer-Gymnasium und bauen unsere Roboter selbst: konstruiert in CAD, gedruckt, gelötet und programmiert. 2027 treten wir damit bei der RoboCup-Weltmeisterschaft in Nürnberg an.",
   "projects": {
     "heading": "Woran wir gerade bauen",
-    "text": "Diese Roboter haben wir gebaut oder bauen gerade daran. Die Balken zeigen, wie weit Mechanik, Elektronik und Software sind."
-  },
-  "path": {
-    "heading": "Das Team auf einen Blick",
-    "text": "Vom LEGO-Einstieg in Klasse 6 bis zur Oberstufe: So ist unser Team aufgebaut.",
-    "labels": {
-      "steps": "Stufen",
-      "areas": "Schwerpunkte",
-      "competitions": "Wettbewerbe"
-    },
-    "more": {
-      "label": "Alle Stufen im Detail",
-      "href": "/mitmachen/"
-    }
+    "text": "Diese Roboter haben wir gebaut oder bauen gerade daran. Bei denen im Bau steht dabei, was schon geht und was noch fehlt."
   },
   "why": {
     "heading": "Warum sponsern",
@@ -29,7 +16,20 @@
   "process": {
     "heading": "So läuft es ab",
     "text": "Schreib uns, wir stimmen alles persönlich ab.",
-    "steps": []
+    "steps": [
+      {
+        "title": "Schreibt uns",
+        "text": "Eine kurze E-Mail reicht. Sagt uns, wer ihr seid und woran ihr denkt: Geld, Bauteile oder Fertigung."
+      },
+      {
+        "title": "Wir lernen uns kennen",
+        "text": "Wir erzählen, was wir gerade brauchen. Wenn ihr mögt, zeigen wir euch die Roboter in der Werkstatt."
+      },
+      {
+        "title": "Ihr seid dabei",
+        "text": "Euer Logo kommt auf diese Seite, und wir berichten, was mit eurer Unterstützung entstanden ist."
+      }
+    ]
   },
   "wall": {
     "heading": "Unsere Sponsoren",
@@ -42,5 +42,14 @@
   "contact": {
     "heading": "Kontakt",
     "button": "E-Mail schreiben"
+  },
+  "image": {
+    "src": "/assets/img/blog/consumenta-2026/zwei-am-chassis.webp",
+    "alt": "Zwei Schüler montieren die Räder an einem Roboter"
+  },
+  "video": {
+    "src": "/assets/video/bootcamp-pov.mp4",
+    "poster": "/assets/video/bootcamp-pov.webp",
+    "label": "Fahrt durch den Parcours, gefilmt vom Roboter aus"
   }
 }

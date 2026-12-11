@@ -88,6 +88,16 @@ a.sheet:hover .tb-name { text-decoration: underline; text-decoration-thickness: 
 .logbook a { font-family: var(--font-head); font-stretch: 88%; font-weight: 700; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
 @media (min-width: 40rem) { .logbook li { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; } }
 
+/* Baustand: was geht, was noch fehlt (Sponsoren-Seite und Datenblatt als Liste) */
+.build-state { font-size: .9375rem; line-height: 1.4; }
+.build-state ul { list-style: none; margin: 0; padding: 0; }
+.build-state li { position: relative; padding: var(--space-1) 0 var(--space-1) 1.6rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.build-state li::before { position: absolute; left: 0; font-weight: 700; }
+.build-state .works li::before { content: "✓" / ""; color: var(--link); }
+.build-state .open li { color: var(--muted); }
+.build-state .open li::before { content: "✗" / ""; color: var(--accent); }
+.state-date { margin: var(--space-1) 0 0; font-size: .8125rem; color: var(--muted); }
+
 /* Terminal-Datenblatt (nur Roboter-Detailseite, CLAUDE.md 4.9): bleibt in beiden Themes dunkel */
 .terminal {
   margin: 0; padding: var(--space-3); background: var(--surface-dark); color: var(--on-surface-dark);
@@ -115,7 +125,6 @@ main.full { max-width: none; padding: 0; }
 .on-dark :focus-visible { outline-color: var(--primary); }
 .on-dark .btn-ghost { color: var(--on-surface-dark); }
 .on-dark .btn:not(.btn-ghost):hover { background: color-mix(in srgb, var(--primary) 80%, #fff); }
-.on-dark .contact-card .btn:not(.btn-ghost):hover { background: color-mix(in srgb, var(--surface-dark) 85%, #fff); }
 
 /* Die Treppe: Stufen nebeneinander und ansteigend, Wettbewerbe als Klammern darunter. Beide Listen teilen ein Raster (subgrid).
    Unter 56rem dieselbe Treppe mit Spalten fester Breite in einem Wischbereich (swipe.js), die nächste Stufe schaut rechts hervor. */

@@ -73,27 +73,54 @@ test('Navigation markiert Sponsoren als aktuelle Seite', async ({ page }) => {
   await expect(page.locator('.nav-list a[aria-current="page"]')).toHaveText('Sponsoren');
 });
 
-test('Aufbau: Band mit Kontakt, Roboter mit Baustand, Team auf einen Blick (keine zweite Treppe), freier Logo-Platz', async ({ page }) => {
+test('Aufbau: Band mit Kontakt, wichtigste Roboter mit Baustand, freier Logo-Platz', async ({ page }) => {
   await page.goto('/sponsoren/');
   await page.waitForSelector('.sp-band');
   await expect(page.locator('.sp-band .contact-card')).toBeVisible();
-  await expect(page.locator('.sp-robots .sheet')).toHaveCount(projectData.items.filter((p) => p.visible).length);
-  await expect(page.locator('.sp-robots .bars dl div').first()).toContainText('[TODO]');
-  await expect(page.locator('#sp-path .step')).toHaveCount(0);
-  await expect(page.locator('#sp-path .summary')).toContainText('RoboCup (Line, Maze, SML, RMRC)');
-  await expect(page.locator('#sp-path .summary')).toContainText('Konstruktion (CAD)');
-  await expect(page.locator('.process-steps')).toHaveCount(0);
+  const top = projectData.items.filter((p) => p.visible && p.featured);
+  await expect(page.locator('.sp-robots .sheet')).toHaveCount(Math.min(top.length, 4));
+  await expect(page.locator('.sp-robots .build-state')).toHaveCount(top.filter((p) => p.progress?.works?.length || p.progress?.open?.length).length);
+  await expect(page.locator('#sp-path')).toHaveCount(0);
+  await expect(page.locator('video.sp-photo')).toBeVisible();
+  await expect(page.locator('.process-steps li')).toHaveCount(3);
   await expect(page.locator('.wall .free a')).toHaveAttribute('href', /^(#contact|mailto:)/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
 });
 
-test('Baustand-Balken zeigen Prozent als Text, freier Platz führt zur E-Mail', async ({ page }) => {
+test('Baustand zeigt, was geht und was fehlt, freier Platz führt zur E-Mail', async ({ page }) => {
   await withConfig(page, { contactEmail: 'team@example.org' });
-  await page.route('**/content/de/projekte.json', (route) => route.fulfill({ json: { items: [{ id: 'x', visible: true, title: 'Testroboter', image: {}, progress: { items: [{ label: 'Mechanik', percent: 70 }], updated: '2026-10-01' } }] } }));
+  await page.route('**/content/de/projekte.json', (route) => route.fulfill({ json: { items: [{ id: 'x', visible: true, title: 'Testroboter', image: {}, progress: { works: ['Er fährt'], open: ['LiDAR einbauen'], updated: '2026-10-01' } }] } }));
   await page.goto('/sponsoren/');
-  await page.waitForSelector('.bars');
-  await expect(page.locator('.bars dd')).toContainText('70 %');
-  await expect(page.locator('.bars .bar i')).toHaveAttribute('style', /width: 70%/);
-  await expect(page.locator('.bars-head')).toContainText('2026-10-01');
+  await page.waitForSelector('.build-state');
+  await expect(page.locator('.build-state .works li')).toHaveText('Er fährt');
+  await expect(page.locator('.build-state .open li')).toHaveText('LiDAR einbauen');
+  await expect(page.locator('.state-date')).toContainText('1. Oktober 2026');
   await expect(page.locator('.wall .free a')).toHaveAttribute('href', 'mailto:team@example.org');
+});
+
+test('Höchstens vier Roboter, auch wenn mehr als wichtig markiert sind', async ({ page }) => {
+  const many = Array.from({ length: 6 }, (_, i) => ({ id: 'r' + i, visible: true, featured: true, title: 'Roboter ' + i, image: {} }));
+  await page.route('**/content/de/projekte.json', (route) => route.fulfill({ json: { items: many } }));
+  await page.goto('/sponsoren/');
+  await expect(page.locator('.sp-robots .sheet')).toHaveCount(4);
+  await page.goto('/');
+  await expect(page.locator('#projects .sheet')).toHaveCount(4);
+});
+
+test('Video startet nicht von selbst bei reduzierter Bewegung, lässt sich aber abspielen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/sponsoren/');
+  const video = page.locator('video.sp-photo');
+  await expect(video).not.toHaveAttribute('autoplay', /.*/);
+  await expect(page.locator('.sp-play')).toHaveText('Video abspielen');
+});
+
+test('Ohne Video erscheint das Foto', async ({ page }) => {
+  await page.route('**/content/de/sponsoren-seite.json', async (route) => {
+    const data = await (await route.fetch()).json();
+    await route.fulfill({ json: { ...data, video: {} } });
+  });
+  await page.goto('/sponsoren/');
+  await expect(page.locator('img.sp-photo')).toBeVisible();
+  await expect(page.locator('video')).toHaveCount(0);
 });

@@ -1,9 +1,8 @@
-// Sponsoren-Seite: baut alles aus Daten (content/de/sponsoren-seite.json, sponsoren.json, projekte.json, startseite.json (Treppe), site-config.json, de.json).
-// Aufbau: dunkles Band mit Kontakt, Roboter mit Baustand, Treppe, Warum/Angebot, Ablauf, Logo-Wall, darunter Förderer und Partner.
+// Sponsoren-Seite: baut alles aus Daten (content/de/sponsoren-seite.json, sponsoren.json, projekte.json, site-config.json, de.json).
+// Aufbau: Video über die ganze Breite mit Kontaktfeld, Warum/Angebot, wichtigste Roboter mit Baustand, Logo-Wall und Förderer, Ablauf mit Kontakt.
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { el } from './dom.js';
-import { route, sheet, progressBars } from './ui.js';
-import { pathSummary } from './path.js';
+import { route, sheet, statusList, featuredProjects } from './ui.js';
 
 const optional = (path, fallback) => loadJSON(path).catch(() => fallback);
 const wrap = (children, cls = '') => el('div', { class: `wrap ${cls}`.trim() }, children);
@@ -21,8 +20,10 @@ function contactCard(c, config, t) {
   const card = el('aside', { class: 'contact-card', id: 'contact', 'aria-labelledby': 'contact-h' }, [el('h2', { id: 'contact-h' }, [c.contact.heading])]);
   if (config.contactEmail) {
     card.append(
-      el('p', { class: 'mono mail' }, [config.contactEmail]),
-      el('p', {}, [el('a', { class: 'btn', href: `mailto:${config.contactEmail}` }, [c.contact.button])]),
+      el('p', { class: 'contact-line' }, [
+        el('a', { class: 'btn', href: `mailto:${config.contactEmail}` }, [c.contact.button]),
+        el('span', { class: 'mail' }, [config.contactEmail]),
+      ]),
       el('p', { class: 'hint' }, [s.privacyHint + ' ', el('a', { href: s.privacyHref }, [s.privacyLink])]),
     );
   } else {
@@ -31,32 +32,40 @@ function contactCard(c, config, t) {
   return card;
 }
 
-function band(c, config, t) {
-  return el('section', { class: 'section on-dark sp-band', 'aria-labelledby': 'sp-h' }, [wrap([
-    el('div', { class: 'sp-band-text' }, [el('h1', { id: 'sp-h' }, [c.heading]), el('p', { class: 'intro' }, [c.intro])]),
-    contactCard(c, config, t),
-  ], 'sponsor-grid')]);
+// Video ohne Ton in Dauerschleife; startet nicht von selbst, wenn Animationen aus sind
+function video(v, config, t) {
+  const s = t.sponsorPage;
+  const player = el('video', { class: 'sp-photo', src: v.src, 'aria-label': v.label || '', loop: '', playsinline: '', preload: 'metadata' });
+  if (v.poster) player.poster = v.poster;
+  player.muted = true;
+  const button = el('button', { type: 'button', class: 'sp-play' }, [s.videoPlay]);
+  button.addEventListener('click', () => (player.paused ? player.play() : player.pause()));
+  player.addEventListener('play', () => { button.textContent = s.videoPause; });
+  player.addEventListener('pause', () => { button.textContent = s.videoPlay; });
+  player.autoplay = config.playful?.animations !== false && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return el('div', { class: 'sp-media' }, [player, button]);
 }
 
-// Woran wir bauen: Roboter als Zeichnungsblätter mit Baustand
+// Oben Video (oder Foto) über die ganze Breite, darunter Überschrift und Kontakt in der Primärfarbe
+function band(c, config, t) {
+  let media = null;
+  if (c.video?.src) media = video(c.video, config, t);
+  else if (c.image?.src) media = el('div', { class: 'sp-media' }, [el('img', { class: 'sp-photo', src: c.image.src, alt: c.image.alt || '' })]);
+  return el('section', { class: 'sp-band', 'aria-labelledby': 'sp-h' }, [media, wrap([
+    el('div', { class: 'sp-title' }, [el('h1', { id: 'sp-h' }, [c.heading]), el('p', { class: 'intro' }, [c.intro])]),
+    contactCard(c, config, t),
+  ], 'sponsor-grid')].filter(Boolean));
+}
+
+// Woran wir bauen: die wichtigsten Roboter mit Baustand
 function robots(c, config, list, t) {
-  const visible = list.filter((p) => p.visible);
+  const visible = featuredProjects(list);
   if (!visible.length || !c.projects) return null;
   const cards = visible.map((p) => sheet({
     href: route(config, 'project', p.id), image: p.image,
-    title: p.title, extra: progressBars(p, t), data: p.sheet, t, cls: 'project',
+    title: p.title, extra: statusList(p, t), data: p.sheet, t, cls: 'project',
   }));
   return section('sp-robots', 'sp-robots', [heading('sp-robots', c.projects.heading), textOrNull(c.projects.text), el('div', { class: 'cards' }, cards)].filter(Boolean));
-}
-
-// Team auf einen Blick: Stufen, Arbeitsbereiche, Wettbewerbe aus den Treppen-Daten der Startseite (die Treppe selbst steht nur dort)
-function path(c, steps) {
-  if (!steps?.steps?.length || !c.path) return null;
-  const more = c.path.more?.href ? el('p', {}, [el('a', { class: 'more', href: c.path.more.href }, [c.path.more.label])]) : null;
-  return section('sp-path', 'sp-path', [
-    el('div', { class: 'sp-path-text' }, [heading('sp-path', c.path.heading), textOrNull(c.path.text), more].filter(Boolean)),
-    pathSummary(steps, c.path.labels || {}),
-  ]);
 }
 
 function reasons(c) {
@@ -64,7 +73,7 @@ function reasons(c) {
 }
 
 // Ablauf als echte Schrittfolge; der Satz aus CLAUDE.md 3.2 steht als Einleitung darüber
-function process(c) {
+function process(c, config) {
   const steps = (c.process.steps || []).filter((s) => s.title);
   const box = el('section', { class: 'block', 'aria-labelledby': 'process-h' }, [
     el('h2', { id: 'process-h' }, [c.process.heading]),
@@ -77,6 +86,7 @@ function process(c) {
       s.text ? el('p', {}, [s.text]) : null,
     ].filter(Boolean)))));
   }
+  if (config.contactEmail) box.append(el('p', { class: 'process-cta' }, [el('a', { class: 'btn', href: `mailto:${config.contactEmail}` }, [c.contact.button])]));
   return el('section', { class: 'section sp-process' }, [wrap([box])]);
 }
 
@@ -114,18 +124,19 @@ function supporters(c, list) {
 async function render() {
   const root = document.getElementById('page');
   try {
-    const [config, t, c, sponsorList, projectList, home] = await Promise.all([
+    const [config, t, c, sponsorList, projectList] = await Promise.all([
       loadConfig(), loadTexts(), loadJSON('/content/de/sponsoren-seite.json'), optional('/content/de/sponsoren.json', []).then(items),
-      optional('/content/de/projekte.json', []).then(items), optional('/content/de/startseite.json', {}),
+      optional('/content/de/projekte.json', []).then(items),
     ]);
+    // Solange es noch keine Sponsoren gibt, stehen die Förderer vor der leeren Wand
+    const logos = [wall(c, config, sponsorList, t), supporters(c, sponsorList)];
+    if (!sponsorList.some((s) => s.visible !== false && !isSupporter(s))) logos.reverse();
     root.replaceChildren(...[
       band(c, config, t),
-      robots(c, config, projectList, t),
-      path(c, home.path),
       reasons(c),
-      process(c),
-      wall(c, config, sponsorList, t),
-      supporters(c, sponsorList),
+      robots(c, config, projectList, t),
+      ...logos,
+      process(c, config),
     ].filter(Boolean));
     root.removeAttribute('aria-busy');
   } catch (err) {

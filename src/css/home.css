@@ -73,8 +73,7 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
 .cards .sheet { scroll-snap-align: start; }
 @media (max-width: 47.99rem) {
   .cards .sheet-teaser, .cards .sheet > .more { display: none; }
-  .cards .media, .cards .ph { --ph-ratio: 4 / 3 !important; } /* alle gleich hoch, auch das breite erste */
-}
+  .cards .media, .cards .ph { --ph-ratio: 4 / 3 !important; }}
 .projects-all { margin: var(--space-3) 0 0; }
 .media img { display: block; width: 100%; aspect-ratio: var(--ph-ratio, 4 / 3); object-fit: cover; }
 
@@ -114,10 +113,8 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
   .about-grid { grid-template-columns: 6fr 4fr; gap: var(--space-6); }
   .about-text { padding-top: var(--space-4); }
   .hero.section { padding-top: var(--space-6); }
-  .cards { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-5) var(--space-4); }
+  .cards { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: var(--space-5) var(--space-4); }
   .cards.swipe-track { margin: 0; padding: 0; overflow: visible; scroll-snap-type: none; }
-  .project.featured { grid-column: span 2; }
-  .project.featured .tb-name { font-size: 2rem; }
   .news-grid { grid-template-columns: 9fr 4fr; gap: var(--space-6); }
   .news .logbook li { grid-template-columns: 9rem minmax(0, 1fr); }
   /* Neuigkeiten und Mitmachen: Überschrift in eigener Spalte links, anders als die übrigen Abschnitte */

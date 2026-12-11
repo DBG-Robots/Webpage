@@ -1,5 +1,6 @@
 // Gemeinsame Bausteine mehrerer Seiten (Startseite, Projekte).
 import { el } from './dom.js';
+import { locale } from './lang.js';
 
 // Pfad-Vorlage aus site-config.json (routes), {id} wird ersetzt
 export const route = (config, name, id) => config.routes[name].replace('{id}', encodeURIComponent(id));
@@ -46,37 +47,47 @@ export function sheet({ href, image, ratio = '4 / 3', title, titleTag, teaser, m
 export function datasheet(p, t) {
   const s = t.sheet;
   const specs = (p.specs || []).filter((x) => x.label);
-  const prog = (p.progress?.items || []).filter((x) => x.label);
   const val = (v) => (v === null || v === undefined || v === '' ? s.unknown : String(v));
-  const pct = (n) => (Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : null);
-  const pctText = (n) => (pct(n) === null ? s.unknown : fill(s.percent, { n: pct(n) }));
+  const { works, open } = buildState(p);
   const opKey = p.progress?.operational;
   const opRow = opKey ? [s.operational, s.operationalWords?.[opKey] || opKey] : null;
-  if (!specs.length && !prog.length && !opRow) return null;
+  if (!specs.length && !works.length && !open.length && !opRow) return null;
   const status = p.sheet?.status ? s.statusWords?.[p.sheet.status] || p.sheet.status : null;
   const rows = [...specs.map((x) => [x.label, val(x.value)]), ...(status ? [[s.status, status]] : [])];
-  const progRows = prog.map((x) => [x.label, pctText(x.percent), pct(x.percent)]);
-  const updated = prog.length ? [s.updated, val(p.progress.updated)] : null;
+  // Pro Liste steht die Beschriftung nur in der ersten Zeile
+  const marked = (label, mark, list) => list.map((v, i) => [i ? '' : label, `${mark} ${v}`]);
+  const stateRows = [
+    ...marked(s.works, '✓', works),
+    ...marked(s.open, '✗', open),
+    ...(opRow ? [opRow] : []),
+    ...((works.length || open.length) && p.progress.updated ? [[s.updated, formatDay(p.progress.updated)]] : []),
+  ];
 
   if (p.terminal === false) {
     const pair = ([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', { class: 'mono' }, [v])]);
     return el('div', { class: 'specs-list' }, [
       el('dl', {}, rows.map(pair)),
-      prog.length || opRow ? el('h3', {}, [s.progress]) : null,
-      prog.length || opRow ? el('dl', {}, [...progRows.map(pair), ...(opRow ? [pair(opRow)] : []), ...(updated ? [pair(updated)] : [])]) : null,
+      stateRows.length ? el('h3', {}, [s.progress]) : null,
+      works.length || open.length ? statusList(p, t) : null,
+      opRow ? el('dl', {}, [pair(opRow)]) : null,
     ].filter(Boolean));
   }
 
-  const bar = (n) => { const f = n === null ? 0 : Math.round(n / 10); return '█'.repeat(f) + '░'.repeat(10 - f); };
-  const width = Math.max(...[...rows, ...progRows, ...(opRow ? [opRow] : []), ...(updated ? [updated] : [])].map(([k]) => k.length)) + 2;
+  const width = Math.max(...[...rows, ...stateRows].map(([k]) => k.length)) + 2;
   const line = (k, v, cls = '') => el('div', { class: `tl ${cls}`.trim() }, [el('span', { class: 'k' }, [k]), el('span', { class: 'v' }, [v])]);
   const lines = [
     line('>', p.title, 'prompt'),
     ...rows.map(([k, v]) => line(k, v)),
-    ...(prog.length || opRow ? [line(s.progress, '', 'head'), ...progRows.map(([k, , n]) => line(k, `${bar(n)} ${n === null ? s.unknown : fill(s.percentShort, { n })}`)), ...(opRow ? [line(...opRow)] : []), ...(updated ? [line(...updated)] : [])] : []),
+    ...(stateRows.length ? [line(s.progress, '', 'head'), ...stateRows.map(([k, v]) => line(k, v))] : []),
     el('div', { class: 'tl prompt' }, [el('span', { class: 'k' }, ['>']), el('span', { class: 'cur' })]),
   ];
-  const sr = el('dl', { class: 'sr-only' }, [...rows, ...progRows, ...(opRow ? [opRow] : []), ...(updated ? [updated] : [])].map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
+  const group = (k, values) => el('div', {}, [el('dt', {}, [k]), ...values.map((v) => el('dd', {}, [v]))]);
+  const sr = el('dl', { class: 'sr-only' }, [
+    ...rows.map(([k, v]) => group(k, [v])),
+    ...(works.length ? [group(s.works, works)] : []),
+    ...(open.length ? [group(s.open, open)] : []),
+    ...(opRow ? [group(opRow[0], [opRow[1]])] : []),
+  ]);
   const box = el('div', { class: 'terminal', role: 'group', 'aria-label': s.datasheet }, [
     el('div', { class: 'term-lines', 'aria-hidden': 'true', style: `--k: ${width}ch` }, lines), sr,
   ]);
@@ -114,25 +125,33 @@ function typeOut(box) {
   io.observe(box);
 }
 
-// Baustand als schmale Balken (Sponsoren-Seite). Prozentwert steht immer auch als Text daneben.
-export function progressBars(p, t) {
+const buildState = (p) => ({
+  works: (p.progress?.works || []).filter(Boolean),
+  open: (p.progress?.open || []).filter(Boolean),
+});
+const dayFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+const formatDay = (iso) => (Number.isNaN(Date.parse(iso)) ? iso : dayFmt.format(new Date(iso)));
+
+// Startseite und Sponsoren zeigen nur die als wichtig markierten Roboter, höchstens vier. Ohne Markierung die ersten vier.
+export function featuredProjects(list) {
+  const visible = list.filter((p) => p.visible);
+  const marked = visible.filter((p) => p.featured);
+  return (marked.length ? marked : visible).slice(0, 4);
+}
+
+// Baustand als zwei kurze Listen: was geht (Haken) und was noch fehlt (Kreuz)
+export function statusList(p, t) {
   const s = t.sheet;
-  const items = (p.progress?.items || []).filter((x) => x.label);
-  if (!items.length) return null;
-  const rows = items.map((x) => {
-    const n = Number.isFinite(x.percent) ? Math.max(0, Math.min(100, x.percent)) : null;
-    return el('div', {}, [
-      el('dt', {}, [x.label]),
-      el('dd', {}, [
-        el('span', { class: 'bar', 'aria-hidden': 'true' }, [el('i', { style: `width: ${n ?? 0}%` })]),
-        el('span', { class: 'mono' }, [n === null ? s.unknown : fill(s.percentShort, { n })]),
-      ]),
-    ]);
-  });
-  return el('div', { class: 'bars' }, [
-    el('p', { class: 'bars-head mono' }, [`${s.progress}, ${s.updated} ${p.progress.updated || s.unknown}`]),
-    el('dl', {}, rows),
-  ]);
+  const { works, open } = buildState(p);
+  if (!works.length && !open.length) return null;
+  const list = (cls, label, values) => (values.length
+    ? el('ul', { class: cls, 'aria-label': label }, values.map((v) => el('li', {}, [v])))
+    : null);
+  return el('div', { class: 'build-state' }, [
+    list('works', s.works, works),
+    list('open', s.open, open),
+    p.progress.updated ? el('p', { class: 'state-date' }, [`${s.updated} ${formatDay(p.progress.updated)}`]) : null,
+  ].filter(Boolean));
 }
 
 // Seitenkopf für Unterseiten (Daten: "head"): "plain" schlicht, "band" dunkles Band, "grid" hell mit Raster

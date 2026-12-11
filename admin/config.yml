@@ -293,6 +293,21 @@ collections:
         fields:
           - { label: "Überschrift", name: "heading", widget: string, required: false }
           - { label: "Einleitung", name: "intro", widget: string, required: false }
+          - label: "Video oben"
+            name: "video"
+            widget: object
+            required: false
+            fields:
+              - { label: "Video-Datei", name: "src", widget: string, required: false, hint: "Pfad zu einer MP4-Datei ohne Ton. Leer lassen, dann erscheint das Foto." }
+              - { label: "Standbild", name: "poster", widget: image, required: false, hint: "Wird gezeigt, bevor das Video läuft." }
+              - { label: "Beschreibung", name: "label", widget: string, required: false, hint: "Für Menschen, die das Video nicht sehen." }
+          - label: "Foto oben (wenn es kein Video gibt)"
+            name: "image"
+            widget: object
+            required: false
+            fields:
+              - { label: "Bild", name: "src", widget: image, required: false, hint: "Querformat. Ohne Bild bleibt nur der Text." }
+              - { label: "Bildbeschreibung", name: "alt", widget: string, required: false, hint: "Für Menschen, die das Bild nicht sehen." }
           - label: "Woran wir bauen (Roboter mit Baustand)"
             name: "projects"
             widget: object
@@ -300,26 +315,6 @@ collections:
             fields:
               - { label: "Überschrift", name: "heading", widget: string, required: false }
               - { label: "Text", name: "text", widget: string, required: false }
-          - label: "Team auf einen Blick (aus der Treppe)"
-            name: "path"
-            widget: object
-            hint: "Stufen, Arbeitsbereiche und Wettbewerbe kommen aus Seitentexte → Startseite → Treppe."
-            fields:
-              - { label: "Überschrift", name: "heading", widget: string, required: false }
-              - { label: "Text", name: "text", widget: string, required: false }
-              - label: "Beschriftungen"
-                name: "labels"
-                widget: object
-                fields:
-                  - { label: "Stufen", name: "steps", widget: string, required: false }
-                  - { label: "Arbeitsbereiche", name: "areas", widget: string, required: false }
-                  - { label: "Wettbewerbe", name: "competitions", widget: string, required: false }
-              - label: "Link"
-                name: "more"
-                widget: object
-                fields:
-                  - { label: "Beschriftung", name: "label", widget: string, required: false }
-                  - { label: "Link", name: "href", widget: string, required: false }
           - label: "Warum sponsern"
             name: "why"
             widget: object
@@ -386,14 +381,11 @@ collections:
               - { label: "Überschrift Baudokumentation", name: "docsHeading", widget: string, required: false }
               - { label: "Einleitung Baudokumentation", name: "docsLead", widget: string, required: false }
               - { label: "Stückliste", name: "parts", widget: string, required: false }
-              - { label: "Text ohne Stückliste", name: "partsEmpty", widget: string, required: false }
               - { label: "Spalte Teil", name: "partName", widget: string, required: false }
               - { label: "Spalte Anzahl", name: "partAmount", widget: string, required: false }
               - { label: "Spalte Hinweis", name: "partNote", widget: string, required: false }
               - { label: "Bauschritte", name: "steps", widget: string, required: false }
-              - { label: "Text ohne Bauschritte", name: "stepsEmpty", widget: string, required: false }
               - { label: "Dateien (CAD, Schaltplan, Stückliste)", name: "files", widget: string, required: false }
-              - { label: "Text ohne Dateien", name: "filesEmpty", widget: string, required: false }
               - { label: "Code-Link", name: "code", widget: string, required: false }
               - { label: "Beschriftung Code-Link", name: "codeLink", widget: string, required: false }
           - { label: "Beschriftung \"Mehr\"", name: "more", widget: string, required: false }
@@ -530,7 +522,9 @@ collections:
                   - { label: "Außer Dienst", name: "retired", widget: string, required: false }
               - { label: "Datenblatt", name: "datasheet", widget: string, required: false }
               - { label: "Baustand", name: "progress", widget: string, required: false }
-              - { label: "Zuletzt", name: "updated", widget: string, required: false }
+              - { label: "Das geht schon", name: "works", widget: string, required: false }
+              - { label: "Das fehlt noch", name: "open", widget: string, required: false }
+              - { label: "Stand (vor dem Datum)", name: "updated", widget: string, required: false }
               - { label: "Einsatzfähig (Beschriftung)", name: "operational", widget: string, required: false }
               - label: "Einsatzfähig (Wörter)"
                 name: "operationalWords"
@@ -539,8 +533,6 @@ collections:
                   - { label: "Ja", name: "yes", widget: string, required: false }
                   - { label: "Eingeschränkt", name: "partial", widget: string, required: false }
                   - { label: "Nein", name: "no", widget: string, required: false }
-              - { label: "Prozent (für Screenreader)", name: "percent", widget: string, required: false }
-              - { label: "Prozent (kurz, im Terminal)", name: "percentShort", widget: string, required: false }
               - { label: "Wert fehlt", name: "unknown", widget: string, required: false }
           - label: "Team"
             name: "team"
@@ -579,6 +571,8 @@ collections:
             widget: object
             fields:
               - { label: "Text ohne Logos", name: "wallEmpty", widget: text, required: false }
+              - { label: "Knopf: Video abspielen", name: "videoPlay", widget: string, required: false }
+              - { label: "Knopf: Video anhalten", name: "videoPause", widget: string, required: false }
               - { label: "Text ohne E-Mail", name: "emailMissing", widget: string, required: false }
               - { label: "Datenschutzhinweis", name: "privacyHint", widget: text, required: false }
               - { label: "Link-Text Datenschutz", name: "privacyLink", widget: string, required: false }
@@ -724,15 +718,11 @@ collections:
                   name: "progress"
                   widget: object
                   fields:
-                    - label: "Bereiche"
-                      name: "items"
-                      widget: list
-                      required: false
-                      fields:
-                        - { label: "Bereich", name: "label", widget: string }
-                        - { label: "Fertig in Prozent", name: "percent", widget: number, value_type: int, min: 0, max: 100, required: false }
+                    - { label: "Das geht schon", name: "works", widget: list, required: false, field: { label: "Punkt", name: "text", widget: string }, hint: "Kurze Punkte mit Haken, zum Beispiel „Er fährt“." }
+                    - { label: "Das fehlt noch", name: "open", widget: list, required: false, field: { label: "Punkt", name: "text", widget: string }, hint: "Kurze Punkte mit Kreuz, zum Beispiel „LiDAR einbauen“." }
                     - { label: "Einsatzfähig", name: "operational", widget: select, required: false, options: [{ label: "Ja", value: "yes" }, { label: "Eingeschränkt", value: "partial" }, { label: "Nein", value: "no" }], hint: "Erscheint nur auf der Detailseite des Roboters im Datenblatt. Leer = keine Angabe." }
                     - { label: "Zuletzt aktualisiert", name: "updated", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Bitte bei jeder Änderung am Baustand mitändern." }
+                - { label: "Wichtig", name: "featured", widget: boolean, default: false, required: false, hint: "Wichtige Roboter stehen auf der Startseite und der Sponsoren-Seite. Höchstens vier, weitere werden dort nicht angezeigt. Unter „Projekte“ stehen immer alle." }
                 - { label: "Datenblatt als Terminal", name: "terminal", widget: boolean, default: true, hint: "An: dunkles Terminal-Feld. Aus: normale Liste." }
                 - { label: "Ziel", name: "goal", widget: string, required: false }
                 - { label: "Aufbau", name: "build", widget: string, required: false }

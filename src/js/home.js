@@ -3,7 +3,7 @@
 import { loadConfig, loadTexts, loadJSON, items } from './data.js';
 import { locale } from './lang.js';
 import { el } from './dom.js';
-import { route, media, sheet, fill } from './ui.js';
+import { route, media, sheet, fill, featuredProjects } from './ui.js';
 import { stairs } from './path.js';
 import { swipe } from './swipe.js';
 
@@ -85,11 +85,11 @@ function path({ c, t }) {
 }
 
 function projects({ c, config, projects: list, t }) {
-  const items = list.filter((p) => p.visible);
+  const items = featuredProjects(list);
   if (!items.length) return null;
-  const cards = items.map((p, i) => sheet({
-    href: route(config, 'project', p.id), image: p.image, ratio: i === 0 ? '16 / 9' : '4 / 3',
-    title: p.title, teaser: p.teaser, more: c.projects.more, data: p.sheet, t, cls: `project${i === 0 ? ' featured' : ''}`,
+  const cards = items.map((p) => sheet({
+    href: route(config, 'project', p.id), image: p.image, ratio: '4 / 3',
+    title: p.title, teaser: p.teaser, more: c.projects.more, data: p.sheet, t, cls: 'project',
   }));
   // Auf dem Handy zum Wischen (Kurztext dort ausgeblendet, home.css), am Computer als Raster
   const grid = el('div', { class: 'cards' }, cards);

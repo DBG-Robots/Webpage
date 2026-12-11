@@ -135,15 +135,3 @@ function groupComps(comps) {
   comps.forEach((x) => g.set(x.name, [...(g.get(x.name) || []), ...(x.leagues || [])]));
   return [...g].map(([n, l]) => (l.length ? `${n} (${l.join(', ')})` : n)).join(', ');
 }
-
-// Team auf einen Blick (Sponsoren): Zahl der Stufen, Arbeitsbereiche, Wettbewerbe, alles aus den Treppen-Daten abgeleitet
-export function pathSummary(d, labels) {
-  const comps = clamp(d.competitions, d.steps.length);
-  const areas = d.steps.flatMap((s) => s.branches || []);
-  const rows = [
-    [labels.steps, `${d.steps.length}: ${d.steps.map((s) => s.title).join(', ')}`],
-    areas.length ? [labels.areas, areas.join(', ')] : null,
-    comps.length ? [labels.competitions, groupComps(comps)] : null,
-  ].filter(Boolean);
-  return el('dl', { class: 'summary plate' }, rows.map(([k, v]) => el('div', {}, [el('dt', {}, [k]), el('dd', {}, [v])])));
-}

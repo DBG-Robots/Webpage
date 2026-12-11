@@ -1,10 +1,23 @@
 {
   "heading": "Kontakt",
-  "intro": "[TODO: Text vom Team]",
+  "intro": "Ob Sponsoring, eine Frage zum Kurs oder zu einem unserer Roboter: Schreib uns einfach eine E-Mail. Sie landet bei Herrn Roth, der das Robotik-Wahlfach leitet.",
   "head": "plain",
   "blocks": [
     {
       "type": "contact"
+    },
+    {
+      "type": "facts",
+      "items": [
+        {
+          "label": "Kurs",
+          "value": "Freitags, 8. und 9. Stunde, Raum N102"
+        },
+        {
+          "label": "Adresse",
+          "value": "Dietrich-Bonhoeffer-Gymnasium, Albrecht-Dürer-Straße 9-11, 90522 Oberasbach"
+        }
+      ]
     },
     {
       "type": "heading",

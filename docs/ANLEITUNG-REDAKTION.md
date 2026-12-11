@@ -40,7 +40,7 @@ Jede Person hat eine eigene Datei unter Admin → Steckbriefe und ändert nur di
 - **Treppe (Startseite):** Seitentexte → Startseite → „Treppe“. Stufen (Titel, eine Zeile, optional Arbeitsbereiche) und Wettbewerbe (Name, ab Stufe, bis Stufe, Ligen). Nur echte Angaben, keine Erfolge erfinden.
 - **Angaben unter dem Roboter-Namen:** Projekte → Roboter → „Angaben unter dem Namen“. Revision, Jahr und Status (Im Bau, In Betrieb, Außer Dienst). Leere Felder erscheinen nicht.
 - **Datenblatt:** Projekte → Roboter → „Datenblatt“: beliebige Zeilen aus Bezeichnung und Wert (z. B. Antrieb, Sensoren, Sprache). Der Schalter „Datenblatt als Terminal“ wechselt zwischen dunklem Terminal-Feld und normaler Liste.
-- **Baustand:** Bereiche mit Prozentwert und Datum „Zuletzt aktualisiert“. Bitte das Datum bei jeder Änderung mitändern, sonst wirkt der Stand veraltet.
+- **Baustand:** zwei Listen, „Das geht schon“ und „Das fehlt noch“, dazu das Datum „Zuletzt aktualisiert“. Kurze Punkte reichen. Bitte das Datum bei jeder Änderung mitändern, sonst wirkt der Stand veraltet. Sind beide Listen leer, erscheint nichts.
 - **Team:** Feld „Dabei seit (Jahr)“ ist freiwillig.
 - **Details zu den Stufen:** Seitentexte → Startseite → Treppe → Stufe → „Details“ (Für wen, Was du machst, Was du lernst). Sie erscheinen beim Klick auf die Stufe. Leere Felder fehlen, ohne Details hat die Stufe keinen Button. Der passende Wettbewerb wird automatisch ergänzt.
 - **Neue Bausteine für Textseiten und Blogbeiträge:** „Treppe“ (zeigt die Treppe der Startseite), „Schritte“ (nummerierte Reihenfolge), „Fragen und Antworten“ (zum Aufklappen), „Wegweiser“ (große Link-Kacheln). Kontaktdaten und Fakten erscheinen als ruhige Farbfläche.
@@ -54,7 +54,8 @@ Jede Person hat eine eigene Datei unter Admin → Steckbriefe und ändert nur di
 - **Team-Bereiche:** Team → „Bereiche“ legt die Gruppen fest, bei jedem Mitglied trägst du unter „Bereich“ die Kennung ein (z. B. `software`). Ohne Mitglieder zeigt die Seite freie Plätze.
 - **Termine:** Blog und Termine → Termine. Datum und Titel sind Pflicht, Uhrzeit und Ort freiwillig. Auf der Neuigkeiten-Seite erscheinen alle kommenden Termine als Liste, nach Monaten gruppiert. Vergangene Termine verschwinden von selbst.
 - **Beispiel-Beiträge:** Im Blog stehen drei Beiträge und drei Termine mit „[Beispiel]“. Sie zeigen, wie Beiträge aufgebaut sind. **Vor dem Go-live löschen** (Blog und Termine → Eintrag → Löschen).
-- **Sponsoren-Seite:** Die Roboter mit Baustand kommen aus „Projekte“, die Treppe aus der Startseite. Auf der Sponsoren-Seite änderst du nur Überschriften und Texte, die Schritte des Ablaufs und den Text für den freien Logo-Platz.
+- **Wichtige Roboter:** Projekte → Roboter → Häkchen „Wichtig“. Nur diese stehen auf der Startseite und der Sponsoren-Seite, höchstens vier. Unter „Projekte“ stehen immer alle.
+- **Sponsoren-Seite:** Die Roboter mit Baustand kommen aus „Projekte“. Auf der Sponsoren-Seite änderst du nur Überschriften und Texte, die Schritte des Ablaufs und den Text für den freien Logo-Platz.
 
 ## Titel und Beschreibung (Meta-Lauf)
 Die Texte für Google und Link-Vorschauen müssen in die Seiten geschrieben werden: `npm run meta` (Technik, bei Hosting über GitHub automatisch (`.github/workflows/meta.yml`, ungetestet bis zum Live-Betrieb)). Bis dahin bleibt der alte Text.

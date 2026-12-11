@@ -1,21 +1,9 @@
 {
-  "heading": "Sponsors",
+  "heading": "Help us build robots",
   "intro": "We are students at the Dietrich-Bonhoeffer-Gymnasium and build our robots ourselves: designed in CAD, printed, soldered and programmed. In 2027 we will compete with them at the RoboCup World Championship in Nuremberg.",
   "projects": {
     "heading": "What we're building right now",
-    "text": "These are the robots we have built or are building at the moment. The bars show how far along mechanics, electronics and software are."
-  },
-  "path": {
-    "heading": "The team at a glance",
-    "text": "From the LEGO start in grade 6 to the upper school: this is how our team is structured.",
-    "labels": {
-      "steps": "Steps",
-      "areas": "Focus areas",
-      "competitions": "Competitions"
-    },
-    "more": {
-      "label": "All steps in detail"
-    }
+    "text": "These are the robots we have built or are building at the moment. For the ones under construction you can see what works and what's still missing."
   },
   "why": {
     "heading": "Why sponsor us",
@@ -27,7 +15,21 @@
   },
   "process": {
     "heading": "How it works",
-    "text": "Write to us, we'll agree everything personally."
+    "text": "Write to us, we'll agree everything personally.",
+    "steps": [
+      {
+        "title": "Write to us",
+        "text": "A short email is enough. Tell us who you are and what you have in mind: money, parts or manufacturing."
+      },
+      {
+        "title": "We get to know each other",
+        "text": "We'll tell you what we need right now. If you like, we'll show you the robots in our workshop."
+      },
+      {
+        "title": "You're on board",
+        "text": "Your logo goes on this page, and we'll report on what your support made possible."
+      }
+    ]
   },
   "wall": {
     "heading": "Our sponsors",
@@ -40,5 +42,11 @@
   "contact": {
     "heading": "Contact",
     "button": "Write an email"
+  },
+  "image": {
+    "alt": "Two students mounting the wheels on a robot"
+  },
+  "video": {
+    "label": "A run through the obstacle course, filmed from the robot"
   }
 }
