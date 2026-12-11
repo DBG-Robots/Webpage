@@ -2,11 +2,11 @@
   "name": "Clemens",
   "role": "Marketing",
   "since": "2022",
-  "bio": "",
-  "built": "",
+  "bio": "Ich übernehme oft Aufgaben wie die Installation von Notebooks, die Aufgabenverteilung, die Erstellung von Website-Inhalten und das Schreiben von E-Mails.",
+  "built": "Ich habe den ersten SchrottBot gebaut und gefahren und einzelne Teile für den RockBot modelliert.",
   "sections": [],
   "image": {
-    "src": null,
+    "src": "/assets/img/team/profile.webp",
     "alt": "",
     "caption": ""
   },
