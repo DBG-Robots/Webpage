@@ -344,6 +344,10 @@
           {
             "label": "Studica: Doku zum Titan Quad (englisch)",
             "href": "https://docs.dev.studica.com/en/latest/docs/Titan/"
+          },
+          {
+            "label": "Fertiges Minimal-Image zum Herunterladen: Ubuntu Server mit ROS2, VMX-Bibliothek und gebautem Treiber (direkt auf die SD-Karte flashen)",
+            "href": "https://github.com/DBG-Robots/Studica_Robot/releases/tag/image-v1"
           }
         ]
       },

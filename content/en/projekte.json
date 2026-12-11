@@ -247,6 +247,9 @@
           },
           {
             "label": "Studica: Titan Quad documentation (in English)"
+          },
+          {
+            "label": "Ready-made minimal image to download: Ubuntu Server with ROS2, the VMX library and the built driver (flash straight to the SD card)"
           }
         ]
       },
