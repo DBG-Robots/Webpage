@@ -1,4 +1,4 @@
-# Veröffentlicht die Seite über GitHub Pages, aber nur wenn alle Tests grün sind (CLAUDE.md 8.3, Nr. 8).
+# Veröffentlicht die Seite über GitHub Pages (Repo DBG-Robots.github.io, damit sie im Wurzelverzeichnis liegt), aber nur wenn alle Tests grün sind (CLAUDE.md 8.3, Nr. 8).
 name: Seite veröffentlichen
 on:
   push:
@@ -6,8 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -17,9 +15,6 @@ env:
 jobs:
   veroeffentlichen:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
@@ -35,7 +30,17 @@ jobs:
           mkdir _site
           rsync -a --exclude='.git*' --exclude=_site --exclude=node_modules --exclude=tests --exclude=scripts --exclude=docs --exclude=test-results --exclude=playwright-report --exclude='package*.json' --exclude=playwright.config.js ./ _site/
           touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: _site }
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      - name: In das Pages-Repo hochladen
+        env:
+          DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+        run: |
+          install -m 600 /dev/null ~/.deploy_key
+          echo "$DEPLOY_KEY" > ~/.deploy_key
+          export GIT_SSH_COMMAND="ssh -i $HOME/.deploy_key -o StrictHostKeyChecking=accept-new"
+          cd _site
+          git init -q -b main
+          git config user.name "pages-deploy"
+          git config user.email "noreply@github.com"
+          git add -A
+          git commit -q -m "Stand von ${GITHUB_SHA::7}"
+          git push -q --force git@github.com:DBG-Robots/DBG-Robots.github.io.git main
