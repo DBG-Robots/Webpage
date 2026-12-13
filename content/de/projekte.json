@@ -31,7 +31,7 @@
         },
         {
           "label": "Sensoren",
-          "value": "LiDAR (noch nicht verbaut)"
+          "value": "LiDAR und vier ToF-Sensoren im CAD eingeplant (LiDAR noch nicht bestellt), zwei USB-Kameras"
         },
         {
           "label": "Software",
@@ -45,19 +45,22 @@
       "progress": {
         "works": [
           "Er fährt, auch drei Runs im Wettbewerb",
-          "Die Aufhängung neben dem Frame"
+          "Die Aufhängung neben dem Frame",
+          "Sensorik im CAD eingeplant, Sichtfeld für zwei Montagevarianten berechnet",
+          "Zwei USB-Kameras provisorisch eingebaut"
         ],
         "open": [
-          "LiDAR einbauen",
+          "LiDAR bestellen und einbauen",
+          "Kameras fest einbauen, Arm mit Heckkamera konstruieren",
           "Grundplatte aus Aluminium",
           "Elektronik hängt noch an Kabelbindern"
         ],
-        "updated": "2026-11-14",
+        "updated": "2026-12-13",
         "operational": "partial"
       },
       "terminal": true,
       "goal": "Ein Roboter für den RMRC-Parcours mit Rampen, Schienen und Labyrinth. Die Aufhängung sitzt neben dem Frame statt darunter. Das senkt den Schwerpunkt und soll die Fahrt stabiler machen, kostet aber Breite im Frame, und die ist durch die 300-mm-Grenze der Liga ohnehin knapp.",
-      "build": "Der LümmelBot ist der Nachfolger des RockBots. Er ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR. Am letzten Wettbewerbstag sind wir drei Runs gefahren.",
+      "build": "Der LümmelBot ist der Nachfolger des RockBots. Er ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR, den wir noch nicht bestellt haben. Am letzten Wettbewerbstag sind wir drei Runs gefahren. Inzwischen sind zwei USB-Kameras provisorisch eingebaut, und die Sensorik ist im CAD geplant: ein LiDAR plus vier ToF-Sensoren für den Boden rund um den Roboter.",
       "gallery": [
         {
           "src": "/assets/img/projekte/luemmelbot/01.webp",
@@ -82,10 +85,18 @@
           {
             "label": "EduArt Robotik, unser Sponsor für die Elektronik",
             "href": "https://www.eduart-robotik.com"
+          },
+          {
+            "label": "Doku, CAD und Stückliste des LümmelBots",
+            "href": "https://github.com/DBG-Robots/LuemmelBot"
+          },
+          {
+            "label": "Unser Fork des EduArt-Treibers (ROS 2)",
+            "href": "https://github.com/DBG-Robots/LuemmelBot-Software"
           }
         ]
       },
-      "code": "https://github.com/DBG-Robots/PI5-HAT-relocator"
+      "code": "https://github.com/DBG-Robots/LuemmelBot-Software"
     },
     {
       "id": "sml-roboter",

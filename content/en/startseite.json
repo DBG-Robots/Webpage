@@ -29,6 +29,14 @@
       {
         "project": "SML robot",
         "task": "Attach the LiDAR sensors to the base plate"
+      },
+      {
+        "project": "LümmelBot",
+        "task": "Design the arm with an adjustable rear camera"
+      },
+      {
+        "project": "LümmelBot",
+        "task": "Order the LiDAR"
       }
     ]
   },

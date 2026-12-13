@@ -18,7 +18,7 @@
   },
   "workbench": {
     "heading": "Was wir momentan machen",
-    "date": "2026-12-11",
+    "date": "2026-12-13",
     "hideAfterDays": 60,
     "items": [
       {
@@ -43,6 +43,18 @@
         "project": "SML-Roboter",
         "projectId": "sml-roboter",
         "task": "LiDAR-Sensoren auf der Grundplatte befestigen",
+        "done": false
+      },
+      {
+        "project": "LümmelBot",
+        "projectId": "luemmelbot",
+        "task": "Arm mit verstellbarer Heckkamera konstruieren",
+        "done": false
+      },
+      {
+        "project": "LümmelBot",
+        "projectId": "luemmelbot",
+        "task": "LiDAR bestellen",
         "done": false
       }
     ]

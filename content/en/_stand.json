@@ -560,7 +560,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.build": {
-    "h": "cdb2f241b01f",
+    "h": "09598d729712",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.docs.files.0.label": {
@@ -569,6 +569,14 @@
   },
   "content/de/projekte.json|items.#luemmelbot.docs.files.1.label": {
     "h": "a3a5086ed1e8",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.files.2.label": {
+    "h": "58750269ab31",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.files.3.label": {
+    "h": "3f5342ff91ff",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.docs.parts.1.note": {
@@ -620,14 +628,18 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.open.0": {
-    "h": "74a5aadaa932",
+    "h": "b8f929646ce6",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.open.1": {
-    "h": "1d9c6c4ff19f",
+    "h": "64b4558f97da",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.open.2": {
+    "h": "1d9c6c4ff19f",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.open.3": {
     "h": "8bbf8b9574a5",
     "m": false
   },
@@ -637,6 +649,14 @@
   },
   "content/de/projekte.json|items.#luemmelbot.progress.works.1": {
     "h": "cb954e87b6ac",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.works.2": {
+    "h": "a2ae5b4fa9ea",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.progress.works.3": {
+    "h": "0bf71a4f9303",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.0.label": {
@@ -668,7 +688,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.3.value": {
-    "h": "efae251e9aff",
+    "h": "60fe82f74315",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.4.label": {
@@ -1789,6 +1809,22 @@
   },
   "content/de/startseite.json|workbench.items.3.task": {
     "h": "c496fafaa4ff",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.4.project": {
+    "h": "3ecf46552e3a",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.4.task": {
+    "h": "a26df96c03e5",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.5.project": {
+    "h": "3ecf46552e3a",
+    "m": false
+  },
+  "content/de/startseite.json|workbench.items.5.task": {
+    "h": "0223b866bdbd",
     "m": false
   },
   "content/de/team.json|areas.#cad.title": {

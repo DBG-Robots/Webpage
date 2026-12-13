@@ -21,7 +21,7 @@
         },
         {
           "label": "Sensors",
-          "value": "LiDAR (not installed yet)"
+          "value": "LiDAR and four ToF sensors planned in the CAD (LiDAR not ordered yet), two USB cameras"
         },
         {
           "label": "Software",
@@ -44,14 +44,17 @@
       ],
       "id": "luemmelbot",
       "goal": "A robot for the RMRC course with ramps, rails and a maze. The suspension sits beside the frame instead of beneath it. That lowers the centre of gravity and should make driving more stable, but it costs width inside the frame, and width is already tight because of the league's 300 mm limit.",
-      "build": "The LümmelBot is the successor of the RockBot. It was built at the Consumenta 2026 in nine days from our designs and pre-printed chassis parts, and it drives. It isn't competition-ready yet: the top part of the Raspberry Pi HAT is too wide for the frame and is loosely held in it with cable ties for now, as are the emergency stop, charging socket and switches. A board that rotates it by 90° has been designed but isn't installed yet. The aluminium base plate and the LiDAR are also still missing. On the last day of the competition we drove three runs.",
+      "build": "The LümmelBot is the successor of the RockBot. It was built at the Consumenta 2026 in nine days from our designs and pre-printed chassis parts, and it drives. It isn't competition-ready yet: the top part of the Raspberry Pi HAT is too wide for the frame and is loosely held in it with cable ties for now, as are the emergency stop, charging socket and switches. A board that rotates it by 90° has been designed but isn't installed yet. The aluminium base plate and the LiDAR are also still missing, and we have not ordered the LiDAR yet. On the last day of the competition we drove three runs. Two USB cameras are now installed provisionally, and the sensors are planned in the CAD: one LiDAR plus four ToF sensors for the ground around the robot.",
       "progress": {
         "works": [
           "It drives, including three competition runs",
-          "The suspension beside the frame"
+          "The suspension beside the frame",
+          "Sensors planned in the CAD, field of view calculated for two mounting variants",
+          "Two USB cameras installed provisionally"
         ],
         "open": [
-          "Mount the LiDAR",
+          "Order and mount the LiDAR",
+          "Mount the cameras properly, design the arm with a rear camera",
           "Aluminium base plate",
           "Electronics still held by cable ties"
         ]
@@ -63,6 +66,12 @@
           },
           {
             "label": "EduArt Robotik, who sponsored the electronics"
+          },
+          {
+            "label": "Documentation, CAD and parts list of the LümmelBot"
+          },
+          {
+            "label": "Our fork of the EduArt driver (ROS 2)"
           }
         ]
       }
