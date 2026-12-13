@@ -1,4 +1,4 @@
-# Veröffentlicht die Seite über GitHub Pages (Repo DBG-Robots.github.io, damit sie im Wurzelverzeichnis liegt), aber nur wenn alle Tests grün sind (CLAUDE.md 8.3, Nr. 8).
+# Veröffentlicht die Seite über GitHub Pages (Repo DBG-Robots.github.io, damit sie im Wurzelverzeichnis liegt), aber nur wenn alle Tests grün sind.
 name: Seite veröffentlichen
 on:
   push:

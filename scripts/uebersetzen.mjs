@@ -364,7 +364,7 @@ async function main() {
 function hilfe(todo, stale) {
   const list = (a) => a.slice(0, 40).map((t) => `  - ${t.key.replace('|', '  →  ')}`).concat(a.length > 40 ? [`  … und ${a.length - 40} weitere`] : []);
   const out = ['', '================================================================================', 'ÜBERSETZUNG FEHLT, DER TEST BLEIBT ROT', '================================================================================', ''];
-  out.push('Die Seite ist zweisprachig. Zu jedem deutschen Text braucht es eine englische Fassung in content/en/ (bzw. src/i18n/en.json).', 'Fehlt sie, schlägt der Test "tests/uebersetzung-vollstaendig.spec.js" fehl. Weil der Upload auf den Schulserver nur bei grünen Tests läuft', '(CLAUDE.md 8.3, Nr. 8), geht deine Änderung erst live, wenn die Übersetzung da ist. Das ist Absicht, kein Fehler.', '');
+  out.push('Die Seite ist zweisprachig. Zu jedem deutschen Text braucht es eine englische Fassung in content/en/ (bzw. src/i18n/en.json).', 'Fehlt sie, schlägt der Test "tests/uebersetzung-vollstaendig.spec.js" fehl. Weil der Upload auf den Schulserver nur bei grünen Tests läuft', 'geht deine Änderung erst live, wenn die Übersetzung da ist. Das ist Absicht, kein Fehler.', '');
   if (todo.length) out.push(`Englische Fassung fehlt (${todo.length} Felder), Datei  →  Feld:`, ...list(todo), '');
   if (stale.length) out.push(`Deutsch wurde geändert, die von Hand geschriebene englische Fassung ist vielleicht veraltet (${stale.length} Felder):`, ...list(stale), '');
   out.push(

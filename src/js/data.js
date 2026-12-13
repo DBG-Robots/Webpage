@@ -1,4 +1,4 @@
-// Lädt JSON-Daten. Alle Seiten holen Inhalte nur über diese Funktion (Daten zuerst, CLAUDE.md 5.1).
+// Lädt JSON-Daten. Alle Seiten holen Inhalte nur über diese Funktion (Daten zuerst).
 import { lang } from './lang.js';
 
 const cache = new Map();

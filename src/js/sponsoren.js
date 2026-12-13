@@ -72,7 +72,7 @@ function reasons(c) {
   return el('section', { class: 'section sp-reasons' }, [wrap([block('why', c.why), block('offer', c.offer)], 'sp-pair')]);
 }
 
-// Ablauf als echte Schrittfolge; der Satz aus CLAUDE.md 3.2 steht als Einleitung darüber
+// Ablauf als echte Schrittfolge; der vorgegebene Satz steht als Einleitung darüber
 function process(c, config) {
   const steps = (c.process.steps || []).filter((s) => s.title);
   const box = el('section', { class: 'block', 'aria-labelledby': 'process-h' }, [

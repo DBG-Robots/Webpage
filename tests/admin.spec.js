@@ -60,7 +60,7 @@ test('Sicherung: ZIP wird erzeugt und ist gültig', () => {
 });
 
 // Bekannt: Sveltia lädt für die Editor-Oberfläche Schriften von Google Fonts und fragt githubstatus.com ab (nur im Admin, nie für Besucher).
-// Dokumentiert in PROGRESS.md und docs/ANLEITUNG-REDAKTION.md; die Datenschutzerklärung der Schule muss es nennen (CLAUDE.md 9).
+// Dokumentiert in PROGRESS.md und docs/ANLEITUNG-REDAKTION.md; die Datenschutzerklärung der Schule muss es nennen.
 const ADMIN_EXTERN = ['fonts.googleapis.com', 'fonts.gstatic.com', 'githubstatus.com', 'github.com'];
 test('/admin/ ist noindex und kontaktiert nur bekannte Fremdserver', async ({ page }) => {
   const external = [];

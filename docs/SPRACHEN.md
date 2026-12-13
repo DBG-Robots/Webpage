@@ -33,7 +33,7 @@ Die Action `.github/workflows/uebersetzen.yml` ruft `scripts/uebersetzen.mjs` au
 - `content/en/_stand.json` merkt sich, welcher deutsche Text zu welcher Übersetzung gehört (Prüfsumme) und ob sie maschinell ist. Nicht löschen.
 
 ### Einrichten (Gemini)
-1. In Google AI Studio (aistudio.google.com) mit einem Konto anmelden, das dem Team gehört (Team-Postfach, CLAUDE.md 5.4), und unter „API-Schlüssel“ einen Schlüssel für das kostenlose Kontingent erzeugen. Ob dafür ein Zahlungsmittel nötig ist und ob Eingaben im kostenlosen Tarif zur Modellverbesserung genutzt werden, steht in den Nutzungsbedingungen von Google. Das bitte vor der ersten Nutzung nachlesen (unsere Texte sind öffentlich, es gehen aber keine Personendaten hinaus).
+1. In Google AI Studio (aistudio.google.com) mit einem Konto anmelden, das dem Team gehört (Team-Postfach), und unter „API-Schlüssel“ einen Schlüssel für das kostenlose Kontingent erzeugen. Ob dafür ein Zahlungsmittel nötig ist und ob Eingaben im kostenlosen Tarif zur Modellverbesserung genutzt werden, steht in den Nutzungsbedingungen von Google. Das bitte vor der ersten Nutzung nachlesen (unsere Texte sind öffentlich, es gehen aber keine Personendaten hinaus).
 2. Im Repo: Settings > Secrets and variables > Actions > New repository secret: Name `GEMINI_API_KEY`.
 3. Settings > Actions > General > „Allow GitHub Actions to create and approve pull requests“ einschalten.
 Ohne Secret läuft die Action durch und übersetzt nichts. DeepL geht weiter wie bisher mit `DEEPL_API_KEY` (Tarif „DeepL API Free“, benötigt ein Zahlungsmittel zur Prüfung).
@@ -48,7 +48,7 @@ GEMINI_API_KEY=… npm run uebersetzen
 Du hast deutschen Text geschrieben oder geändert, und es gibt dazu noch keine englische Fassung. Dann
 - schlägt der Test `tests/uebersetzung-vollstaendig.spec.js` fehl,
 - bricht der Git-Hook `.githooks/pre-push` den Push ab (er aktiviert sich bei `npm install`, von Hand: `git config core.hooksPath .githooks`),
-- und der Upload auf den Schulserver läuft nicht, weil er nur bei grünen Tests startet (CLAUDE.md 8.3, Nr. 8).
+- und der Upload auf den Schulserver läuft nicht, weil er nur bei grünen Tests startet.
 
 Das ist Absicht: Die Seite soll nie halb übersetzt live gehen. Dieselbe Anleitung zeigt das Skript selbst an (`npm run uebersetzen:pruefen`), mit der Liste der betroffenen Felder.
 

@@ -8,7 +8,7 @@ const label = (map, key) => map[key] || key;
 const body = (children) => el('div', { class: 'wrap page-body' }, children);
 const LEVELS = { easy: 1, medium: 2, hard: 3 };
 
-// Schwierigkeit als drei Punkte (nur Optik), daneben immer als Text: nicht nur Farbe zur Unterscheidung (CLAUDE.md 6)
+// Schwierigkeit als drei Punkte (nur Optik), daneben immer als Text: nicht nur Farbe zur Unterscheidung
 function difficulty(c, key) {
   if (!key) return null;
   const n = LEVELS[key] || 0;

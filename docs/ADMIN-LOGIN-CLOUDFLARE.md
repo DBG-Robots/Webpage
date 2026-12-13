@@ -6,7 +6,7 @@
 
 ## Vorher klären
 - Die Adresse, unter der der Admin später läuft (die Schul-Subdomain), z. B. `robotik.schule-beispiel.de`. Zum Testen reicht `localhost`.
-- Die Schule sollte wissen, dass beim Anmelden im Admin ein externer Dienst (Cloudflare) beteiligt ist. Besucher der Seite merken davon nichts. Das gehört in die Datenschutzerklärung (CLAUDE.md, Abschnitt 9).
+- Die Schule sollte wissen, dass beim Anmelden im Admin ein externer Dienst (Cloudflare) beteiligt ist. Besucher der Seite merken davon nichts. Das gehört in die Datenschutzerklärung .
 
 ## Schritt 1: Worker bei Cloudflare einrichten
 1. Konto bei cloudflare.com anlegen oder anmelden.

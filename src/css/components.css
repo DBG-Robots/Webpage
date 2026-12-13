@@ -98,7 +98,7 @@ a.sheet:hover .tb-name { text-decoration: underline; text-decoration-thickness: 
 .build-state .open li::before { content: "✗" / ""; color: var(--accent); }
 .state-date { margin: var(--space-1) 0 0; font-size: .8125rem; color: var(--muted); }
 
-/* Terminal-Datenblatt (nur Roboter-Detailseite, CLAUDE.md 4.9): bleibt in beiden Themes dunkel */
+/* Terminal-Datenblatt (nur Roboter-Detailseite): bleibt in beiden Themes dunkel */
 .terminal {
   margin: 0; padding: var(--space-3); background: var(--surface-dark); color: var(--on-surface-dark);
   font: .875rem/1.7 var(--font-mono); min-width: 0;

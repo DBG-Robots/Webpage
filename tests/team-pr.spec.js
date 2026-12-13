@@ -18,7 +18,7 @@ test('Maintainer dürfen alles', async () => {
 test('Redaktion darf Inhalte, Bilder, Einstellungen und UI-Texte, aber keinen Code', async () => {
   const ok = ['content/de/blog/x.json', 'content/de/team/anna.json', 'assets/img/blog/a.webp', 'site-config.json', 'src/i18n/de.json', 'demos/demos.json'];
   expect(await run('redakteur', ok.map(mod))).toEqual([]);
-  const bad = ['.github/team-owners.json', '.github/workflows/team-pr-check.yml', 'scripts/check-team-pr.mjs', 'src/js/team.js', 'src/css/tokens.css', 'admin/config.yml', 'index.html', 'tests/x.spec.js', 'CLAUDE.md', 'content/../scripts/x.mjs'];
+  const bad = ['.github/team-owners.json', '.github/workflows/team-pr-check.yml', 'scripts/check-team-pr.mjs', 'src/js/team.js', 'src/css/tokens.css', 'admin/config.yml', 'index.html', 'tests/x.spec.js', 'PROGRESS.md', 'content/../scripts/x.mjs'];
   expect(await run('REDAKTEUR', bad.map(mod))).toHaveLength(bad.length);
   expect(await run('redakteur', [{ filename: 'scripts/a.mjs', status: 'renamed', previous_filename: 'content/de/a.json' }])).toHaveLength(1);
 });

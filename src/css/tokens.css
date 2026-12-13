@@ -1,4 +1,4 @@
-/* Farb-Variablen (CLAUDE.md 4.2). Komponenten benutzen nur die semantischen Tokens, nie Hex-Werte.
+/* Farb-Variablen. Komponenten benutzen nur die semantischen Tokens, nie Hex-Werte.
    Hell ist Standard, Dunkel folgt der Systemeinstellung oder dem Schalter (data-theme am <html>). */
 :root {
   color-scheme: light;
