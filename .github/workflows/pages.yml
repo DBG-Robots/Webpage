@@ -1,0 +1,41 @@
+# Veröffentlicht die Seite über GitHub Pages, aber nur wenn alle Tests grün sind (CLAUDE.md 8.3, Nr. 8).
+name: Seite veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+env:
+  PLAYWRIGHT_BROWSERS_PATH: 0
+  MINIGAMES_REPO: https://github.com/Merlin2LmmL/Robotics-Minigames.git
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run demos
+      - run: node scripts/version.mjs
+      - run: npx playwright test
+      - name: Dateien für die Seite zusammenstellen
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git*' --exclude=_site --exclude=node_modules --exclude=tests --exclude=scripts --exclude=docs --exclude=test-results --exclude=playwright-report --exclude='package*.json' --exclude=playwright.config.js ./ _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
