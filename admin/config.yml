@@ -378,10 +378,6 @@ collections:
               - { label: "Aufbau", name: "build", widget: string, required: false }
               - { label: "Bilder", name: "gallery", widget: string, required: false }
               - { label: "Abbildungsnummer", name: "figure", widget: string, required: false }
-              - { label: "Überschrift 3D-Modell", name: "model3d", widget: string, required: false }
-              - { label: "Knopf 3D-Modell laden", name: "model3dLoad", widget: string, required: false }
-              - { label: "Hinweis zur Bedienung des 3D-Modells", name: "model3dHint", widget: string, required: false }
-              - { label: "Titel des 3D-Modells für Screenreader (ohne Bildunterschrift)", name: "model3dTitle", widget: string, required: false }
               - { label: "Überschrift Baudokumentation", name: "docsHeading", widget: string, required: false }
               - { label: "Einleitung Baudokumentation", name: "docsLead", widget: string, required: false }
               - { label: "Stückliste", name: "parts", widget: string, required: false }
@@ -731,15 +727,6 @@ collections:
                 - { label: "Ziel", name: "goal", widget: string, required: false }
                 - { label: "Aufbau", name: "build", widget: string, required: false }
                 - { label: "Bilder", name: "gallery", widget: list, required: false }
-                - label: "3D-Modell zum Drehen"
-                  name: "model3d"
-                  widget: object
-                  required: false
-                  fields:
-                    - { label: "Datei", name: "src", widget: string, required: false, hint: "Pfad zu einer HTML-Datei auf unserer Seite, z. B. /assets/3d/luemmelbot-mars.html. Leer = kein 3D-Modell." }
-                    - { label: "Standbild", name: "poster", widget: image, required: false, hint: "Erscheint mit dem Knopf, bis jemand das Modell lädt." }
-                    - { label: "Alt-Text (Bildbeschreibung)", name: "alt", widget: string, required: false }
-                    - { label: "Bildunterschrift", name: "caption", widget: string, required: false }
                 - label: "Baudokumentation für andere Teams"
                   name: "docs"
                   widget: object

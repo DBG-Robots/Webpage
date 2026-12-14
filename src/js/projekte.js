@@ -38,20 +38,6 @@ function gallery(d, p) {
   return sectionOf('gallery', d.gallery, [list]);
 }
 
-// Drehbares 3D-Modell: erst ein Standbild mit Knopf, die Szene (mehrere MB) lädt nur auf Wunsch.
-// Nur Dateien von der eigenen Seite, keine fremden Adressen.
-function model3d(d, p) {
-  const m = p.model3d;
-  if (!m?.src || !m.src.startsWith('/')) return null;
-  const load = el('button', { type: 'button', class: 'btn' }, [d.model3dLoad]);
-  const frame = el('div', { class: 'model3d-frame' }, [m.poster ? el('img', { src: m.poster, alt: m.alt || '', loading: 'lazy' }) : null, load].filter(Boolean));
-  load.addEventListener('click', () => {
-    frame.replaceChildren(el('iframe', { src: m.src, title: m.caption || d.model3dTitle, allow: 'fullscreen' }));
-  });
-  const caption = el('figcaption', {}, [[m.caption, d.model3dHint].filter(Boolean).join(' ')]);
-  return sectionOf('model3d', d.model3d, [el('figure', { class: 'model3d' }, [frame, caption])]);
-}
-
 function parts(d, docs) {
   const rows = docs.parts.map((x) => el('tr', {}, [el('td', {}, [x.name]), el('td', { class: 'mono' }, [String(x.amount ?? '')]), el('td', {}, [x.note || ''])]));
   return el('table', { class: 'parts' }, [
@@ -109,7 +95,6 @@ function detail(c, config, list, t) {
       sectionOf('goal', d.goal, [textOrNull(p.goal)].filter(Boolean)),
       sectionOf('build', d.build, [textOrNull(p.build)].filter(Boolean)),
     ]),
-    model3d(d, p),
     gallery(d, p),
     docsSection(d, docs),
     codeHref(p.code) ? sectionOf('code', d.code, [el('p', {}, [el('a', { class: 'btn', href: codeHref(p.code) }, [d.codeLink])])]) : null,

@@ -62,14 +62,18 @@
           "src": "/assets/img/projekte/luemmelbot/aufhaengung.webp",
           "alt": "Nahaufnahme des LümmelBots von vorn: Querlenker und rote Federbeine sitzen außen neben dem schwarzen Rahmen, die Räder haben orange Felgen",
           "caption": "Doppelquerlenker-Aufhängung"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/mars-w-seminar.gif",
+          "alt": "Der LümmelBot dreht sich auf einer rötlichen Marsoberfläche, oben das Gerüst mit dem kopfüber montierten LiDAR, darum ein blaues Gitter für den LiDAR und gelbe Felder für die ToF-Sensoren",
+          "caption": "Auf dem Mars, mit LiDAR-Gerüst für das W-Seminar"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/sichtfeld-wettbewerb.webp",
+          "alt": "Der LümmelBot von schräg oben, umgeben von blauen und orangen Flächen, die zeigen, welchen Boden LiDAR und ToF-Sensoren sehen",
+          "caption": "Sichtfeld in Wettbewerbsstellung: LiDAR blau, ToF-Sensoren orange"
         }
       ],
-      "model3d": {
-        "src": "/assets/3d/luemmelbot-mars.html",
-        "poster": "/assets/img/projekte/luemmelbot/sichtfeld-mars.webp",
-        "alt": "Der LümmelBot auf einer rötlichen Marsoberfläche mit Steinen, darum ein Kugelgitter für den LiDAR und gelbe Felder für die ToF-Sensoren",
-        "caption": "Der LümmelBot auf dem Mars, mit dem Sichtfeld von LiDAR (blau) und ToF-Sensoren (gelb)."
-      },
       "docs": {
         "intro": "",
         "parts": [],

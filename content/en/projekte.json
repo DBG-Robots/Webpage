@@ -36,12 +36,16 @@
         {
           "alt": "Close-up of the LümmelBot from the front: wishbones and red spring struts sit outside next to the black frame, the wheels have orange rims",
           "caption": "Double-wishbone suspension"
+        },
+        {
+          "alt": "The LümmelBot turning on a reddish Mars surface, with the frame on top holding the upside-down LiDAR, a blue grid for the LiDAR and yellow fields for the ToF sensors",
+          "caption": "On Mars, with the LiDAR frame for the W-Seminar"
+        },
+        {
+          "alt": "The LümmelBot from above at an angle, surrounded by blue and orange areas that show which ground the LiDAR and the ToF sensors see",
+          "caption": "Field of view in competition setup: LiDAR blue, ToF sensors orange"
         }
       ],
-      "model3d": {
-        "alt": "The LümmelBot on a reddish Mars surface with rocks, surrounded by a spherical grid for the LiDAR and yellow fields for the ToF sensors",
-        "caption": "The LümmelBot on Mars, with the field of view of the LiDAR (blue) and the ToF sensors (yellow)."
-      },
       "id": "luemmelbot",
       "goal": "A robot for the RMRC course with ramps, rails and a maze.",
       "build": "Built in nine days at the Consumenta 2026. It drives, but isn't competition-ready yet.",
