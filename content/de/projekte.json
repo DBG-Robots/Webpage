@@ -69,9 +69,9 @@
           "caption": "Auf dem Mars, mit LiDAR-Gerüst für das W-Seminar"
         },
         {
-          "src": "/assets/img/projekte/luemmelbot/sichtfeld-wettbewerb.webp",
-          "alt": "Der LümmelBot von schräg oben, umgeben von blauen und orangen Flächen, die zeigen, welchen Boden LiDAR und ToF-Sensoren sehen",
-          "caption": "Sichtfeld in Wettbewerbsstellung: LiDAR blau, ToF-Sensoren orange"
+          "src": "/assets/img/projekte/luemmelbot/cad-arm.webp",
+          "alt": "CAD-Rendering des LümmelBots von schräg oben: schwarzer Rahmen, schwarze Reifen mit roten Felgen, vorne der LiDAR im Käfig, hinten ein roter Arm mit vier Gelenken, ausgestreckt nach hinten, am Ende ein blauer Kasten",
+          "caption": "CAD-Entwurf mit ausgefahrenem Kamera-Arm, Dezember 2026"
         }
       ],
       "docs": {

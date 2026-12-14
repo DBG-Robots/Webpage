@@ -42,8 +42,8 @@
           "caption": "On Mars, with the LiDAR frame for the W-Seminar"
         },
         {
-          "alt": "The LümmelBot from above at an angle, surrounded by blue and orange areas that show which ground the LiDAR and the ToF sensors see",
-          "caption": "Field of view in competition setup: LiDAR blue, ToF sensors orange"
+          "alt": "CAD rendering of the LümmelBot from above at an angle: black frame, black tyres with red rims, the LiDAR in its cage at the front, a red arm with four joints stretched out at the rear, with a blue box at its end",
+          "caption": "CAD design with the camera arm extended, December 2026"
         }
       ],
       "id": "luemmelbot",
