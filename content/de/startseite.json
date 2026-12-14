@@ -18,7 +18,7 @@
   },
   "workbench": {
     "heading": "Was wir momentan machen",
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "hideAfterDays": 60,
     "items": [
       {
@@ -48,13 +48,25 @@
       {
         "project": "LümmelBot",
         "projectId": "luemmelbot",
-        "task": "Arm mit verstellbarer Heckkamera konstruieren",
+        "task": "Arm, LiDAR-Halterung und Alu-Grundplatte entwerfen",
+        "done": true
+      },
+      {
+        "project": "LümmelBot",
+        "projectId": "luemmelbot",
+        "task": "Arm mit verstellbarer Heckkamera probedrucken",
         "done": false
       },
       {
         "project": "LümmelBot",
         "projectId": "luemmelbot",
         "task": "LiDAR bestellen",
+        "done": false
+      },
+      {
+        "project": "LümmelBot",
+        "projectId": "luemmelbot",
+        "task": "Alu-Grundplatte und LiDAR-Blech bestellen",
         "done": false
       }
     ]

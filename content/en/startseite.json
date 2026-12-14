@@ -32,11 +32,19 @@
       },
       {
         "project": "LümmelBot",
-        "task": "Design the arm with an adjustable rear camera"
+        "task": "Design the arm, the LiDAR mount and the aluminium base plate"
+      },
+      {
+        "project": "LümmelBot",
+        "task": "Test-print the arm with an adjustable rear camera"
       },
       {
         "project": "LümmelBot",
         "task": "Order the LiDAR"
+      },
+      {
+        "project": "LümmelBot",
+        "task": "Order the aluminium base plate and the LiDAR plate"
       }
     ]
   },
