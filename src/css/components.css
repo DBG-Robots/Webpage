@@ -121,6 +121,8 @@ a.sheet:hover .tb-name { text-decoration: underline; text-decoration-thickness: 
 main.full { max-width: none; padding: 0; }
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 var(--space-3); }
 .section { padding-block: var(--space-6); }
+/* Handy: weniger Luft zwischen den Abschnitten, sonst wird die Seite sehr lang */
+@media (max-width: 47.99rem) { .section { padding-block: var(--space-5); } }
 .on-dark { background: var(--surface-dark); color: var(--on-surface-dark); --ph-bg: color-mix(in srgb, var(--on-surface-dark) 10%, var(--surface-dark)); --ph-line: var(--muted-on-surface-dark); --ph-cap-bg: var(--surface-dark); --ph-cap-ink: var(--muted-on-surface-dark); }
 .on-dark :focus-visible { outline-color: var(--primary); }
 .on-dark .btn-ghost { color: var(--on-surface-dark); }

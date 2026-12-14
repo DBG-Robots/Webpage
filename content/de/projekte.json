@@ -5,7 +5,7 @@
       "visible": true,
       "featured": true,
       "title": "LümmelBot",
-      "teaser": "Unser RMRC-Roboter: sechs Räder mit Doppelquerlenker-Aufhängung, die neben dem Frame sitzt statt darunter. Auf der Consumenta 2026 gebaut, fährt, ist aber noch nicht wettbewerbssicher.",
+      "teaser": "Unser RMRC-Roboter, gebaut auf der Consumenta 2026.",
       "image": {
         "src": "/assets/img/projekte/luemmelbot/titel.webp",
         "alt": "LümmelBot von der Seite: sechs Räder mit orangen Felgen, schwarzer Aluprofil-Rahmen, Federbeine",
@@ -19,11 +19,11 @@
       "specs": [
         {
           "label": "Fahrwerk",
-          "value": "6 Räder, Doppelquerlenker-Aufhängung neben dem Frame, keine Lenkung"
+          "value": "6 Räder, Doppelquerlenker"
         },
         {
           "label": "Maße",
-          "value": "30 × 40 × 20 cm (RMRC-Grenze: 30 cm Breite)"
+          "value": "30 × 40 × 20 cm"
         },
         {
           "label": "Antrieb",
@@ -31,39 +31,27 @@
         },
         {
           "label": "Sensoren",
-          "value": "LiDAR mit Alublech und Schutzkäfig und vier ToF-Sensoren im CAD eingeplant (LiDAR noch nicht bestellt), zwei USB-Kameras (vorn mit Halter im CAD, hinten am Arm geplant)"
+          "value": "LiDAR, 4 ToF-Sensoren, 2 Kameras"
         },
         {
           "label": "Software",
-          "value": "ROS2, Python und C++, dazu eine Simulation des Roboters"
-        },
-        {
-          "label": "Vorgänger",
-          "value": "RockBot"
+          "value": "ROS2"
         }
       ],
       "progress": {
         "works": [
-          "Er fährt, auch drei Runs im Wettbewerb",
-          "Die Aufhängung neben dem Frame",
-          "Sensorik im CAD eingeplant, Sichtfeld für zwei Montagevarianten berechnet",
-          "LiDAR-Halterung (Alublech mit Schutzkäfig) und Alu-Grundplatte zur Fertigung vorbereitet",
-          "Erster Entwurf für einen Kamera-Arm mit vier Achsen",
-          "Zwei USB-Kameras provisorisch eingebaut, Halter für die Frontkamera im CAD"
+          "Er fährt"
         ],
         "open": [
-          "LiDAR bestellen und einbauen",
-          "Alu-Grundplatte und LiDAR-Blech fertigen lassen",
-          "Arm probedrucken und bauen, Heckkamera am Arm montieren",
-          "Kameras fest einbauen",
-          "Elektronik hängt noch an Kabelbindern"
+          "LiDAR einbauen",
+          "Alu-Teile und Kamera-Arm bauen"
         ],
         "updated": "2026-12-14",
         "operational": "partial"
       },
       "terminal": true,
-      "goal": "Ein Roboter für den RMRC-Parcours mit Rampen, Schienen und Labyrinth. Die Aufhängung sitzt neben dem Frame statt darunter. Das senkt den Schwerpunkt und soll die Fahrt stabiler machen, kostet aber Breite im Frame, und die ist durch die 300-mm-Grenze der Liga ohnehin knapp.",
-      "build": "Der LümmelBot ist der Nachfolger des RockBots. Er ist auf der Consumenta 2026 in neun Tagen aus den Entwürfen und vorab gedruckten Chassis-Teilen entstanden und fährt. Wettbewerbssicher ist er noch nicht: Der obere Teil des Raspberry-Pi-HATs ist zu breit fürs Frame und hängt bisher mit Kabelbindern lose darin, ebenso Not-Aus, Ladebuchse und Schalter. Eine Platine, die ihn um 90° dreht, ist entworfen, aber noch nicht verbaut. Außerdem fehlen die Alu-Grundplatte und der LiDAR, den wir noch nicht bestellt haben. Am letzten Wettbewerbstag sind wir drei Runs gefahren. Inzwischen sind zwei USB-Kameras provisorisch eingebaut, und die Sensorik ist im CAD geplant: ein LiDAR plus vier ToF-Sensoren für den Boden rund um den Roboter. Dazu kommen eine LiDAR-Halterung aus gebogenem Alublech mit einem Schutzkäfig aus gedrucktem PETG, die Alu-Grundplatte mit Gravur und ein erster Entwurf für einen Kamera-Arm mit vier Servos am Heck. Die Frontkamera bekommt einen gedruckten Halter am Frame, die zweite Kamera soll am Arm sitzen. Gedruckt oder gefertigt ist davon noch nichts.",
+      "goal": "Ein Roboter für den RMRC-Parcours mit Rampen, Schienen und Labyrinth.",
+      "build": "In neun Tagen auf der Consumenta 2026 entstanden. Er fährt, ist aber noch nicht wettbewerbssicher.",
       "gallery": [
         {
           "src": "/assets/img/projekte/luemmelbot/01.webp",
@@ -73,28 +61,20 @@
         {
           "src": "/assets/img/projekte/luemmelbot/aufhaengung.webp",
           "alt": "Nahaufnahme des LümmelBots von vorn: Querlenker und rote Federbeine sitzen außen neben dem schwarzen Rahmen, die Räder haben orange Felgen",
-          "caption": "Doppelquerlenker-Aufhängung neben dem Frame"
-        },
-        {
-          "src": "/assets/img/projekte/luemmelbot/sichtfeld.webp",
-          "alt": "Dreidimensionale Ansicht des LümmelBots von oben, umgeben von blauen und orangen Flächen, die zeigen, welchen Boden LiDAR und ToF-Sensoren sehen",
-          "caption": "Sichtfeld von LiDAR (blau) und ToF-Sensoren (orange), Wettbewerbsvariante"
-        },
-        {
-          "src": "/assets/img/projekte/luemmelbot/sichtfeld-mars.webp",
-          "alt": "Der LümmelBot auf einer rötlichen Marsoberfläche mit Steinen, darum ein Kugelgitter für den LiDAR und gelbe Felder für die ToF-Sensoren",
-          "caption": "Dasselbe Sichtfeld in einer Mars-Szene"
+          "caption": "Doppelquerlenker-Aufhängung"
         }
       ],
+      "model3d": {
+        "src": "/assets/3d/luemmelbot-mars.html",
+        "poster": "/assets/img/projekte/luemmelbot/sichtfeld-mars.webp",
+        "alt": "Der LümmelBot auf einer rötlichen Marsoberfläche mit Steinen, darum ein Kugelgitter für den LiDAR und gelbe Felder für die ToF-Sensoren",
+        "caption": "Der LümmelBot auf dem Mars, mit dem Sichtfeld von LiDAR (blau) und ToF-Sensoren (gelb)."
+      },
       "docs": {
         "intro": "",
         "parts": [],
         "steps": [],
         "files": [
-          {
-            "label": "3D-Ansicht des Roboters mit Sichtfeld, zum Drehen und Ziehen (eigene Seite, ca. 7 MB)",
-            "href": "/assets/3d/luemmelbot-sichtfeld.html"
-          },
           {
             "label": "Unsere Platine, die den Pi-HAT um 90° dreht (KiCad)",
             "href": "https://github.com/DBG-Robots/PI5-HAT-relocator"
@@ -156,7 +136,7 @@
         "open": [
           "Die Räder fühlen sich billig an",
           "Die Verbindung zur Grundplatte ist schlecht",
-          "Die Grundplatte ist noch aus Plastik, die neue ist designt, aber noch nicht bestellt",
+          "Die Grundplatte ist noch aus Plastik, die neue ist designt",
           "Die neuen LiDARs sind da, aber noch nicht eingebaut"
         ],
         "updated": "2026-12-11",

@@ -125,3 +125,9 @@ body:has(#hero .actions .btn) site-header .btn { visibility: hidden; }
   .join h2 { grid-row: span 4; }
   .join .wrap > :not(h2) { grid-column: 2; }
 }
+
+/* Handy: kürzere Startseite. Das Foto ragt weniger weit herein, Neuigkeiten nur die zwei neuesten (alle stehen unter „Alle Beiträge“). */
+@media (max-width: 47.99rem) {
+  .hero + .section { padding-top: calc(var(--space-5) * 2); }
+  .news .posts li:nth-child(n+3) { display: none; }
+}

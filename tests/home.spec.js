@@ -3,6 +3,8 @@ import config from '../site-config.json' with { type: 'json' };
 
 const iso = (days) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10);
 const withConfig = (page, patch) => page.route('**/site-config.json', (route) => route.fulfill({ json: { ...config, ...patch } }));
+// Die Werkbank ist im Admin ausschaltbar (seit 14.12.2026 aus). Ihre Tests schalten sie selbst ein.
+const workbenchOn = (page) => withConfig(page, { homeSections: config.homeSections.map((x) => (x.id === 'workbench' ? { ...x, visible: true } : x)) });
 const withBlog = (page, blog) => page.route('**/content/de/blog.json', (route) => route.fulfill({ json: blog }));
 
 test('Abschnitte erscheinen in der Reihenfolge aus site-config.json, genau eine H1', async ({ page }) => {
@@ -265,6 +267,7 @@ test('Treppe (Handy): offenes Infofeld folgt beim Wechseln der Stufe per Pfeil',
 });
 
 test('Werkbank: Liste mit Aufgaben, Projekt-Link einmal pro Projekt, Erledigtes abgehakt', async ({ page }) => {
+  await workbenchOn(page);
   await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(0), items: [
     { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Motorhalterung neu drucken', done: true },
     { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Grundplatte neu designen' },
@@ -279,11 +282,13 @@ test('Werkbank: Liste mit Aufgaben, Projekt-Link einmal pro Projekt, Erledigtes 
 });
 
 test('Werkbank: veralteter Stand und leere Liste blenden den Abschnitt aus', async ({ page }) => {
+  await workbenchOn(page);
   await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(-90), hideAfterDays: 60 } }));
   await page.goto('/');
   await page.waitForSelector('#path');
   await expect(page.locator('#workbench')).toHaveCount(0);
   await page.unrouteAll();
+  await workbenchOn(page);
   await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(0), items: [] } }));
   await page.reload();
   await page.waitForSelector('#path');

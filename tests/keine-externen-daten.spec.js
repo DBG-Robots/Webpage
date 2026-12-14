@@ -16,7 +16,7 @@ const paths = [
   '/', '/gibt-es-nicht/', '/sponsoren/', '/projekte/', '/mitmachen/', '/austausch/', '/kontakt/', '/impressum/',
   '/datenschutz/', '/team/', '/blog/', '/ausprobieren/', '/styleguide/',
   ...projects.map((id) => `/projekte/projekt/?id=${id}`),
-  '/assets/3d/luemmelbot-sichtfeld.html',
+  '/assets/3d/luemmelbot-mars.html',
   ...pages.map((id) => `/seite/?id=${id}`),
   ...demos.map((d) => `/ausprobieren/demo/?id=${d.id}`),
   ...demos.map((d) => d.path),

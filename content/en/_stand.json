@@ -519,6 +519,22 @@
     "h": "44d126210d5e",
     "m": false
   },
+  "content/de/projekte-seite.json|detail.model3d": {
+    "h": "73ca5bd05477",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.model3dHint": {
+    "h": "dd9ae61b9a66",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.model3dLoad": {
+    "h": "bc3a6e51a0c9",
+    "m": false
+  },
+  "content/de/projekte-seite.json|detail.model3dTitle": {
+    "h": "0e664975e4d3",
+    "m": false
+  },
   "content/de/projekte-seite.json|detail.notFound": {
     "h": "15d1a75f46a1",
     "m": false
@@ -560,23 +576,23 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.build": {
-    "h": "5242634aaaf5",
+    "h": "bb71a9bd0872",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.docs.files.0.label": {
-    "h": "3a277613be80",
-    "m": false
-  },
-  "content/de/projekte.json|items.#luemmelbot.docs.files.1.label": {
     "h": "5fcdfc529451",
     "m": false
   },
-  "content/de/projekte.json|items.#luemmelbot.docs.files.2.label": {
+  "content/de/projekte.json|items.#luemmelbot.docs.files.1.label": {
     "h": "a3a5086ed1e8",
     "m": false
   },
-  "content/de/projekte.json|items.#luemmelbot.docs.files.3.label": {
+  "content/de/projekte.json|items.#luemmelbot.docs.files.2.label": {
     "h": "58750269ab31",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.docs.files.3.label": {
+    "h": "3f5342ff91ff",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.docs.files.4.label": {
@@ -608,7 +624,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.gallery.1.caption": {
-    "h": "cc6d10f06149",
+    "h": "13bbac7d4738",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.gallery.2.alt": {
@@ -628,11 +644,19 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.goal": {
-    "h": "470c467084b8",
+    "h": "9b30132bf8ef",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.image.alt": {
     "h": "1590f759253e",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.model3d.alt": {
+    "h": "d5c2439c6f2f",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.model3d.caption": {
+    "h": "496fa2495a86",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.items.0.label": {
@@ -648,11 +672,11 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.open.0": {
-    "h": "b8f929646ce6",
+    "h": "74a5aadaa932",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.open.1": {
-    "h": "7a448ba834be",
+    "h": "e70a7c1b7948",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.open.2": {
@@ -668,7 +692,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.works.0": {
-    "h": "ef4c64fec5b4",
+    "h": "70ea72a07c8c",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.progress.works.1": {
@@ -696,7 +720,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.0.value": {
-    "h": "f41a90ff2098",
+    "h": "a64c4fe5701e",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.1.label": {
@@ -704,7 +728,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.1.value": {
-    "h": "bcb4b15f4239",
+    "h": "92f43ee2b089",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.2.label": {
@@ -720,7 +744,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.3.value": {
-    "h": "a57a2192191a",
+    "h": "d9e79dba84cd",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.4.label": {
@@ -728,7 +752,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.4.value": {
-    "h": "e324471737c7",
+    "h": "6dd81b5187be",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.specs.5.label": {
@@ -740,7 +764,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.teaser": {
-    "h": "d35cc3c51c76",
+    "h": "fe4df99d4fd3",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.title": {
@@ -968,7 +992,7 @@
     "m": false
   },
   "content/de/projekte.json|items.#sml-roboter.progress.open.2": {
-    "h": "a75049d9d3d4",
+    "h": "66875fdd5f76",
     "m": false
   },
   "content/de/projekte.json|items.#sml-roboter.progress.open.3": {

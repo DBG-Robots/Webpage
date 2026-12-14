@@ -2,18 +2,18 @@
   "items": [
     {
       "title": "LümmelBot",
-      "teaser": "Our RMRC robot: six wheels with a double-wishbone suspension that sits beside the frame instead of beneath it. Built at the Consumenta 2026, it drives but isn't competition-ready yet.",
+      "teaser": "Our RMRC robot, built at the Consumenta 2026.",
       "image": {
         "alt": "LümmelBot from the side: six wheels with orange rims, black aluminium-profile frame, spring struts"
       },
       "specs": [
         {
           "label": "Running gear",
-          "value": "6 wheels, double-wishbone suspension beside the frame, no steering"
+          "value": "6 wheels, double wishbones"
         },
         {
           "label": "Dimensions",
-          "value": "30 × 40 × 20 cm (RMRC limit: 30 cm width)"
+          "value": "30 × 40 × 20 cm"
         },
         {
           "label": "Drive",
@@ -21,15 +21,11 @@
         },
         {
           "label": "Sensors",
-          "value": "LiDAR with aluminium plate and protective cage and four ToF sensors planned in the CAD (LiDAR not ordered yet), two USB cameras (front with mount in the CAD, rear planned on the arm)"
+          "value": "LiDAR, 4 ToF sensors, 2 cameras"
         },
         {
           "label": "Software",
-          "value": "ROS2, Python and C++, plus a simulation of the robot"
-        },
-        {
-          "label": "Predecessor",
-          "value": "RockBot"
+          "value": "ROS2"
         }
       ],
       "gallery": [
@@ -39,42 +35,27 @@
         },
         {
           "alt": "Close-up of the LümmelBot from the front: wishbones and red spring struts sit outside next to the black frame, the wheels have orange rims",
-          "caption": "Double-wishbone suspension beside the frame"
-        },
-        {
-          "alt": "Three-dimensional view of the LümmelBot from above, surrounded by blue and orange areas showing which ground the LiDAR and ToF sensors can see",
-          "caption": "Field of view of the LiDAR (blue) and ToF sensors (orange), competition variant"
-        },
-        {
-          "alt": "The LümmelBot on a reddish Mars surface with rocks, surrounded by a spherical grid for the LiDAR and yellow areas for the ToF sensors",
-          "caption": "The same field of view in a Mars scene"
+          "caption": "Double-wishbone suspension"
         }
       ],
+      "model3d": {
+        "alt": "The LümmelBot on a reddish Mars surface with rocks, surrounded by a spherical grid for the LiDAR and yellow fields for the ToF sensors",
+        "caption": "The LümmelBot on Mars, with the field of view of the LiDAR (blue) and the ToF sensors (yellow)."
+      },
       "id": "luemmelbot",
-      "goal": "A robot for the RMRC course with ramps, rails and a maze. The suspension sits beside the frame instead of beneath it. That lowers the centre of gravity and should make driving more stable, but it costs width inside the frame, and width is already tight because of the league's 300 mm limit.",
-      "build": "The LümmelBot is the successor of the RockBot. It was built at the Consumenta 2026 in nine days from our designs and pre-printed chassis parts, and it drives. It isn't competition-ready yet: the top part of the Raspberry Pi HAT is too wide for the frame and is loosely held in it with cable ties for now, as are the emergency stop, charging socket and switches. A board that rotates it by 90° has been designed but isn't installed yet. The aluminium base plate and the LiDAR are also still missing, and we have not ordered the LiDAR yet. On the last day of the competition we drove three runs. Two USB cameras are now installed provisionally, and the sensors are planned in the CAD: one LiDAR plus four ToF sensors for the ground around the robot. In addition there is a LiDAR mount made of bent aluminium sheet with a protective cage of printed PETG, the aluminium base plate with engraving and a first design of a camera arm with four servos at the rear. The front camera gets a printed mount on the frame, the second camera is to sit on the arm. None of this has been printed or manufactured yet.",
+      "goal": "A robot for the RMRC course with ramps, rails and a maze.",
+      "build": "Built in nine days at the Consumenta 2026. It drives, but isn't competition-ready yet.",
       "progress": {
         "works": [
-          "It drives, including three competition runs",
-          "The suspension beside the frame",
-          "Sensors planned in the CAD, field of view calculated for two mounting variants",
-          "LiDAR mount (aluminium plate with protective cage) and aluminium base plate prepared for manufacture",
-          "First design of a four-axis camera arm",
-          "Two USB cameras installed provisionally, mount for the front camera in the CAD"
+          "It drives"
         ],
         "open": [
-          "Order and mount the LiDAR",
-          "Have the aluminium base plate and the LiDAR plate made",
-          "Test-print and build the arm, mount the rear camera on it",
-          "Mount the cameras properly",
-          "Electronics still held by cable ties"
+          "Mount the LiDAR",
+          "Build the aluminium parts and camera arm"
         ]
       },
       "docs": {
         "files": [
-          {
-            "label": "3D view of the robot with its field of view, to rotate and drag (separate page, about 7 MB, German interface)"
-          },
           {
             "label": "Our board that rotates the Pi HAT by 90° (KiCad)"
           },
@@ -121,7 +102,7 @@
         "open": [
           "The wheels feel cheap",
           "The connection to the base plate is poor",
-          "The base plate is still plastic; the new one is designed but not ordered yet",
+          "The base plate is still plastic; the new one is designed",
           "The new LiDARs have arrived but aren't mounted yet"
         ]
       },
