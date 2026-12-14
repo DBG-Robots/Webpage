@@ -74,6 +74,16 @@
           "src": "/assets/img/projekte/luemmelbot/aufhaengung.webp",
           "alt": "Nahaufnahme des LümmelBots von vorn: Querlenker und rote Federbeine sitzen außen neben dem schwarzen Rahmen, die Räder haben orange Felgen",
           "caption": "Doppelquerlenker-Aufhängung neben dem Frame"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/sichtfeld.webp",
+          "alt": "Dreidimensionale Ansicht des LümmelBots von oben, umgeben von blauen und orangen Flächen, die zeigen, welchen Boden LiDAR und ToF-Sensoren sehen",
+          "caption": "Sichtfeld von LiDAR (blau) und ToF-Sensoren (orange), Wettbewerbsvariante"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/sichtfeld-mars.webp",
+          "alt": "Der LümmelBot auf einer rötlichen Marsoberfläche mit Steinen, darum ein Kugelgitter für den LiDAR und gelbe Felder für die ToF-Sensoren",
+          "caption": "Dasselbe Sichtfeld in einer Mars-Szene"
         }
       ],
       "docs": {
@@ -81,6 +91,10 @@
         "parts": [],
         "steps": [],
         "files": [
+          {
+            "label": "3D-Ansicht des Roboters mit Sichtfeld, zum Drehen und Ziehen (eigene Seite, ca. 7 MB)",
+            "href": "/assets/3d/luemmelbot-sichtfeld.html"
+          },
           {
             "label": "Unsere Platine, die den Pi-HAT um 90° dreht (KiCad)",
             "href": "https://github.com/DBG-Robots/PI5-HAT-relocator"

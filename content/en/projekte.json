@@ -40,6 +40,14 @@
         {
           "alt": "Close-up of the LümmelBot from the front: wishbones and red spring struts sit outside next to the black frame, the wheels have orange rims",
           "caption": "Double-wishbone suspension beside the frame"
+        },
+        {
+          "alt": "Three-dimensional view of the LümmelBot from above, surrounded by blue and orange areas showing which ground the LiDAR and ToF sensors can see",
+          "caption": "Field of view of the LiDAR (blue) and ToF sensors (orange), competition variant"
+        },
+        {
+          "alt": "The LümmelBot on a reddish Mars surface with rocks, surrounded by a spherical grid for the LiDAR and yellow areas for the ToF sensors",
+          "caption": "The same field of view in a Mars scene"
         }
       ],
       "id": "luemmelbot",
@@ -64,6 +72,9 @@
       },
       "docs": {
         "files": [
+          {
+            "label": "3D view of the robot with its field of view, to rotate and drag (separate page, about 7 MB, German interface)"
+          },
           {
             "label": "Our board that rotates the Pi HAT by 90° (KiCad)"
           },
