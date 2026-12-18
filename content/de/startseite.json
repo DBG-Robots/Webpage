@@ -1,6 +1,6 @@
 {
   "hero": {
-    "text": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasium",
+    "text": "Robotik-Wahlfach am Dietrich-Bonhoeffer-Gymnasiu",
     "image": {
       "src": "/assets/img/site/hero-team-roboter.webp",
       "alt": "Zwei Schüler bauen gemeinsam an einem Roboter mit sechs orangen Rädern",
@@ -22,51 +22,51 @@
     "hideAfterDays": 60,
     "items": [
       {
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
         "task": "Motorhalterung neu drucken",
+        "project": "SML-Roboter",
+        "projectId": "sml-roboter",
         "done": false
       },
       {
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
         "task": "Grundplatte neu designen",
+        "project": "SML-Roboter",
+        "projectId": "sml-roboter",
         "done": true
       },
       {
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
         "task": "Neue Grundplatte bestellen",
-        "done": false
-      },
-      {
         "project": "SML-Roboter",
         "projectId": "sml-roboter",
-        "task": "LiDAR-Sensoren auf der Grundplatte befestigen",
         "done": false
       },
       {
+        "task": "LiDAR-Sensoren auf der Grundplatte befestigen",
+        "project": "SML-Roboter",
+        "projectId": "sml-roboter",
+        "done": false
+      },
+      {
+        "task": "Arm, LiDAR-Halterung und Alu-Grundplatte entwerfen",
         "project": "LümmelBot",
         "projectId": "luemmelbot",
-        "task": "Arm, LiDAR-Halterung und Alu-Grundplatte entwerfen",
         "done": true
       },
       {
-        "project": "LümmelBot",
-        "projectId": "luemmelbot",
         "task": "Arm mit verstellbarer Heckkamera probedrucken",
+        "project": "LümmelBot",
+        "projectId": "luemmelbot",
         "done": false
       },
       {
-        "project": "LümmelBot",
-        "projectId": "luemmelbot",
         "task": "LiDAR bestellen",
+        "project": "LümmelBot",
+        "projectId": "luemmelbot",
         "done": false
       },
       {
+        "task": "Alu-Grundplatte und LiDAR-Blech bestellen",
         "project": "LümmelBot",
         "projectId": "luemmelbot",
-        "task": "Alu-Grundplatte und LiDAR-Blech bestellen",
         "done": false
       }
     ]
