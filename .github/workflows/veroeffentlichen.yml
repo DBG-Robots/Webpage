@@ -1,0 +1,77 @@
+# Lädt die Seite auf den Schulserver (FTP), aber nur wenn alle Tests grün sind.
+# Danach wird die GitHub-Pages-Adresse zu einer reinen Weiterleitung auf die Schulseite (kein Inhalt, kein Impressum dort).
+name: Seite veröffentlichen
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: veroeffentlichen
+  cancel-in-progress: false
+env:
+  PLAYWRIGHT_BROWSERS_PATH: 0
+  MINIGAMES_REPO: https://github.com/Merlin2LmmL/Robotics-Minigames.git
+  SCHUL_URL: https://dbg-robotik.gym-oberasbach.de
+  FTP_ORDNER: dbg-robotik.gym-oberasbach.de
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run demos
+      - run: node scripts/version.mjs
+      - run: npx playwright test
+      - name: Dateien für die Seite zusammenstellen
+        run: |
+          mkdir _site
+          rsync -a --exclude='.git*' --exclude=.github --exclude=.claude --exclude=.githooks --exclude=_site --exclude=node_modules --exclude=tests --exclude=scripts --exclude=docs --exclude=test-results --exclude=playwright-report --exclude='package*.json' --exclude=playwright.config.js --exclude=CLAUDE.md --exclude=PROGRESS.md --exclude=README.md --exclude=dist-demo ./ _site/
+      - name: Auf den Schulserver hochladen (FTP)
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y lftp
+          # Zertifikat des Servers passt nicht zum Hostnamen, die Verbindung bleibt verschlüsselt
+          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:max-retries 3; mirror -R --delete --parallel=4 --verbose=1 _site $FTP_ORDNER; bye"
+      - name: Weiterleitung für GitHub Pages bauen
+        run: |
+          mkdir _weiter
+          cat > _weiter/index.html <<'EOF'
+          <!doctype html>
+          <html lang="de">
+          <head>
+          <meta charset="utf-8">
+          <title>Weiterleitung</title>
+          <meta name="robots" content="noindex">
+          <meta http-equiv="refresh" content="0; url=$SCHUL_URL/">
+          <link rel="canonical" href="$SCHUL_URL/">
+          <script>location.replace("$SCHUL_URL" + location.pathname + location.search + location.hash)</script>
+          </head>
+          <body><p>Die Seite ist umgezogen: <a href="$SCHUL_URL/">$SCHUL_URL</a></p></body>
+          </html>
+          EOF
+          sed -i "s|\$SCHUL_URL|$SCHUL_URL|g" _weiter/index.html
+          cp _weiter/index.html _weiter/404.html
+          touch _weiter/.nojekyll
+      - name: Weiterleitung ins Pages-Repo hochladen
+        env:
+          DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+        run: |
+          install -m 600 /dev/null ~/.deploy_key
+          echo "$DEPLOY_KEY" > ~/.deploy_key
+          export GIT_SSH_COMMAND="ssh -i $HOME/.deploy_key -o StrictHostKeyChecking=accept-new"
+          cd _weiter
+          git init -q -b main
+          git config user.name "pages-deploy"
+          git config user.email "noreply@github.com"
+          git add -A
+          git commit -q -m "Weiterleitung auf die Schulseite"
+          git push -q --force git@github.com:DBG-Robots/DBG-Robots.github.io.git main
