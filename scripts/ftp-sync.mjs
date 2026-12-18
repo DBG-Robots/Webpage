@@ -3,7 +3,7 @@
 // Aufruf: node scripts/ftp-sync.mjs <ordner> [--dry]
 // Zugang aus den Umgebungsvariablen FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_ORDNER.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -38,7 +38,14 @@ function lftp(befehle, streng = true) {
     ...befehle,
     'bye',
   ].join('\n');
-  execFileSync('lftp', ['-f', '/dev/stdin'], { input: skript, stdio: ['pipe', 'inherit', 'inherit'] });
+  // Skript mit dem Passwort nur kurz auf die Platte, nur für den Besitzer lesbar
+  const datei = join(arbeit, 'skript.lftp');
+  writeFileSync(datei, skript, { mode: 0o600 });
+  try {
+    execFileSync('lftp', ['-f', datei], { stdio: 'inherit' });
+  } finally {
+    rmSync(datei, { force: true });
+  }
 }
 
 // altes Manifest holen, fehlt es (erster Lauf), wird alles hochgeladen
