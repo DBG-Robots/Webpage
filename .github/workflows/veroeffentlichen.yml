@@ -39,8 +39,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get install -y lftp
-          # Zertifikat des Servers passt nicht zum Hostnamen, die Verbindung bleibt verschlüsselt
-          lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:max-retries 3; mirror -R --delete --parallel=4 --verbose=1 _site $FTP_ORDNER; bye"
+          node scripts/ftp-sync.mjs _site
       - name: Weiterleitung für GitHub Pages bauen
         run: |
           mkdir _weiter
