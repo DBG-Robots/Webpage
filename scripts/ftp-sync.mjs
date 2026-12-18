@@ -43,6 +43,8 @@ function lftp(befehle, streng = true) {
   writeFileSync(datei, skript, { mode: 0o600 });
   try {
     execFileSync('lftp', ['-f', datei], { stdio: 'inherit' });
+  } catch (e) {
+    if (streng) throw e; // beim Holen des Manifests ist "fehlt noch" kein Fehler
   } finally {
     rmSync(datei, { force: true });
   }
