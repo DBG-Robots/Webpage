@@ -3,7 +3,7 @@
 // Aufruf: node scripts/ftp-sync.mjs <ordner> [--dry]
 // Zugang aus den Umgebungsvariablen FTP_HOST, FTP_USER, FTP_PASSWORD, FTP_ORDNER.
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, mkdtempSync, mkdirSync, copyFileSync, chmodSync, existsSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -21,7 +21,8 @@ function dateien(ordner, prefix = '') {
 
 const neu = {};
 for (const f of dateien(quelle)) {
-  neu[f] = createHash('sha256').update(readFileSync(join(quelle, f))).digest('hex');
+  // die Dateirechte zählen mit: ändern sie sich, wird neu hochgeladen
+  neu[f] = createHash('sha256').update('644').update(readFileSync(join(quelle, f))).digest('hex');
 }
 
 const arbeit = mkdtempSync(join(tmpdir(), 'ftp-'));
@@ -67,6 +68,7 @@ const stage = join(arbeit, 'stage');
 for (const f of geaendert) {
   mkdirSync(dirname(join(stage, f)), { recursive: true });
   copyFileSync(join(quelle, f), join(stage, f));
+  chmodSync(join(stage, f), 0o644); // sonst liefert der Webserver 403
 }
 const befehle = [];
 if (geaendert.length) befehle.push(`mirror -R --parallel=4 ${q(stage)} .`);

@@ -3,7 +3,7 @@
 // die Dateien gleichen Namens unter assets/img/projekte/<id>/cad/. Läuft vor jedem Veröffentlichen.
 // Schlägt der Download fehl, bleibt der Stand aus dem Repo erhalten.
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, writeFileSync, copyFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, writeFileSync, copyFileSync, chmodSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,10 @@ for (const { id, repo, datei } of ROBOTER) {
     writeFileSync(join(tmp, datei), Buffer.from(await antwort.arrayBuffer()));
     execFileSync('unzip', ['-qo', join(tmp, datei), '-d', join(tmp, 'inhalt')]);
     const namen = readdirSync(ziel).filter((n) => existsSync(join(tmp, 'inhalt', n)));
-    for (const n of namen) copyFileSync(join(tmp, 'inhalt', n), join(ziel, n));
+    for (const n of namen) {
+      copyFileSync(join(tmp, 'inhalt', n), join(ziel, n));
+      chmodSync(join(ziel, n), 0o644); // die Zip-Datei bringt eigene Rechte mit
+    }
     console.log(`${id}: ${namen.length} von ${readdirSync(ziel).length} Dateien aktualisiert`);
   } catch (err) {
     console.warn(`::warning::${id}: Bilder nicht aktualisiert (${err.message})`);
