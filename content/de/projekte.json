@@ -181,7 +181,7 @@
           "Software für Fahren, Hub und Riegel"
         ],
         "updated": "2026-12-27",
-        "operational": "partial"
+        "operational": "no"
       },
       "terminal": false,
       "goal": "Eine Eurobox selbstständig holen und wegbringen: Steht sie am Boden, hebt der HufBot sie an. Steht sie auf einem Trolley, verriegelt er sie und zieht den Trolley mit.",
