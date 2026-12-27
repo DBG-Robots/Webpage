@@ -320,10 +320,34 @@
   ],
   "events": [
     {
+      "date": "2027-01-15",
+      "title": "RoboCupRescue: Frist für das Teilnahmeformular",
+      "time": "bis 15. Januar",
+      "place": "online"
+    },
+    {
       "date": "2027-01-25",
       "title": "RoboCupJunior-Qualifikationsturnier Rescue Line und Rescue Maze",
       "time": "25. und 26. Januar",
       "place": "Ohm Innovation Center, Nürnberg"
+    },
+    {
+      "date": "2027-02-12",
+      "title": "RoboCupRescue: Abgabe der Teambeschreibung mit Videos",
+      "time": "bis 12. Februar",
+      "place": "online"
+    },
+    {
+      "date": "2027-03-05",
+      "title": "RoboCupRescue: Bekanntgabe der qualifizierten Teams",
+      "time": "5. März",
+      "place": "online"
+    },
+    {
+      "date": "2027-06-01",
+      "title": "RoboCupRescue: letzte Überarbeitung der Teambeschreibung",
+      "time": "bis 1. Juni",
+      "place": "online"
     },
     {
       "date": "2027-06-15",

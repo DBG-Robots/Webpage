@@ -243,9 +243,29 @@
   ],
   "events": [
     {
+      "title": "RoboCupRescue: participation form deadline",
+      "time": "by 15 January",
+      "place": "online"
+    },
+    {
       "title": "RoboCupJunior qualifier tournament Rescue Line and Rescue Maze",
       "time": "25 and 26 January",
       "place": "Ohm Innovation Center, Nuremberg"
+    },
+    {
+      "title": "RoboCupRescue: team description and videos due",
+      "time": "by 12 February",
+      "place": "online"
+    },
+    {
+      "title": "RoboCupRescue: qualified teams announced",
+      "time": "5 March",
+      "place": "online"
+    },
+    {
+      "title": "RoboCupRescue: last update of the team description",
+      "time": "by 1 June",
+      "place": "online"
     },
     {
       "title": "RoboCup World Championship 2027",
