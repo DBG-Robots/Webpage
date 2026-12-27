@@ -42,40 +42,28 @@
       ],
       "gallery": [
         {
-          "alt": "CAD view of the LümmelBot from the front at an angle: six wheels, the LiDAR under a rollover cage at the front, the folded red arm behind it",
-          "caption": "CAD model, December 2026, arm folded"
-        },
-        {
           "alt": "Two team members lean over the LümmelBot and wire it up, with tools and a spare wheel on the table",
           "caption": "Assembly at the Consumenta 2026"
-        },
-        {
-          "alt": "Close-up of the LümmelBot from the front: wishbones and red spring struts sit outside next to the black frame, the wheels have orange rims",
-          "caption": "Double-wishbone suspension"
-        },
-        {
-          "alt": "Dimension drawing from the front, side and top: 286 mm wide, 412 mm long, 263 mm high",
-          "caption": "Dimensions in millimetres"
-        },
-        {
-          "alt": "Stacked circuit boards on a Raspberry Pi 5",
-          "caption": "Electronics stack on the Raspberry Pi 5"
         },
         {
           "alt": "Turntable view of the LümmelBot",
           "caption": "All around"
         },
         {
-          "alt": "Animation: one wheel moving through its suspension travel on wishbones and dampers",
-          "caption": "Suspension travel of one wheel"
+          "alt": "A tracked rescue robot with a gripper arm next to the LümmelBot in a wooden test arena",
+          "caption": "In the test arena with the robot Schrödi"
         },
         {
           "alt": "Animation: one pinion drives two racks, closing and opening the gripper",
           "caption": "Gripper with two racks"
         },
         {
-          "alt": "Labelled LümmelBot without side panels",
-          "caption": "Where everything sits"
+          "alt": "A team member holds up a circuit board with many coloured jumper wires and checks the connections",
+          "caption": "Checking the wiring"
+        },
+        {
+          "alt": "Dimension drawing from the front, side and top: 286 mm wide, 412 mm long, 263 mm high",
+          "caption": "Dimensions in millimetres"
         }
       ],
       "id": "luemmelbot",

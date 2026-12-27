@@ -67,29 +67,9 @@
       "build": "Die erste Version entstand in neun Tagen auf der Consumenta 2026. Sie fuhr, vieles hing aber noch an Kabelbindern. Seitdem haben wir den Roboter im CAD überarbeitet: Schalter, Not-Aus und Akku haben jetzt feste Plätze, der LiDAR sitzt unter einem Überrollkäfig, dazu kommt ein Arm mit Greifer. Druckdateien, Stückliste und Anleitung sind öffentlich.",
       "gallery": [
         {
-          "src": "/assets/img/projekte/luemmelbot/cad-gesamt.webp",
-          "alt": "CAD-Darstellung des LümmelBots schräg von vorn: sechs Räder, vorne der LiDAR unter einem Überrollkäfig, dahinter der eingeklappte rote Arm",
-          "caption": "CAD-Stand Dezember 2026, Arm eingeklappt"
-        },
-        {
           "src": "/assets/img/projekte/luemmelbot/01.webp",
           "alt": "Zwei Teammitglieder beugen sich über den LümmelBot und verkabeln ihn, auf dem Tisch liegen Werkzeug und Ersatzrad",
           "caption": "Zusammenbau auf der Consumenta 2026"
-        },
-        {
-          "src": "/assets/img/projekte/luemmelbot/aufhaengung.webp",
-          "alt": "Nahaufnahme des LümmelBots von vorn: Querlenker und rote Federbeine sitzen außen neben dem schwarzen Rahmen, die Räder haben orange Felgen",
-          "caption": "Doppelquerlenker-Aufhängung"
-        },
-        {
-          "src": "/assets/img/projekte/luemmelbot/masse.webp",
-          "alt": "Maßzeichnung von vorn, von der Seite und von oben: 286 mm breit, 412 mm lang, 263 mm hoch",
-          "caption": "Maße in Millimetern"
-        },
-        {
-          "src": "/assets/img/projekte/luemmelbot/elektronik.webp",
-          "alt": "Gestapelte Platinen auf einem Raspberry Pi 5",
-          "caption": "Elektronikstapel auf dem Raspberry Pi 5"
         },
         {
           "src": "/assets/img/projekte/luemmelbot/cad/drehung.webp",
@@ -97,9 +77,9 @@
           "caption": "Rundum"
         },
         {
-          "src": "/assets/img/projekte/luemmelbot/cad/federung.webp",
-          "alt": "Animation: Ein Rad federt mit Querlenkern und Dämpfern ein und aus",
-          "caption": "Federweg eines Rads"
+          "src": "/assets/img/site/austausch-rescue-roboter-hilft-luemmelbot.webp",
+          "alt": "Ein Rettungsroboter auf Ketten mit Greifarm steht neben dem LümmelBot in einem Testparcours aus Holz",
+          "caption": "Im Testparcours mit dem Roboter Schrödi"
         },
         {
           "src": "/assets/img/projekte/luemmelbot/cad/greifer.webp",
@@ -107,9 +87,14 @@
           "caption": "Greifer mit zwei Zahnstangen"
         },
         {
-          "src": "/assets/img/projekte/luemmelbot/cad/bauteile.webp",
-          "alt": "Beschrifteter LümmelBot ohne Seitenwände",
-          "caption": "Wo was sitzt"
+          "src": "/assets/img/blog/consumenta-2026/platine-und-jumper.webp",
+          "alt": "Ein Teammitglied hält eine Platine mit vielen bunten Jumperkabeln hoch und prüft die Verbindungen",
+          "caption": "Verkabelung prüfen"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/masse.webp",
+          "alt": "Maßzeichnung von vorn, von der Seite und von oben: 286 mm breit, 412 mm lang, 263 mm hoch",
+          "caption": "Maße in Millimetern"
         }
       ],
       "docs": {
