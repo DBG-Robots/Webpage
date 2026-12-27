@@ -80,7 +80,7 @@ test('Lange Titel, Dateinamen und Stückliste laufen nicht über', async ({ page
   }
 });
 
-const full = { ...visible[0], sheet: { rev: '3', year: '2026', status: 'build' },
+const full = { ...visible[0], terminal: true, sheet: { rev: '3', year: '2026', status: 'build' },
   specs: [{ label: 'Antrieb', value: 'Vier Räder' }, { label: 'Sensoren', value: 'Kamera' }],
   progress: { works: ['Er fährt'], open: ['LiDAR einbauen'], updated: '2026-10-01' } };
 

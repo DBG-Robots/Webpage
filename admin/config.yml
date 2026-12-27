@@ -723,7 +723,7 @@ collections:
                     - { label: "Einsatzfähig", name: "operational", widget: select, required: false, options: [{ label: "Ja", value: "yes" }, { label: "Eingeschränkt", value: "partial" }, { label: "Nein", value: "no" }], hint: "Erscheint nur auf der Detailseite des Roboters im Datenblatt. Leer = keine Angabe." }
                     - { label: "Zuletzt aktualisiert", name: "updated", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Bitte bei jeder Änderung am Baustand mitändern." }
                 - { label: "Wichtig", name: "featured", widget: boolean, default: false, required: false, hint: "Wichtige Roboter stehen auf der Startseite und der Sponsoren-Seite. Höchstens vier, weitere werden dort nicht angezeigt. Unter „Projekte“ stehen immer alle." }
-                - { label: "Datenblatt als Terminal", name: "terminal", widget: boolean, default: true, hint: "An: dunkles Terminal-Feld. Aus: normale Liste." }
+                - { label: "Datenblatt als Terminal", name: "terminal", widget: boolean, default: false, hint: "An: dunkles Terminal-Feld. Aus: normale Liste." }
                 - { label: "Ziel", name: "goal", widget: string, required: false }
                 - { label: "Aufbau", name: "build", widget: string, required: false }
                 - { label: "Bilder", name: "gallery", widget: list, required: false }

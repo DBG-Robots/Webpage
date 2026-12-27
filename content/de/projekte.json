@@ -62,7 +62,7 @@
         "updated": "2026-12-27",
         "operational": "partial"
       },
-      "terminal": true,
+      "terminal": false,
       "goal": "Die RMRC (Rapidly Manufactured Robot Challenge) ist eine Liga beim RoboCup für kleine Rettungsroboter, höchstens 30 cm breit und günstig nachzubauen. Sie fahren durch Teststrecken mit Rampen, Schienen und Labyrinth, die nachstellen, was Rettungskräften nach einem Unglück im Weg liegen kann. Dafür bauen wir den LümmelBot.",
       "build": "Die erste Version entstand in neun Tagen auf der Consumenta 2026. Sie fuhr, vieles hing aber noch an Kabelbindern. Seitdem haben wir den Roboter im CAD überarbeitet: Schalter, Not-Aus und Akku haben jetzt feste Plätze, der LiDAR sitzt unter einem Überrollkäfig, dazu kommt ein Arm mit Greifer. Druckdateien, Stückliste und Anleitung sind öffentlich.",
       "gallery": [
@@ -172,7 +172,7 @@
         "updated": "2026-12-11",
         "operational": "partial"
       },
-      "terminal": true,
+      "terminal": false,
       "goal": "Aufträge der SML selbstständig abarbeiten: Boxen aus einem Lager holen, zur Werkbank und zur Kundentheke bringen. Die Aufträge kommen per ROS2. Im ersten Jahr ist laut Liga (vorläufig) kein Greifarm vorgesehen.",
       "build": "Der Roboter fährt. Die Grundplatte ist vorerst 3D-gedruckt, die endgültige wird aus Aluminiumblech zugeschnitten und gebogen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
       "gallery": [],
@@ -263,7 +263,7 @@
         "updated": null,
         "operational": "no"
       },
-      "terminal": true,
+      "terminal": false,
       "goal": "Stefan und Anton haben den RockBot für ihr W-Seminar gebaut. Sie wollten ein Rocker-Bogie-Fahrwerk, wie man es von Marsrovern kennt: Alle sechs Räder bleiben auch auf unebenem Boden unten. Genau das braucht man im RMRC-Parcours.",
       "build": "Das Fahrwerk ist in Solid Edge konstruiert. Zur German Open 2026 in Köln hatten wir im Grunde nur die CAD-Dateien, Stefan konnte wegen seines Abiturs nicht mitkommen. Zwei Tage haben wir gebaut, am dritten ist der RockBot gefahren. Auf dem Parcours war er dann viel zu breit, und die Halterungen von Differential und Rädern sind oft gebrochen. Deshalb hat der LümmelBot kein Rocker-Bogie-Fahrwerk mehr.",
       "gallery": [],
@@ -337,7 +337,7 @@
         "updated": null,
         "operational": "partial"
       },
-      "terminal": true,
+      "terminal": false,
       "goal": "Gebaut für die Studica Smart Farming Challenge bei den German Open 2025 (12. bis 16. März 2025, Messe Nürnberg).",
       "build": "Ein Bausatz von Studica: Raspberry Pi 4B mit dem VMX-Pi-Aufsatz, dazu der Motorcontroller Titan Quad, Maverick-Motoren und Servos. Bis zum Wettbewerb ist er nicht fertig geworden, funktionstüchtig gemacht haben wir ihn in den Wochen danach. Die ROS2-Software des Herstellers war zu der Zeit sehr fehlerhaft: Ein Update hat das ganze System abstürzen lassen, also mussten wir auf eine ältere, halb funktionierende Version zurück. Die lief nur mit Root-Rechten und musste zweimal gebaut werden, bevor sie erkannt wurde. Unsere Erfahrungen haben wir in einer eigenen Anleitung festgehalten.",
       "gallery": [
@@ -439,7 +439,7 @@
         "updated": null,
         "operational": "no"
       },
-      "terminal": true,
+      "terminal": false,
       "goal": "Unseren ersten eigenen Roboter zum Fahren bringen und dabei lernen, wie ROS und echte Hardware zusammenspielen.",
       "build": "Vier Räder auf einer Holzplatte, darüber ein Dach aus Acryl. Gesteuert hat ihn ein Raspberry Pi 5 mit dem EduArt Kinematics Kit. Angefangen haben wir ihn 2024 beim Workshop der Ohm Robotik Arena auf der Consumenta, nachdem wir dort zum Aufwärmen ein LEGO-Technik-Fahrzeug gebaut hatten. Auf den German Open 2025 in Nürnberg haben wir an ihm weitergebaut und zwei Webcams montiert. Sein Nachfolger ist der RockBot.",
       "gallery": [
