@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'   # holt neue Roboterbilder aus den Releases
 permissions:
   contents: read
 concurrency:
@@ -27,6 +29,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run demos
       - run: node scripts/version.mjs
+      - name: Neueste Roboterbilder holen
+        run: node scripts/roboter-medien.mjs
       - run: npx playwright test
       - name: Dateien für die Seite zusammenstellen
         run: |

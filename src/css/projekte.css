@@ -25,6 +25,8 @@
 .lead { color: var(--muted); margin-bottom: var(--space-2); }
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .gallery figure { margin: 0; }
+/* CAD-Bilder und Animationen ganz zeigen, nicht beschneiden */
+.gallery img[src*="/cad/"] { object-fit: contain; background: #fafafa; }
 .gallery figcaption { font-size: .875rem; color: var(--muted); margin-top: var(--space-1); }
 .parts { width: 100%; border-collapse: collapse; }
 .parts th, .parts td { text-align: left; padding: var(--space-2); border-bottom: 1px solid var(--line); overflow-wrap: anywhere; vertical-align: top; }

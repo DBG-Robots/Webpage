@@ -269,14 +269,14 @@ test('Treppe (Handy): offenes Infofeld folgt beim Wechseln der Stufe per Pfeil',
 test('Werkbank: Liste mit Aufgaben, Projekt-Link einmal pro Projekt, Erledigtes abgehakt', async ({ page }) => {
   await workbenchOn(page);
   await withHome(page, (d) => ({ workbench: { ...d.workbench, date: iso(0), items: [
-    { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Motorhalterung neu drucken', done: true },
-    { project: 'SML-Roboter', projectId: 'sml-roboter', task: 'Grundplatte neu designen' },
+    { project: 'HufBot', projectId: 'hufbot', task: 'Motorhalterung neu drucken', done: true },
+    { project: 'HufBot', projectId: 'hufbot', task: 'Grundplatte neu designen' },
     { project: 'LümmelBot', task: 'Räder tauschen' },
   ] } }));
   await page.goto('/');
   await expect(page.locator('#workbench .workbench-list li')).toHaveCount(3);
-  await expect(page.locator('#workbench .workbench-proj')).toHaveText(['SML-Roboter', 'LümmelBot']);
-  await expect(page.locator('#workbench .workbench-proj a')).toHaveAttribute('href', '/projekte/projekt/?id=sml-roboter');
+  await expect(page.locator('#workbench .workbench-proj')).toHaveText(['HufBot', 'LümmelBot']);
+  await expect(page.locator('#workbench .workbench-proj a')).toHaveAttribute('href', '/projekte/projekt/?id=hufbot');
   await expect(page.locator('#workbench li.is-done')).toHaveCount(1);
   await expect(page.locator('#workbench li.is-done')).toContainText('erledigt');
 });

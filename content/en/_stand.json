@@ -292,7 +292,7 @@
     "m": false
   },
   "content/de/blog.json|posts.#consumenta-2026.blocks.11.items.1.label": {
-    "h": "7565cbf4070d",
+    "h": "b4b3f47b5fa0",
     "m": false
   },
   "content/de/blog.json|posts.#consumenta-2026.blocks.11.items.2.label": {
@@ -559,6 +559,146 @@
     "h": "71c0ef29e38d",
     "m": false
   },
+  "content/de/projekte.json|items.#hufbot.build": {
+    "h": "ba4308dbf27a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.docs.files.0.label": {
+    "h": "9c638d4aaa5e",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.docs.files.1.label": {
+    "h": "0e4b1a1c3593",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.docs.files.2.label": {
+    "h": "7ddedbb50004",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.docs.files.3.label": {
+    "h": "f7d964c2cd24",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.0.alt": {
+    "h": "d0ff65262558",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.0.caption": {
+    "h": "899fca0f682b",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.1.alt": {
+    "h": "36f8548c51f5",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.1.caption": {
+    "h": "c7020ff4d3ba",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.2.alt": {
+    "h": "2e916a01874e",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.2.caption": {
+    "h": "bfe992415404",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.3.alt": {
+    "h": "760163f6cdd0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.3.caption": {
+    "h": "0c81d8a4e9f7",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.4.alt": {
+    "h": "a8e9dce5cc21",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.gallery.4.caption": {
+    "h": "140143608434",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.goal": {
+    "h": "ec904d50baa1",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.image.alt": {
+    "h": "ba7416b12d93",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.image.caption": {
+    "h": "78bc36e19b17",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.progress.open.0": {
+    "h": "d960bc8bc062",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.progress.open.1": {
+    "h": "b3743152e8b2",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.progress.works.0": {
+    "h": "665132507a16",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.0.label": {
+    "h": "3ffabf40af74",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.0.value": {
+    "h": "46375f2282ce",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.1.label": {
+    "h": "b39ca0d2550d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.1.value": {
+    "h": "90893a1e472a",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.2.label": {
+    "h": "239ca5767afa",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.2.value": {
+    "h": "83fa089f71f5",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.3.label": {
+    "h": "7d5114bee3f0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.3.value": {
+    "h": "c6339525c732",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.4.label": {
+    "h": "9393232653f6",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.4.value": {
+    "h": "e844a8ea3d68",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.5.label": {
+    "h": "e5748f5738e0",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.specs.5.value": {
+    "h": "21d1bfbc51d9",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.teaser": {
+    "h": "4b7369efafa1",
+    "m": false
+  },
+  "content/de/projekte.json|items.#hufbot.title": {
+    "h": "d0e56d5ac697",
+    "m": false
+  },
   "content/de/projekte.json|items.#luemmelbot.build": {
     "h": "0bab239b077d",
     "m": false
@@ -640,19 +780,35 @@
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.gallery.5.alt": {
-    "h": "482a8f796ff3",
+    "h": "2f67ac947982",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.gallery.5.caption": {
-    "h": "286e9c593b7f",
+    "h": "899fca0f682b",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.gallery.6.alt": {
-    "h": "e5ab9d4174c5",
+    "h": "a35e3cc75a7a",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.gallery.6.caption": {
-    "h": "fc4caa20e2cd",
+    "h": "3c909ee33dbb",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.7.alt": {
+    "h": "9f4ab2cb256c",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.7.caption": {
+    "h": "cdff5b21e731",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.8.alt": {
+    "h": "94393b8f713d",
+    "m": false
+  },
+  "content/de/projekte.json|items.#luemmelbot.gallery.8.caption": {
+    "h": "2ea84bfbbe76",
     "m": false
   },
   "content/de/projekte.json|items.#luemmelbot.goal": {
@@ -1612,7 +1768,7 @@
     "m": false
   },
   "content/de/startseite.json|about.text": {
-    "h": "9351ea089b4a",
+    "h": "fe8a73b8f276",
     "m": false
   },
   "content/de/startseite.json|hero.image.alt": {
@@ -1856,7 +2012,7 @@
     "m": false
   },
   "content/de/startseite.json|workbench.items.0.project": {
-    "h": "a20f5fdb9b64",
+    "h": "d0e56d5ac697",
     "m": false
   },
   "content/de/startseite.json|workbench.items.0.task": {
@@ -1864,7 +2020,7 @@
     "m": false
   },
   "content/de/startseite.json|workbench.items.1.project": {
-    "h": "a20f5fdb9b64",
+    "h": "d0e56d5ac697",
     "m": false
   },
   "content/de/startseite.json|workbench.items.1.task": {
@@ -1872,7 +2028,7 @@
     "m": false
   },
   "content/de/startseite.json|workbench.items.2.project": {
-    "h": "a20f5fdb9b64",
+    "h": "d0e56d5ac697",
     "m": false
   },
   "content/de/startseite.json|workbench.items.2.task": {
@@ -1880,7 +2036,7 @@
     "m": false
   },
   "content/de/startseite.json|workbench.items.3.project": {
-    "h": "a20f5fdb9b64",
+    "h": "d0e56d5ac697",
     "m": false
   },
   "content/de/startseite.json|workbench.items.3.task": {

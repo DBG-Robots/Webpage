@@ -60,6 +60,22 @@
         {
           "alt": "Stacked circuit boards on a Raspberry Pi 5",
           "caption": "Electronics stack on the Raspberry Pi 5"
+        },
+        {
+          "alt": "Turntable view of the LümmelBot",
+          "caption": "All around"
+        },
+        {
+          "alt": "Animation: one wheel moving through its suspension travel on wishbones and dampers",
+          "caption": "Suspension travel of one wheel"
+        },
+        {
+          "alt": "Animation: one pinion drives two racks, closing and opening the gripper",
+          "caption": "Gripper with two racks"
+        },
+        {
+          "alt": "Labelled LümmelBot without side panels",
+          "caption": "Where everything sits"
         }
       ],
       "id": "luemmelbot",
@@ -99,72 +115,88 @@
       }
     },
     {
-      "title": "SML robot",
-      "teaser": "Our robot for the Smart Manufacturing League. It drives on mecanum wheels. We have already tested SLAM, but the results are still limited.",
+      "id": "hufbot",
+      "teaser": "Our horseshoe-shaped robot: it drives around a Eurobox and lifts it.",
+      "image": {
+        "alt": "CAD rendering of the HufBot: horseshoe-shaped robot with mecanum wheels, aluminium hood, two LiDARs and a robot arm",
+        "caption": "CAD state, December 2026"
+      },
       "specs": [
         {
-          "label": "Chassis",
-          "value": "MakerBeam profiles 10 × 10 mm, 3D printing"
+          "label": "Structure",
+          "value": "MakerBeam profiles, 2 mm sheet aluminium hood, 3D printing"
         },
         {
           "label": "Drive",
-          "value": "Mecanum wheels"
+          "value": "4 mecanum wheels, 60 mm"
+        },
+        {
+          "label": "Box",
+          "value": "Eurobox 200 × 150 × 120 mm, about 24 mm of lift"
         },
         {
           "label": "Sensors",
-          "value": "LiDAR (an older model so far, new ones have arrived), IMU"
+          "value": "2 × RPLIDAR C1"
         },
         {
-          "label": "Software",
-          "value": "ROS2, SLAM being tested"
+          "label": "Computer",
+          "value": "Raspberry Pi 5"
+        },
+        {
+          "label": "Arm",
+          "value": "Prepared for the SO-101"
         }
       ],
-      "id": "sml-roboter",
-      "goal": "Work through SML orders on its own: fetch boxes from a warehouse and bring them to the workbench and the customer counter. The orders arrive via ROS2. In the first year the league (provisionally) doesn't plan for a gripper arm.",
-      "build": "The robot drives. The base plate is 3D-printed for now; the final one will be cut and bent from sheet aluminium. The mecanum wheels still slip a lot when driving sideways. For SLAM the odometry is inaccurate, because there is no data sheet for the cheap motors and therefore no exact encoder gear ratio. Because of a firmware problem, the IMU delivers only about 1.7 values per second. The new LiDARs have arrived but aren't installed yet.",
       "progress": {
         "works": [
-          "It drives"
+          "CAD, print and sheet metal files and the bill of materials are published"
         ],
         "open": [
-          "The wheels feel cheap",
-          "The connection to the base plate is poor",
-          "The base plate is still plastic; the new one is designed",
-          "The new LiDARs have arrived but aren't mounted yet"
+          "Building and wiring",
+          "Software for driving, lift and latches"
         ]
       },
+      "goal": "Fetch a Eurobox and deliver it on its own: a box on the floor is lifted; a box on a trolley is locked in and the robot pulls the trolley.",
+      "build": "The predecessor could drive, but stood on a printed base plate and was wobbly. The HufBot is a new design: a frame of MakerBeam profiles around the box, a bent aluminium hood as the deck and two lift rails, each moved by a servo through a lever.",
+      "gallery": [
+        {
+          "alt": "Turntable view of the HufBot: horseshoe-shaped robot with mecanum wheels, aluminium hood and two LiDARs",
+          "caption": "All around"
+        },
+        {
+          "alt": "Animation: the robot lifts the box and sets it down again",
+          "caption": "Lifting the box"
+        },
+        {
+          "alt": "Animation of the lift drive: a lever on the servo moves the lift rail, shown see-through",
+          "caption": "Lever-driven lift"
+        },
+        {
+          "alt": "Front view animation: two latches close in front of the box and swing up again",
+          "caption": "Latches for a box on a trolley"
+        },
+        {
+          "alt": "Labelled view of the boards, battery, switches, motors and servos",
+          "caption": "Electronics with the boards pulled apart"
+        }
+      ],
       "docs": {
-        "parts": [
+        "files": [
           {
-            "name": "MakerBeam profiles 10 × 10 mm",
-            "note": "frame"
+            "label": "Docs, CAD and bill of materials of the HufBot"
           },
           {
-            "name": "Mecanum wheels",
-            "note": null
+            "label": "Build instructions with a picture for every step"
           },
           {
-            "name": "Motors with encoders",
-            "note": null
+            "label": "Bill of materials"
           },
           {
-            "name": "3D-printed base plate",
-            "note": "to be replaced with sheet aluminium"
-          },
-          {
-            "name": "LiDAR",
-            "note": "new sensors not mounted yet"
-          },
-          {
-            "name": "IMU",
-            "note": null
+            "label": "Print and sheet metal files in the latest release"
           }
-        ],
-        "files": []
+        ]
       },
-      "image": {
-        "caption": "Photo coming soon"
-      }
+      "title": "HufBot"
     },
     {
       "title": "RockBot",

@@ -90,6 +90,26 @@
           "src": "/assets/img/projekte/luemmelbot/elektronik.webp",
           "alt": "Gestapelte Platinen auf einem Raspberry Pi 5",
           "caption": "Elektronikstapel auf dem Raspberry Pi 5"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/cad/drehung.webp",
+          "alt": "Drehansicht des LümmelBots",
+          "caption": "Rundum"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/cad/federung.webp",
+          "alt": "Animation: Ein Rad federt mit Querlenkern und Dämpfern ein und aus",
+          "caption": "Federweg eines Rads"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/cad/greifer.webp",
+          "alt": "Animation: Ein Ritzel bewegt zwei Zahnstangen, der Greifer schließt und öffnet",
+          "caption": "Greifer mit zwei Zahnstangen"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/cad/bauteile.webp",
+          "alt": "Beschrifteter LümmelBot ohne Seitenwände",
+          "caption": "Wo was sitzt"
         }
       ],
       "docs": {
@@ -126,15 +146,15 @@
       "code": "https://github.com/DBG-Robots/LuemmelBot-Software"
     },
     {
-      "id": "sml-roboter",
+      "id": "hufbot",
       "visible": true,
       "featured": true,
-      "title": "SML-Roboter",
-      "teaser": "Unser Roboter für die Smart Manufacturing League. Er fährt auf Mecanum-Rädern. SLAM haben wir schon getestet, die Ergebnisse sind noch begrenzt.",
+      "title": "HufBot",
+      "teaser": "Unser Roboter in Hufeisenform: Er fährt um eine Eurobox herum und hebt sie an.",
       "image": {
-        "src": null,
-        "alt": "",
-        "caption": "Foto folgt"
+        "src": "/assets/img/projekte/hufbot/cad/robot.webp",
+        "alt": "CAD-Darstellung des HufBots: hufeisenförmiger Roboter mit Mecanum-Rädern, Aluhaube, zwei LiDARs und Roboterarm",
+        "caption": "CAD-Stand Dezember 2026"
       },
       "sheet": {
         "rev": "",
@@ -143,75 +163,94 @@
       },
       "specs": [
         {
-          "label": "Chassis",
-          "value": "MakerBeam-Profile 10 × 10 mm, 3D-Druck"
+          "label": "Aufbau",
+          "value": "MakerBeam-Profile, Haube aus 2 mm Alublech, 3D-Druck"
         },
         {
           "label": "Antrieb",
-          "value": "Mecanum-Räder"
+          "value": "4 Mecanum-Räder, 60 mm"
+        },
+        {
+          "label": "Box",
+          "value": "Eurobox 200 × 150 × 120 mm, rund 24 mm Hub"
         },
         {
           "label": "Sensoren",
-          "value": "LiDAR (bisher ein älteres Modell, neue sind angekommen), IMU"
+          "value": "2 × RPLIDAR C1"
         },
         {
-          "label": "Software",
-          "value": "ROS2, SLAM in Erprobung"
+          "label": "Rechner",
+          "value": "Raspberry Pi 5"
+        },
+        {
+          "label": "Arm",
+          "value": "Vorbereitet für den SO-101"
         }
       ],
       "progress": {
         "works": [
-          "Er fährt"
+          "CAD, Druck- und Blechdateien und Stückliste sind veröffentlicht"
         ],
         "open": [
-          "Die Räder fühlen sich billig an",
-          "Die Verbindung zur Grundplatte ist schlecht",
-          "Die Grundplatte ist noch aus Plastik, die neue ist designt",
-          "Die neuen LiDARs sind da, aber noch nicht eingebaut"
+          "Aufbauen und verkabeln",
+          "Software für Fahren, Hub und Riegel"
         ],
-        "updated": "2026-12-11",
+        "updated": "2026-12-27",
         "operational": "partial"
       },
       "terminal": false,
-      "goal": "Aufträge der SML selbstständig abarbeiten: Boxen aus einem Lager holen, zur Werkbank und zur Kundentheke bringen. Die Aufträge kommen per ROS2. Im ersten Jahr ist laut Liga (vorläufig) kein Greifarm vorgesehen.",
-      "build": "Der Roboter fährt. Die Grundplatte ist vorerst 3D-gedruckt, die endgültige wird aus Aluminiumblech zugeschnitten und gebogen. Die Mecanum-Räder rutschen beim Seitwärtsfahren noch stark. Für SLAM ist die Odometrie ungenau, weil für die günstigen Motoren kein Datenblatt und damit keine genaue Encoder-Übersetzung vorliegt. Die IMU liefert wegen eines Firmware-Problems nur etwa 1,7 Werte pro Sekunde. Die neuen LiDARs sind da und noch nicht eingebaut.",
-      "gallery": [],
+      "goal": "Eine Eurobox selbstständig holen und wegbringen: Steht sie am Boden, hebt der HufBot sie an. Steht sie auf einem Trolley, verriegelt er sie und zieht den Trolley mit.",
+      "build": "Der Vorgänger fuhr, stand aber auf einer gedruckten Grundplatte und war wackelig. Der HufBot ist eine neue Konstruktion: ein Rahmen aus MakerBeam-Profilen um die Box herum, eine gebogene Aluhaube als Deck und zwei Hubschienen, die je ein Servo über einen Hebel bewegt.",
+      "gallery": [
+        {
+          "src": "/assets/img/projekte/hufbot/cad/turntable.webp",
+          "alt": "Drehansicht des HufBots: hufeisenförmiger Roboter mit Mecanum-Rädern, Aluhaube und zwei LiDARs",
+          "caption": "Rundum"
+        },
+        {
+          "src": "/assets/img/projekte/hufbot/cad/lift.webp",
+          "alt": "Animation: Der Roboter hebt die Box an und setzt sie wieder ab",
+          "caption": "Box anheben"
+        },
+        {
+          "src": "/assets/img/projekte/hufbot/cad/lift-mechanism.webp",
+          "alt": "Animation des Hubantriebs: Ein Hebel am Servo bewegt die durchsichtig dargestellte Hubschiene",
+          "caption": "Hubantrieb mit Hebel"
+        },
+        {
+          "src": "/assets/img/projekte/hufbot/cad/latches.webp",
+          "alt": "Animation von vorn: Zwei Riegel klappen vor die Box und wieder hoch",
+          "caption": "Riegel für die Box auf dem Trolley"
+        },
+        {
+          "src": "/assets/img/projekte/hufbot/cad/electronics.webp",
+          "alt": "Beschriftete Darstellung der Platinen, des Akkus, der Schalter, Motoren und Servos",
+          "caption": "Elektronik, Platinen auseinandergezogen"
+        }
+      ],
       "docs": {
         "intro": "",
-        "parts": [
-          {
-            "name": "MakerBeam-Profile 10 × 10 mm",
-            "amount": null,
-            "note": "Rahmen"
-          },
-          {
-            "name": "Mecanum-Räder",
-            "amount": 4,
-            "note": ""
-          },
-          {
-            "name": "Motoren mit Encodern",
-            "amount": 4,
-            "note": ""
-          },
-          {
-            "name": "Grundplatte, 3D-gedruckt",
-            "amount": 1,
-            "note": "wird später aus Alublech"
-          },
-          {
-            "name": "LiDAR",
-            "amount": null,
-            "note": "neue Sensoren noch nicht eingebaut"
-          },
-          {
-            "name": "IMU",
-            "amount": 1,
-            "note": ""
-          }
-        ],
+        "template": false,
+        "parts": [],
         "steps": [],
-        "files": []
+        "files": [
+          {
+            "label": "Doku, CAD und Stückliste des HufBots",
+            "href": "https://github.com/DBG-Robots/HufBot"
+          },
+          {
+            "label": "Bauanleitung mit Bildern zu jedem Schritt",
+            "href": "https://github.com/DBG-Robots/HufBot/blob/main/docs/build/README.md"
+          },
+          {
+            "label": "Stückliste",
+            "href": "https://github.com/DBG-Robots/HufBot/blob/main/BOM.md"
+          },
+          {
+            "label": "Druck- und Blechdateien im neuesten Release",
+            "href": "https://github.com/DBG-Robots/HufBot/releases/latest"
+          }
+        ]
       },
       "code": null
     },

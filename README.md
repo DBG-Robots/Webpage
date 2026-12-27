@@ -31,6 +31,9 @@ npm run backup                           # alle Inhalte als ZIP sichern
 ```
 Unter Linux braucht WebKit Systempakete: `sudo npx playwright install-deps webkit`.
 
+## Roboterbilder
+Die CAD-Bilder und Animationen unter `assets/img/projekte/<id>/cad/` stammen aus den Releases der Roboter-Repos. Beim Veröffentlichen (bei jedem Push und einmal täglich) ersetzt `scripts/roboter-medien.mjs` sie durch die Dateien aus dem neuesten Release. Ein weiteres Bild kommt dazu, indem du es einmal in den Ordner legst und in `content/de/projekte.json` einträgst.
+
 ## Die Seiten
 
 | Seite | Was sie tut | Für wen |

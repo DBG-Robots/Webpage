@@ -23,26 +23,26 @@
     "items": [
       {
         "task": "Motorhalterung neu drucken",
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
+        "project": "HufBot",
+        "projectId": "hufbot",
         "done": false
       },
       {
         "task": "Grundplatte neu designen",
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
+        "project": "HufBot",
+        "projectId": "hufbot",
         "done": true
       },
       {
         "task": "Neue Grundplatte bestellen",
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
+        "project": "HufBot",
+        "projectId": "hufbot",
         "done": false
       },
       {
         "task": "LiDAR-Sensoren auf der Grundplatte befestigen",
-        "project": "SML-Roboter",
-        "projectId": "sml-roboter",
+        "project": "HufBot",
+        "projectId": "hufbot",
         "done": false
       },
       {
@@ -174,7 +174,7 @@
   "about": {
     "heading": "Über uns",
     "short": "Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO. Seit 2024 bauen wir zusätzlich eigene Roboter, und 2027 treten wir bei der RoboCup-Weltmeisterschaft in Nürnberg an.",
-    "text": "Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO-Robotern wie LEGO MINDSTORMS (NXT, EV3, Robot Inventor) und LEGO SPIKE. Damit treten wir bei der FIRST LEGO League Challenge an. Seit zwei Jahren bauen wir zusätzlich echte Roboter. Beim Ohm-Robotik-Bootcamp im Oktober 2024 bauten wir zum ersten Mal einen Roboter auf Raspberry-Pi-Basis. Möglich machte das eine Spende der EduArt Robotik GmbH. Seit 2025 sind wir jedes Jahr bei den RoboCup German Open in der Liga RMRC (Rapidly Manufactured Robot Challenge) dabei, zuletzt in Köln. Nächstes Jahr treten wir bei der RoboCup-Weltmeisterschaft in Nürnberg an, in der RMRC und zusätzlich in der neuen Liga SML. Wir danken dem Förderverein des DBG und der Technischen Hochschule Nürnberg Georg Simon Ohm."
+    "text": "Seit rund 20 Jahren gibt es am DBG Robotik, lange mit LEGO-Robotern wie LEGO MINDSTORMS (NXT, EV3, Robot Inventor) und LEGO SPIKE. Damit treten wir bei der FIRST LEGO League Challenge an. Seit zwei Jahren bauen wir zusätzlich echte Roboter. Beim Ohm-Robotik-Bootcamp im Oktober 2024 bauten wir zum ersten Mal einen Roboter auf Raspberry-Pi-Basis. Möglich machte das eine Spende der EduArt Robotik GmbH. Seit 2025 sind wir jedes Jahr bei den RoboCup German Open in der Liga RMRC (Rapidly Manufactured Robot Challenge) dabei, zuletzt in Köln. Nächstes Jahr treten wir bei der RoboCup-Weltmeisterschaft in Nürnberg an, in der RMRC. Wir danken dem Förderverein des DBG und der Technischen Hochschule Nürnberg Georg Simon Ohm."
   },
   "projects": {
     "heading": "Projekte",
