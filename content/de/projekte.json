@@ -5,7 +5,7 @@
       "visible": true,
       "featured": true,
       "title": "LümmelBot",
-      "teaser": "Unser RMRC-Roboter, gebaut auf der Consumenta 2026.",
+      "teaser": "Unser RMRC-Roboter: sechs einzeln gefederte Räder, Greifarm und LiDAR.",
       "image": {
         "src": "/assets/img/projekte/luemmelbot/titel.webp",
         "alt": "LümmelBot von der Seite: sechs Räder mit orangen Felgen, schwarzer Aluprofil-Rahmen, Federbeine",
@@ -22,37 +22,55 @@
           "value": "6 Räder, Doppelquerlenker"
         },
         {
-          "label": "Maße",
-          "value": "30 × 40 × 20 cm"
+          "label": "Maße (CAD)",
+          "value": "286 × 412 × 263 mm"
+        },
+        {
+          "label": "Masse (CAD)",
+          "value": "ca. 6 kg"
         },
         {
           "label": "Antrieb",
-          "value": "Faulhaber-Motoren"
+          "value": "6 Faulhaber-Motoren"
+        },
+        {
+          "label": "Arm",
+          "value": "5 Achsen und Greifer"
         },
         {
           "label": "Sensoren",
-          "value": "LiDAR, 4 ToF-Sensoren, 2 Kameras"
+          "value": "Livox Mid-360S, 4 ToF-Sensoren, 2 Kameras"
+        },
+        {
+          "label": "Rechner",
+          "value": "Raspberry Pi 5"
         },
         {
           "label": "Software",
-          "value": "ROS2"
+          "value": "ROS 2"
         }
       ],
       "progress": {
         "works": [
-          "Er fährt"
+          "Er fährt",
+          "Druckdateien, Stückliste und Anleitung sind veröffentlicht"
         ],
         "open": [
           "LiDAR einbauen",
           "Alu-Teile und Kamera-Arm bauen"
         ],
-        "updated": "2026-12-14",
+        "updated": "2026-12-27",
         "operational": "partial"
       },
       "terminal": true,
-      "goal": "Ein Roboter für den RMRC-Parcours mit Rampen, Schienen und Labyrinth.",
-      "build": "In neun Tagen auf der Consumenta 2026 entstanden. Er fährt, ist aber noch nicht wettbewerbssicher.",
+      "goal": "Die RMRC (Rapidly Manufactured Robot Challenge) ist eine Liga beim RoboCup für kleine Rettungsroboter, höchstens 30 cm breit und günstig nachzubauen. Sie fahren durch Teststrecken mit Rampen, Schienen und Labyrinth, die nachstellen, was Rettungskräften nach einem Unglück im Weg liegen kann. Dafür bauen wir den LümmelBot.",
+      "build": "Die erste Version entstand in neun Tagen auf der Consumenta 2026. Sie fuhr, vieles hing aber noch an Kabelbindern. Seitdem haben wir den Roboter im CAD überarbeitet: Schalter, Not-Aus und Akku haben jetzt feste Plätze, der LiDAR sitzt unter einem Überrollkäfig, dazu kommt ein Arm mit Greifer. Druckdateien, Stückliste und Anleitung sind öffentlich.",
       "gallery": [
+        {
+          "src": "/assets/img/projekte/luemmelbot/cad-gesamt.webp",
+          "alt": "CAD-Darstellung des LümmelBots schräg von vorn: sechs Räder, vorne der LiDAR unter einem Überrollkäfig, dahinter der eingeklappte rote Arm",
+          "caption": "CAD-Stand Dezember 2026, Arm eingeklappt"
+        },
         {
           "src": "/assets/img/projekte/luemmelbot/01.webp",
           "alt": "Zwei Teammitglieder beugen sich über den LümmelBot und verkabeln ihn, auf dem Tisch liegen Werkzeug und Ersatzrad",
@@ -64,14 +82,24 @@
           "caption": "Doppelquerlenker-Aufhängung"
         },
         {
-          "src": "/assets/img/projekte/luemmelbot/mars-w-seminar.gif",
-          "alt": "Der LümmelBot dreht sich auf einer rötlichen Marsoberfläche, oben das Gerüst mit dem kopfüber montierten LiDAR, darum ein blaues Gitter für den LiDAR und gelbe Felder für die ToF-Sensoren",
-          "caption": "Auf dem Mars, mit LiDAR-Gerüst für das W-Seminar"
+          "src": "/assets/img/projekte/luemmelbot/federweg.webp",
+          "alt": "Ein Hinterrad mit Querlenkern und Dämpfer in drei Stellungen: ausgefedert, Fahrhöhe, eingefedert",
+          "caption": "Federweg der Doppelquerlenker (aus dem CAD)"
         },
         {
-          "src": "/assets/img/projekte/luemmelbot/cad-arm.webp",
-          "alt": "CAD-Rendering des LümmelBots von schräg oben: schwarzer Rahmen, schwarze Reifen mit roten Felgen, vorne der LiDAR im Käfig, hinten ein roter Arm mit vier Gelenken, ausgestreckt nach hinten, am Ende ein blauer Kasten",
-          "caption": "CAD-Entwurf mit ausgefahrenem Kamera-Arm, Dezember 2026"
+          "src": "/assets/img/projekte/luemmelbot/masse.webp",
+          "alt": "Maßzeichnung von vorn, von der Seite und von oben: 286 mm breit, 412 mm lang, 263 mm hoch",
+          "caption": "Maße in Millimetern"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/elektronik.webp",
+          "alt": "Gestapelte Platinen auf einem Raspberry Pi 5",
+          "caption": "Elektronikstapel auf dem Raspberry Pi 5"
+        },
+        {
+          "src": "/assets/img/projekte/luemmelbot/sichtfeld.webp",
+          "alt": "Berechnetes Sichtfeld am Boden rund um den Roboter: LiDAR vorne, vier Time-of-Flight-Sensoren an den Seiten und hinten",
+          "caption": "Was LiDAR und Time-of-Flight-Sensoren vom Boden sehen (berechnet)"
         }
       ],
       "docs": {
@@ -90,6 +118,14 @@
           {
             "label": "Doku, CAD und Stückliste des LümmelBots",
             "href": "https://github.com/DBG-Robots/LuemmelBot"
+          },
+          {
+            "label": "Bauanleitung",
+            "href": "https://github.com/DBG-Robots/LuemmelBot/blob/main/docs/build/README.md"
+          },
+          {
+            "label": "Stückliste",
+            "href": "https://github.com/DBG-Robots/LuemmelBot/blob/main/BOM.md"
           },
           {
             "label": "Unser Fork des EduArt-Treibers (ROS 2)",

@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "LümmelBot",
-      "teaser": "Our RMRC robot, built at the Consumenta 2026.",
+      "teaser": "Our RMRC robot: six independently sprung wheels, a gripper arm and a LiDAR.",
       "image": {
         "alt": "LümmelBot from the side: six wheels with orange rims, black aluminium-profile frame, spring struts"
       },
@@ -12,23 +12,39 @@
           "value": "6 wheels, double wishbones"
         },
         {
-          "label": "Dimensions",
-          "value": "30 × 40 × 20 cm"
+          "label": "Dimensions (CAD)",
+          "value": "286 × 412 × 263 mm"
+        },
+        {
+          "label": "Mass (CAD)",
+          "value": "about 6 kg"
         },
         {
           "label": "Drive",
-          "value": "Faulhaber motors"
+          "value": "6 Faulhaber motors"
+        },
+        {
+          "label": "Arm",
+          "value": "5 axes and gripper"
         },
         {
           "label": "Sensors",
-          "value": "LiDAR, 4 ToF sensors, 2 cameras"
+          "value": "Livox Mid-360S, 4 ToF sensors, 2 cameras"
+        },
+        {
+          "label": "Computer",
+          "value": "Raspberry Pi 5"
         },
         {
           "label": "Software",
-          "value": "ROS2"
+          "value": "ROS 2"
         }
       ],
       "gallery": [
+        {
+          "alt": "CAD view of the LümmelBot from the front at an angle: six wheels, the LiDAR under a rollover cage at the front, the folded red arm behind it",
+          "caption": "CAD model, December 2026, arm folded"
+        },
         {
           "alt": "Two team members lean over the LümmelBot and wire it up, with tools and a spare wheel on the table",
           "caption": "Assembly at the Consumenta 2026"
@@ -38,20 +54,29 @@
           "caption": "Double-wishbone suspension"
         },
         {
-          "alt": "The LümmelBot turning on a reddish Mars surface, with the frame on top holding the upside-down LiDAR, a blue grid for the LiDAR and yellow fields for the ToF sensors",
-          "caption": "On Mars, with the LiDAR frame for the W-Seminar"
+          "alt": "A rear wheel with wishbones and damper in three positions: extended, ride height, compressed",
+          "caption": "Travel of the double wishbones (from CAD)"
         },
         {
-          "alt": "CAD rendering of the LümmelBot from above at an angle: black frame, black tyres with red rims, the LiDAR in its cage at the front, a red arm with four joints stretched out at the rear, with a blue box at its end",
-          "caption": "CAD design with the camera arm extended, December 2026"
+          "alt": "Dimension drawing from the front, side and top: 286 mm wide, 412 mm long, 263 mm high",
+          "caption": "Dimensions in millimetres"
+        },
+        {
+          "alt": "Stacked circuit boards on a Raspberry Pi 5",
+          "caption": "Electronics stack on the Raspberry Pi 5"
+        },
+        {
+          "alt": "Calculated view of the floor around the robot: LiDAR at the front, four time-of-flight sensors at the sides and rear",
+          "caption": "Floor seen by the LiDAR and time-of-flight sensors (calculated)"
         }
       ],
       "id": "luemmelbot",
-      "goal": "A robot for the RMRC course with ramps, rails and a maze.",
-      "build": "Built in nine days at the Consumenta 2026. It drives, but isn't competition-ready yet.",
+      "goal": "The RMRC (Rapidly Manufactured Robot Challenge) is a RoboCup league for small rescue robots, at most 30 cm wide and cheap to rebuild. They drive through test courses with ramps, rails and a maze that mimic what can get in the way of rescuers after a disaster. The LümmelBot is our robot for it.",
+      "build": "The first version was built in nine days at Consumenta 2026. It drove, but much of it was still held by cable ties. Since then we have revised the robot in CAD: switches, emergency stop and battery now have fixed places, the LiDAR sits under a rollover cage, and there is an arm with a gripper. Print files, parts list and instructions are public.",
       "progress": {
         "works": [
-          "It drives"
+          "It drives",
+          "Print files, parts list and instructions are published"
         ],
         "open": [
           "Mount the LiDAR",
@@ -68,6 +93,12 @@
           },
           {
             "label": "Documentation, CAD and parts list of the LümmelBot"
+          },
+          {
+            "label": "Build instructions"
+          },
+          {
+            "label": "Bill of materials"
           },
           {
             "label": "Our fork of the EduArt driver (ROS 2)"
