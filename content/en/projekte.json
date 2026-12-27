@@ -54,20 +54,12 @@
           "caption": "Double-wishbone suspension"
         },
         {
-          "alt": "A rear wheel with wishbones and damper in three positions: extended, ride height, compressed",
-          "caption": "Travel of the double wishbones (from CAD)"
-        },
-        {
           "alt": "Dimension drawing from the front, side and top: 286 mm wide, 412 mm long, 263 mm high",
           "caption": "Dimensions in millimetres"
         },
         {
           "alt": "Stacked circuit boards on a Raspberry Pi 5",
           "caption": "Electronics stack on the Raspberry Pi 5"
-        },
-        {
-          "alt": "Calculated view of the floor around the robot: LiDAR at the front, four time-of-flight sensors at the sides and rear",
-          "caption": "Floor seen by the LiDAR and time-of-flight sensors (calculated)"
         }
       ],
       "id": "luemmelbot",

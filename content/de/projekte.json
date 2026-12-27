@@ -82,11 +82,6 @@
           "caption": "Doppelquerlenker-Aufhängung"
         },
         {
-          "src": "/assets/img/projekte/luemmelbot/federweg.webp",
-          "alt": "Ein Hinterrad mit Querlenkern und Dämpfer in drei Stellungen: ausgefedert, Fahrhöhe, eingefedert",
-          "caption": "Federweg der Doppelquerlenker (aus dem CAD)"
-        },
-        {
           "src": "/assets/img/projekte/luemmelbot/masse.webp",
           "alt": "Maßzeichnung von vorn, von der Seite und von oben: 286 mm breit, 412 mm lang, 263 mm hoch",
           "caption": "Maße in Millimetern"
@@ -95,11 +90,6 @@
           "src": "/assets/img/projekte/luemmelbot/elektronik.webp",
           "alt": "Gestapelte Platinen auf einem Raspberry Pi 5",
           "caption": "Elektronikstapel auf dem Raspberry Pi 5"
-        },
-        {
-          "src": "/assets/img/projekte/luemmelbot/sichtfeld.webp",
-          "alt": "Berechnetes Sichtfeld am Boden rund um den Roboter: LiDAR vorne, vier Time-of-Flight-Sensoren an den Seiten und hinten",
-          "caption": "Was LiDAR und Time-of-Flight-Sensoren vom Boden sehen (berechnet)"
         }
       ],
       "docs": {
